@@ -214,6 +214,11 @@ export default defineConfig((prev) => {
     "digitalstudium",
     "helmfmt",
     "gotmpl",
+    "GHES",
+    "GOARCH",
+    "goreleaser",
+    "multiarch",
+    "postpublish",
   ];
 
   return {

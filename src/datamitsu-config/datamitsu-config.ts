@@ -79,7 +79,13 @@ function getConfig(cfg: config.Config): config.Config {
       },
       skills: {
         files: Object.fromEntries(
-          SKILLS.map((s) => [`${s.name}/instructions.md`, withTrailingNewline(s.instructions)]),
+          SKILLS.flatMap((s) => [
+            [`${s.name}/instructions.md`, withTrailingNewline(s.instructions)],
+            ...Object.entries(s.references).map(([name, content]) => [
+              `${s.name}/references/${name}`,
+              content,
+            ]),
+          ]),
         ),
         links: {
           [skillsBundleLinkRoot]: ".",

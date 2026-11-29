@@ -117,6 +117,7 @@ tasks:
     desc: Generate datamitsu.config.d.ts type file
   build:skills:
     cmds:
+      - pnpm exec tsdown --config tsdown.config.release-pipelines.ts --config-loader unrun
       - node scripts/gen-skills.ts
     desc: Regenerate src/datamitsu-config/skills.ts from skills-chunks/
   build:tsconfig-md:
