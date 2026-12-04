@@ -1,5 +1,6 @@
 import { resolve } from "../ignore/profile";
 import { lsLintProfile } from "../ignore/profiles/ls-lint";
+import { yamlStringifyOptions } from "./constants";
 
 /**
  * How deep a catalog directory may sit and still be skipped by the managed base.
@@ -66,8 +67,11 @@ const directoryRule = [
 ].join(" | ");
 
 export function buildManagedLsLintYaml(): string {
-  return YAML.stringify({
-    ignore: expandToDepth(resolve(lsLintProfile), LS_LINT_IGNORE_DEPTH),
-    ls: { ".dir": directoryRule },
-  });
+  return YAML.stringify(
+    {
+      ignore: expandToDepth(resolve(lsLintProfile), LS_LINT_IGNORE_DEPTH),
+      ls: { ".dir": directoryRule },
+    },
+    yamlStringifyOptions,
+  );
 }

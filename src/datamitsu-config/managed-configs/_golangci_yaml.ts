@@ -1,3 +1,5 @@
+import { yamlStringifyOptions } from "../constants";
+
 export const golangciYaml: config.ManagedConfig = {
   content: (context) => {
     const previous = YAML.parse(context.originalContent || "") ?? {};
@@ -230,40 +232,43 @@ export const golangciYaml: config.ManagedConfig = {
       "var-naming",
     ].map((name) => ({ name }));
 
-    return YAML.stringify({
-      ...previous,
-      formatters: {
-        ...previous.formatters,
-        enable: [
-          ...new Set([
-            ...(previous.formatters?.enable ?? []),
-            "gofmt",
-            "gofumpt",
-            "goimports",
-            "swaggo",
-          ]),
-        ],
-      },
-      linters: {
-        ...prevLinters,
-        disable: [...disable].sort(),
-        enable: [...enable].sort(),
-        exclusions: {
-          ...prevExclusions,
-          rules: exclusionRules,
+    return YAML.stringify(
+      {
+        ...previous,
+        formatters: {
+          ...previous.formatters,
+          enable: [
+            ...new Set([
+              ...(previous.formatters?.enable ?? []),
+              "gofmt",
+              "gofumpt",
+              "goimports",
+              "swaggo",
+            ]),
+          ],
         },
-        settings: {
-          // Since golangci-lint 2.13.2, canonicalheader accepts one spelling per header and
-          // `--fix` rewrites the other. With the default exclusions that spelling is the common
-          // one (`X-Request-ID`, `ETag`), not Go's canonical key (`X-Request-Id`, `Etag`).
-          canonicalheader: { "use-default-exclusions": true },
-          gocyclo: { "min-complexity": 20 },
-          revive: { rules: reviveRules },
-          ...prevSettings,
+        linters: {
+          ...prevLinters,
+          disable: [...disable].sort(),
+          enable: [...enable].sort(),
+          exclusions: {
+            ...prevExclusions,
+            rules: exclusionRules,
+          },
+          settings: {
+            // Since golangci-lint 2.13.2, canonicalheader accepts one spelling per header and
+            // `--fix` rewrites the other. With the default exclusions that spelling is the common
+            // one (`X-Request-ID`, `ETag`), not Go's canonical key (`X-Request-Id`, `Etag`).
+            canonicalheader: { "use-default-exclusions": true },
+            gocyclo: { "min-complexity": 20 },
+            revive: { rules: reviveRules },
+            ...prevSettings,
+          },
         },
+        version: "2",
       },
-      version: "2",
-    });
+      yamlStringifyOptions,
+    );
   },
   otherFileNameList: [".golangci.yml", ".golangci.yaml", ".golangci.toml", ".golangci.json"],
   projectTypes: ["golang-package"],

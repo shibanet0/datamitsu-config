@@ -1,4 +1,4 @@
-import { indentSettings } from "../constants";
+import { indentSettings, yamlStringifyOptions } from "../constants";
 import { yamlIgnore } from "./shared";
 
 export const yamlfmtYaml: config.ManagedConfig = {
@@ -27,6 +27,7 @@ export const yamlfmtYaml: config.ManagedConfig = {
           a.localeCompare(b),
         ),
       ),
+      yamlStringifyOptions,
     );
   },
   ejectable: true,
