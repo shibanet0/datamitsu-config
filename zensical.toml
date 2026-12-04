@@ -86,4 +86,5 @@ Reference = [
   { "Lefthook Proxy" = "reference/lefthook-proxy.md" },
   { "TypeScript Configurations" = "reference/tsconfig.md" },
   { "Shared Ignore Rules" = "reference/ignore-rules.md" },
+  { "Pulumi State with SOPS" = "reference/pulumi-sops.md" },
 ]

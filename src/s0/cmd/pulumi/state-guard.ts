@@ -31,8 +31,9 @@ export async function hasDecryptConflict(plaintextFile: string): Promise<boolean
   try {
     await fs.stat(conflictMarkerPath(plaintextFile));
     return true;
-  } catch {
-    return false;
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return false;
+    throw error;
   }
 }
 
