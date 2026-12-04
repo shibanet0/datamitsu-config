@@ -1,3 +1,5 @@
+import { iniStringifyOptions } from "../constants";
+
 export const valeIni: config.ManagedConfig = {
   // https://vale.sh/docs/vale-ini
   // Built-in "Vale" style only (Vale.Spelling/Repetition/Terms) — no `vale sync`,
@@ -27,7 +29,7 @@ export const valeIni: config.ManagedConfig = {
       ...sections.filter((section) => !managed.has(section.name)),
     ];
 
-    return INI.stringify(data);
+    return INI.stringify(data, iniStringifyOptions);
   },
   ejectable: true,
   otherFileNameList: ["_vale.ini", "vale.ini"],

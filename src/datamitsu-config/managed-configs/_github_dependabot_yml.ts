@@ -1,5 +1,7 @@
 import type { GitHubDependabotV2Config, PackageEcosystem } from "./dependabot_schema";
 
+import { yamlStringifyOptions } from "../constants";
+
 // cspell:ignore gomod
 
 // Map datamitsu project types to Dependabot `package-ecosystem` values.
@@ -158,7 +160,7 @@ export const githubDependabotYml: config.ManagedConfig = {
       }
     }
 
-    return YAML.stringify(result);
+    return YAML.stringify(result, yamlStringifyOptions);
   },
   scope: "git-root",
 };

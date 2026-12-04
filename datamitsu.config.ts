@@ -74,7 +74,7 @@ require-suppression-reason = true
 paths = ["docker/Dockerfile", "docker/Dockerfile.*"]
 skip = ["DF012", "DF022"]
 `,
-      expectChainHash: "xxh3:f400967fef3dfa89512eefc4f95cbf78",
+      expectChainHash: "xxh3:36d3bd0fd09ef8a8f8578dd6d929bced",
     },
     "eslint.config.mjs": {
       ...config.managedConfigs?.["eslint.config.mjs"],
@@ -493,7 +493,7 @@ catalog:
   "@commitlint/config-conventional": 21.2.4
   "@commitlint/format": 21.2.3
   "@commitlint/types": 21.2.3
-  "@datamitsu/datamitsu": 0.0.0-unstable.20261121.ae608b8
+  "@datamitsu/datamitsu": 0.0.0-unstable.202612032356.47231856277.1
   "@e18e/eslint-plugin": 0.8.1
   "@eslint-community/eslint-plugin-eslint-comments": 4.8.1
   "@eslint-react/eslint-plugin": 5.30.1
@@ -594,6 +594,7 @@ minimumReleaseAgeExclude:
   - "@ovineko/*"
 optimisticRepeatInstall: true
 overrides:
+  "@datamitsu/datamitsu": "catalog:"
   debug@4.4.3: npm:debug@3.2.7
 packageExtensions:
   # Both packages import these at runtime and declare neither a dependency nor a peer on them, so
@@ -620,7 +621,7 @@ updateNotifier: false
 verifyDepsBeforeRun: install
 verifyStoreIntegrity: true
 `,
-      expectChainHash: "xxh3:3f36761aa3226ef29aa2961411348cee",
+      expectChainHash: "xxh3:86538f7489af4fa19d7ca5cd348c29dc",
     },
   },
   tools: {

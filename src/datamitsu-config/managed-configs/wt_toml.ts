@@ -1,3 +1,5 @@
+import { tomlStringifyOptions } from "../constants";
+
 /**
  * WorkTrunk runs the recorded launcher in the new worktree. Its dependency binaries can resolve
  * from the base worktree before the new worktree has installed dependencies.
@@ -30,10 +32,13 @@ export const wtToml: config.ManagedConfig = {
       postStart = { ...commands, ...managedHook };
     }
 
-    return TOML.stringify({
-      ...data,
-      "post-start": postStart,
-    });
+    return TOML.stringify(
+      {
+        ...data,
+        "post-start": postStart,
+      },
+      tomlStringifyOptions,
+    );
   },
   // wt reads the project config from the worktree a command runs in; the hook belongs to the
   // repository, not to a single package.

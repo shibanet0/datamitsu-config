@@ -1,4 +1,5 @@
 import { ALINT_MANAGED_FILE } from "../alint-defaults";
+import { yamlStringifyOptions } from "../constants";
 
 // alint (repository-structure linter) config. Extends the bundled `oss-baseline` ruleset and the
 // managed naming rules in .datamitsu/alint-managed.yml; layer more bundled sets (rust, node,
@@ -25,7 +26,10 @@ export const alintYml: config.ManagedConfig = {
 
     // datamitsu links .datamitsu/alint-managed.yml into its store, outside the repository, and
     // alint refuses a local `extends` that resolves outside the linted tree unless this is set.
-    return YAML.stringify({ extends: withManaged, version: 1, ...data, allow_out_of_root: true });
+    return YAML.stringify(
+      { extends: withManaged, version: 1, ...data, allow_out_of_root: true },
+      yamlStringifyOptions,
+    );
   },
   ejectable: true,
   otherFileNameList: [".alint.yaml"],
