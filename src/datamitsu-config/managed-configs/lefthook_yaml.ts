@@ -3,6 +3,10 @@ import { yamlStringifyOptions } from "../constants";
 export const lefthookYaml: config.ManagedConfig = {
   content: (context) => {
     const existing = YAML.parse(context.originalContent || "");
+    const ensureConfigs = `${facts().packageName}-ensure-configs`;
+    const checkoutCommands = existing?.["post-checkout"]?.commands;
+    delete checkoutCommands?.["datamitsu-ensure-configs"];
+    delete checkoutCommands?.[ensureConfigs];
 
     return YAML.stringify(
       {
@@ -18,7 +22,7 @@ export const lefthookYaml: config.ManagedConfig = {
         "post-checkout": {
           ...existing?.["post-checkout"],
           commands: {
-            ...existing?.["post-checkout"]?.commands,
+            ...checkoutCommands,
             [`init ${facts().packageName}`]: {
               priority: 2,
               run: `${facts().binaryCommand} init`,
@@ -48,6 +52,10 @@ export const lefthookYaml: config.ManagedConfig = {
               run: `${facts().binaryCommand} check --file-scoped`,
               stage_fixed: true,
             },
+            [`${facts().packageName}-init`]: {
+              priority: 10,
+              run: `${facts().binaryCommand} init`,
+            },
             // Runs between init and check so a subproject newly added to a
             // monorepo gets its missing managed configs created before the check
             // reads them. Idempotent by contract: every existing file stays
@@ -56,14 +64,10 @@ export const lefthookYaml: config.ManagedConfig = {
             // the chain-hash gate (which protects overwrites) has nothing to
             // guard, and a pin baked under a different invocation channel would
             // otherwise break this hook.
-            [`${facts().packageName}-ensure-configs`]: {
+            [ensureConfigs]: {
               priority: 15,
               run: `${facts().binaryCommand} config reconcile --create-missing --no-verify-hash`,
               stage_fixed: true,
-            },
-            [`${facts().packageName}-init`]: {
-              priority: 10,
-              run: `${facts().binaryCommand} init`,
             },
           },
           parallel: false,
