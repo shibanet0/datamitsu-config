@@ -218,6 +218,8 @@ Read \`.datamitsu/ai/skills/backlog/instructions.md\` from the project root and 
 The instructions file is regenerated automatically by \`datamitsu\` from the central \`datamitsu-config\` repository, so it is always up to date with the current chunks.
 `;
 
+const SKILL_BACKLOG_CLAUDE_DESCRIPTION = `Read, create, triage and work deferred-work items in docs/backlog/ — one Markdown file per item, tracked in git. Use this skill whenever the user wants to record something they have decided not to fix now ("add this to the backlog", "note it for later", "let's not solve this now, write it down"), or to act on what is already recorded ("what's in the backlog", "work the backlog", "pick up <slug>"). Also use it when you stumble over a real defect or design drift while doing something else and the user does not want to divert — the entry is how the finding survives.`;
+
 // ── Skill: cleanup-agents-md ───────────────────────────────────────────────
 
 const SKILL_CLEANUP_AGENTS_MD_INSTRUCTIONS = `# Cleanup AGENTS.md
@@ -866,6 +868,8 @@ Read \`.datamitsu/ai/skills/cleanup-agents-md/instructions.md\` from the project
 The instructions file is regenerated automatically by \`datamitsu\` from the central \`datamitsu-config\` repository, so it is always up to date with the current chunks.
 `;
 
+const SKILL_CLEANUP_AGENTS_MD_CLAUDE_DESCRIPTION = `Cleanup and compact the project AGENTS.md — remove duplicates of the shared datamitsu chunks and of other rules in the same file, extract non-rule content (architecture docs, templates, release notes) to separate files, strip migration cruft, move deferred work to docs/backlog/, and shrink the rules that remain without losing a single rule, condition, exception, obligation or exact command. Use this skill whenever the user asks to compress, clean up, deduplicate, slim down, sync, compact, or reduce the token cost of AGENTS.md against the datamitsu config — even if they describe it informally as "AGENTS.md got too big", "remove duplicates from AGENTS.md", "fix my agents file", or "extract architecture from AGENTS.md".`;
+
 // ── Skill: conventional-changelog ──────────────────────────────────────────
 
 const SKILL_CONVENTIONAL_CHANGELOG_INSTRUCTIONS = `# Conventional Changelogs
@@ -1252,6 +1256,8 @@ Read \`.datamitsu/ai/skills/scaffold-stack/instructions.md\` from the project ro
 The instructions file is regenerated automatically by \`datamitsu\` from the central \`datamitsu-config\` repository, so it always reflects the current Preferred Stack rules.
 `;
 
+const SKILL_SCAFFOLD_STACK_CLAUDE_DESCRIPTION = `Scaffold or extend a project using the preferred stack — pick libraries from the Preferred Stack catalogue, resolve the correct versions (match the repo, else latest stable), and wire the pnpm-workspace / Turborepo / Taskfile conventions. Detects what is being built (Go service, Node service, Vite+React web app, monorepo, Typst/Slidev docs) and whether a pnpm stack is present (choosing \`pnpm dm exec\` vs a direct \`datamitsu\` call). Use whenever the user asks to create, init, scaffold, bootstrap, or set up a new app/service/library/monorepo, or to add a major library to an existing one — even phrased informally as "start a React app", "new Go service", "set up a monorepo", "add a database layer".`;
+
 // ── Skill: setup-tsconfig ──────────────────────────────────────────────────
 
 const SKILL_SETUP_TSCONFIG_INSTRUCTIONS = `# Setup TypeScript Config
@@ -1510,6 +1516,8 @@ Read \`.datamitsu/ai/skills/setup-tsconfig/instructions.md\` from the project ro
 The instructions file is regenerated automatically by \`datamitsu\` from the central \`datamitsu-config\` repository, so it is always up to date with the current presets and rules in \`.datamitsu/tsconfig.md\`.
 `;
 
+const SKILL_SETUP_TSCONFIG_CLAUDE_DESCRIPTION = `Configure or fix the project's tsconfig.json to extend the correct preset from @shibanet0/datamitsu-config/tsconfig/* based on the rules in .datamitsu/tsconfig.md. Detects project type (Next.js app, React app, React library, Node library, backend service, CLI, E2E tests) and monorepo status, picks the matching preset (base/library/service/nextjs/react-library/shared-library/shared-react-library), and rewrites tsconfig.json with a minimal override block. Use this skill whenever the user asks to set up, configure, fix, switch, migrate, or pick a TypeScript config — even if they describe it informally as "what tsconfig should I use", "my tsconfig is wrong", "extend datamitsu tsconfig", "set up TS for this package".`;
+
 // ── Exports ─────────────────────────────────────────────────────────────────
 
 export interface SkillDefinition {
@@ -1523,14 +1531,14 @@ export interface SkillDefinition {
 export const SKILLS: SkillDefinition[] = [
   {
     adapter: SKILL_BACKLOG_ADAPTER,
-    claudeDescription: "Read, create, triage and work deferred-work items in docs/backlog/ — one Markdown file per item, tracked in git. Use this skill whenever the user wants to record something they have decided not to fix now (\"add this to the backlog\", \"note it for later\", \"let's not solve this now, write it down\"), or to act on what is already recorded (\"what's in the backlog\", \"work the backlog\", \"pick up <slug>\"). Also use it when you stumble over a real defect or design drift while doing something else and the user does not want to divert — the entry is how the finding survives.",
+    claudeDescription: SKILL_BACKLOG_CLAUDE_DESCRIPTION,
     instructions: SKILL_BACKLOG_INSTRUCTIONS,
     managedName: "dm-backlog",
     name: "backlog",
   },
   {
     adapter: SKILL_CLEANUP_AGENTS_MD_ADAPTER,
-    claudeDescription: "Cleanup and compact the project AGENTS.md — remove duplicates of the shared datamitsu chunks and of other rules in the same file, extract non-rule content (architecture docs, templates, release notes) to separate files, strip migration cruft, move deferred work to docs/backlog/, and shrink the rules that remain without losing a single rule, condition, exception, obligation or exact command. Use this skill whenever the user asks to compress, clean up, deduplicate, slim down, sync, compact, or reduce the token cost of AGENTS.md against the datamitsu config — even if they describe it informally as \"AGENTS.md got too big\", \"remove duplicates from AGENTS.md\", \"fix my agents file\", or \"extract architecture from AGENTS.md\".",
+    claudeDescription: SKILL_CLEANUP_AGENTS_MD_CLAUDE_DESCRIPTION,
     instructions: SKILL_CLEANUP_AGENTS_MD_INSTRUCTIONS,
     managedName: "dm-cleanup-agents-md",
     name: "cleanup-agents-md",
@@ -1555,14 +1563,14 @@ export const SKILLS: SkillDefinition[] = [
   },
   {
     adapter: SKILL_SCAFFOLD_STACK_ADAPTER,
-    claudeDescription: "Scaffold or extend a project using the preferred stack — pick libraries from the Preferred Stack catalogue, resolve the correct versions (match the repo, else latest stable), and wire the pnpm-workspace / Turborepo / Taskfile conventions. Detects what is being built (Go service, Node service, Vite+React web app, monorepo, Typst/Slidev docs) and whether a pnpm stack is present (choosing `pnpm dm exec` vs a direct `datamitsu` call). Use whenever the user asks to create, init, scaffold, bootstrap, or set up a new app/service/library/monorepo, or to add a major library to an existing one — even phrased informally as \"start a React app\", \"new Go service\", \"set up a monorepo\", \"add a database layer\".",
+    claudeDescription: SKILL_SCAFFOLD_STACK_CLAUDE_DESCRIPTION,
     instructions: SKILL_SCAFFOLD_STACK_INSTRUCTIONS,
     managedName: "dm-scaffold-stack",
     name: "scaffold-stack",
   },
   {
     adapter: SKILL_SETUP_TSCONFIG_ADAPTER,
-    claudeDescription: "Configure or fix the project's tsconfig.json to extend the correct preset from @shibanet0/datamitsu-config/tsconfig/* based on the rules in .datamitsu/tsconfig.md. Detects project type (Next.js app, React app, React library, Node library, backend service, CLI, E2E tests) and monorepo status, picks the matching preset (base/library/service/nextjs/react-library/shared-library/shared-react-library), and rewrites tsconfig.json with a minimal override block. Use this skill whenever the user asks to set up, configure, fix, switch, migrate, or pick a TypeScript config — even if they describe it informally as \"what tsconfig should I use\", \"my tsconfig is wrong\", \"extend datamitsu tsconfig\", \"set up TS for this package\".",
+    claudeDescription: SKILL_SETUP_TSCONFIG_CLAUDE_DESCRIPTION,
     instructions: SKILL_SETUP_TSCONFIG_INSTRUCTIONS,
     managedName: "dm-setup-tsconfig",
     name: "setup-tsconfig",

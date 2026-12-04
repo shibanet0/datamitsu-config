@@ -107,6 +107,10 @@ for (const skill of skills) {
     `const ${skill.varName}_ADAPTER = \`${escape(skill.adapter)}\`;`,
     "",
   );
+  if (skill.claudeDescription !== undefined) {
+    const description = escape(skill.claudeDescription).replaceAll("\r", "\\r");
+    lines.push(`const ${skill.varName}_CLAUDE_DESCRIPTION = \`${description}\`;`, "");
+  }
 }
 
 lines.push(
@@ -129,7 +133,7 @@ for (const skill of skills) {
     `    adapter: ${skill.varName}_ADAPTER,`,
     ...(skill.claudeDescription === undefined
       ? []
-      : [`    claudeDescription: ${JSON.stringify(skill.claudeDescription)},`]),
+      : [`    claudeDescription: ${skill.varName}_CLAUDE_DESCRIPTION,`]),
     `    instructions: ${skill.varName}_INSTRUCTIONS,`,
     `    managedName: ${JSON.stringify(skill.managedName)},`,
     `    name: "${skill.name}",`,
