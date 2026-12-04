@@ -40,9 +40,9 @@ Write comments ONLY for:
 
 Follow GitHub Flow with feature branches from main.
 
-**Never bypass commit hooks or verification.** Do not pass `--no-verify` or an equivalent skip flag to `git commit`/`git push`, or disable, uninstall, or work around pre-commit, commit-msg, or pre-push hooks. They run CI's checks; skipping them pushes known breakage downstream and wastes maintainer time.
+**Never bypass commit hooks or verification.** Do not pass `--no-verify` or an equivalent skip flag to `git commit`/`git push`, or disable, uninstall, or work around pre-commit, commit-msg, or pre-push hooks.
 
-- A failing hook is a real signal. Fix the root cause — code, commit contents, or local environment (e.g. broken toolchain/store) — then commit again.
+- If a hook fails, fix the root cause — code, commit contents, or local environment (e.g. broken toolchain/store) — then commit again.
 - **Commits must stay signed.** If configured signing fails (e.g. a passphrase-locked SSH key is not loaded in the agent), STOP. Do not commit unsigned or disable signing. Tell the user signing needs attention and ask them to restore it.
 - If you cannot commit cleanly, stop and report why. Never trade clean history or green CI for a shortcut that only looks green.
 
@@ -89,7 +89,7 @@ All linting and formatting runs through [datamitsu](https://datamitsu.com/) via 
 
 ## AGENTS.md Maintenance
 
-**Keep AGENTS.md in sync with code changes.** Update it whenever code changes:
+**Update AGENTS.md whenever code changes:**
 
 1. Add to "Known Pitfalls" any issue contributors must know to work correctly today. A real defect nobody is fixing now belongs in `docs/backlog/` (see Backlog).
 2. Update commands when scripts change.

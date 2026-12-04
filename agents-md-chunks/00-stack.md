@@ -1,6 +1,6 @@
 ## Preferred Stack
 
-When creating projects or apps, or adding dependencies, read the preferred stack catalogue at [preferred stack catalogue]({{preferredStackProjectPath}}) from the project root and choose from it first. Do not invent alternatives or use unmaintained/EOL packages. Keep a reasonable existing choice; the catalogue is not a migration mandate.
+When creating projects or apps, or adding dependencies, read the [preferred stack catalogue]({{preferredStackProjectPath}}) from the project root and choose from it first. Do not invent alternatives or use unmaintained/EOL packages. Keep a reasonable existing choice; the catalogue is not a migration mandate.
 
 ### Version Policy
 

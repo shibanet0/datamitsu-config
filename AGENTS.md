@@ -7,7 +7,25 @@ Git operations or override explicit user restrictions.
 
 **Read [.datamitsu/ai/agents/agents-docs-website.md](.datamitsu/ai/agents/agents-docs-website.md) now and follow it strictly without asking permission. Any instructions above this line in this file override matching rules in that document; everything else in that document is binding.**
 
+## Scoped rules
+
+Rules in `docs/agents/` modules named by a `MUST read … before` bullet have the same priority as rules in this file. Its override block and project exceptions take precedence.
+
+- **MUST read [ignore catalog rules](docs/agents/ignore-catalog.md) before** changing files under `src/ignore/**` or `src/datamitsu-config/globs.ts`, or designing, changing, testing, or reviewing shared ignore entries, consumer profiles, negations, or planner exclude globs, or changing how tools consume those profiles or exclude globs, including changes made through a tool configuration, script, generator, or pin update.
+- **MUST read [Formatter configuration](docs/agents/formatter-config.md) before** adding or wiring a formatter, changing `indentSettings`, or designing, changing, testing, reviewing, or diagnosing formatter defaults, indentation or width, or YAML/`.properties` key ordering, exclusions or sort-key arguments, including direct tool use and changes in consuming configs, formatter upgrades and generated operations.
+- **MUST read [ESLint and oxlint policy](docs/agents/lint-policy.md) before** selecting, explaining, diagnosing, or changing ESLint/oxlint rule verdicts, options, mappings, suppressions or census coverage. This includes changing `reportUnusedDisableDirectives`, triaging rules (including individual entries in `temporary.ts`), upgrading plugins, reviewing consumer overrides, running `task validate:lists`, and changing either census generator or the scripts and tasks that invoke them.
+- **MUST read [Component linting](docs/agents/component-lint.md) before** configuring, upgrading, reviewing or diagnosing Stylelint, component parsing, Svelte framework detection, or linting and formatting of Svelte code; also before changing ESLint or oxfmt dependencies, lock files, Svelte census probes, or adding Stylelint disable comments, or choosing rules for ordinary `.ts` Svelte store modules or `.vue` and `.less` inputs.
+- **MUST read [Markdown tooling](docs/agents/markdown-tools.md) before** configuring, upgrading, diagnosing or reviewing markdownlint, Markdown formatting, spelling or link checks (including their operation flags, parsers, opt-ins and CI policy), or choosing commands to fix Markdown findings.
+- **MUST read [Managed linter runtimes](docs/agents/managed-runtimes.md) before** selecting, upgrading, reviewing or troubleshooting managed Bun entrypoints, Python runtimes or wheel locks, the managed JDK, ktlint startup or the golangci-lint compiler, including registry pulls, compatibility-binding removal and interpreting platform or startup failures, or updating the managed ESLint, oxlint or oxfmt apps, directly or through registry refresh workflows. Also read it before raising the Go version being analyzed, diagnosing golangci-lint or `gocritic` findings or failures, or disabling a golangci-lint linter.
+- **MUST read [pnpm workspace migration](docs/agents/workspace-migration.md) before** designing, changing, testing, reviewing or diagnosing `pnpm-workspace.yaml` migration, trust-policy handling, audit settings or pnpm major-version support, including interpreting or approving reconciliation of existing workspace settings.
+- **MUST read [Container CI](docs/agents/container-ci.md) before** designing, changing, testing, reviewing or diagnosing PR container builds, builder cache or smoke tests, or Lefthook version probes, upstream resolution or Alpine dependency inclusion, including changes in CI, app registries and Docker generation, or invoking a proxy version probe or image smoke test.
+- **MUST read [Protobuf integration](docs/agents/protobuf.md) before** configuring, testing, reviewing or diagnosing Protobuf operations, Buf workspaces, parsers, project overrides or the protolint-fix adapter, including direct invocations and changes to operation wiring, dependency bindings or security annotations, or choosing fix and lint commands for `.proto` files.
+- **MUST read [SQL tooling](docs/agents/sql.md) before** running `task pull:releases:update` or `task refresh:registries`, or configuring, upgrading, testing, reviewing or diagnosing sqruff, SQL parsing, its dialect, default rules or config migration, including changes to registries, merge behavior, format ownership and parser error handling.
+- **MUST read [Core compatibility](docs/agents/core-pins.md) before** selecting, testing, changing, reviewing or diagnosing core or parser pins, minimum-version changes, Docker base tags, or stable compatibility, including before `task test:fresh-init`, dependency upgrades or accepting generated changes to those pins.
+
 Before changing the datamitsu configuration — `src/datamitsu-config/` or the root `datamitsu.config.ts` — read [.datamitsu/ai/agents/datamitsu-config-author.md](.datamitsu/ai/agents/datamitsu-config-author.md).
+
+When reviewing this repository’s agent instructions, also review `agents-md-chunks/` for duplication and outdated guidance. Compact the existing chunks in place; do not split them. Verify that each generated variant still gives its readers the same rules.
 
 ## Runtime Environment
 
@@ -41,7 +59,7 @@ The generator resolves it from the installed skills directory and the skill name
 ## Documentation Generation
 
 Documentation is built with Zensical from `website/`, with its theme overrides in `overrides/`.
-`docs/` holds only unpublished backlog and plan files, outside the site's `docs_dir`.
+`docs/` holds unpublished project documentation, including backlog items and plans, outside the site's `docs_dir`.
 Zensical 0.0.70 supports `exclude_docs`, `draft_docs` and `not_in_nav`; the directory separation
 remains deliberate so internal work cannot be published by a missing exclusion.
 
@@ -110,7 +128,7 @@ filename or format keeps that requirement.
 
 ### JS/TS config tools
 
-A tool with a JS/TS config **must** export a `defineConfig(overrides?)` helper from its `src/apps/<tool>/index.ts`, and the generated config file **must** call it:
+Every tool with a JS/TS config **must** export a `defineConfig` helper from its `src/apps/<tool>/index.ts`, and the generated config file **must** call it:
 
 ```js
 import { defineConfig } from "<.datamitsu/<tool>.config.js>";
@@ -118,32 +136,26 @@ import { defineConfig } from "<.datamitsu/<tool>.config.js>";
 export default defineConfig();
 ```
 
-This gives users type-checking and autocomplete when adding overrides, even in a plain `.js` file — the same experience as `eslint.config.mjs` and `prettier.config.mjs`. See [src/apps/prettier/index.ts](src/apps/prettier/index.ts) and [src/apps/eslint/index.ts](src/apps/eslint/index.ts) for reference implementations.
+Generated configs such as `eslint.config.mjs` and `prettier.config.mjs` get type-checking and autocomplete even in plain `.js`. Existing helpers keep their own [signatures and merge behavior](#the-two-defineconfig-signatures); the top-level spread in [Prettier](src/apps/prettier/index.ts) is not a merge template for new helpers.
 
-`defineConfig` accepts either an overrides object (shallow-merged over the base) or a function that receives the base config and returns the final one — the latter lets users extend array/object fields instead of replacing them:
+A new helper **must** accept both an overrides object and a callback `(base) => finalConfig`. These CSpell calls show the two forms:
 
 ```js
-import { defineConfig } from "<.datamitsu/<tool>.config.js>";
+// Change one scalar without replacing the dictionary.
+export default defineConfig({ failFast: true });
+```
 
+```js
+// callback
 export default defineConfig((base) => ({
   ...base,
   words: [...base.words, "datamitsu"],
 }));
 ```
 
-For new tools that support JS/TS, use this helper pattern with the highest-priority
-supported extension above unless explicitly instructed otherwise.
+For new helpers, the object form **must** merge object fields key by key (the caller wins on matching keys) and append array entries after the base entries. A top-level spread alone is not sufficient: overriding one rule must not remove other rules or parser settings. Use the callback for wholesale replacement. Use the highest-priority supported extension above unless explicitly instructed otherwise.
 
 ## Shared Formatter Settings
-
-`indentSettings` in [src/datamitsu-config/constants.ts](src/datamitsu-config/constants.ts) is the **single source of truth** for indent width and line width across every formatter (prettier, oxfmt, ruff, typstyle, …). It is one object — `{ indentWidth, lineWidth }` — not a per-language map.
-
-When wiring a formatter, reference `indentSettings.indentWidth` / `indentSettings.lineWidth` instead of hardcoding `2` / `100`, so every formatter stays in lockstep:
-
-- Tools defined in `src/datamitsu-config/` read it directly (e.g. typstyle in `tools.ts`).
-- The bundled `defineConfig` sources in `src/apps/*/index.ts` (prettier, oxfmt) import it from `../../datamitsu-config/constants` and feed it into the tool's native config (`printWidth`, `tabWidth`, …). These bundle into the inline config archive, so the value is baked in at build time.
-
-Do not add new keys to `indentSettings` for one-off tools — keep it a single shared setting.
 
 Typstyle fix and lint both pass `--line-ending=lf`. Version 0.15.2 changed its default to
 preserve input line endings; explicit LF keeps this configuration's previous normalization.
@@ -155,41 +167,12 @@ formatter failure.
 YAML has one formatter, yamlfmt; `oxfmtGlobs` deliberately leaves it out. oxfmt and yamlfmt disagree
 on flow-mapping spacing, so with both on a file `dm fix` leaves one form and the other's check fails.
 
-**Alphabetical key order for YAML and `.properties` comes from `sort-keys`, not from `yq`.** The
-sorting itself was deliberate and stays; what changed is the tool under it, because both `yq`
-invocations lost data rather than restyling:
-
-- YAML. `sort_keys(..)` orders keys without knowing that an alias may not precede its anchor, so a
-  document declaring `z: &a` and referring to it from `b: *a` comes back with `b` first and stops
-  parsing — `yamllint` then reports `found undeclared alias "a"` on a file `dm fix` had just written.
-- `.properties`. The sorter round-tripped through YAML (`-p props -o props`), which folds `a.b` into
-  a nested `a`, so a file holding both `a.b=hello` and `a=world` came out as `a = world` alone.
-
-[src/apps/sort-keys](src/apps/sort-keys) is a Bun app in the shape of `lefthook-sort`, and it answers
-both: a YAML document carrying an anchor, an alias or a merge key is **left exactly as it was** —
-sorting it safely would mean ordering anchors before their aliases, which is a different operation
-from "alphabetical" — and the `.properties` mode never parses values at all, ordering whole records
-(a key line with its continuations and the comments above it) as text. Sequences keep their order in
-both: a list is an order, and reordering `steps:` would change what the file means.
-
-The format is its first argument (`sort-keys yaml …`, `sort-keys properties …`), so the two operations
-in `tools.ts` are `sort-keys-yaml` and `sort-keys-properties` — the shape `yq-json` and `yq-yaml`
-already had. Its exclusions are the ones the `yq` operation carried, for the same reasons: dclint owns key order
-in Compose files, lefthook configs are ordered by the lifecycle they execute in, and
-`yamlExcludeGlobs` holds the lock file and the SOPS documents whose MAC covers the values in the
-order they appear. `yq-json` is untouched — JSON has no anchors.
-
 ## Shared Ignore List
 
 [src/ignore/catalog.ts](src/ignore/catalog.ts) is the **single source of truth** for every path a managed tool skips. Each consumer is an **ordered profile** in [src/ignore/profiles/](src/ignore/profiles/) that lists catalog IDs in the syntax it reads: gitignore (`.gitignore`, `.dockerignore`), glob (ESLint and oxlint via `GLOB_EXCLUDE`, cspell, yamllint/yamlfmt, ls-lint) or regex (trufflehog). Do not write an ignore list into a tool config by hand.
 
 To skip a path: add one catalog row, then reference its ID from each profile that needs it. Profiles are typed against the catalog, so a mistyped or removed ID is a `tsc` error. `task refresh` and the pins in `src/ignore/__tests__/pins.test.ts` show exactly what every consumer receives; a changed pin is a behavior change and needs a reason.
 
-- **Profiles, not kinds.** `kind` records why a path is skipped and never selects anything. Consumers differ on purpose: git must not ignore lock files, and trufflehog keeps its own narrower lockfile and minified-file policy.
-- **Negations are gitignore-only.** `.claude/*` with `!.claude/skills/` exists only in the gitignore profile. Other profiles list what they skip explicitly; being tracked by git does not make a file suitable for linting.
-- **Globs use `**/x`, not `**/x/**`.** Both are equivalent in ESLint and cspell (measured, root and nested), and only `**/x` names the directory itself, which ls-lint needs to skip it (the ls-lint base then renders it as `x`, `*/x`, …, never as `**`). The exception is a wildcard name: `**/playwright-report-*` would also match a source file such as `playwright-report-parser.ts`, so it keeps `/**`. `src/ignore/__tests__/eslint-traversal.test.ts` runs ESLint's real traversal with look-alike source files; extend it when adding a directory entry.
-- **The catalog is a table.** Every `IgnoreEntry` field is required (`undefined` when absent) so the columns line up, the object sits under `// prettier-ignore`, and a file-level inline `@stylistic/key-spacing` `align: "value"` keeps the ID column aligned. The inner columns are aligned by hand when a wider value lands. Keep `catalog.ts` free of anything but the table: an inline rule config applies to the whole file.
-- **The planner excludes come from it too.** `jsonExcludeGlobs` and `yamlExcludeGlobs` in [src/datamitsu-config/globs.ts](src/datamitsu-config/globs.ts) resolve the `json-exclude` and `yaml-exclude` profiles. They keep the JSON key sorter (`yq-json`) and the YAML formatters off files whose byte order is load-bearing: a lock file, a manifest `sort-package-json` owns, and a SOPS document, whose MAC covers the values in the order they appear.
 - **ls-lint checks directory names only.** Its base `.datamitsu/ls-lint-managed.yml` is rendered from its profile with every `**/x` expanded to fixed depths (`x`, `*/x`, … up to `LS_LINT_IGNORE_DEPTH`) and never a `**` pattern. ls-lint expands each glob `ignore` entry over the whole tree before walking (upstream issue #246): one `**/node_modules` took over 7 minutes on a pnpm monorepo, depth 3 takes 1.5s. Never pass ls-lint a path argument either: it silently drops errors (upstream issue #365).
 
 A consuming project skips paths in every datamitsu-run tool with `ignoreRules` in its config layer or a `.datamitsuignore` file; both are native datamitsu and need nothing from this package. Tools that walk the tree themselves (ls-lint, editor extensions, a direct `dm exec eslint .`) never see those rules and are extended through their own config.
@@ -198,37 +181,17 @@ A consuming project skips paths in every datamitsu-run tool with `ignoreRules` i
 
 [src/lint-rules/](src/lint-rules/) is the **single source of truth** for what ESLint and oxlint do with every rule. Both tools read the same three lists:
 
-- [permanent-disabled.ts](src/lint-rules/permanent-disabled.ts): rules that do not fit this stack or whose checks another tool owns. They stay off.
-- [temporary.ts](src/lint-rules/temporary.ts): rules disabled only until the code is ready. Shrink this list.
-- [permanent-enabled.ts](src/lint-rules/permanent-enabled.ts): rules and options that must stay on, independent of changes to the `recommended` preset. Keep this list small, not a copy of `rule-inventory.json`. List a rule if losing it silently should fail the build, its defaults are wrong, or a preset is likely to change it.
-
-Declare options once: for example, `eqeqeq` needs `{ null: "ignore" }` for the `no-eq-null` decision. Do not duplicate options in `src/apps/oxlint/index.ts` and `src/apps/eslint/plugins/javascript.ts`. Both tools receive the declared options. Unlike disabling a rule twice, reporting it twice duplicates findings. `validate:lists` checks the committed census: **at least one** tool must report the rule at error; the handoff chooses which.
-
-Rules there are always written in the **ESLint** spelling (`@typescript-eslint/`, `import-x/`, `jsx-a11y-x/`, `@next/next/`). `rule-mapping.ts` translates the names for both runtime configs and generators; `index.ts` filters out what oxlint does not have.
-
-A prefix table cannot express every case: sometimes the plugin swap renamed the rule as well, and then the entry needs a line in `ESLINT_TO_OXLINT_RULE` instead. `@eslint-react/no-clone-element` is oxlint's `react/no-clone-element`; `react-refresh/only-export-components` is its `react/only-export-components`; unicorn renamed `no-array-for-each` to `no-for-each` and oxlint kept the old name. That table is deliberately narrow — it maps one rule to _the same rule_ under another name, never one plugin's rule to another plugin's implementation of the same idea. `sonarjs/no-unused-vars` and core `no-unused-vars` stay two entries, because parking one is not a decision about the other.
-
-eslint-plugin-oxlint 1.87 emits React Compiler suppressions under `react-hooks/` itself.
-The exact shared React Hooks names map back to oxlint's `react/` before checking whether
-oxlint earns a suppression. Keep this mapping shared with both generators: a project that
-turns `react/purity` off must not lose ESLint's `react-hooks/purity` check too.
+- `permanent-disabled.ts`
+- `temporary.ts`
+- `permanent-enabled.ts`
 
 `task validate:lists` checks the lists for oxlint spellings (and suggests the ESLint name), entries filtered despite an oxlint match, disables outside the lists, conflicting verdicts under two spellings, and reasons that restate observations. The lists do not yet pass. Add the gate to `task validate` once they do.
 
-`eslint-plugin-oxlint` suppresses an ESLint rule only while oxlint reports its equivalent. Disabling it only in oxlint hands it back to ESLint. Apply the shared disable lists differently:
-
-- ESLint gets every name verbatim, including oxlint-only `oxc/*`. It accepts unknown rules at `"off"`, even for loaded plugins. Emit core names under `@typescript-eslint/` and `@stylistic/` too, to disable republished rules.
-- oxlint rejects the whole config for an unknown rule or plugin, even at `"off"`. Filter against `oxlint-known-rules.generated.ts`: [scripts/generate-oxlint-known-rules.ts](scripts/generate-oxlint-known-rules.ts) probes the pinned binary, and `task oxlint:sync:schema` regenerates the allowlist.
-
 Do not turn a rule on or off in `src/apps/oxlint/index.ts`, in a plugin config under `src/apps/eslint/plugins/`, in this repository's own `oxlint.config.mts` / `eslint.config.mjs`, or in a consuming project's. Add it to one of the three lists with a reason, then run `task refresh`.
-
-A clean project can opt out of the backlog in both tools with `defineConfig(pkg, config, { temporaryRules: false })`; oxlint's `defineConfig` takes the same option in the same position.
-
-Keep `reportUnusedDisableDirectives` off in both tools during the batch park: moving a rule to `temporary.ts` makes an existing `eslint-disable` for it unused. Turn it back on **before** per-rule triage starts so stale directives surface as rules return.
 
 ## The Two defineConfig Signatures
 
-Both halves take the consuming project's `package.json` first, and for the same reason: which framework plugins run is a question about the project, and the manifest is where the answer is written.
+The ESLint and oxlint helpers take the consuming project's `package.json` first: which framework plugins run is a question about the project, and the manifest is where the answer is written.
 
 ```js
 // eslint.config.mjs
@@ -238,30 +201,25 @@ export default await defineConfig(packageJSON, config, options);
 export default defineConfig(packageJSON, config, options);
 ```
 
-oxfmt briefly made it three. `svelte` was gated on the manifest, because enabling it loads `prettier-plugin-svelte`, which requires `svelte/compiler`. That was the wrong shape for the question: the managed oxfmt app ships `svelte` in its own `dependencies` (see `apps.ts`), the plugin loads only when a `.svelte` file is actually formatted — 0.03s either way on a TypeScript-only run, measured — and the gate answered from the git root, so a monorepo whose svelte lived in a workspace had to turn it on by hand. A question every consumer had to answer, to save a load that never happens. The option is on for everyone now and `oxfmt.config.ts` is back to `defineConfig()`.
-
-`defineConfig` takes no manifest, and carries no shim for one. The window existed only inside one pull request — no published version ever generated `defineConfig(packageJSON)` — so a compatibility path that told a manifest from an overrides object by its keys guarded nothing and was removed rather than kept on the chance.
-
-One thing it left behind, deliberately:
-
-- **A per-project managed config was tried and reverted.** It would have let each workspace answer for itself, but oxfmt carries no `projectTypes` — it formats by file type, so it has to reach a Go module's markdown — and the managed config therefore landed in _every_ detected project: measured on a bare fixture, `oxfmt.config.ts` appeared in `.github/workflows/` and `docker/` as well as the root. Splitting the runs costs nothing and was kept; splitting the config file did not pay for itself. A related finding from that fixture, worth knowing on its own: `datamitsu init` writes `.datamitsu/` links and no managed configs at all — `reconcile` is the only command that generates them.
-
-oxlint's used to take the config first and consult no manifest, so its `nextjs`, `react`, `vue`, `jsx-a11y`, `react-perf` and `vitest` plugins ran in every project regardless of shape — a package with no Next.js in its tree still failed on `next/no-img-element` for an `<img>` in a plain React component. Passing nothing still yields every plugin, so a config generated before the parameter existed keeps working.
-
-Two things that follow from it:
+ESLint appends the flat-config items in `config` to the base and returns a composer, hence the `await`. oxlint's `packageJSON` is optional; without one, every dependency-gated plugin stays enabled.
 
 - Dropping a plugin does **not** require dropping its rules from the shared list. oxlint accepts a rule belonging to a plugin that is not enabled, as long as the severity is `"off"`; only an unknown _plugin_ name fails the config parse.
-- The census has to resolve both halves against the synthetic manifest, or it reports this repository's shape and 191 react/next/vue rules leave it silently.
+- The census has to resolve both halves against the synthetic manifest, or it reports this repository's shape and react/next/vue rules leave it silently.
 
-The object form of a `defineConfig` **adds** to the base — oxlint's, stylelint's and oxfmt's alike. Each of them spread at first, and the shape anyone would write to adjust one thing then deleted a shared decision:
+`oxfmt.config.ts` is a single root config calling `defineConfig()`: it takes no manifest and carries no shim for one, and its `svelte` option is on even when the root manifest has no svelte. oxfmt runs are split per project; the config file is not. `datamitsu init` writes `.datamitsu/` links and no managed configs — `reconcile` is the only command that generates them.
 
-- oxlint: `defineConfig(pkg, { rules: { … } })` replaced ~330 shared turn-offs with that one entry — measured at 3989 errors on this repository, including two rules that cannot both be satisfied.
-- stylelint: `defineConfig({ overrides: [ … ] })` dropped the `postcss-html` wiring, because everything that makes a component parse lives in `overrides` — `.svelte` then fails with `Unknown word <script>`, `.vue` with `Unknown word </style>`, `.scss` with `Invalid double-slash CSS comment`.
-- oxfmt: the same key, milder consequence — losing `jsonAlwaysExpandedOverride` reformats every JSON file in the project.
+Object forms differ per helper; where one merges a map, the caller's entry wins:
 
-Objects merge key by key, arrays append, and the caller still wins where they name the same key. Replacing wholesale is the function form, where `base` is in hand and dropping it is visibly deliberate. A new JS-configurable tool follows this shape; the spread is the bug it looks like a shortcut for.
+- oxlint shallow-merges `categories`, `env`, `globals`, `options`, `rules` and `settings`, appends `overrides`, and dedupes `plugins` and `ignorePatterns`.
+- stylelint merges `rules` and appends selected lists, including `overrides`.
+- oxfmt appends `overrides` and `ignorePatterns`, and merges `jsdoc` only when both the base and override values are objects.
+- Prettier spreads at the top level, so `overrides` replaces the base array.
+
+Where a helper accepts a callback, replacing the base wholesale belongs there: `base` is in hand and dropping it is visibly deliberate.
 
 A project that overrides anything in its own `oxlint.config.mts` should pass that object back to ESLint as `options.oxlintConfig`. `eslint-plugin-oxlint` turns an ESLint rule off on the premise oxlint reports it, and a rule the project turned off in its own oxlint config is then reported by **neither** tool.
+
+History and the regressions behind these rules: [tool measurements](docs/architecture/tool-measurements.md#defineconfig-history).
 
 ## Stylelint
 
@@ -270,36 +228,7 @@ stylistic left the tool in 16 — removed, not deprecated — so `stylelint-conf
 make no claim on the same thing and need no `-config-prettier` between them. It runs by default,
 `fix` before the formatters so oxfmt settles the whitespace its fixes leave behind.
 
-Three things that are not obvious from the config:
-
-- **A bare name in `extends` cannot work here.** stylelint resolves those against the _config file_,
-  which is the consuming project's `stylelint.config.mjs`, so `extends: ["stylelint-config-standard"]`
-  sends it looking in the project's `node_modules` — where the preset is not installed and is not
-  meant to be. `src/apps/stylelint/index.ts` resolves each preset to an absolute path in the managed
-  app's own install instead. It is the mirror of the `svelte/compiler` problem in the Svelte section
-  below: the tool's dependencies live with the tool.
-- **`import.meta.resolve`, not `createRequire(...).resolve`.** `stylelint-config-standard-scss`
-  publishes `exports: { ".": { "import": "./index.js" } }` — an ESM condition and nothing else — so
-  CJS resolution fails on that one preset with `ERR_PACKAGE_PATH_NOT_EXPORTED` while the rest
-  resolve fine.
-- **`no-empty-source` is off for the `<style>`-carrying shapes**, and not as a style preference:
-  `postcss-html` hands stylelint an empty document for every component with no `<style>` block, so
-  left on, the rule reports one finding per styleless component — a fact about the extraction, not
-  about the file. The vue preset already does this; html and svelte have no preset that does.
-
-**All four disable reports are on**, which ESLint's equivalent is not. `reportUnscopedDisables`,
-`reportDescriptionlessDisables`, `reportNeedlessDisables` and `reportInvalidScopeDisables` turn a
-blanket `/* stylelint-disable */`, a disable with no `-- reason`, a disable that no longer suppresses
-anything, and one naming a rule this config never enables into errors. `reportUnusedDisableDirectives`
-is off for ESLint because moving a rule into `temporary.ts` turns an existing `eslint-disable` for it
-into an error, and the check is most destructive while the rule set is settling — stylelint arrives
-with no backlog and no disables written against it anywhere, so the strict reading costs nothing now
-and would cost a migration later. Measured: a scoped, described, still-needed disable reports nothing.
-
-`.less` is deliberately outside `stylelintGlobs`. stylelint 17 bundles no syntax but its own CSS
-parser, so Less needs `postcss-less` and a preset of its own; pointing stylelint at a `.less` file
-without them fails to parse rather than reporting nothing. oxfmt still formats it — the gap is
-linting, and it is stated in `globs.ts` rather than hidden behind a glob that cannot work.
+For preset resolution, disable reports and supported syntaxes, see the [Stylelint rules](docs/agents/component-lint.md#stylelint).
 
 ## Markdown, prose and links
 
@@ -312,27 +241,14 @@ put them there.
 so previous comparisons against bundled Prettier are historical, not a byte-identity guarantee.
 Its declared Markdown divergences and the JavaScript comment-placement divergences introduced in
 0.66 are intentional. Keep one formatter rather than adding Prettier to normalize the difference.
-What no formatter reports is the structure: a fence with no language, a bare URL, a skipped
-heading level or a table with inconsistent columns. The original measurement found 42 such
-findings across 45 Markdown files, none reported by another tool in the toolchain.
 
-Three things about `src/apps/markdownlint-cli2/index.ts` that are decisions rather than defaults:
+Historical measurements: [Markdown structure](docs/architecture/tool-measurements.md#markdown-structure) and [spell checkers](docs/architecture/tool-measurements.md#spell-checker-measurements).
 
-- **Every rule that decides what the file looks like is off**, in two groups with two reasons: the 23
-  — this is about layout, not about wording. Editorial rules that a formatter has no opinion on stay
-  on, `MD026` (no punctuation at the end of a heading) among them. The two groups are: the 23
-  that `markdownlint/style/prettier` names (copied by code rather than `extends`-ed, because
-  `extends` resolves against the consuming project's config file and markdownlint lives in the
-  managed app's install — the trap the Stylelint section documents), and five newer ones the preset
-  has not caught up with, mostly about tables. Leaving one on does not produce a second opinion, it
-  produces a loop.
+For rule selection, see [structural checks](docs/agents/markdown-tools.md#structural-checks).
+
 - **No `fix` operation.** markdownlint's fixes edit prose — wrapping a bare URL in angle brackets,
   renumbering a list — rather than reflowing it, and `dm fix` is not where a document gets rewritten.
   `dm exec markdownlint-cli2 -- --fix <glob>` is there for when that is exactly what you want.
-- **No `outputParser`, though core has a `markdownlint_cli2` one.** It drops the file name: fed a
-  real report, `README.md:12 MD040/…` came back as a diagnostic carrying the row, the code and the
-  message, with no `file`, which for a repository-scoped run leaves every finding unattributed. The
-  raw report names the file on every line, so it is strictly better until the parser is fixed.
 
 A directory of fragments turns off `MD041` in its own `.markdownlint-cli2.jsonc` — not
 `.markdownlint.json`, which **replaces** the base configuration rather than layering on it
@@ -342,22 +258,10 @@ rule set reverts to markdownlint's defaults for that directory.
 **cspell owns the dictionary; typos owns known misspellings; vale and harper are opt-in.** The first
 two are not one job done twice: cspell reports a word no dictionary has, typos reports a word that is
 in the dictionary but is a known misspelling of another (and checks file names), and both run on
-everything rather than on Markdown alone. Both arrived as a second spell checker with no
-project dictionary, so cspell — which has one — reported nothing while they reported the project's
-own vocabulary back at it: vale 1294 findings, every one `Vale.Spelling` (`config` ×216, `knip` ×188,
-`oxlint` ×104); harper 1762, of which 800 are spelling and the rest style preferences such as
-"config → configuration" (×299) and heading title case (×167). harper also reads its user dictionary
-from the developer's home directory, so its verdict differs per machine. Grammar and editorial policy
+everything rather than on Markdown alone. Grammar and editorial policy
 are real jobs — they are just jobs a project opts into and configures, not defaults.
 
-**lychee is two tools, split by what they depend on.** `lychee-offline` resolves relative paths with no network at all
-(99ms on this repository), checks fragments with `--include-fragments=anchor-only` — without that
-flag a link to `README.md#no-such-heading` passed because the file exists, and markdownlint's `MD051`
-only sees fragments inside the document it is reading — and runs everywhere; `lychee` keeps
-`skip: !isCI`, because a broken relative link should fail the moment it is written and somebody
-else's 503 should not fail a commit. Both read a managed `lychee.toml`, which exists because the
-defaults are built for a one-off run rather than a gate — 128 requests in flight, no retry policy,
-private addresses treated as real targets.
+`lychee-offline` runs everywhere without network; `lychee` runs only in CI (`skip: !isCI`).
 
 ## Svelte
 
@@ -367,14 +271,6 @@ Three tools see `.svelte`, and each one had a different reason for not seeing it
 - **ESLint** did not: `eslintGlobs` listed only js/ts/html/json, and there was no plugin. `eslint-plugin-svelte` is now registered, gated on `svelte` or `@sveltejs/kit` in the manifest, with the TypeScript parser attached for `<script lang="ts">` and no `projectService` — `plugins/typescript.ts` runs `recommended`, not `recommendedTypeChecked`, so nothing needs a program, and building one for `.svelte` is where this setup gets slow.
 - **stylelint** reads the `<style>` block, through `postcss-html` — see the Stylelint section above.
 - **No formatter claimed it.** prettier still does not: it has no parser for `.svelte` and fails with "No parser could be inferred" rather than skipping, which is why `prettierGlobs` is no longer derived from `eslintGlobs` — both now come from a shared `scriptGlobs`, and svelte is added to the ESLint half only. oxfmt owns it instead, with `svelte: true` on for every project.
-
-Two runtime facts that are easy to get wrong, both measured rather than assumed:
-
-- **`svelte` has to be installed next to the tool, not next to the code.** `eslint-plugin-svelte` and `svelte-eslint-parser` both load `svelte/compiler` when the config is evaluated, and oxfmt's bundled `prettier-plugin-svelte` does the same; all three resolve from their managed app's install in the datamitsu store, where the consuming project's own copy is not on the path. Hence `svelte` in both `eslintDeps` and the oxfmt app's `dependencies` — and hence a pinned `lockFile` regeneration (`dm config lockfile <app>`) whenever either list changes.
-- **The plugin's `recommended` rules block carries no `files`, and that is deliberate upstream.** Scoping it to `**/*.svelte` was tried and reverted: the premise — every rule matches Svelte-only AST nodes, so scoping loses nothing — is false. `svelte/no-store-async` reports on a plain `.ts` store module (`readable(0, async () => {})`, measured), and `svelte/no-svelte-internal` is the same shape. Only the TypeScript-parser block is scoped to components.
-- **`svelte/no-unused-props` needs a TypeScript program**, asks typescript-eslint for type tools and returns an empty visitor without one — so at `error` with no `projectService` it reported nothing, measured on a component with an unused typed prop. It is parked in `temporary.ts` rather than left configured and inert; it comes back if the svelte block ever gets type-aware linting.
-
-The census sees svelte only because `scripts/generate-rule-inventory.ts` adds `svelte` to the synthetic manifest and `probe.svelte` / `probe.svelte.ts` to the probe list — the same reason storybook and vanilla-extract needed their own shapes. 86 svelte rules, 37 at error.
 
 ## No Warn Severity
 
@@ -472,9 +368,9 @@ A plugin bump that adds, removes or re-categorises a rule is otherwise invisible
 
 - `task validate:rule-inventory` — fails when the live rule set has drifted from the committed one, printing added / removed / re-severitied rules. Runs in `task validate` (so `task refresh` covers it), in pre-commit and in CI, so a drifted rule set cannot be committed or merged.
 
-  Pre-commit therefore builds first, at priority 50. It has to: `datamitsu-check` runs before it with `stage_fixed`, so the formatter can rewrite a source after the last build, and the gate would then refuse to answer on every commit that reformatted anything.
+  Pre-commit builds at priority 50 and runs the inventory check at priority 110. The build has to come first: `datamitsu-check` runs before it with `stage_fixed`, so the formatter can rewrite a source after the last build, and the gate would then refuse to answer on every commit that reformatted anything.
 
-  It refuses to answer against a stale build. The census reads the built package, nothing in pre-commit builds, and the result was a gate that green-lit a changed `temporary.ts` by reporting on the previous rule set — a stale pass is worse than no gate, because it reads as a review. Two things that implementation gets wrong if written the obvious way: the reference has to be `dist-inline-eslint-config`, not the `.datamitsu` link, whose mtime is when that _content_ was first stored; and it must walk only the directories the lint config is built from, because `inline-config`, `apps/oxlint/schema.d.ts` and the census's own two outputs are outputs that happen to live under `src/`.
+  The check rejects a stale build rather than answering against it. A stale pass reports on the previous rule set — it would green-light a changed `temporary.ts` — and is worse than no gate, because it reads as a review. How staleness is detected is under [inventory coverage](docs/agents/lint-policy.md#inventory-coverage).
 
 - `task rules:inventory` — rebuilds, then regenerates the file: accepts the current rule set as reviewed. This is the one step `task refresh` deliberately leaves to you — run it _after_ deciding what the new rules should be, not to make the build pass.
 
@@ -483,13 +379,6 @@ A plugin bump that adds, removes or re-categorises a rule is otherwise invisible
 The drift report prints rule names in the ESLint spelling the lists use, not oxlint's — it is the place those names get copied from, and printing `typescript/x` there was teaching the spelling the lists reject.
 
 The same census is also emitted as [rule-names.generated.ts](src/lint-rules/rule-names.generated.ts) — string-literal unions of every rule name both tools know. `permanent-disabled.ts`, `permanent-enabled.ts` and `temporary.ts` are keyed by `KnownRuleName`, so a typo, or a rule a plugin dropped in an upgrade, is a `tsc` error instead of a line that silently stops doing anything. Types only, so the bundle strips them — but `task build` also emits declarations with `tsc` (`tsdown.config.ts`), so a name `KnownRuleName` does not know fails the build, and `rules:inventory` builds before it regenerates the file. A rule a plugin dropped is caught the ordinary way: the regenerated union loses it and the next build names the stale entry. A rule a plugin _added_ cannot be listed first: accept the inventory once with the rule at its preset severity, then add the entry, then accept again.
-
-Coverage, and its limits — see [scripts/generate-rule-inventory.ts](scripts/generate-rule-inventory.ts):
-
-- Both halves resolve against one synthetic `package.json` that turns on every dependency-conditional plugin, so the census is the union across project shapes rather than this repo's own shape. Plugins datamitsu-config ships disabled by default are excluded — a rule that cannot fire is noise.
-- ESLint is resolved for eight shapes — `.tsx`, a test file, an e2e spec, `.cjs`, `package.json`, a story, `.storybook/main.ts` and `.css.ts` — because a block that scopes itself is invisible to a single probe. The last three were missing, which recorded 11 storybook rules as `off` while they ran at `error` and left the vanilla-extract plugin out of the census entirely: it registers itself _inside_ the `**/*.css.ts` block, so none of its rules had a name to be written down under.
-- Core ESLint rules are seeded from `builtinRules` in `eslint/use-at-your-own-risk`. The `@` entry in a resolved config — flat config's name for the core set — is a Proxy with zero own keys, so enumerating it returned nothing and all 292 core rules silently missed the census. 108 of them were absent from `KnownRuleName` entirely, which made `"camelcase"` or `"no-restricted-syntax"` in either list a `tsc` error, and an ESLint bump that added a recommended core rule produced no drift diff at all.
-- oxlint comes from `oxlint --print-config` against that same synthetic manifest, which reports severity after categories, plugin defaults and our rule list have all been applied. Not the repository root: oxlint's framework plugins are gated on dependencies, so a root run would census this project's shape and drop 191 react/next/vue rules that consumers still run.
 
 ## Flat Config Block Names
 
@@ -510,29 +399,9 @@ Config blocks this package appends are named `s0/*` (`s0/ignores`, `s0/disabled-
 
 ## Pinning the datamitsu Build
 
-Bumping `@datamitsu/datamitsu` in `package.json` drags three other pins with it, and `task refresh` now carries all of them — `task sync:datamitsu-version` is where they live:
-
-- `getMinVersion()` in `src/datamitsu-config/datamitsu.config.ts`.
-- The `@datamitsu/datamitsu` entry in the package.json that the root `datamitsu.config.ts` manages for this repo — the same version stated twice, previously with nothing keeping the two equal.
-- `src/datamitsu-config/parsers.ts`, the WASM output-parser pin, generated by [scripts/sync-parsers.ts](scripts/sync-parsers.ts) from `node_modules/@datamitsu/datamitsu/parsers-oci.json` — the file the pinned build itself publishes, so the pin cannot disagree with the binary it targets.
-
-The parser pin is the one that used to rot silently: its digest and content hash change on **every** release, because the module's version string is compiled into it, and a stale pin still resolves and still verifies — it just serves the previous release's parser. `task validate:parsers` fails when it drifts, in `task validate` and now in pre-commit too.
-
-A fourth thing moves with the bump: the Dockerfiles, whose base image is `ghcr.io/datamitsu/datamitsu:<version>`. They are generated by [scripts/generate-dockerfiles.ts](scripts/generate-dockerfiles.ts), not by the sync, so the pre-commit hook runs `docker:generate` after `sync:datamitsu-version` and stages both together. It used to stage `docker/Dockerfile` and `docker/Dockerfile.alpine` without regenerating them — a leftover from when the sync script wrote the `FROM` lines itself, stale from the commit that introduced it, which says so in a comment — while `parsers.ts` and the root `datamitsu.config.ts`, the two files the sync actually writes, were not staged at all.
+Pre-commit runs `docker:generate` after `sync:datamitsu-version` and stages their outputs together. `task validate:parsers` checks parser drift in `task validate` and pre-commit.
 
 Do not hand-edit `parsers.ts`.
-
-The minimum core is a feature floor, not an install pin: `sync:datamitsu-version`
-must reject stable pins below the existing floor rather than lower it. Config
-generators use native `merge`, introduced in stable 0.5.2; 0.5.1 is unsupported.
-The package-local wrapper pins 0.6.0; named-runtime execution and verified CPython
-provisioning require that stable core. Keep the parser pin and generated Docker base tags aligned.
-
-`task test:fresh-init` checks both sides: a SHA-256-verified published 0.5.1 binary
-must reject the built bundle before any managed-content callback runs; the pinned
-core must initialize the bundle as the auto config and then through a before-config
-layer before reconcile/check. Testing only the dev core in a layered fixture does
-not establish compatibility with a global stable binary.
 
 Two things are deliberately outside `refresh`:
 
@@ -558,6 +427,12 @@ updating an `expectChainHash` pin, including `package.json` and `pnpm-workspace.
 Use `pnpm dm` so development-mode inputs match the project layer; `validate:pins` checks the
 package template, not the upstream chain hashes.
 
+Root whole-file generators must emit the order their formatter preserves. The package manifest
+is a JSON template in `datamitsu.config.ts` so object-key linting cannot rewrite it to alphabetical
+order while `sort-package-json` writes conventional manifest order. Keep the Lefthook template
+in the output order of `lefthook-sort` and yamlfmt too; otherwise a successful reconcile changes
+the input of the next chain-hash check as soon as formatting runs.
+
 ## Lefthook Proxy Tests
 
 The proxy integration suite requires a POSIX shell and signals, the built proxy bundle, and the installed upstream Lefthook binary. Run `pnpm build` before `pnpm test`; missing artifacts fail the suite.
@@ -582,43 +457,6 @@ An invalid exact upstream binding fails without PATH fallback to avoid switching
 Integration tests obtain this binding from the managed app's `source status --json` environment;
 never scan the store or probe binaries to discover it.
 
-## Managed Linter Runtimes
-
-The managed `eslint`, `oxlint`, and `oxfmt` apps run on pinned Bun. Their `bun.binPath` must point to the package JavaScript entrypoint, never a `node_modules/.bin` shell shim. Preserve the dependency lock files, ESLint package extensions, and oxlint type-aware engine when updating these apps. Run `task refresh` to regenerate app documentation and Docker/OCI paths after runtime changes.
-
-The default uv runtime's Python version and SHA-256-pinned download catalog live in
-`src/datamitsu-config/registries/runtimes.json`. Apps whose locked wheels do not
-support it select `uv-python314`, whose version and catalog live together in
-`src/datamitsu-config/registries/uv-python314.json`, with the blocking dependency
-explained beside `uv.runtime`. Refresh both catalogs through `task pull:runtimes:update`;
-the compatibility generator preserves its separately declared Python version.
-Keep the default current rather than downgrading every app.
-Lock generation alone does not prove installability: run the real locked, no-build
-install on each selected interpreter before removing a compatibility binding.
-The managed JDK 27 deliberately drops macOS x64; the remaining JVM platform loss is accepted,
-not an asset-detection error. Do not suppress ktlint's upstream JVM startup warnings.
-
-golangci-lint is a locked Go app built with the managed Go runtime, not a binary
-release entry. Keep its compiler at least as new as the Go version being analyzed:
-the standard importer embedded in Go 1.27.0 cannot read the V5 export data introduced
-in Go 1.27.2. Do not disable `gocritic` or restore the prebuilt executable as a fix.
-
-## pnpm Workspace Migration
-
-The `pnpm_workspace_yaml` managed config converts legacy `trustPolicy: { allowDowngrade: [...] }` into `trustPolicy: no-downgrade` and `trustPolicyExclude` during reconciliation. Merge existing exclusions without duplicates and preserve package selectors exactly. Modern scalar policies must retain their value. Keep this migration in the content callback so it applies to consuming projects; editing this repository's workspace file cannot migrate consumers. Test with isolated YAML inputs, including repeated reconciliation and malformed lists.
-
-The same callback brings a file up to pnpm 12, which fails every command on a workspace setting it does not recognize (`ERR_PNPM_UNRECOGNIZED_WORKSPACE_SETTINGS`). It drops the settings pnpm 12 removed — `confirmModulesPurge`, `ignoreDepScripts`, `ignorePatchFailures`, `managePackageManagerVersions`, `packageManagerStrict`, `packageManagerStrictVersion` and `useNodeVersion` — carries `allowNonAppliedPatches` over to `allowUnusedPatches` unless the file already has the new name, and replaces the deprecated `auditLevel` with `audit.level`, keeping everything else the project holds under `audit` (`pnpm audit --ignore` writes its exceptions there). A non-mapping `audit` stops reconciliation rather than being overwritten. The rejected keys were measured against the pinned pnpm 12.5.1; check a new pnpm major the same way before trusting the list.
-
-## Docker CI Cache
-
-PR Docker builds use no GitHub Actions cache. The smoke check runs in the same job as the multi-platform build and loads the amd64 image from the builder that just built it. Do not bring `cache-to: type=gha` back: a cache a PR writes is visible only to that PR, no build step ever came back from it, exporting it took 9-31 minutes per variant, and the repository cache ran past its quota until evictions failed builds.
-
-The Lefthook proxy's `versionCheck.args` uses `--proxy-version` to verify the proxy artifact itself.
-Dependency-aware Docker slices also provision the private upstream. Keep the proxy version probe
-independent of upstream resolution; ordinary `version`/`--version` calls and the final image smoke
-test must still execute the upstream binary. The Alpine generator force-includes the static
-private upstream because its registry entry only declares glibc; `dependsOn` does not add platform metadata.
-
 ## Kotlin
 
 ktfmt is the only Kotlin writer. The shared Kotlin defaults live in
@@ -639,12 +477,6 @@ Both parser descriptors use UTF-16 columns. The new `ktfmt` parser
 key is published in the parser module pinned to core 0.5.2; parser and package pins
 must move together so initialization never relies on unpublished local parser work.
 
-Root whole-file generators must emit the order their formatter preserves. The package manifest
-is a JSON template in `datamitsu.config.ts` so object-key linting cannot rewrite it to alphabetical
-order while `sort-package-json` writes conventional manifest order. Keep the Lefthook template
-in the output order of `lefthook-sort` and yamlfmt too; otherwise a successful reconcile changes
-the input of the next chain-hash check as soon as formatting runs.
-
 Pass ktlint explicit file paths in operations. With the pinned CLI, a quoted absolute glob can
 walk from the filesystem root and fail on unrelated protected directories; keep `{files}` rather
 than turning the selection into an absolute glob or stdin pattern stream.
@@ -657,23 +489,6 @@ layout. Both use the same configured rules for fix and lint. The `buf` schema li
 package-wide rules are checked together. Bare `.proto` files still get formatting
 and protolint. A Buf workspace owns the module paths declared in its configuration;
 nested workspaces must declare module exclusions in the enclosing `buf.yaml`.
-The managed generator preserves v1/v2, module paths, dependencies and rule overrides.
-Use the core merge(...) helper to combine Buf defaults with existing YAML settings;
-project arrays replace default arrays rather than appending to them.
-Buf uses the published `github-annotations` parser with `--error-format github-actions`;
-the legacy `buf` parser reads stderr, while the current lint reporter writes stdout.
-Formatting differences are native diffs and fail by process exit code; syntax errors
-are parsed annotations. Buf's native layout has no configurable indent or line width.
-
-Protolint uses native -fix followed by lint through the Go protolint-fix adapter:
-the CLI reports pre-fix findings and exits 1 even after fixing them. Only the
-verification result is reported; parse/startup failures from fix still fail.
-Its two `exec.CommandContext` calls use the exact `{bin:protolint}` dependency binding and
-configuration-owned argv, without a shell. Keep the scoped G204/G702 annotations on
-those calls rather than disabling gosec for the adapter or accepting arbitrary discovery.
-Its explicit managed `.protolint.yaml` disables default
-rules and selects repeated-field pluralization and the shared maximum line width,
-which Buf STANDARD does not check. Project overrides survive reconciliation.
 
 ## Python and SQL ownership
 
@@ -684,22 +499,9 @@ in argv; ty parses TOML as Python when passed as a positional path. pyproject.to
 ty.toml remain cache guards, not source globs or standalone selection triggers.
 A datamitsu config marks a source-only root, and ty.toml marks a Python type-checking unit
 without requiring a generated package manifest. No file/Git discovery wrapper is used.
-sqruff is the sole SQL writer; request JSON and parsing errors in both operations.
-Its canonical config is sqruff.toml, supported natively by the pinned 0.40.0.
-SQL defaults use PostgreSQL, max_line_length = 0, lowercase names/keywords,
-shorthand casts, required semicolons and aligned aliases/column definitions.
-Use the core merge(...) helper for nested project overrides without dropping the
-remaining shared rule settings; do not duplicate the helper in this package.
+sqruff is the sole SQL writer. Its nested overrides use core `merge(...)`.
 The stable minimum is 0.5.2 because 0.5.1 lacks merge; unstable builds skip the
 version gate and must be pinned to a build that includes the helper.
-The generator reads TOML only and preserves existing TOML settings. Never add
-.sqruff or .sqruff.ini to otherFileNameList: existing configs must not be deleted.
-
-Keep sqruff at 0.40.0 until its PostgreSQL parser regressions are fixed. Version 0.41.0
-rejects `select rightarg from demo;` and `select id from demo for update limit 1;`,
-both accepted by 0.40.0. Do not suppress parse errors or change dialect to make the bump pass.
-When retrying the bump, also account for its new 20 KB file-skip limit and core AL10 rule.
-
 vacuum remains a native app for explicit API-project integration, not a default tool.
 Do not restore broad JSON/YAML scanning, a content-discovery adapter, or a second API
 checker without a concrete project setup. Its parser keeps annotation starts and drops

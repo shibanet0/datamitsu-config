@@ -11,11 +11,11 @@ Documentation is required for every user-facing change. Update it in the same PR
 ### Documentation Quality
 
 - Review documentation as rigorously as code for clarity, accuracy, and completeness.
-- **Test every code example before merging**; broken examples erode trust.
+- **Test every code example before merging.**
 
 ### Diagrams
 
-- Use Mermaid for architectural diagrams; GitHub renders it natively in Markdown. Keep diagrams as code, and prefer them to long explanations of flows, architecture, or data pipelines.
+- Use Mermaid for architectural diagrams. Keep diagrams as code, and prefer them to long explanations of flows, architecture, or data pipelines.
 
 ### llms.txt Maintenance
 

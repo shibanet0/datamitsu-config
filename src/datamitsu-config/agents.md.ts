@@ -140,31 +140,27 @@ const CHUNK_00_BACKLOG = `## Backlog
 
 If \`docs/backlog/\` exists, it holds deliberately deferred work, one Markdown file per item, written by whoever finished investigating when the problem was understood.
 
-**Search it before you start investigating anything.** Search the bodies, not just the filenames:
+**Search entry bodies, not just filenames**, before any investigation (including debugging defects or investigating performance or correctness), writing a plan, proposing a design change, or explaining why something is the way it is:
 
 \`\`\`bash
 rg -i "<symptom or subsystem>" docs/backlog/
 \`\`\`
 
-Search before debugging defects, investigating performance or correctness, writing plans, proposing design changes, or answering why something is the way it is. An entry may contain reproduction, measurement, failed approaches, or constraints ruling out obvious fixes.
+A hit **re-opens triage**; it does not settle it. Read the current reasoning, check whether its premises still hold, and say so. For \`worth: later\` and \`worth: no\`, \`added:\` dates the entry, not necessarily the decision.
 
-A hit **re-opens triage**; it does not settle it. \`worth: later\` and \`worth: no\` reflect circumstances on the \`added:\` date. Read the reasoning, check whether its premises still hold, and state that rather than silently inheriting the verdict.
-
-Treat entries as evidence, not truth. Verify each \`where:\` anchor before relying on it; code may have moved.
+Treat entries as evidence, not truth. Verify every \`where:\` anchor before relying on it; code may have moved.
 
 ### Where a finding goes
 
-Use exactly one of these three non-interchangeable places:
+A finding worth recording goes to exactly one of these places:
 
-| Place                | Holds                                                               | Test                                              |
-| -------------------- | ------------------------------------------------------------------- | ------------------------------------------------- |
-| \`AGENTS.md\`          | A rule a contributor must follow to work correctly **now**          | Not knowing it makes you do the wrong thing today |
-| \`docs/backlog/\`      | Work on this repository that was deliberately deferred              | Somebody could pick it up and act on it           |
-| Agent-private memory | How **this user** works — preferences, corrections, session context | It is about the person, not the codebase          |
+- **\`AGENTS.md\`** — obligations a contributor must follow to work correctly **now**.
+- **\`docs/backlog/\`** — concrete findings about this project that were deliberately deferred, with the reasons for their triage.
+- **Agent-private memory** — how **this user** works: preferences, corrections, and session context.
 
-Never commit agent-private facts. Do not leave real findings in private memory, where contributors, agents, and CI cannot see them.
+Never commit agent-private facts. Do not leave project findings in private memory, where contributors, agents, and CI cannot see them.
 
-**The backlog is not a notebook.** Do not park session notes, observations, unexamined ideas, or anything an agent merely wants to remember. Each entry claims that something in this codebase is wrong or missing and actionable. If a note fails that test, do not add it just because it has nowhere else to go.
+**The backlog is not a notebook.** A backlog entry is about something wrong or missing in this codebase that someone can fix, assess the value of fixing, or understand the reason not to fix. Do not park session notes, passing observations, unexamined ideas, or reminders there. The backlog is not a fallback: do not add a note just because it has nowhere else to go.
 
 The \`dm-backlog\` skill holds the format and the workflow.`;
 
@@ -210,9 +206,9 @@ Write comments ONLY for:
 
 Follow GitHub Flow with feature branches from main.
 
-**Never bypass commit hooks or verification.** Do not pass \`--no-verify\` or an equivalent skip flag to \`git commit\`/\`git push\`, or disable, uninstall, or work around pre-commit, commit-msg, or pre-push hooks. They run CI's checks; skipping them pushes known breakage downstream and wastes maintainer time.
+**Never bypass commit hooks or verification.** Do not pass \`--no-verify\` or an equivalent skip flag to \`git commit\`/\`git push\`, or disable, uninstall, or work around pre-commit, commit-msg, or pre-push hooks.
 
-- A failing hook is a real signal. Fix the root cause — code, commit contents, or local environment (e.g. broken toolchain/store) — then commit again.
+- If a hook fails, fix the root cause — code, commit contents, or local environment (e.g. broken toolchain/store) — then commit again.
 - **Commits must stay signed.** If configured signing fails (e.g. a passphrase-locked SSH key is not loaded in the agent), STOP. Do not commit unsigned or disable signing. Tell the user signing needs attention and ask them to restore it.
 - If you cannot commit cleanly, stop and report why. Never trade clean history or green CI for a shortcut that only looks green.
 
@@ -259,7 +255,7 @@ All linting and formatting runs through [datamitsu](https://datamitsu.com/) via 
 
 ## AGENTS.md Maintenance
 
-**Keep AGENTS.md in sync with code changes.** Update it whenever code changes:
+**Update AGENTS.md whenever code changes:**
 
 1. Add to "Known Pitfalls" any issue contributors must know to work correctly today. A real defect nobody is fixing now belongs in \`docs/backlog/\` (see Backlog).
 2. Update commands when scripts change.
@@ -358,7 +354,7 @@ Every package, regardless of language, exposes the relevant standard commands th
 
 const CHUNK_00_STACK = `## Preferred Stack
 
-When creating projects or apps, or adding dependencies, read the preferred stack catalogue at [preferred stack catalogue](.datamitsu/ai/agents/references/preferred-stack.md) from the project root and choose from it first. Do not invent alternatives or use unmaintained/EOL packages. Keep a reasonable existing choice; the catalogue is not a migration mandate.
+When creating projects or apps, or adding dependencies, read the [preferred stack catalogue](.datamitsu/ai/agents/references/preferred-stack.md) from the project root and choose from it first. Do not invent alternatives or use unmaintained/EOL packages. Keep a reasonable existing choice; the catalogue is not a migration mandate.
 
 ### Version Policy
 
@@ -397,11 +393,11 @@ Documentation is required for every user-facing change. Update it in the same PR
 ### Documentation Quality
 
 - Review documentation as rigorously as code for clarity, accuracy, and completeness.
-- **Test every code example before merging**; broken examples erode trust.
+- **Test every code example before merging.**
 
 ### Diagrams
 
-- Use Mermaid for architectural diagrams; GitHub renders it natively in Markdown. Keep diagrams as code, and prefer them to long explanations of flows, architecture, or data pipelines.
+- Use Mermaid for architectural diagrams. Keep diagrams as code, and prefer them to long explanations of flows, architecture, or data pipelines.
 
 ### llms.txt Maintenance
 
@@ -414,21 +410,18 @@ const CHUNK_20_DOCS_MARKDOWN = `## Documentation Surface
 
 These rules cover unpublished Markdown read in the repository, with no documentation site. For a site built from these files, use \`agents-docs-website.md\` instead and tell the user.
 
-User-facing docs live in repository Markdown:
-
-- **\`docs/\`** — detailed guides, API, architecture, command, and configuration references.
-- **\`README.md\`** — entry point; keep focused, but it may be more detailed than a website-backed project's README.
+User-facing docs live in repository Markdown. Put detailed guides, API, architecture, command, and configuration references in \`docs/\`.
 
 ### README.md Scope
 
-README is the primary entry point. Include:
+\`README.md\` is the primary entry point. Keep it focused; it may be more detailed than a website-backed project's README. Include:
 
 1. **What is this** — One-paragraph description.
 2. **Quick install** — One command.
 3. **Basic usage** — Minimal example (3-5 lines of code).
 4. **Links** — Relevant \`docs/\` files for deeper topics.
 
-Keep README focused; put detailed architecture explanations and full API references in \`docs/\`.`;
+Put detailed architecture explanations and full API references in \`docs/\`.`;
 
 const CHUNK_20_DOCS_WEBSITE = `## Documentation Surface
 
@@ -464,15 +457,15 @@ export const AGENTS_DOCS_MARKDOWN = [CHUNK_00_BACKLOG, CHUNK_00_BASE, CHUNK_00_C
 export const AGENTS_DOCS_WEBSITE = [CHUNK_00_BACKLOG, CHUNK_00_BASE, CHUNK_00_CONFIG_INPUTS, CHUNK_00_DEPENDABOT, CHUNK_00_PRIVACY, CHUNK_00_SCRIPTS, CHUNK_00_STACK, CHUNK_10_DOCS, CHUNK_20_DOCS_WEBSITE].join("\n\n"); // prettier-ignore
 
 // ── Chunk hashes (sha256, computed at build time) ────────────────────────────
-export const CHUNK_00_BACKLOG_HASH = "95f27bd389e39e5a4640ddd9d81be26247a0a16bb654206fbae7d7be5026911a"; // prettier-ignore
-export const CHUNK_00_BASE_HASH = "1bfe27618ad468d737dda713fec2555e773691705983004b1412962ad62bebc3"; // prettier-ignore
+export const CHUNK_00_BACKLOG_HASH = "c3da28d742623ebad317eaeccba38fa65e7c3919a0b2e13048732ee3f5f933fd"; // prettier-ignore
+export const CHUNK_00_BASE_HASH = "87c94ef9e31e9eede4c8eaf9e3d56b8583314a31468694337913c31d9f9b115e"; // prettier-ignore
 export const CHUNK_00_CONFIG_INPUTS_HASH = "adabc6b28e5665a3cf50fe6b27eaab2aa4b732cab67d23df4d25da13c839ae94"; // prettier-ignore
 export const CHUNK_00_DEPENDABOT_HASH = "56599ea78fa9f5184e061da0935c58c14d1a471ff9793ca61bc44d9e329af37c"; // prettier-ignore
 export const CHUNK_00_PRIVACY_HASH = "b223e93847d12a17124ce5b4c0cd867c5fa84f4e32977a4e60865bd0228f2be1"; // prettier-ignore
 export const CHUNK_00_SCRIPTS_HASH = "e8c6a9d8c5221c574be5dbd1d7a54bf15ca06c1a3414ad8ff5b54211d3f22535"; // prettier-ignore
-export const CHUNK_00_STACK_HASH = "ec97a6f02ecad3aa6e417be902579fcb5272e022baefee2a7609d6260e35f779"; // prettier-ignore
-export const CHUNK_10_DOCS_HASH = "100a7287715cbd6510e43ca746766df66bb6d657d46d846ba22852c7e1877ecc"; // prettier-ignore
-export const CHUNK_20_DOCS_MARKDOWN_HASH = "bdbf590e919a0d1afd8ea85f1e71116c05f6acec43724b9690ab7abfbf5cc7ff"; // prettier-ignore
+export const CHUNK_00_STACK_HASH = "fd79062e9353867583216e2d0d6d6fd5d23c3e0f1e25ef075929c9fd2167b503"; // prettier-ignore
+export const CHUNK_10_DOCS_HASH = "c7fa7d871014ee247c0917fa32ef032d376454fef18cfb028f1973ea7ebaac7e"; // prettier-ignore
+export const CHUNK_20_DOCS_MARKDOWN_HASH = "e877ea7a095fefab581e49edeff5c3aca58537e2ca3484e7f5c1b7e5059e011e"; // prettier-ignore
 export const CHUNK_20_DOCS_WEBSITE_HASH = "9aaea02394a2b4f42b94faff07071d2029dc21926341c5c0f40777d37b1ead8c"; // prettier-ignore
 
 export const ALL_AGENTS_HASHES = [CHUNK_00_BACKLOG_HASH, CHUNK_00_BASE_HASH, CHUNK_00_CONFIG_INPUTS_HASH, CHUNK_00_DEPENDABOT_HASH, CHUNK_00_PRIVACY_HASH, CHUNK_00_SCRIPTS_HASH, CHUNK_00_STACK_HASH, CHUNK_10_DOCS_HASH, CHUNK_20_DOCS_MARKDOWN_HASH, CHUNK_20_DOCS_WEBSITE_HASH]; // prettier-ignore
