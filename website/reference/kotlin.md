@@ -57,7 +57,7 @@ The remaining rule families are deliberately excluded:
 | Spacing, indentation, line breaks, wrapping, signatures, annotations and trailing commas | ktfmt owns layout; for example, ktlint's `class-signature` and `function-signature` demand different parameter wrapping on code already formatted by ktfmt. |
 | `max-line-length`                                                                        | ktfmt owns wrapping; literals, identifiers and URLs cannot always be broken safely to the requested width.                                                  |
 | `import-ordering`, `no-unused-imports`                                                   | ktfmt already owns both operations.                                                                                                                         |
-| `filename`                                                                               | alint owns file naming.                                                                                                                                     |
+| `filename`                                                                               | No managed Kotlin file-name check is configured.                                                                                                            |
 | `no-empty-file`                                                                          | Empty Gradle scripts and temporary source placeholders are valid; this is a project policy, not a syntax error.                                             |
 | Comment/KDoc placement and consecutive-comment rules                                     | Their editorial and placement requirements are not a shared prose policy and can differ from ktfmt's comment handling.                                      |
 | Bracing, empty-class bodies and function-literal layout                                  | These prescribe a source shape beyond the selected naming/idiom rules and can overlap the formatter's choices.                                              |
@@ -74,13 +74,6 @@ imports that ktlint rejects.
 Compose component functions. It does not disable ordinary function naming or waive other rules.
 These IDE settings approximate the formatter; using an IDE formatter alongside ktfmt is not a
 promise of byte-identical output.
-
-## File naming
-
-alint checks `.kt` names in camelCase or PascalCase, including Unicode letters and platform
-suffixes such as `Platform.android.kt`. `.kts` additionally permits kebab-case and names such as
-`build.gradle.kts`, `settings.gradle.kts` and `check-config.main.kts`. Spaces and mixed separators
-are rejected. A project can narrow the managed rule by redefining its ID in `.alint.yml`.
 
 ## Project overrides and caching
 

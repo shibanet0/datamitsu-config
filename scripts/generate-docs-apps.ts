@@ -96,7 +96,6 @@ export const APP_CATEGORIES: Record<string, string[]> = {
   "Infrastructure as Code": ["terraform", "terraform-docs", "terragrunt", "tfupdate", "tofu"],
   "Linters & Formatters": [
     "actionlint",
-    "alint",
     "ast-grep",
     "checkmake",
     "conftest",

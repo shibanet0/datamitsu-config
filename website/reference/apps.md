@@ -11,7 +11,7 @@ To update, run: `pnpm dm exec task -- docs:generate`
 
 Apps are the actual applications managed by datamitsu. Unlike [Tools](tools.md) which are configurations, Apps are the binaries and packages that get installed and executed.
 
-This configuration manages **119 apps** across multiple runtimes (binary, bun, node, python, go, jvm).
+This configuration manages **118 apps** across multiple runtimes (binary, bun, node, python, go, jvm).
 
 ## Apps by Category
 
@@ -23,7 +23,7 @@ This configuration manages **119 apps** across multiple runtimes (binary, bun, n
 - **Git & Releases** (8 apps): commitlint, conventional-changelog, dm-internal-lefthook-upstream, etc.
 - **HTTP & gRPC Clients** (3 apps): grpcurl, httpstat, xh
 - **Infrastructure as Code** (5 apps): terraform, terraform-docs, terragrunt, etc.
-- **Linters & Formatters** (43 apps): actionlint, alint, ast-grep, etc.
+- **Linters & Formatters** (42 apps): actionlint, ast-grep, checkmake, etc.
 - **Package Managers** (2 apps): pnpm, utpm
 - **Secrets & Signing** (4 apps): age, age-keygen, cosign, etc.
 - **Security Scanners** (20 apps): bandit, bearer, blint, etc.
@@ -39,7 +39,6 @@ This configuration manages **119 apps** across multiple runtimes (binary, bun, n
 | age                           | Secrets & Signing          | binary  | [Info](https://github.com/FiloSottile/age){:target="_blank"}                                                                           | A simple, modern and secure encryption tool (and Go library) with small explicit keys, no config options, and UNIX-style composability.                                                                 |
 | age-keygen                    | Secrets & Signing          | binary  | [Info](https://github.com/FiloSottile/age){:target="_blank"}                                                                           | A simple, modern and secure encryption tool (and Go library) with small explicit keys, no config options, and UNIX-style composability.                                                                 |
 | air                           | Task Runners & Dev Servers | binary  | [Info](https://github.com/air-verse/air){:target="_blank"}                                                                             | ☁️ Live reload for Go apps                                                                                                                                                                              |
-| alint                         | Linters & Formatters       | binary  | [Info](https://github.com/asamarts/alint){:target="_blank"}                                                                            | Language-agnostic linter for repository structure, files, and content                                                                                                                                   |
 | allurectl                     | Utilities                  | binary  | [Info](https://github.com/allure-framework/allurectl){:target="_blank"}                                                                | Allure TestOps Command line tool                                                                                                                                                                        |
 | ast-grep                      | Linters & Formatters       | binary  | [Info](https://github.com/ast-grep/ast-grep){:target="_blank"}                                                                         | ⚡A CLI tool for code structural search, lint and rewriting. Written in Rust                                                                                                                            |
 | bandit                        | Security Scanners          | python  | [Info](https://pypi.org/project/bandit){:target="_blank"}                                                                              | Security oriented static analyser for python code.                                                                                                                                                      |

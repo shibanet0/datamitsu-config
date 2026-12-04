@@ -505,17 +505,16 @@ globalThis.getConfig = getConfig;
 pnpm dm config reconcile --tools gitleaks
 ```
 
-Naming checks are opt-in and split between two tools: alint checks file names, ls-lint checks
-directory names. Enable either with `tools["alint"].skip: false` or `tools["ls-lint"].skip: false`,
-then run `pnpm dm init` and `pnpm dm config reconcile` so both the managed base in `.datamitsu/`
-and your own file exist.
+<!-- cspell:words alint -->
 
-- `.alint.yml` extends `.datamitsu/alint-managed.yml`. Redefine a rule by its `id` (for example
-  `s0-js-ts-file-names`) to narrow it. The managed filename rules reject Git-tracked `.key`,
-  `.p12` and `.pfx` files, including files force-added despite `.gitignore`. Ignored, untracked
-  local keys do not trigger this rule. It checks names, not contents. `.crt` and `.pem` filenames
-  remain allowed because they can hold public certificates. Keep `allow_out_of_root: true`:
-  the managed file is linked from outside the repository.
+If you enabled `alint` in an older release, remove its tool overrides, its name from
+`ejectConfigs` and `.datamitsuignore`, and any `dm exec alint` calls. Datamitsu no longer runs its
+file naming and repository structure checks. Remove `.alint.yml` from your project if nothing
+else uses it; upgrading does not delete consumer-owned files.
+
+Directory naming checks are opt-in. Set `tools["ls-lint"].skip: false`, then run `pnpm dm init`
+and `pnpm dm config reconcile` to generate both the managed base and the project config.
+
 - `.ls-lint.yml` layers over `.datamitsu/ls-lint-managed.yml`. `ignore` adds exclusions, and a
   literal path such as `apps/web/src/generated` is free. Redefining `.dir` replaces the base rule,
   so include `regex:\.[a-z0-9_-]+` to keep dot-directories valid.
