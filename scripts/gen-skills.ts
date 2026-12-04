@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { parse, stringify } from "yaml";
 
 import { generatedSourceBanner } from "../tsdown.config-banner.ts";
 
@@ -12,21 +13,11 @@ const skillDirs = entries
   .filter((e) => e.isDirectory())
   .sort((a, b) => a.name.localeCompare(b.name));
 
-const removedPath = path.join(skillsDir, ".removed.json");
-const removedSkills: string[] = JSON.parse(await fs.readFile(removedPath, "utf8"));
-
-for (const name of removedSkills) {
-  if (skillDirs.some((d) => d.name === name)) {
-    throw new Error(`Skill "${name}" is in both skills-chunks/ and .removed.json — remove one`);
-  }
-}
-
 interface SkillSource {
-  adapters: {
-    claude: string;
-    codex: string;
-  };
+  adapter: string;
+  claudeDescription?: string;
   instructions: string;
+  managedName: string;
   name: string;
   varName: string;
 }
@@ -38,16 +29,17 @@ const skills: SkillSource[] = await Promise.all(
     const instructions = await fs
       .readFile(path.join(skillPath, "instructions.md"), "utf8")
       .then((r) => r.trim());
-    const claude = await fs
-      .readFile(path.join(skillPath, "adapters/claude.md"), "utf8")
-      .then((r) => r.trim());
-    const codex = await fs
-      .readFile(path.join(skillPath, "adapters/codex.md"), "utf8")
-      .then((r) => r.trim());
+    const managedName = `dm-${dir.name}`;
+    const adapterPath = path.join(skillPath, "adapter.md");
+    const { adapter, claudeDescription } = renderAdapter(
+      await fs.readFile(adapterPath, "utf8"),
+      dir.name,
+      managedName,
+    );
 
     const varName = `SKILL_${dir.name.replaceAll("-", "_").toUpperCase()}`;
 
-    return { adapters: { claude, codex }, instructions, name: dir.name, varName };
+    return { adapter, claudeDescription, instructions, managedName, name: dir.name, varName };
   }),
 );
 
@@ -64,6 +56,41 @@ const escape = (s: string) =>
 
 const sha256 = (s: string) => createHash("sha256").update(s).digest("hex");
 
+function renderAdapter(source: string, name: string, managedName: string) {
+  const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/u.exec(source);
+  if (!frontmatter) {
+    throw new Error(`Skill ${name}: adapter.md must begin with YAML frontmatter`);
+  }
+  const fields: unknown = parse(frontmatter[1]!);
+  if (!fields || typeof fields !== "object" || Array.isArray(fields)) {
+    throw new Error(`Skill ${name}: frontmatter must be a mapping`);
+  }
+  const {
+    "claude-description": claudeDescription,
+    description,
+    name: declaredName,
+    ...unknown
+  } = fields as Record<string, unknown>;
+  if (declaredName !== name || typeof description !== "string" || !description.trim()) {
+    throw new Error(`Skill ${name}: expected matching name and nonempty description`);
+  }
+  if (
+    claudeDescription !== undefined &&
+    (typeof claudeDescription !== "string" || !claudeDescription.trim())
+  ) {
+    throw new Error(`Skill ${name}: claude-description must be a nonempty string`);
+  }
+  if (Object.keys(unknown).length > 0) {
+    throw new Error(
+      `Skill ${name}: unsupported adapter fields: ${Object.keys(unknown).join(", ")}`,
+    );
+  }
+  return {
+    adapter: `---\n${stringify({ description, name: managedName })}---\n${source.slice(frontmatter[0].length)}`,
+    ...(claudeDescription === undefined ? {} : { claudeDescription }),
+  };
+}
+
 const lines: string[] = [
   generatedSourceBanner,
   "",
@@ -77,22 +104,23 @@ for (const skill of skills) {
     "",
     `const ${skill.varName}_INSTRUCTIONS = \`${escape(skill.instructions)}\`;`,
     "",
-    `const ${skill.varName}_ADAPTER_CLAUDE = \`${escape(skill.adapters.claude)}\`;`,
-    "",
-    `const ${skill.varName}_ADAPTER_CODEX = \`${escape(skill.adapters.codex)}\`;`,
+    `const ${skill.varName}_ADAPTER = \`${escape(skill.adapter)}\`;`,
     "",
   );
+  if (skill.claudeDescription !== undefined) {
+    const description = escape(skill.claudeDescription).replaceAll("\r", "\\r");
+    lines.push(`const ${skill.varName}_CLAUDE_DESCRIPTION = \`${description}\`;`, "");
+  }
 }
 
 lines.push(
   "// ── Exports ─────────────────────────────────────────────────────────────────",
   "",
   "export interface SkillDefinition {",
-  "  adapters: {",
-  "    claude: string;",
-  "    codex: string;",
-  "  };",
+  "  adapter: string;",
+  "  claudeDescription?: string;",
   "  instructions: string;",
+  "  managedName: string;",
   "  name: string;",
   "}",
   "",
@@ -102,24 +130,18 @@ lines.push(
 for (const skill of skills) {
   lines.push(
     "  {",
-    `    adapters: {`,
-    `      claude: ${skill.varName}_ADAPTER_CLAUDE,`,
-    `      codex: ${skill.varName}_ADAPTER_CODEX,`,
-    `    },`,
+    `    adapter: ${skill.varName}_ADAPTER,`,
+    ...(skill.claudeDescription === undefined
+      ? []
+      : [`    claudeDescription: ${skill.varName}_CLAUDE_DESCRIPTION,`]),
     `    instructions: ${skill.varName}_INSTRUCTIONS,`,
+    `    managedName: ${JSON.stringify(skill.managedName)},`,
     `    name: "${skill.name}",`,
     "  },",
   );
 }
 
 lines.push("];", "");
-
-lines.push(
-  "// ── Removed skills (auto-cleanup on dm init) ────────────────────────────────",
-  "",
-  `export const REMOVED_SKILLS: string[] = ${JSON.stringify(removedSkills)};`,
-  "",
-);
 
 lines.push("// ── Hashes (sha256, computed at build time) ────────────────────────────────");
 
@@ -128,10 +150,7 @@ for (const skill of skills) {
     `export const ${skill.varName}_INSTRUCTIONS_HASH = "${sha256(skill.instructions)}"; // prettier-ignore`,
   );
   lines.push(
-    `export const ${skill.varName}_ADAPTER_CLAUDE_HASH = "${sha256(skill.adapters.claude)}"; // prettier-ignore`,
-  );
-  lines.push(
-    `export const ${skill.varName}_ADAPTER_CODEX_HASH = "${sha256(skill.adapters.codex)}"; // prettier-ignore`,
+    `export const ${skill.varName}_ADAPTER_HASH = "${sha256(skill.adapter)}"; // prettier-ignore`,
   );
 }
 

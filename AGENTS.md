@@ -31,13 +31,13 @@ provider symlinks. Config publication remains blocked on a supporting core relea
 
 ## Skill Adapters
 
-`skills-chunks/<name>/adapters/codex.md` is a skill, not a slash-command prompt:
-keep YAML frontmatter with `name` and `description`. Reconciliation writes it to
-`.agents/skills/<name>/SKILL.md` and removes only its old `.codex/prompts/<name>.md`.
-Claude adapters stay in `.claude/skills/<name>/SKILL.md`; shared instructions stay
-in `.datamitsu/ai/skills/`. Regenerate `src/datamitsu-config/skills.ts` with
-`task build:skills`, never by editing it. The reconciliation integration test
-checks metadata, legacy-prompt migration, custom-prompt preservation and idempotence.
+Author one shared `skills-chunks/<name>/adapter.md` with YAML `name` (matching
+the source directory), `description`, and optional `claude-description`. The
+generator writes the `dm-<name>` metadata; `init` installs it through `ai.skills`.
+Shared instructions stay in `.datamitsu/ai/skills/`. Regenerate
+`src/datamitsu-config/skills.ts` with `task build:skills`, never by editing it.
+Remove obsolete tracked adapters only in the affected repository's diff. Do not
+register legacy paths for automatic deletion; a consumer may have customized them.
 
 ## Documentation Generation
 

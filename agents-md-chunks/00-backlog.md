@@ -40,4 +40,4 @@ have not examined, or anything an agent wants to remember. Every entry is a clai
 about this codebase is wrong or missing and that acting on it is possible. If a note fails that
 test, it does not become a backlog entry just because it has nowhere else to go.
 
-The `backlog` skill holds the format and the workflow.
+The `dm-backlog` skill holds the format and the workflow.

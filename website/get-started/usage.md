@@ -58,10 +58,10 @@ Managed Semgrep 1.185.0 is unavailable on Intel macOS because upstream no longer
 publishes x86_64 macOS wheels. Apple Silicon and the other supported targets retain
 the updated app; this does not remove any other tool from Intel Macs.
 
-Reconciliation installs Codex skills in `.agents/skills/<name>/SKILL.md`, with YAML
-`name` and `description` metadata. Codex discovers them automatically; invoke one
-with `$backlog`, `$cleanup-agents-md`, `$scaffold-stack`, `$setup-tsconfig`,
-`$conventional-commit-message`, `$conventional-changelog` or `$release-pipelines`.
+`datamitsu init` installs managed skills as `dm-<name>` in `.agents/skills/` for
+Codex and `.claude/skills/` for Claude Code. For example, in Codex use `$dm-backlog`,
+`$dm-cleanup-agents-md`, `$dm-scaffold-stack`, `$dm-setup-tsconfig`,
+`$dm-conventional-commit-message`, `$dm-conventional-changelog` or `$dm-release-pipelines`.
 The commit-message skill follows Conventional Commit conventions; the changelog
 skill uses the consumer's configured release tooling and project conventions.
 The release-pipelines skill audits or standardizes GitHub Actions release workflows
@@ -71,8 +71,9 @@ completed release artifacts immutable during publication recovery. It validates 
 deliverables after finalization, separates publisher trust from product source, and
 guards mutable release channels against older runs replacing newer releases.
 Invoking it does not authorize creating tags, running remote workflows or publishing.
-It removes the previous managed `.codex/prompts/<name>.md` files while preserving
-unrelated custom prompts. Claude Code skills remain in `.claude/skills/`.
+Init and reconciliation leave legacy skill adapters and `.codex/prompts/` files
+untouched. To avoid duplicates, review and remove only obsolete copies in your
+project's own diff. Keep customized adapters.
 
 The shared script policy and scaffold skill use `test` for the complete main
 unit/integration suite. E2E (`test:e2e`) and visual checks (`test:snapshots`) run

@@ -233,7 +233,7 @@ reader is supposed to do:
 Markers of `deferred-work`: "TODO", "FIXME", "not implemented yet", "should eventually", "known
 limitation", "we plan to", a described bug with no workaround given.
 
-Relocate these to `docs/backlog/`, one file per item, in the format the `backlog` skill defines.
+Relocate these to `docs/backlog/`, one file per item, in the format the `dm-backlog` skill defines.
 **Never delete them.** They are the most expensive content in the file — written when the problem
 was understood — and deleting them destroys exactly what the backlog exists to preserve. When in
 doubt between `pitfall` and `deferred-work`, keep it as a pitfall: leaving it in `AGENTS.md` costs a
@@ -503,7 +503,7 @@ After explicit `yes`:
    - If the target file is new, write a `# <heading>` title and the extracted content.
    - If the target file exists, append `\n\n## <heading>\n\n` + content at the end.
 2. **Write backlog entries.** For each `deferred-work` item, create `docs/backlog/` if absent and
-   write one file per item in the format the `backlog` skill defines — slug naming the symptom,
+   write one file per item in the format the `dm-backlog` skill defines — slug naming the symptom,
    `worth`/`where`/`added` frontmatter, `added` set to today. Carry the original wording across;
    this is a move, not a summary. Apply the privacy rules: an item quoting a private path or another
    project is anonymized on the way over.
