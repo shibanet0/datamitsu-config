@@ -6,8 +6,10 @@ import { Datamitsu } from "../../../lib";
 import { hasMessage } from "../../../utils/type-guards";
 import { getGPGTTY } from "../../utils/tty";
 import { detectFileType, getDecryptedPath, PULUMI_ENCRYPTED_STATE_PATTERNS } from "./constants";
+import { decryptToMemory } from "./decrypt-state";
+import { withCheckpointLock } from "./state-cache";
 import { isSameStateContent } from "./state-content";
-import { findStateFiles } from "./state-files";
+import { findStateFiles, readStateIfExists } from "./state-files";
 
 /**
  * Check Git repository safety before cleanup
@@ -62,40 +64,6 @@ async function checkGitSafety(): Promise<void> {
   }
 }
 
-/**
- * Whether the plaintext can be deleted: the encrypted file must decrypt to the same state. An
- * encrypted file that merely decrypts may be older than the plaintext, and deleting it would lose
- * the newer state.
- */
-async function isCoveredByEncryptedFile(
-  encFile: string,
-  originalFile: string,
-  datamitsu: Datamitsu,
-  GPG_TTY: string,
-): Promise<boolean> {
-  try {
-    const { stdout: decrypted } = await datamitsu.exec(
-      "sops",
-      [
-        "--decrypt",
-        "--input-type",
-        detectFileType(encFile),
-        "--output-type",
-        detectFileType(encFile),
-        encFile,
-      ],
-      {
-        env: { ...process.env, GPG_TTY },
-        stripFinalNewline: false,
-      },
-    );
-    const plaintext = await fs.readFile(originalFile);
-    return isSameStateContent(plaintext, String(decrypted), detectFileType(encFile));
-  } catch {
-    return false;
-  }
-}
-
 export const pulumiCleanup = async () => {
   await checkGitSafety();
 
@@ -106,55 +74,76 @@ export const pulumiCleanup = async () => {
   const datamitsu = new Datamitsu();
   const GPG_TTY = await getGPGTTY();
 
-  const filesToRemove: string[] = [];
-
+  const candidates: string[] = [];
   for (const encFile of encryptedFiles) {
-    const originalFile = getDecryptedPath(encFile);
-
-    const originalExists = await fs
-      .access(originalFile)
-      .then(() => true)
-      .catch(() => false);
-
-    if (originalExists) {
-      const isCovered = await isCoveredByEncryptedFile(encFile, originalFile, datamitsu, GPG_TTY);
-
-      if (isCovered) {
-        filesToRemove.push(originalFile);
-      } else {
-        console.warn(
-          `⚠️  Warning: ${path.relative(process.cwd(), encFile)} does not decrypt to the current plaintext, keeping original`,
-        );
-      }
+    try {
+      await fs.access(getDecryptedPath(encFile));
+      candidates.push(encFile);
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
     }
   }
-
-  if (filesToRemove.length === 0) {
+  if (candidates.length === 0) {
     console.log(`✨ No unencrypted files to clean up!\n`);
     return;
   }
 
-  console.log(`🗑️  Found ${filesToRemove.length} unencrypted file(s) to remove:\n`);
-  for (const file of filesToRemove) {
-    console.log(`   - ${path.relative(process.cwd(), file)}`);
+  console.log(`🗑️  Found ${candidates.length} unencrypted file(s) to verify:\n`);
+  for (const encFile of candidates) {
+    console.log(`   - ${path.relative(process.cwd(), getDecryptedPath(encFile))}`);
   }
 
   console.log(`\n🧹 Cleaning up...\n`);
 
   let removed = 0;
-  for (const file of filesToRemove) {
+  let failed = 0;
+  for (const encFile of candidates) {
+    const file = getDecryptedPath(encFile);
     try {
-      await fs.unlink(file);
-      console.log(`   ✅ Removed: ${path.relative(process.cwd(), file)}`);
-      removed++;
+      const didRemove = await withCheckpointLock(file, async () => {
+        const plaintext = await readStateIfExists(file);
+        if (plaintext === undefined) return false;
+        const ciphertext = await fs.readFile(encFile);
+        const fileType = detectFileType(encFile);
+        const decrypted = await decryptToMemory(encFile, fileType, datamitsu, GPG_TTY).catch(
+          () => undefined,
+        );
+        if (decrypted === undefined || !isSameStateContent(plaintext, decrypted, fileType)) {
+          console.warn(
+            `   ⚠️  ${path.relative(process.cwd(), encFile)} does not decrypt to the current plaintext, keeping original`,
+          );
+          return false;
+        }
+        const gitPath = path.relative(process.cwd(), encFile).split(path.sep).join("/");
+        const committed = await execa("git", ["cat-file", "blob", `HEAD:${gitPath}`], {
+          cwd: process.cwd(),
+          encoding: "buffer",
+          stripFinalNewline: false,
+        }).catch(() => undefined);
+        if (!committed || !ciphertext.equals(committed.stdout)) {
+          throw new Error(
+            `${gitPath} does not match an encrypted copy in Git HEAD; commit the encrypted file before cleanup`,
+          );
+        }
+        const currentCiphertext = await fs.readFile(encFile);
+        const currentPlaintext = await fs.readFile(file);
+        if (!ciphertext.equals(currentCiphertext) || !plaintext.equals(currentPlaintext)) {
+          throw new Error("State changed during cleanup");
+        }
+        await fs.unlink(file);
+        return true;
+      });
+      if (didRemove) {
+        console.log(`   ✅ Removed: ${path.relative(process.cwd(), file)}`);
+        removed++;
+      }
     } catch (error) {
+      failed++;
       console.error(`   ❌ Failed to remove: ${path.relative(process.cwd(), file)}`, error);
     }
   }
 
-  console.log(`\n✨ Cleanup complete! (${removed}/${filesToRemove.length} removed)\n`);
+  console.log(`\n✨ Cleanup complete! (${removed}/${candidates.length} removed)\n`);
 
-  if (removed < filesToRemove.length) {
-    process.exit(1);
-  }
+  if (failed > 0) process.exit(1);
 };

@@ -58,10 +58,10 @@ Managed Semgrep 1.185.0 is unavailable on Intel macOS because upstream no longer
 publishes x86_64 macOS wheels. Apple Silicon and the other supported targets retain
 the updated app; this does not remove any other tool from Intel Macs.
 
-Reconciliation installs Codex skills in `.agents/skills/<name>/SKILL.md`, with YAML
-`name` and `description` metadata. Codex discovers them automatically; invoke one
-with `$backlog`, `$cleanup-agents-md`, `$scaffold-stack`, `$setup-tsconfig`,
-`$conventional-commit-message`, `$conventional-changelog` or `$release-pipelines`.
+`datamitsu init` installs managed skills as `dm-<name>` in `.agents/skills/` for
+Codex and `.claude/skills/` for Claude Code. For example, in Codex use `$dm-backlog`,
+`$dm-cleanup-agents-md`, `$dm-scaffold-stack`, `$dm-setup-tsconfig`,
+`$dm-conventional-commit-message`, `$dm-conventional-changelog` or `$dm-release-pipelines`.
 The commit-message skill follows Conventional Commit conventions; the changelog
 skill uses the consumer's configured release tooling and project conventions.
 The release-pipelines skill audits or standardizes GitHub Actions release workflows
@@ -71,8 +71,9 @@ completed release artifacts immutable during publication recovery. It validates 
 deliverables after finalization, separates publisher trust from product source, and
 guards mutable release channels against older runs replacing newer releases.
 Invoking it does not authorize creating tags, running remote workflows or publishing.
-It removes the previous managed `.codex/prompts/<name>.md` files while preserving
-unrelated custom prompts. Claude Code skills remain in `.claude/skills/`.
+Init and reconciliation leave legacy skill adapters and `.codex/prompts/` files
+untouched. To avoid duplicates, review and remove only obsolete copies in your
+project's own diff. Keep customized adapters.
 
 The shared script policy and scaffold skill use `test` for the complete main
 unit/integration suite. E2E (`test:e2e`) and visual checks (`test:snapshots`) run
@@ -505,17 +506,16 @@ globalThis.getConfig = getConfig;
 pnpm dm config reconcile --tools gitleaks
 ```
 
-Naming checks are opt-in and split between two tools: alint checks file names, ls-lint checks
-directory names. Enable either with `tools["alint"].skip: false` or `tools["ls-lint"].skip: false`,
-then run `pnpm dm init` and `pnpm dm config reconcile` so both the managed base in `.datamitsu/`
-and your own file exist.
+<!-- cspell:words alint -->
 
-- `.alint.yml` extends `.datamitsu/alint-managed.yml`. Redefine a rule by its `id` (for example
-  `s0-js-ts-file-names`) to narrow it. The managed filename rules reject Git-tracked `.key`,
-  `.p12` and `.pfx` files, including files force-added despite `.gitignore`. Ignored, untracked
-  local keys do not trigger this rule. It checks names, not contents. `.crt` and `.pem` filenames
-  remain allowed because they can hold public certificates. Keep `allow_out_of_root: true`:
-  the managed file is linked from outside the repository.
+If you enabled `alint` in an older release, remove its tool overrides, its name from
+`ejectConfigs` and `.datamitsuignore`, and any `dm exec alint` calls. Datamitsu no longer runs its
+file naming and repository structure checks. Remove `.alint.yml` from your project if nothing
+else uses it; upgrading does not delete consumer-owned files.
+
+Directory naming checks are opt-in. Set `tools["ls-lint"].skip: false`, then run `pnpm dm init`
+and `pnpm dm config reconcile` to generate both the managed base and the project config.
+
 - `.ls-lint.yml` layers over `.datamitsu/ls-lint-managed.yml`. `ignore` adds exclusions, and a
   literal path such as `apps/web/src/generated` is free. Redefining `.dir` replaces the base rule,
   so include `regex:\.[a-z0-9_-]+` to keep dot-directories valid.

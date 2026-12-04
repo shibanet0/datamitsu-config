@@ -15,16 +15,15 @@ import {
   PULUMI_ENCRYPTED_EXCLUDE_PATTERNS,
   PULUMI_STATE_PATTERNS,
 } from "./constants";
-import { stripInsignificantJsonWhitespace } from "./state-content";
-import { findStateFiles } from "./state-files";
-import { clearDecryptConflict, hasDecryptConflict } from "./state-guard";
+import { decryptToMemory } from "./decrypt-state";
+import { isPairCached, readPairCache, withCheckpointLock, writePairCache } from "./state-cache";
+import { isSameStateContent, stripInsignificantJsonWhitespace } from "./state-content";
+import { findStateFiles, readStateIfExists, writeFileAtomic } from "./state-files";
+import { clearDecryptConflict, hasDecryptConflict, markDecryptConflict } from "./state-guard";
 
 export interface EncryptOptions {
-  /**
-   * Encrypt files whose last decryption was refused because the plaintext differed, declaring the
-   * local plaintext authoritative.
-   */
   force?: boolean;
+  jobs?: number;
 }
 
 export const getEditorJS = async (buf: Buffer) => {
@@ -106,12 +105,22 @@ async function processFile(
   GPG_TTY: string,
   options: EncryptOptions,
 ): Promise<void> {
+  return withCheckpointLock(file, () => processFileLocked(file, datamitsu, GPG_TTY, options));
+}
+
+async function processFileLocked(
+  file: string,
+  datamitsu: Datamitsu,
+  GPG_TTY: string,
+  options: EncryptOptions,
+): Promise<void> {
   const fileType = detectFileType(file);
   const relativePath = path.relative(process.cwd(), file);
 
   console.log(`📄 Processing: ${relativePath}`);
 
-  if (!options.force && (await hasDecryptConflict(file))) {
+  const conflict = await hasDecryptConflict(file);
+  if (!options.force && conflict) {
     throw new Error(
       `${relativePath} is blocked: its last decryption refused to overwrite it because it differs ` +
         `from ${relativePath}.enc, so it may be older than the encrypted file.\n` +
@@ -120,54 +129,105 @@ async function processFile(
     );
   }
 
-  const data = await fs.readFile(file, "base64");
+  const plaintextSnapshot = await fs.readFile(file);
+  const encryptedFile = getEncryptedPath(relativePath);
+  const encryptedSnapshot = await readStateIfExists(encryptedFile);
+  if (!options.force && encryptedSnapshot) {
+    const cache = await readPairCache(file);
+    if (
+      cache?.compatibility !== "yaml-structure" &&
+      isPairCached(cache, encryptedSnapshot, plaintextSnapshot)
+    ) {
+      console.log(`   ⏭️  Skipped: ${relativePath} (cached unchanged)\n`);
+      return;
+    }
+    if (
+      cache?.ciphertextSha256 !==
+      crypto.createHash("sha256").update(encryptedSnapshot).digest("hex")
+    ) {
+      const encryptedPlaintext = await decryptToMemory(encryptedFile, fileType, datamitsu, GPG_TTY);
+      if (!isSameStateContent(plaintextSnapshot, encryptedPlaintext, fileType)) {
+        await markDecryptConflict(file);
+        throw new Error(
+          `${relativePath} differs from ${encryptedFile}, and the cache cannot establish which side changed.\n` +
+            `   - local file is authoritative: encrypt-all-state --force\n` +
+            `   - encrypted file is authoritative: decrypt-all-state --force (a backup is kept)`,
+        );
+      }
+    }
+  }
   const dir = join(os.tmpdir(), "pulumi-sops", crypto.randomUUID());
 
   const editor = join(dir, "editor.mjs");
 
   await fs.mkdir(dir, { mode: 0o700, recursive: true });
+  const staged = join(dir, path.basename(encryptedFile));
+  const checkInputs = async () => {
+    const current = await readStateIfExists(encryptedFile);
+    if (
+      !plaintextSnapshot.equals(await fs.readFile(file)) ||
+      (encryptedSnapshot ? !current?.equals(encryptedSnapshot) : current !== undefined)
+    ) {
+      throw new Error("State changed during encryption");
+    }
+  };
 
   try {
-    const editorJS = await getEditorJS(Buffer.from(data, "base64"));
+    if (encryptedSnapshot) await fs.writeFile(staged, encryptedSnapshot, { mode: 0o600 });
+    const editorJS = await getEditorJS(plaintextSnapshot);
     await fs.writeFile(editor, editorJS.scriptContent, { mode: 0o700 });
 
-    await datamitsu.exec(
-      "sops",
-      [
-        "--input-type",
-        fileType,
-        "--output-type",
-        fileType,
-        getEncryptedPath(path.relative(process.cwd(), file)),
-      ],
-      {
-        cwd: process.cwd(),
-        env: {
-          ...process.env,
-          ...editorJS.env,
-          EDITOR: editor,
-          GPG_TTY,
-          // SOPS prefers SOPS_EDITOR over EDITOR; an inherited one would bypass the generated editor.
-          SOPS_EDITOR: editor,
+    await checkInputs();
+    const outcome = await datamitsu
+      .exec(
+        "sops",
+        [
+          "--input-type",
+          fileType,
+          "--output-type",
+          fileType,
+          "--filename-override",
+          encryptedFile,
+          staged,
+        ],
+        {
+          cwd: process.cwd(),
+          env: {
+            ...process.env,
+            ...editorJS.env,
+            EDITOR: editor,
+            GPG_TTY,
+            // SOPS prefers SOPS_EDITOR over EDITOR; an inherited one would bypass the generated editor.
+            SOPS_EDITOR: editor,
+          },
         },
-      },
-    );
+      )
+      .catch((error: unknown) =>
+        isExecaError(error) &&
+        error.exitCode === 1 &&
+        error.stderr?.includes("exit status 200") &&
+        error.stdout?.includes("File has not changed")
+          ? "unchanged"
+          : "failed",
+      );
 
-    await clearDecryptConflict(file);
-    console.log(`   ✅ Encrypted: ${relativePath}.enc\n`);
-  } catch (error: unknown) {
-    const isSopsFileUnchanged =
-      isExecaError(error) &&
-      error.exitCode === 1 &&
-      error.stderr?.includes("exit status 200") &&
-      error.stdout?.includes("File has not changed");
-
-    if (isSopsFileUnchanged) {
+    if (outcome === "failed") throw new Error(`Could not encrypt state: ${relativePath}`);
+    if (outcome === "unchanged") {
+      await checkInputs();
+      if (encryptedSnapshot) await writePairCache(file, encryptedSnapshot, plaintextSnapshot);
       await clearDecryptConflict(file);
       console.log(`   ⏭️  Skipped: ${relativePath} (no changes)\n`);
-    } else {
-      throw error;
+      return;
     }
+
+    const newCiphertext = await fs.readFile(staged);
+    await writeFileAtomic(encryptedFile, newCiphertext, {
+      beforePublish: checkInputs,
+      noReplace: encryptedSnapshot === undefined,
+    });
+    await writePairCache(file, newCiphertext, plaintextSnapshot, "encrypt-only");
+    await clearDecryptConflict(file);
+    console.log(`   ✅ Encrypted: ${relativePath}.enc\n`);
   } finally {
     try {
       await fs.rm(dir, { recursive: true });
@@ -185,8 +245,7 @@ export const pulumiEncrypt = async (options: EncryptOptions = {}) => {
   const datamitsu = new Datamitsu();
   const GPG_TTY = await getGPGTTY();
 
-  // Process in batches of 5
-  const batchSize = DEFAULT_CONCURRENCY_LIMIT;
+  const batchSize = options.jobs ?? DEFAULT_CONCURRENCY_LIMIT;
   let processed = 0;
   let errors = 0;
 

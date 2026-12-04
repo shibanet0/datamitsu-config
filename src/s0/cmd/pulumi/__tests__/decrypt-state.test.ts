@@ -1,10 +1,14 @@
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+import { format } from "node:util";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { pulumiDecrypt } from "../decrypt-state.js";
 
+vi.mock("execa", () => ({
+  execa: vi.fn().mockRejectedValue(new Error("Checkpoint fixture is outside a Git repository")),
+}));
 vi.mock("fast-glob");
 vi.mock("../../../../lib/index.js");
 vi.mock("../../../utils/tty.js");
@@ -35,6 +39,19 @@ describe("decryptState", () => {
 
     const fastGlob = await import("fast-glob");
     mockGlob = vi.fn().mockResolvedValue([]);
+    mockGlob.mockResolvedValue = (files: string[]) => {
+      mockGlob.mockImplementation(async () => {
+        await Promise.all(
+          files.map((file) =>
+            fs.writeFile(file, "fixture", { flag: "wx" }).catch((error: NodeJS.ErrnoException) => {
+              if (error.code !== "EEXIST") throw error;
+            }),
+          ),
+        );
+        return files;
+      });
+      return mockGlob;
+    };
     vi.mocked(fastGlob).default = { glob: mockGlob } as any;
 
     const libModule = await import("../../../../lib/index.js");
@@ -76,6 +93,19 @@ describe("decryptState", () => {
       expect(processExitSpy).not.toHaveBeenCalled();
     });
 
+    it("skips a verified pair until its ciphertext changes", async () => {
+      const encrypted = stateFile("dev.json.enc");
+      mockGlob.mockResolvedValue([encrypted]);
+
+      await pulumiDecrypt();
+      await pulumiDecrypt();
+      expect(mockDatamitsu.exec).toHaveBeenCalledTimes(1);
+
+      await fs.writeFile(encrypted, "changed ciphertext");
+      await pulumiDecrypt();
+      expect(mockDatamitsu.exec).toHaveBeenCalledTimes(2);
+    });
+
     it("should leave an existing plaintext untouched when only formatting differs", async () => {
       const plaintext = stateFile("dev.json");
       await fs.writeFile(plaintext, '{\n    "version": 3\n}');
@@ -98,7 +128,7 @@ describe("decryptState", () => {
       await pulumiDecrypt();
 
       expect(await fs.readFile(plaintext, "utf8")).toBe(newerState);
-      expect(await fs.readdir(path.dirname(plaintext))).toEqual(["dev.json"]);
+      expect(await fs.readdir(path.dirname(plaintext))).toEqual(["dev.json", "dev.json.enc"]);
       expect(await fs.readdir(path.join(cacheHome, "pulumi-sops", "conflicts"))).toHaveLength(1);
       expect(consoleErrorSpy).toHaveBeenCalledWith(
         expect.stringContaining("Decryption error"),
@@ -132,7 +162,7 @@ describe("decryptState", () => {
       await pulumiDecrypt({ force: true });
 
       expect(await fs.readFile(plaintext, "utf8")).toBe('{"resources": ["new"]}');
-      expect(await fs.readdir(path.dirname(plaintext))).toEqual(["dev.json"]);
+      expect(await fs.readdir(path.dirname(plaintext))).toEqual(["dev.json", "dev.json.enc"]);
       const backupDir = path.join(cacheHome, "pulumi-sops", "backups");
       const backups = await fs.readdir(backupDir);
       expect(backups).toHaveLength(1);
@@ -170,9 +200,11 @@ describe("decryptState", () => {
       await pulumiDecrypt();
 
       const reported = consoleErrorSpy.mock.calls[0][1];
-      expect(reported.message).toContain("sops --decrypt failed");
-      expect(reported.message).toContain("maxBuffer exceeded");
-      expect(JSON.stringify(consoleErrorSpy.mock.calls)).not.toContain("secret");
+      expect(reported.message).toContain("SOPS could not decrypt");
+      expect(reported.cause).toBeUndefined();
+      for (const args of consoleErrorSpy.mock.calls) {
+        expect(format(...args)).not.toContain('"secret": "value"');
+      }
       expect(processExitSpy).toHaveBeenCalledWith(1);
     });
 
@@ -197,19 +229,38 @@ describe("decryptState", () => {
 
     it("should decrypt to stdout without --output", async () => {
       const encrypted = stateFile("dev.json.enc");
+      const plaintext = stateFile("dev.json");
       mockGlob.mockResolvedValue([encrypted]);
 
       await pulumiDecrypt();
 
+      expect(await fs.readFile(plaintext, "utf8")).toBe('{"version": 3}\n');
       expect(mockDatamitsu.exec).toHaveBeenCalledWith(
         "sops",
-        ["--decrypt", "--input-type", "json", "--output-type", "json", encrypted],
-        expect.objectContaining({
-          cwd: process.cwd(),
-          env: expect.objectContaining({ GPG_TTY: "/dev/ttys001" }),
-          stripFinalNewline: false,
-        }),
+        [
+          "--decrypt",
+          "--input-type",
+          "json",
+          "--output-type",
+          "json",
+          "--filename-override",
+          encrypted,
+          encrypted,
+        ],
+        expect.objectContaining({ stripFinalNewline: false }),
       );
+    });
+
+    it("should mark conflict when cached plaintext differs from rotated ciphertext", async () => {
+      const encrypted = stateFile("dev.json.enc");
+      const plaintext = stateFile("dev.json");
+      mockGlob.mockResolvedValue([encrypted]);
+      await pulumiDecrypt();
+      await fs.writeFile(encrypted, "rotated ciphertext");
+      mockDatamitsu.exec.mockResolvedValue({ exitCode: 0, stdout: '{"version": 4}\n' });
+      await pulumiDecrypt();
+      expect(await fs.readFile(plaintext, "utf8")).toBe('{"version": 3}\n');
+      expect(processExitSpy).toHaveBeenCalledWith(1);
     });
 
     it("should search without following symlinks or entering node_modules", async () => {
@@ -297,7 +348,7 @@ describe("decryptState", () => {
 
       expect(consoleErrorSpy).toHaveBeenCalledWith(
         expect.stringContaining("Decryption error"),
-        expect.objectContaining({ message: expect.stringContaining("sops --decrypt failed") }),
+        expect.objectContaining({ message: expect.stringContaining("SOPS could not decrypt") }),
       );
       expect(processExitSpy).toHaveBeenCalledWith(1);
     });

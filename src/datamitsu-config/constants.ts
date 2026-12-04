@@ -25,6 +25,22 @@ export const indentSettings: IndentSetting = {
   lineWidth: 100,
 };
 
+export const yamlStringifyOptions: YAMLStringifyOptions = {
+  indent: indentSettings.indentWidth,
+  indentSequence: true,
+  quoteStyle: "double",
+};
+
+export const tomlStringifyOptions: TOMLStringifyOptions = {
+  indent: " ".repeat(indentSettings.indentWidth),
+  quoteStyle: "double",
+};
+
+export const iniStringifyOptions: INIStringifyOptions = {
+  align: false,
+  lineEnding: "lf",
+};
+
 /**
  * Formatter override that pins strict JSON to the fully expanded, one-entry-per-line shape — byte
  * for byte what `JSON.stringify(value, null, 2)` produces.

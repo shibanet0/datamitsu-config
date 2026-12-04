@@ -1,3 +1,5 @@
+import { yamlStringifyOptions } from "../constants";
+
 export const hadolintYaml: config.ManagedConfig = {
   content: (context) => {
     const data = YAML.parse(context.originalContent || "");
@@ -15,6 +17,7 @@ export const hadolintYaml: config.ManagedConfig = {
           "failure-threshold": "warning",
         }).sort(([a], [b]) => a.localeCompare(b)),
       ),
+      yamlStringifyOptions,
     );
   },
   ejectable: true,

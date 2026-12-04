@@ -17,7 +17,7 @@ const _getConfig = (config: config.Config): config.Config => ({
     },
   },
   // ejectable config lives in .datamitsu/configs/.
-  ejectConfigs: ["alint", "droast", "ls-lint", "yamlfmt"],
+  ejectConfigs: ["droast", "ls-lint", "yamlfmt"],
   managedConfigs: {
     ...config.managedConfigs,
     ".markdownlint-cli2.mjs": {
@@ -74,7 +74,7 @@ require-suppression-reason = true
 paths = ["docker/Dockerfile", "docker/Dockerfile.*"]
 skip = ["DF012", "DF022"]
 `,
-      expectChainHash: "xxh3:f400967fef3dfa89512eefc4f95cbf78",
+      expectChainHash: "xxh3:36d3bd0fd09ef8a8f8578dd6d929bced",
     },
     "eslint.config.mjs": {
       ...config.managedConfigs?.["eslint.config.mjs"],
@@ -462,7 +462,7 @@ post-checkout:
   },
   "packageManager": "pnpm@12.19.0",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=22.13.0 <23 || >=24.0.0"
   },
   "devEngines": {
     "runtime": {
@@ -491,7 +491,7 @@ catalog:
   "@commitlint/config-conventional": 21.2.4
   "@commitlint/format": 21.2.3
   "@commitlint/types": 21.2.3
-  "@datamitsu/datamitsu": 0.0.0-unstable.20261123.1b818be
+  "@datamitsu/datamitsu": 0.0.0-unstable.202612040614.47279757589.1
   "@e18e/eslint-plugin": 0.8.1
   "@eslint-community/eslint-plugin-eslint-comments": 4.8.1
   "@eslint-react/eslint-plugin": 5.30.1
@@ -592,6 +592,7 @@ minimumReleaseAgeExclude:
   - "@ovineko/*"
 optimisticRepeatInstall: true
 overrides:
+  "@datamitsu/datamitsu": "catalog:"
   debug@4.4.3: npm:debug@3.2.7
 packageExtensions:
   # Both packages import these at runtime and declare neither a dependency nor a peer on them, so
@@ -618,15 +619,11 @@ updateNotifier: false
 verifyDepsBeforeRun: install
 verifyStoreIntegrity: true
 `,
-      expectChainHash: "xxh3:3a954c3632cf11c0e620449315896457",
+      expectChainHash: "xxh3:e189dac28c4e98aeda9896426c4530ee",
     },
   },
   tools: {
     ...config.tools,
-    alint: {
-      ...config.tools!["alint"]!,
-      skip: false,
-    },
     "ls-lint": {
       ...config.tools!["ls-lint"]!,
       skip: false,

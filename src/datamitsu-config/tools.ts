@@ -250,20 +250,6 @@ export const toolsConfig: config.MapOfTools = {
   // manually validated and its config tuned. To enable a tool: drop `skip`
   // (network scanners noted below should become `skip: !isCI` instead) and
   // give it a `priority`. Added 2026-08-11.
-  alint: {
-    name: "alint - language-agnostic repository structure linter",
-    operations: {
-      // Ships bundled rulesets; layer/override via its config before enabling.
-      lint: {
-        app: "alint",
-        args: ["--config", "{managedConfig:.alint.yml}"],
-        globs: ["**/*"],
-        scope: "repository",
-      },
-    },
-    skip: true,
-    skipReason: optInSkip,
-  },
   bearer: {
     name: "Bearer - Static Application Security Testing",
     operations: {

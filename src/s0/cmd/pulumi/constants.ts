@@ -39,9 +39,9 @@ export const PULUMI_ENCRYPTED_EXCLUDE_PATTERNS = [
 export const PULUMI_GLOB_IGNORE_PATTERNS = ["**/node_modules/**"] as const;
 
 /**
- * Concurrent SOPS operations limit (conservative for GPG agent)
+ * Default to one SOPS process because PIN prompts share the terminal.
  */
-export const DEFAULT_CONCURRENCY_LIMIT = 5;
+export const DEFAULT_CONCURRENCY_LIMIT = 1;
 
 /**
  * SOPS exit code for unchanged files

@@ -126,12 +126,13 @@ const buildArgFlags = Object.entries(BUILD_ARGS).flatMap(([key, value]) => [
 ]);
 const passthrough = process.argv.slice(2);
 const beforeConfig = join(import.meta.dirname, "../datamitsu.config.base.js");
+const datamitsu = join(import.meta.dirname, "../node_modules/.bin/datamitsu");
 
 for (const { flags, forceInclude, ociMap, output } of VARIANTS) {
   const forceIncludeFlags =
     forceInclude.length > 0 ? ["--force-include", forceInclude.join(",")] : [];
   await execa(
-    "datamitsu",
+    datamitsu,
     [
       "--before-config",
       beforeConfig,
@@ -151,7 +152,7 @@ for (const { flags, forceInclude, ociMap, output } of VARIANTS) {
     ],
     // DATAMITSU_OCI_MINIMAL drops the opt-in tool apps from mapOfApps (see
     // apps.ts) so the image stays under the overlay2 128-layer limit.
-    { env: { DATAMITSU_OCI_MINIMAL: "1" }, preferLocal: true, stdio: "inherit" },
+    { env: { DATAMITSU_OCI_MINIMAL: "1" }, stdio: "inherit" },
   );
   const content = await readFile(output, "utf8");
   await writeFile(output, normalizePythonExportDockerfile(content));

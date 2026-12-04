@@ -27,13 +27,13 @@ provider symlinks. Config publication remains blocked on a supporting core relea
 
 ## Skill Adapters
 
-`skills-chunks/<name>/adapters/codex.md` is a skill, not a slash-command prompt:
-keep YAML frontmatter with `name` and `description`. Reconciliation writes it to
-`.agents/skills/<name>/SKILL.md` and removes only its old `.codex/prompts/<name>.md`.
-Claude adapters stay in `.claude/skills/<name>/SKILL.md`; shared instructions stay
-in `.datamitsu/ai/skills/`. Regenerate `src/datamitsu-config/skills.ts` with
-`task build:skills`, never by editing it. The reconciliation integration test
-checks metadata, legacy-prompt migration, custom-prompt preservation and idempotence.
+Author one shared `skills-chunks/<name>/adapter.md` with YAML `name` (matching
+the source directory), `description`, and optional `claude-description`. The
+generator writes the `dm-<name>` metadata; `init` installs it through `ai.skills`.
+Shared instructions stay in `.datamitsu/ai/skills/`. Regenerate
+`src/datamitsu-config/skills.ts` with `task build:skills`, never by editing it.
+Remove obsolete tracked adapters only in the affected repository's diff. Do not
+register legacy paths for automatic deletion; a consumer may have customized them.
 
 In both adapter templates, use `{{skillInstructionsPath}}` for the skill's instructions.
 The generator resolves it from the installed skills directory and the skill name.
@@ -190,7 +190,7 @@ To skip a path: add one catalog row, then reference its ID from each profile tha
 - **Globs use `**/x`, not `**/x/**`.** Both are equivalent in ESLint and cspell (measured, root and nested), and only `**/x` names the directory itself, which ls-lint needs to skip it (the ls-lint base then renders it as `x`, `*/x`, …, never as `**`). The exception is a wildcard name: `**/playwright-report-*` would also match a source file such as `playwright-report-parser.ts`, so it keeps `/**`. `src/ignore/__tests__/eslint-traversal.test.ts` runs ESLint's real traversal with look-alike source files; extend it when adding a directory entry.
 - **The catalog is a table.** Every `IgnoreEntry` field is required (`undefined` when absent) so the columns line up, the object sits under `// prettier-ignore`, and a file-level inline `@stylistic/key-spacing` `align: "value"` keeps the ID column aligned. The inner columns are aligned by hand when a wider value lands. Keep `catalog.ts` free of anything but the table: an inline rule config applies to the whole file.
 - **The planner excludes come from it too.** `jsonExcludeGlobs` and `yamlExcludeGlobs` in [src/datamitsu-config/globs.ts](src/datamitsu-config/globs.ts) resolve the `json-exclude` and `yaml-exclude` profiles. They keep the JSON key sorter (`yq-json`) and the YAML formatters off files whose byte order is load-bearing: a lock file, a manifest `sort-package-json` owns, and a SOPS document, whose MAC covers the values in the order they appear.
-- **Naming is split between two tools.** alint owns file names: the managed rules in `src/datamitsu-config/alint-defaults.ts` render to `.datamitsu/alint-managed.yml`, which the project's `.alint.yml` extends with `allow_out_of_root: true`, because datamitsu links that file from its store and alint otherwise refuses a local `extends` outside the tree. alint honors `.gitignore`, so it needs no ignore list. ls-lint owns directory names only: its base `.datamitsu/ls-lint-managed.yml` is rendered from its profile with every `**/x` expanded to fixed depths (`x`, `*/x`, … up to `LS_LINT_IGNORE_DEPTH`) and never a `**` pattern. ls-lint expands each glob `ignore` entry over the whole tree before walking (upstream issue #246): one `**/node_modules` took over 7 minutes on a pnpm monorepo, depth 3 takes 1.5s. Never pass ls-lint a path argument either: it silently drops errors (upstream issue #365).
+- **ls-lint checks directory names only.** Its base `.datamitsu/ls-lint-managed.yml` is rendered from its profile with every `**/x` expanded to fixed depths (`x`, `*/x`, … up to `LS_LINT_IGNORE_DEPTH`) and never a `**` pattern. ls-lint expands each glob `ignore` entry over the whole tree before walking (upstream issue #246): one `**/node_modules` took over 7 minutes on a pnpm monorepo, depth 3 takes 1.5s. Never pass ls-lint a path argument either: it silently drops errors (upstream issue #365).
 
 A consuming project skips paths in every datamitsu-run tool with `ignoreRules` in its config layer or a `.datamitsuignore` file; both are native datamitsu and need nothing from this package. Tools that walk the tree themselves (ls-lint, editor extensions, a direct `dm exec eslint .`) never see those rules and are extended through their own config.
 
@@ -638,10 +638,6 @@ nested EditorConfig tracking to core.
 Both parser descriptors use UTF-16 columns. The new `ktfmt` parser
 key is published in the parser module pinned to core 0.5.2; parser and package pins
 must move together so initialization never relies on unpublished local parser work.
-
-The Kotlin file-name rules live in `alint-defaults.ts`, not ktlint: they accept Unicode letter
-stems, platform suffixes and Gradle script names. Keep `ktlint_standard_filename` off so a second
-tool does not own that concern.
 
 Root whole-file generators must emit the order their formatter preserves. The package manifest
 is a JSON template in `datamitsu.config.ts` so object-key linting cannot rewrite it to alphabetical

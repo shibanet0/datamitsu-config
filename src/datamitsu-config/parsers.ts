@@ -23,7 +23,7 @@
  * edit. Both values change on every release even when the parser sources do not, because the
  * module's version string is compiled into it.
  *
- * Pinned to datamitsu unstable-20261123-1b818be.
+ * Pinned to datamitsu 0.0.0-unstable.202612040614.47279757589.1.
  */
 
 const PARSERS_OCI_REF = "ghcr.io/datamitsu/datamitsu-parsers-unstable";
@@ -31,9 +31,9 @@ const PARSERS_OCI_REF = "ghcr.io/datamitsu/datamitsu-parsers-unstable";
 // and an unwrapped line here would leave every `task refresh` with a file the formatter rewrites
 // and `validate:parsers` then rejects.
 const PARSERS_OCI_DIGEST =
-  "sha256:6fec715ced08cb7a75931c8355e3406578624b3614e73e06e3c33b69cc6a0380";
+  "sha256:c3ac16ff591cb9653ed990125d2a0b53a6171c592315a013c623c9fccbc6306d";
 
-const CORE_PARSER_HASH = "sha256:afa764e1e5ccfc48d5ab5af3c70f9fcaafb93328177617aa2242fbaa472a94aa";
+const CORE_PARSER_HASH = "sha256:9438cc243a6cc963c2d3028002844f1d5bf178937b2ca7c2934ee26d300b4fb9";
 
 export const parsers: config.MapOfParsers = {
   core: {

@@ -1,3 +1,5 @@
+import { tomlStringifyOptions } from "../constants";
+
 // droast already runs every rule by default — the `strict` preset adds nothing — so the policy here
 // is about what fails and what may be silenced, not which rules run. Everything else (`skip`,
 // `[[overrides]]`, `approved-registries`, `[required-labels]`, …) stays the project's.
@@ -37,7 +39,7 @@ export const droastToml: config.ManagedConfig = {
   content: (context) => {
     const data = TOML.parse(context.originalContent || "");
 
-    return TOML.stringify(plainKeysFirst({ ...data, ...policy }));
+    return TOML.stringify(plainKeysFirst({ ...data, ...policy }), tomlStringifyOptions);
   },
   // Only where droast runs: the file is one of droast's own lint inputs, so writing it into a
   // project with no Dockerfile would be the thing that starts a run with nothing to lint.

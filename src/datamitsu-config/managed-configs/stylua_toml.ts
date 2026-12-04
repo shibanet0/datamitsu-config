@@ -1,4 +1,4 @@
-import { indentSettings } from "../constants";
+import { indentSettings, tomlStringifyOptions } from "../constants";
 
 export const styluaToml: config.ManagedConfig = {
   content: (context) => {
@@ -13,6 +13,7 @@ export const styluaToml: config.ManagedConfig = {
         },
         existing,
       ),
+      tomlStringifyOptions,
     );
   },
   ejectable: true,

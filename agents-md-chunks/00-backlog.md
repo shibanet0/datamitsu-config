@@ -28,4 +28,4 @@ Never commit agent-private facts. Do not leave real findings in private memory, 
 
 **The backlog is not a notebook.** Do not park session notes, observations, unexamined ideas, or anything an agent merely wants to remember. Each entry claims that something in this codebase is wrong or missing and actionable. If a note fails that test, do not add it just because it has nowhere else to go.
 
-The `backlog` skill holds the format and the workflow.
+The `dm-backlog` skill holds the format and the workflow.

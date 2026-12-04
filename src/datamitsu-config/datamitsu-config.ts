@@ -8,7 +8,6 @@ import {
   AGENTS_USAGE_EXAMPLES,
   PREFERRED_STACK,
 } from "./agents.md";
-import { buildManagedAlintYaml } from "./alint-defaults";
 import { mapOfApps } from "./apps";
 import { initCommands, managedConfigs } from "./cmd-managed-configs";
 import { buildManagedGitleaksToml } from "./gitleaks-defaults";
@@ -25,10 +24,29 @@ import { withTrailingNewline } from "./utils";
 
 const mapOfRuntimes = runtimes as unknown as BinManager.MapOfRuntimes;
 
+const skillBundle = "skills";
+
 function getConfig(cfg: config.Config): config.Config {
   const datamitsuAgentPrompt: string = cfg.sharedStorage?.["datamitsu-agent-prompt"] || "";
 
   const configOutput: config.Config = {
+    ai: {
+      skills: Object.fromEntries(
+        SKILLS.map((skill) => [
+          skill.managedName,
+          {
+            source: { bundle: skillBundle, path: skill.managedName },
+            targets: {
+              agents: {},
+              claude:
+                skill.claudeDescription === undefined
+                  ? {}
+                  : { description: skill.claudeDescription },
+            },
+          },
+        ]),
+      ),
+    },
     apps: mapOfApps,
     bundles: {
       agents_md: {
@@ -53,14 +71,6 @@ function getConfig(cfg: config.Config): config.Config {
           [preferredStackLink]: preferredStackFile,
         },
       },
-      "alint-managed": {
-        files: {
-          "alint-managed.yml": withTrailingNewline(buildManagedAlintYaml()),
-        },
-        links: {
-          "alint-managed.yml": "alint-managed.yml",
-        },
-      },
       "gitleaks-managed": {
         files: {
           "gitleaks-managed.toml": withTrailingNewline(buildManagedGitleaksToml()),
@@ -77,12 +87,13 @@ function getConfig(cfg: config.Config): config.Config {
           "ls-lint-managed.yml": "ls-lint-managed.yml",
         },
       },
-      skills: {
+      [skillBundle]: {
         files: Object.fromEntries(
-          SKILLS.flatMap((s) => [
-            [`${s.name}/instructions.md`, withTrailingNewline(s.instructions)],
-            ...Object.entries(s.references).map(([name, content]) => [
-              `${s.name}/references/${name}`,
+          SKILLS.flatMap((skill) => [
+            [`${skill.name}/instructions.md`, withTrailingNewline(skill.instructions)],
+            [`${skill.managedName}/SKILL.md`, withTrailingNewline(skill.adapter)],
+            ...Object.entries(skill.references).map(([name, content]) => [
+              `${skill.name}/references/${name}`,
               content,
             ]),
           ]),
