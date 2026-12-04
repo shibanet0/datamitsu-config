@@ -14,7 +14,9 @@ The preparation run need not create the artifact itself. For each target, bind `
 
 The `superseded` phase closes only the corresponding open `promote` intent for the specific channel. It is a journal entry, not a `promotion-receipt`. It makes no destination write. The `before` field must repeat the original intent's `before`. The `after` field must contain the digest actually read under the channel lock. Even if the bytes match, a newer preparation can own the pointer.
 
-For this phase, pass the `verifiedDecisions` map as the fourth argument to `validate`. The key is `observation.decision`. The value is the verified `{result:'retain-newer', candidate, target, channel, incumbent, digest}`. Use the original preparation manifest digest for `candidate` and the newer preparation manifest digest for `incumbent`. `target` is the original target ID. `digest` is the digest read from the pointer. Reconstruct the map from independent protected evidence, not the journal itself. Without this decision, the validator rejects `superseded`.
+On the first locked read with no promotion intent, use `promote/retained` if the observed owner is strictly newer. Set `before` and `after` to the observed digest. Complete the channel without an intent, move or promotion receipt.
+
+Both phases require the same independent pointer decision. Pass `verifiedDecisions` as the fourth argument to `validate`, keyed by `observation.decision`. Bind `{result:'retain-newer', candidate, target, channel, incumbent, digest}` to the original and newer manifest digests, original target ID, exact channel and digest actually read. Reconstruct the map from protected evidence, not the journal itself. Without this proof, neither phase completes the channel.
 
 ## Establish the expected set
 
@@ -72,15 +74,19 @@ The verifier computes checksums independently and compares them with independent
 
 **Actions.** The single active preparation handler saves an immutable publication intent **before** requesting a write. Identify the preparation, object, destination and digest. After the authorized operation, read the object back from the destination. Check identity and contents. Only then append the publication receipt. A successful command or an existing version does not replace this read. For GitHub, also check the original tag and SHA, Release ID, flags and files. For a language package, check its exact version and bytes.
 
+When build provenance is required, verify authenticated original build evidence binding builder workflow ref and SHA (A) and selected product repository and commit (B) to the saved exact bytes. Check required repository and owner IDs against authenticated context. Record the current Recover executor (C) separately; never use its identity as A. Hold if original evidence is missing or the destination cannot verify A/B. Before a receipt, retrieve the destination attestation and verify its signature, issuer, signer, subject name/version, digest and A/B. Record the verified reference and comparisons. Login or matching bytes alone cannot unblock a receipt, dependent publication or promotion.
+
 Handle each actual pointer separately. After the required group receipts, acquire the lock common to all its writers. Read the current target and history. Check order under [publication.md](publication.md). Within one producer and epoch, order preparations by `run_number`. For a new preparation in the same run, use the initial preparation attempt as the additional key. `run_id` is not a clock. Before an authorized change, append a separate promotion intent with the previous and expected targets. While still holding the lock, read the target after the change and save the promotion receipt. If you hold a pointer unchanged, record the reason, not a receipt for a move.
 
 **Outputs.** For each destination, identify whether it received the immutable bytes. For each channel, identify its actual target. Include only confirmed coordinates in the installation summary.
 
 **Gate.** The workflow checks authorization for the specific write. Preparation ownership and pointer locking serve different purposes. Artifact files provide neither.
 
-**Records.** Link the sealed preparation manifest to the publication intent, the destination check and the receipt, in that order. Keep a separate intent, observation and receipt for each mutable pointer. Bind receipts to the original preparation and exact destination. Do not store secrets.
+**Records.** Link each publication or pointer write to its intent, destination observation and outcome. Bind receipts to the original preparation and exact destination. Do not store secrets.
 
-**Failure and retry.** An intent without a receipt means an unknown outcome, not an absent write. Do not start promotion with an incomplete chain of required publications. If a failure occurs between channels, do not report promotion of the entire group or roll back a confirmed channel.
+**Failure and retry.** An open intent is not proof of absence. Append `publish/rejected` only to an exact pending publish intent after independently verifying service rejection proof bound to that request, preparation, coordinate and payload digest. Close it at `publication-rejected`: no receipt, promotion or unchanged retry. A timeout leaves it open for R5 reconciliation. Do not roll back a confirmed channel.
+
+For `publish/rejected`, set `observation` to `{decision}`. Use the digest of the authenticated service evidence as the key in `verifiedDecisions`. Its value is `{result:"publication-rejected", seal, target, coordinate, payload, seq}`. Use the exact target ID and immutable coordinate, the submitted digest and the sequence number of the **intent**, not the rejection. Rebuild this map independently on reload.
 
 ## Recover from original evidence
 

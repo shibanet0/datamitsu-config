@@ -16,6 +16,36 @@ const fixture = () =>
   );
 
 describe("release ledger checkpoints", () => {
+  it("keeps a definitive rejection distinct from a timeout on reload", () => {
+    const { expected, preparation, records } = fixture();
+    const open = records.slice(0, 3);
+    const intent = open[2];
+    const decision = "2".repeat(64);
+    const proof = {
+      coordinate: expected.targets[0].coordinate,
+      payload: intent.after,
+      result: "publication-rejected",
+      seal: expected.seal,
+      seq: intent.seq,
+      target: intent.target,
+    };
+    const journal = [...open, { ...intent, observation: { decision }, phase: "rejected", seq: 4 }];
+    const proofs = new Map([[decision, proof]]);
+    expect(validate(expected, preparation, open, proofs).recovery).toBe("inspect-before-retry");
+    expect(validate(expected, preparation, journal, proofs)).toMatchObject({
+      pending: [],
+      published: [],
+      recovery: "publication-rejected",
+      rejected: [intent.target],
+    });
+    expect(() => validate(expected, preparation, journal)).toThrow("unverified");
+    expect(() =>
+      validate(expected, preparation, journal, new Map([[decision, { ...proof, seq: 1 }]])),
+    ).toThrow("unverified");
+    expect(() =>
+      validate(expected, preparation, [...journal, { ...intent, seq: 5 }], proofs),
+    ).toThrow();
+  });
   it("inspects lost responses, finalizes before publish and then needs only promotion", () => {
     const { expected, preparation, records } = fixture();
     const decide = (count: number) =>
@@ -79,6 +109,29 @@ describe("release ledger checkpoints", () => {
       recovery: "promotion-only",
       superseded: ["sdk-npm"],
     });
+    const retained = { ...resolution, before: resolution.after, phase: "retained", seq: 7 };
+    const next = { ...records[5], operation: "promote", phase: "intent", seq: 8 };
+    expect(
+      validate(
+        expected,
+        preparation,
+        [...records, retained, next, { ...next, phase: "receipt", seq: 9 }],
+        proofs,
+      ),
+    ).toMatchObject({
+      pending: [],
+      promoted: [next.target],
+      recovery: "complete",
+      retained: [intent.target],
+      superseded: [],
+    });
+    expect(() => validate(expected, preparation, [...records, retained])).toThrow("unverified");
+    expect(() =>
+      validate(expected, preparation, [...records, { ...retained, before: null }], proofs),
+    ).toThrow("digest mismatch");
+    expect(() =>
+      validate(expected, preparation, [...records, intent, { ...retained, seq: 8 }], proofs),
+    ).toThrow("unmatched");
     const other = { ...records[5], operation: "promote", phase: "intent", seq: 9 };
     expect(
       validate(

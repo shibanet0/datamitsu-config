@@ -137,6 +137,8 @@ Alternative for a justified split: the source workflow **only prepares**. It rep
 
 **Admission.** Run unprivileged product code without publisher secrets, without a trusted writable cache, and without a way to bypass these limits through hooks. Pin actions and tools. Separate runners and caches at trust boundaries. A trusted reusable workflow does not justify granting permissions to an untrusted caller. Check actual `permissions`, `environment` conditions, and OIDC for the specific destination. Do not introduce an unnecessary general approval step.
 
+For each publishing service, require a separate protected environment and trusted publisher job. Before writes, verify effective protections and allowed workflow refs. For OIDC, verify the destination trust binding; for an explicitly authorized non-OIDC operation, prove credential custody and exact destination and operation scope (§R8 in [ci.md](references/ci.md)). Hold on missing proof. Never fall back to a token after failed OIDC. Changing these settings requires separate authority.
+
 **Records.** Save the file list, validator, diagnostics, and matrix of event → required named output → receiver. Check that a permitted skip of an optional platform does not block the group. Check that a skipped required platform blocks the group even when the aggregate status shows success. For the OCI exception, check for the permitted coordinate. Check that no write occurs at the default or stable coordinate.
 
 **Failure and retry.** If execution is prohibited, report the schema and examples as inspected, not passed. If there is no dispatch button, check the declaration on the default branch. If there is no receiver, check its presence in the revision in effect. Check the source name and `workflow_run` filters. If the graph cannot be scheduled, there may be no jobs or Summary. Report the actual diagnostic. Do not infer the cause from the absence of a Summary. Local validity does not prove activation on the service.
@@ -161,6 +163,8 @@ Alternative for a justified split: the source workflow **only prepares**. It rep
 
 **Actions.** The trusted publisher first checks the origin, ID, and attempt of the index artifact, its archive and contents, the required set, and individual file hashes. In a privileged context, treat packages as data. Do not retrieve control code from the product SHA. Do not execute its actions, hooks, or installer. If signing, notarization, or stapling changes the bytes, a separately authorized finalizer checks the inputs. It does not recompile. It saves the final bytes and the linked record before distribution.
 
+If build provenance is required, verify authenticated original builder A and selected product B against the saved exact bytes. Hold if original evidence is missing or the destination cannot verify A/B. Before a receipt, dependent wrapper or promotion, verify the destination's signed attestation for that subject, digest and A/B. Record the current Recover executor C separately; its authority to publish does not make it the builder.
+
 **Outputs.** First produce immutable objects and proof of equality at the destination. After all required group outputs, make a separate decision for each pointer. Distinguish exclusive authority to process one preparation from a lock on the **actual coordinate**. Automatic and recovery consumers must not write concurrently for one preparation. The coordinate lock applies across different preparations and all writers. Acquire it before reading state. Hold it until you record the result. A competing writer waits. It does not cancel an active operation.
 
 **Admission.** Authorize an external write only for a specific job and operation. Under the coordinate lock, distinguish three states:
@@ -170,6 +174,8 @@ Alternative for a justified split: the source workflow **only prepares**. It rep
 3. **Unknown:** If the evidence does not establish either absence or a verified current target, stop. If the comparison order is unknown for an existing target, stop. In either case, leave the pointer unchanged.
 
 **Records.** For GitHub, link the tag/SHA, Release ID, flags, notes, and file hashes. For npm, read back the version, bytes, and dist-tag. For OCI, record the transfer archive separately from the actual index digest. Check the platforms and contents. Record the immutable write result, channel move result, and consumer check result separately. Where permitted, check normal installation or pull without publication permissions.
+
+Only independently verified service proof for the exact pending PUT closes its intent as `publish/rejected`. Stop at `publication-rejected`: no receipt or unchanged retry. A timeout leaves the intent open. If the first locked pointer read proves a newer owner, record `promote/retained` without an intent; set both digests to the observed digest. Complete that pointer without a write. Require the same independently verified retain-newer decision for `superseded`, which closes an open promotion intent.
 
 **Failure and retry.** A tag lookup that returns `404` does not rule out a draft. Confirm draft visibility at the exact destination with the same permissions. Check **all pages** for an exact match. In the control example, the only draft is on the second page. Use the same ID. Keep the identical file. Add only the missing file. Make no writes if visibility is unknown, the result set is incomplete, or there is a conflict. A `404` when reading Latest requires a different check. You need access to the correct repository and proof that no eligible published release exists, not proof that no drafts exist. See the publication section for detailed evidence and the retry procedure under lock. Do not use a trial write as proof of permissions.
 
@@ -187,6 +193,8 @@ Alternative for a justified split: the source workflow **only prepares**. It rep
 4. **Next safe action** — Identify the responsible actor and the next missing check, approval, or recovery action.
 
 Then give the control and product refs and SHAs, basis for trust, selected set and versions, locator and digest, attempts, final receipts, skips, and unverified items. In a split design, each Summary describes only its own observations. An unknown external setting does not prove the absence of a secret or approval.
+
+Take the actual controlling workflow SHA from trusted run context (`github.workflow_sha` in Actions), not from the product checkout, event SHA or current branch tip. Report the independently resolved product SHA even when both refs are named `main`.
 
 **Admission.** To continue after the manifest freeze, use a separate trusted `Recover` with the **original immutable locator and digest**. This is not manual `stable`, a new version, a continuation of `verify`, or a repeat of the entire build. The default recovery window is **14 days** only if the retention configuration and the availability of all original and final bytes and evidence actually support that period. Check the time limit. Check actual availability. Do not promise recovery based only on run age.
 

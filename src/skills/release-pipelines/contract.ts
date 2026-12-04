@@ -97,6 +97,8 @@ export function validate(
   promoted: string[];
   published: string[];
   recovery: string;
+  rejected: string[];
+  retained: string[];
   superseded: string[];
 } {
   keys(expected, "identity targets producers seal locator");
@@ -198,6 +200,8 @@ export function validate(
   const published = new Set<string>();
   const promoted = new Set<string>();
   const pending = new Map<string, LedgerRecord>();
+  const rejected = new Set<string>();
+  const retained = new Set<string>();
   const superseded = new Set<string>();
   for (const rawArtifact of preparation.artifacts) {
     decodeArtifact(rawArtifact);
@@ -240,7 +244,9 @@ export function validate(
   for (const [n, rawRecord] of records.entries()) {
     decodeLedgerRecord(rawRecord);
     const r = rawRecord;
-    const displaced = r.phase === "superseded";
+    const firstRead = r.phase === "retained";
+    const displaced = r.phase === "superseded" || firstRead;
+    const refusal = r.phase === "rejected";
     const t = plans.get(r.target);
     const k = r.operation + ":" + r.target;
     check(
@@ -249,12 +255,14 @@ export function validate(
     );
     check(
       ["finalize", "promote", "publish"].includes(r.operation) &&
-        (["intent", "receipt"].includes(r.phase) || (displaced && r.operation === "promote")),
+        (["intent", "receipt"].includes(r.phase) ||
+          (displaced && r.operation === "promote") ||
+          (refusal && r.operation === "publish")),
       "unknown transition",
     );
     const intent = r.phase === "intent";
     const prior = pending.get(k);
-    check(intent ? !prior : prior && prior.before === r.before, "unmatched operation");
+    check(intent || firstRead ? !prior : prior && prior.before === r.before, "unmatched operation");
     if (r.operation === "finalize") {
       check(
         t.finalize &&
@@ -266,20 +274,44 @@ export function validate(
       if (!intent && typeof r.after === "string") final.set(t.id, r.after);
     } else if (r.operation === "publish") {
       check(
-        !published.has(t.id) && final.has(t.id) && r.before === null && r.after === final.get(t.id),
+        !rejected.has(t.id) &&
+          !published.has(t.id) &&
+          final.has(t.id) &&
+          r.before === null &&
+          r.after === final.get(t.id),
         "publication must use finalized bytes",
       );
-      if (!intent) published.add(t.id);
+      if (refusal) {
+        keys(r.observation, "decision");
+        const decision = r.observation.decision;
+        check(prior && hash(decision), "invalid publication rejection");
+        const proof = verifiedDecisions.get(decision);
+        check(
+          proof &&
+            same(proof, {
+              coordinate: t.coordinate,
+              payload: r.after,
+              result: "publication-rejected",
+              seal: r.seal,
+              seq: prior.seq,
+              target: t.id,
+            }),
+          "unverified publication rejection",
+        );
+        rejected.add(t.id);
+      } else if (!intent) published.add(t.id);
     } else {
       check(
         t.channel &&
           published.size === plans.size &&
           !promoted.has(t.id) &&
           !superseded.has(t.id) &&
+          !retained.has(t.id) &&
           (r.before === null || hash(r.before)),
         "invalid group promotion",
       );
       if (displaced) {
+        check(!firstRead || r.before === r.after, "retained digest mismatch");
         check(objectRecord(r.observation), "unexpected record shape");
         keys(r.observation, "channel seal decision");
         const { channel, decision, seal } = r.observation;
@@ -300,7 +332,7 @@ export function validate(
             }),
           "unverified supersession",
         );
-        superseded.add(t.id);
+        (firstRead ? retained : superseded).add(t.id);
       } else {
         check(r.after === final.get(t.id), "invalid group promotion");
         if (!intent) promoted.add(t.id);
@@ -312,20 +344,24 @@ export function validate(
   const recovery =
     i.mode === "verify"
       ? "verified-only"
-      : pending.size
-        ? "inspect-before-retry"
-        : final.size < plans.size
-          ? "finalize-missing"
-          : published.size < plans.size
-            ? "publish-missing"
-            : promoted.size + superseded.size < channels.size
-              ? "promotion-only"
-              : "complete";
+      : rejected.size
+        ? "publication-rejected"
+        : pending.size
+          ? "inspect-before-retry"
+          : final.size < plans.size
+            ? "finalize-missing"
+            : published.size < plans.size
+              ? "publish-missing"
+              : promoted.size + superseded.size + retained.size < channels.size
+                ? "promotion-only"
+                : "complete";
   return {
     pending: [...pending.keys()],
     promoted: [...promoted],
     published: [...published],
     recovery,
+    rejected: [...rejected],
+    retained: [...retained],
     superseded: [...superseded],
   };
 }
@@ -343,7 +379,7 @@ function decodeLedgerRecord(value: unknown): asserts value is LedgerRecord {
   keys(
     value,
     "schema seq seal target operation phase executor before after" +
-      (value.phase === "superseded" ? " observation" : ""),
+      (["rejected", "retained", "superseded"].includes(String(value.phase)) ? " observation" : ""),
   );
 }
 function decodeProducer(value: unknown): asserts value is Producer {

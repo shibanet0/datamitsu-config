@@ -99,6 +99,7 @@ By default, one `Release` graph handles the release route, including calls throu
 - **Gate:** Require verified receipts and authorization for the move. If the pointer already has the same target, prove that the content is identical.
 - **Writes:** Only the permitted move and its record. Zero product builds, packaging operations or publications.
 - **Failure and retry:** On conflict, do not change the pointer. If the content is provably identical, record the result without another move.
+- **Offline group control:** Give one of nine required versions a verified receipt and leave eight missing. Expect zero consumer alias writes, even for the visible member. Supply all nine receipts and split the current pointers between older, identical and newer owners. Expect only strictly forward moves of older pointers; retain the newer owner even if the bytes match.
 
 ### T11 — The higher-precedence candidate finished first
 
@@ -108,6 +109,7 @@ By default, one `Release` graph handles the release route, including calls throu
 - **Gate:** `run_id` identifies a run. It does not establish chronology. A new publisher attempt does not make the preparation newer.
 - **Writes:** Permit the immutable objects of the older candidate and the decision record. Do not roll back either channel.
 - **Failure and retry:** For an unknown epoch, incomparable producers or a conflict at equal precedence, hold the channel until confirmation of the order and target.
+- **Offline journal control:** On the first locked read with no intent, independently verify a retain-newer decision for this candidate, incumbent, target, channel and observed digest. Expect `promote/retained`, both digests equal to the observed digest, and completion without a pointer write. With an open intent, expect `superseded` instead. Reject swapped phases, unequal retained digests, missing proof or a decision for a different channel.
 
 ### T12 — The write succeeded, but the receipt is missing
 
@@ -115,8 +117,7 @@ By default, one `Release` graph handles the release route, including calls throu
 - **Actions:** Use the original manifest to read the exact coordinate. Compare the identity and actual bytes with the expected values.
 - **Outputs:** For a match, a recovered receipt with evidence of the read. An error status alone does not prove absence of the package.
 - **Gate:** The same version number is not sufficient.
-- **Writes:** For a match, write only the receipt. Send the verified payload again only if you prove absence of the object.
-- **Failure and retry:** Stop if the state is unknown or the result differs. Do not retry blindly or overwrite.
+- **Offline PUT controls:** Model acceptance followed by `404` then matching bytes and required provenance: one PUT, bounded reads, one receipt. Lose the response and return only `404` through the limit: intent open, no receipt, resend or promotion. Independently verify service `E422` proof for the exact pending PUT: `publish/rejected` closes it at `publication-rejected`, without a receipt or unchanged retry. Reject a closure with no pending intent, journal-only proof or proof for another request or digest.
 
 ### T13 — A generated Git tag does not request a second release
 
@@ -191,6 +192,7 @@ By default, one `Release` graph handles the release route, including calls throu
 - **Gate:** Verify both records, their binding, the finalization permissions and the actual final bytes. A missing or invalid binding blocks delivery even if the signer responded successfully. `verify` does not use signing services.
 - **Writes:** Only the specified finalization, final artifacts and evidence. Use the checksums of the final files for delivery.
 - **Failure and retry:** If the records do not link the original and final bytes, block delivery. Stop if the digest of the final payload differs from the digest in the verified finalization record. If the signing service result is unknown, read its state before you decide whether to retry. Do not sign again blindly.
+- **Offline provenance control:** Serve a retained valid signed attestation for the exact platform package from the simulated destination. Matching subject, digest, workflow and product identities permit its receipt and, after all required dependency receipts, its wrapper. Remove the attestation or change the signature, subject, digest or either identity in turn. Even with successful registry authentication and identical bytes, expect no affected receipt, wrapper PUT or promotion.
 
 ### T21 — A trusted dispatch does not make product code trusted
 
@@ -200,6 +202,8 @@ By default, one `Release` graph handles the release route, including calls throu
 - **Gate:** Reject unsafe configurations during the preliminary check. Selection of `main` does not replace proof of trust in the publisher and the calling workflow.
 - **Writes:** Permit only temporary work and safe artifacts in the untrusted job. Only a separately authorized publisher can make an external write.
 - **Failure and retry:** If product code has a shared daemon, write access to a trusted cache or OIDC, reject the request before execution of that code and before any write. Do not use manual approval to compensate for these risks.
+- **Offline identity control:** Use the real trusted statement generator without signing, OIDC or network. Supply three distinct revisions: original builder A on `main`, product B on an unmerged ref and Recover executor C. Bind A/B and authenticated repository and owner IDs to the saved bytes using original build evidence. Expect A then B in the pinned npm verifier's dependency order and C only in the executor report. Swap slots, substitute C for A, omit or substitute IDs, remove original evidence or change its digest: require rejection. If the simulated destination can verify only C/B, hold even with matching bytes.
+- **Offline authority control:** For both paths require a separate protected job and environment per service; deny failed policy reads, missing protections or a disallowed ref. For OIDC require matching registry trust; deny failed trust or exchange without token fallback. For an unsupported operation, admit explicitly authorized non-OIDC without an OIDC binding only with exclusive job custody and destination-enforced scope. Remove authorization, share the credential or broaden its destination or operation: expect zero writes.
 
 ### T22 — Parameter substitution before preparation
 
