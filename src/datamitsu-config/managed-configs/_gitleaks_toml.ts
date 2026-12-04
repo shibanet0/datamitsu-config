@@ -1,3 +1,5 @@
+import { tomlStringifyOptions } from "../constants";
+
 export const gitleaksToml: config.ManagedConfig = {
   content: (context) => {
     const data = TOML.parse(context.originalContent || "");
@@ -15,15 +17,18 @@ export const gitleaksToml: config.ManagedConfig = {
         ? data.title
         : "Custom Gitleaks configuration";
 
-    return TOML.stringify({
-      ...data,
-      extend: {
-        ...existingExtend,
-        path: MANAGED_EXTEND_PATH,
+    return TOML.stringify(
+      {
+        ...data,
+        extend: {
+          ...existingExtend,
+          path: MANAGED_EXTEND_PATH,
+        },
+        title,
+        useDefault: undefined,
       },
-      title,
-      useDefault: undefined,
-    });
+      tomlStringifyOptions,
+    );
   },
   ejectable: true,
   otherFileNameList: ["gitleaks.toml"],

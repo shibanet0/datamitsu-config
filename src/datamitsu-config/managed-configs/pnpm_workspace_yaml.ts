@@ -1,4 +1,5 @@
 import { name as selfName, version as selfVersion } from "../../../package.json";
+import { yamlStringifyOptions } from "../constants";
 
 export const pnpmWorkspaceYaml: config.ManagedConfig = {
   content: (context) => {
@@ -109,6 +110,7 @@ export const pnpmWorkspaceYaml: config.ManagedConfig = {
 
     return YAML.stringify(
       Object.fromEntries(Object.entries(config).sort(([a], [b]) => a.localeCompare(b))),
+      yamlStringifyOptions,
     );
   },
   projectTypes: ["pnpm-package"],

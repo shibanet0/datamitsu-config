@@ -46,7 +46,7 @@ have not examined, or anything an agent wants to remember. Every entry is a clai
 about this codebase is wrong or missing and that acting on it is possible. If a note fails that
 test, it does not become a backlog entry just because it has nowhere else to go.
 
-The \`backlog\` skill holds the format and the workflow.`;
+The \`dm-backlog\` skill holds the format and the workflow.`;
 
 const CHUNK_00_BASE = `**These rules are binding for every repository that references this file. Instructions placed above the reference to this file in the including \`AGENTS.md\` override matching rules here; all other rules below remain in full effect.**
 
@@ -543,7 +543,7 @@ export const AGENTS_DOCS_MARKDOWN = [CHUNK_00_BACKLOG, CHUNK_00_BASE, CHUNK_00_C
 export const AGENTS_DOCS_WEBSITE = [CHUNK_00_BACKLOG, CHUNK_00_BASE, CHUNK_00_CONFIG_INPUTS, CHUNK_00_DEPENDABOT, CHUNK_00_PRIVACY, CHUNK_00_SCRIPTS, CHUNK_00_STACK, CHUNK_10_DOCS, CHUNK_20_DOCS_WEBSITE].join("\n\n"); // prettier-ignore
 
 // ── Chunk hashes (sha256, computed at build time) ────────────────────────────
-export const CHUNK_00_BACKLOG_HASH = "8d8068ab184a1e2888d6fec12ef6e59fa172061cb712db734c42f7834a914209"; // prettier-ignore
+export const CHUNK_00_BACKLOG_HASH = "dc945c349515c5a950fb8ef719c959416826f2ba1942d2cdb1d850e588378ba0"; // prettier-ignore
 export const CHUNK_00_BASE_HASH = "622db73a20a8443e123b09fcb34989cf6dc04f3a342feeef6c56fb7acbaead1d"; // prettier-ignore
 export const CHUNK_00_CONFIG_INPUTS_HASH = "3dacf7da2ac244a24ea38f77eead6ed76d3ef4569c948f8f462b854ebc21d3bd"; // prettier-ignore
 export const CHUNK_00_DEPENDABOT_HASH = "dcebf1f24d6a413ba1ae5dae29656d23a6b532c8e38d0e45409510a8441d285f"; // prettier-ignore

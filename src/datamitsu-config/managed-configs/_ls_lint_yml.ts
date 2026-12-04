@@ -1,3 +1,5 @@
+import { yamlStringifyOptions } from "../constants";
+
 // Exact legacy defaults migrate to the base even if a project chose them deliberately:
 // the base is a superset, also permitting dot-directories and __x__ names.
 export const lsLintYml: config.ManagedConfig = {
@@ -20,7 +22,7 @@ export const lsLintYml: config.ManagedConfig = {
       String.raw`# Layers over .datamitsu/ls-lint-managed.yml.
 # Redefining .dir replaces the base rule; restate regex:\.[a-z0-9_-]+ for dot-directories.
 # ignore adds exclusions to the base.
-` + YAML.stringify({ ...data, ls })
+` + YAML.stringify({ ...data, ls }, yamlStringifyOptions)
     );
   },
   ejectable: true,

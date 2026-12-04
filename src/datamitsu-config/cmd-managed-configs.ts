@@ -1,4 +1,3 @@
-import { alintYml } from "./managed-configs/_alint_yml";
 import { formatTerraformSpacingSh } from "./managed-configs/_datamitsu_scripts_format_terraform_spacing_sh";
 import { dclintYaml } from "./managed-configs/_dclint_yaml";
 import { dockerignore } from "./managed-configs/_dockerignore";
@@ -53,7 +52,6 @@ import { turboJson } from "./managed-configs/turbo_json";
 import { wtToml } from "./managed-configs/wt_toml";
 
 export const managedConfigs: config.MapOfManagedConfigs = {
-  ".alint.yml": alintYml,
   ".config/wt.toml": wtToml,
   ".datamitsu/scripts/format-terraform-spacing.sh": formatTerraformSpacingSh,
   ".dclint.yaml": dclintYaml,

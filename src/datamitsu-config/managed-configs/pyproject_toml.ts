@@ -1,4 +1,4 @@
-import { indentSettings } from "../constants";
+import { indentSettings, tomlStringifyOptions } from "../constants";
 
 export const pyprojectToml: config.ManagedConfig = {
   content: (context) => {
@@ -25,18 +25,21 @@ export const pyprojectToml: config.ManagedConfig = {
     };
     const ty = (rest.ty ?? {}) as { rules?: Record<string, unknown> };
 
-    return TOML.stringify({
-      ...data,
-      tool: {
-        ...rest,
-        deptry: { extend_exclude: ["tests"], ...(rest.deptry as object) },
-        ruff,
-        ty: {
-          ...ty,
-          rules: { "unused-ignore-comment": "error", ...ty.rules },
+    return TOML.stringify(
+      {
+        ...data,
+        tool: {
+          ...rest,
+          deptry: { extend_exclude: ["tests"], ...(rest.deptry as object) },
+          ruff,
+          ty: {
+            ...ty,
+            rules: { "unused-ignore-comment": "error", ...ty.rules },
+          },
         },
       },
-    });
+      tomlStringifyOptions,
+    );
   },
   projectTypes: ["python-package"],
 };

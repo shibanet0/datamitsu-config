@@ -1,4 +1,4 @@
-import { indentSettings } from "../constants";
+import { indentSettings, iniStringifyOptions } from "../constants";
 import { kotlinEditorConfig } from "../kotlin-defaults";
 
 /**
@@ -118,7 +118,7 @@ export const editorconfig: config.ManagedConfig = {
       (name) => ({ name, properties: managedProperties(name) }),
     );
 
-    return INI.stringify([...kept, ...added]);
+    return INI.stringify([...kept, ...added], iniStringifyOptions);
   },
   scope: "git-root",
   tools: ["editorconfig-checker", "ktfmt", "ktlint"],

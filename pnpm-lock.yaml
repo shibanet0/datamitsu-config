@@ -171,13 +171,8 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-catalogs:
-  default:
-    '@datamitsu/datamitsu':
-      specifier: 0.0.0-unstable.20261121.ae608b8
-      version: 0.0.0-unstable.20261121.ae608b8
-
 overrides:
+  '@datamitsu/datamitsu': 0.0.0-unstable.202612040614.47279757589.1
   debug@4.4.3: npm:debug@3.2.7
 
 packageExtensionsChecksum: sha256-R1MHhzzEyfYykmjwlKUUdT5V5tjpF3oOOIBSGlxsRbM=
@@ -190,8 +185,8 @@ importers:
         specifier: 15.1.0
         version: 15.1.0(commander@15.1.0)
       '@datamitsu/datamitsu':
-        specifier: 'catalog:'
-        version: 0.0.0-unstable.20261121.ae608b8
+        specifier: 0.0.0-unstable.202612040614.47279757589.1
+        version: 0.0.0-unstable.202612040614.47279757589.1
       commander:
         specifier: 15.1.0
         version: 15.1.0
@@ -983,48 +978,48 @@ packages:
     peerDependencies:
       postcss-selector-parser: ^7.1.1
 
-  '@datamitsu/datamitsu-darwin-arm64@0.0.0-unstable.20261121.ae608b8':
-    resolution: {integrity: sha512-Zt12hyCkKllf8Hcb/pU6KdtVhxPilGwkvwt2IlZruE5DxzQmpA3GSbP9QapKw4jk+YUYpthLVb9g0Gw2WkycqA==}
+  '@datamitsu/datamitsu-darwin-arm64@0.0.0-unstable.202612040614.47279757589.1':
+    resolution: {integrity: sha512-Ey6A8zRpzpHKndTUl4NTvlEsEkHYqSMurB4wbbygHPRNpIGK6QUvbENKVdXROi3mo87t0ZAWxgltjw+rAOIIbg==}
     cpu: [arm64]
     os: [darwin]
 
-  '@datamitsu/datamitsu-darwin-x64@0.0.0-unstable.20261121.ae608b8':
-    resolution: {integrity: sha512-AKnTHBfy1jyj2fD4Uw97vtXrJxDBFbEkgDodgen2utYJTjVy/e/kx6nfKC/TOFL9xxVWBnV/lvXlCfoYQOGNlQ==}
+  '@datamitsu/datamitsu-darwin-x64@0.0.0-unstable.202612040614.47279757589.1':
+    resolution: {integrity: sha512-exBC7HAPECuloWZfB+dmOzRgQgH6t7AnMh3e4FAuXoIxT4o8Lg0UUuuvIn1u5CiCNXmw5XLgO2ply07ghNJxTA==}
     cpu: [x64]
     os: [darwin]
 
-  '@datamitsu/datamitsu-freebsd-arm64@0.0.0-unstable.20261121.ae608b8':
-    resolution: {integrity: sha512-3inP4EeKx+BaiHUXx0cnGLkokKD1GiHw0sQ+l7MpDeSDfLeVP0ebXti+G78r/HCMpuTSnVbJV0jUkbUC2hOFkg==}
+  '@datamitsu/datamitsu-freebsd-arm64@0.0.0-unstable.202612040614.47279757589.1':
+    resolution: {integrity: sha512-C9etoZGx2XwIukmaD3rA1df2aJHwPzLaJV1aeyy9WMW3vs+ma98BNbzOBAhIds6PCGtcdMICVSA8b71W41kqvw==}
     cpu: [arm64]
     os: [freebsd]
 
-  '@datamitsu/datamitsu-freebsd-x64@0.0.0-unstable.20261121.ae608b8':
-    resolution: {integrity: sha512-171HTtWQlZX+KV2x46QAdWANByHHik9RiPCEaxP3g/3F442BNDDTQLr9KCa58Gt8Y2lfFVJK7fZKtrmOwHt5AQ==}
+  '@datamitsu/datamitsu-freebsd-x64@0.0.0-unstable.202612040614.47279757589.1':
+    resolution: {integrity: sha512-rb3deG+C+UjSzTxP06gly2SPxe1h8zC91lHL7hmmbjivNPVgjucXvBe2tBTxDsOydSoHeQ15g8npt1zD+ssNpg==}
     cpu: [x64]
     os: [freebsd]
 
-  '@datamitsu/datamitsu-linux-arm64@0.0.0-unstable.20261121.ae608b8':
-    resolution: {integrity: sha512-lvHFX5enZVsQe5g+j8k0uYGDqizKnCTJB9Tyh6wyu9XBdtj9d2vi35zO245xVQWPWSLeECT9rMmv4hBhT4CVhQ==}
+  '@datamitsu/datamitsu-linux-arm64@0.0.0-unstable.202612040614.47279757589.1':
+    resolution: {integrity: sha512-Frkojn4IcU8dzJVjjDPwSYkYjDNHOKt8XtMlZLjFICaeJyxpwWFPIJD1EVPrDDatgwrU6Y1GK9qhltOMvlTQOw==}
     cpu: [arm64]
     os: [linux]
 
-  '@datamitsu/datamitsu-linux-x64@0.0.0-unstable.20261121.ae608b8':
-    resolution: {integrity: sha512-YcKM2KmozzJYbP8F4Qq+coxp8k7D2DfC5uBm2fvjDHFfPkpM1G+cWzq5N/wFEZe6qP5NKR43HdT8ozj1wWP9BA==}
+  '@datamitsu/datamitsu-linux-x64@0.0.0-unstable.202612040614.47279757589.1':
+    resolution: {integrity: sha512-skVfiDJKHtb02AguDVoG2vRJb7kuNW4jvEjet4Ux+a3mld6JURzfyDzt/RBx62zBeBte3R5eBoGZFzd1UdNMYQ==}
     cpu: [x64]
     os: [linux]
 
-  '@datamitsu/datamitsu-win32-arm64@0.0.0-unstable.20261121.ae608b8':
-    resolution: {integrity: sha512-I0CvXaPdbCqnifgM+zpFIn5IemKSKyip2jFWopDiEW416LEdu9FrChEjQqMNBBKl47vRLDhhSC2tOapDmJq1oA==}
+  '@datamitsu/datamitsu-win32-arm64@0.0.0-unstable.202612040614.47279757589.1':
+    resolution: {integrity: sha512-Yt+dCBlKJqhrpN+526+T4FUGvvRvteJ2wUdULFQIXrCChEYVz0H9+a2GP8G5qB7SISvOoLD0tWvgClMC4TiYNw==}
     cpu: [arm64]
     os: [win32]
 
-  '@datamitsu/datamitsu-win32-x64@0.0.0-unstable.20261121.ae608b8':
-    resolution: {integrity: sha512-9cOQkvHg/YXRs0HEe1rCHJS8av1na/DLXt3n/y4BQLsjzmgqkbn1wdjnz2zUI7k7UiG+z7kGEz6aDvxuSCdNHA==}
+  '@datamitsu/datamitsu-win32-x64@0.0.0-unstable.202612040614.47279757589.1':
+    resolution: {integrity: sha512-PBndP2026Q2N9TwnzX5Kxp4K3rui8ebCZ6VZMbtiaQnXslzbQvbROzZ2VRmMojbIhcTBXWiI78bHpb4GFvDKEw==}
     cpu: [x64]
     os: [win32]
 
-  '@datamitsu/datamitsu@0.0.0-unstable.20261121.ae608b8':
-    resolution: {integrity: sha512-ePeGLOKUXI/Dg/RGlK3D7/7Br5eNCraiJZj10YzVjgak4A+XufZntE4ldTa9tc3Gc/qIXls5vY6+s7w4l9RlDg==}
+  '@datamitsu/datamitsu@0.0.0-unstable.202612040614.47279757589.1':
+    resolution: {integrity: sha512-szJHt9n50SpM4IglZCxOXDHNLKqCvVdW8vJpibjAD3owXgpGuD6n6LuA+n2odugewL3m/UZEC6e4axaMoCJ1lA==}
     engines: {node: '>=22.12.0'}
     hasBin: true
 
@@ -5656,42 +5651,42 @@ snapshots:
     dependencies:
       postcss-selector-parser: 7.1.8
 
-  '@datamitsu/datamitsu-darwin-arm64@0.0.0-unstable.20261121.ae608b8':
+  '@datamitsu/datamitsu-darwin-arm64@0.0.0-unstable.202612040614.47279757589.1':
     optional: true
 
-  '@datamitsu/datamitsu-darwin-x64@0.0.0-unstable.20261121.ae608b8':
+  '@datamitsu/datamitsu-darwin-x64@0.0.0-unstable.202612040614.47279757589.1':
     optional: true
 
-  '@datamitsu/datamitsu-freebsd-arm64@0.0.0-unstable.20261121.ae608b8':
+  '@datamitsu/datamitsu-freebsd-arm64@0.0.0-unstable.202612040614.47279757589.1':
     optional: true
 
-  '@datamitsu/datamitsu-freebsd-x64@0.0.0-unstable.20261121.ae608b8':
+  '@datamitsu/datamitsu-freebsd-x64@0.0.0-unstable.202612040614.47279757589.1':
     optional: true
 
-  '@datamitsu/datamitsu-linux-arm64@0.0.0-unstable.20261121.ae608b8':
+  '@datamitsu/datamitsu-linux-arm64@0.0.0-unstable.202612040614.47279757589.1':
     optional: true
 
-  '@datamitsu/datamitsu-linux-x64@0.0.0-unstable.20261121.ae608b8':
+  '@datamitsu/datamitsu-linux-x64@0.0.0-unstable.202612040614.47279757589.1':
     optional: true
 
-  '@datamitsu/datamitsu-win32-arm64@0.0.0-unstable.20261121.ae608b8':
+  '@datamitsu/datamitsu-win32-arm64@0.0.0-unstable.202612040614.47279757589.1':
     optional: true
 
-  '@datamitsu/datamitsu-win32-x64@0.0.0-unstable.20261121.ae608b8':
+  '@datamitsu/datamitsu-win32-x64@0.0.0-unstable.202612040614.47279757589.1':
     optional: true
 
-  '@datamitsu/datamitsu@0.0.0-unstable.20261121.ae608b8':
+  '@datamitsu/datamitsu@0.0.0-unstable.202612040614.47279757589.1':
     dependencies:
       tinyexec: 1.3.1
     optionalDependencies:
-      '@datamitsu/datamitsu-darwin-arm64': 0.0.0-unstable.20261121.ae608b8
-      '@datamitsu/datamitsu-darwin-x64': 0.0.0-unstable.20261121.ae608b8
-      '@datamitsu/datamitsu-freebsd-arm64': 0.0.0-unstable.20261121.ae608b8
-      '@datamitsu/datamitsu-freebsd-x64': 0.0.0-unstable.20261121.ae608b8
-      '@datamitsu/datamitsu-linux-arm64': 0.0.0-unstable.20261121.ae608b8
-      '@datamitsu/datamitsu-linux-x64': 0.0.0-unstable.20261121.ae608b8
-      '@datamitsu/datamitsu-win32-arm64': 0.0.0-unstable.20261121.ae608b8
-      '@datamitsu/datamitsu-win32-x64': 0.0.0-unstable.20261121.ae608b8
+      '@datamitsu/datamitsu-darwin-arm64': 0.0.0-unstable.202612040614.47279757589.1
+      '@datamitsu/datamitsu-darwin-x64': 0.0.0-unstable.202612040614.47279757589.1
+      '@datamitsu/datamitsu-freebsd-arm64': 0.0.0-unstable.202612040614.47279757589.1
+      '@datamitsu/datamitsu-freebsd-x64': 0.0.0-unstable.202612040614.47279757589.1
+      '@datamitsu/datamitsu-linux-arm64': 0.0.0-unstable.202612040614.47279757589.1
+      '@datamitsu/datamitsu-linux-x64': 0.0.0-unstable.202612040614.47279757589.1
+      '@datamitsu/datamitsu-win32-arm64': 0.0.0-unstable.202612040614.47279757589.1
+      '@datamitsu/datamitsu-win32-x64': 0.0.0-unstable.202612040614.47279757589.1
 
   '@dual-bundle/import-meta-resolve@4.2.1': {}
 
