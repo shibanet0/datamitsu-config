@@ -1,3 +1,8 @@
+---
+name: update-docs
+description: Regenerate reference documentation when datamitsu apps, tools, project types, or managed configs change.
+---
+
 # Update Documentation
 
 Regenerates all auto-generated documentation from datamitsu configuration.
