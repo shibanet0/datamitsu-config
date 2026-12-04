@@ -17,7 +17,7 @@ const _getConfig = (config: config.Config): config.Config => ({
     },
   },
   // ejectable config lives in .datamitsu/configs/.
-  ejectConfigs: ["alint", "droast", "ls-lint", "yamlfmt"],
+  ejectConfigs: ["droast", "ls-lint", "yamlfmt"],
   managedConfigs: {
     ...config.managedConfigs,
     ".markdownlint-cli2.mjs": {
@@ -626,10 +626,6 @@ verifyStoreIntegrity: true
   },
   tools: {
     ...config.tools,
-    alint: {
-      ...config.tools!["alint"]!,
-      skip: false,
-    },
     "ls-lint": {
       ...config.tools!["ls-lint"]!,
       skip: false,

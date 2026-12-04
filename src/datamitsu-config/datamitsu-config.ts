@@ -1,7 +1,6 @@
 declare const __DATAMITSU_CONFIG_VERSION__: string;
 
 import { AGENTS_BASE, AGENTS_DOCS_MARKDOWN, AGENTS_DOCS_WEBSITE } from "./agents.md";
-import { buildManagedAlintYaml } from "./alint-defaults";
 import { mapOfApps } from "./apps";
 import { initCommands, managedConfigs } from "./cmd-managed-configs";
 import { buildManagedGitleaksToml } from "./gitleaks-defaults";
@@ -40,14 +39,6 @@ function getConfig(cfg: config.Config): config.Config {
           "ai/agents/agents-base.md": "agents-base.md",
           "ai/agents/agents-docs-markdown.md": "agents-docs-markdown.md",
           "ai/agents/agents-docs-website.md": "agents-docs-website.md",
-        },
-      },
-      "alint-managed": {
-        files: {
-          "alint-managed.yml": withTrailingNewline(buildManagedAlintYaml()),
-        },
-        links: {
-          "alint-managed.yml": "alint-managed.yml",
         },
       },
       "gitleaks-managed": {

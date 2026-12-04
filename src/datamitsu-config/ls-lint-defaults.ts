@@ -43,7 +43,7 @@ export function expandToDepth(patterns: string[], depth: number): string[] {
   return [...levels, ...rest];
 }
 
-// File names are alint's; ls-lint only checks directories. The rule is permissive on purpose:
+// ls-lint checks directories only. The rule is permissive on purpose:
 // front-end trees name component directories in PascalCase and camelCase, framework routers need
 // `[slug]`, `(group)` and `@slot`, and Playwright names its screenshot directories after the test
 // file (`index.test.ts-snapshots`). A project narrows it in its own `.ls-lint.yml`.
