@@ -1,10 +1,21 @@
+import type { Mock } from "vitest";
+
+import { createHash } from "node:crypto";
+import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { pulumiEncrypt } from "../encrypt-state.js";
+import { readPairCache, writePairCache } from "../state-cache.js";
 
 // Mock dependencies
 vi.mock("fast-glob");
 vi.mock("node:fs/promises");
+vi.mock("../state-cache.js", async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  readPairCache: vi.fn(),
+  withCheckpointLock: (_file: string, action: () => Promise<unknown>) => action(),
+  writePairCache: vi.fn(),
+}));
 vi.mock("../../../../lib/index.js");
 vi.mock("../../../utils/tty.js");
 vi.mock("../../../utils/encryption.js");
@@ -12,6 +23,7 @@ vi.mock("../../../utils/encryption.js");
 describe("encryptState", () => {
   let mockGlob: any;
   let mockFs: any;
+  let mockCiphertext: Mock;
   let mockDatamitsu: any;
   let mockGetGPGTTY: any;
   let consoleSpy: any;
@@ -31,15 +43,27 @@ describe("encryptState", () => {
 
     // Setup fs mock
     mockFs = {
+      link: vi.fn(),
       mkdir: vi.fn(),
       readFile: vi.fn(),
       realpath: vi.fn(async (file: string) => file),
-      rm: vi.fn(),
+      rename: vi.fn(),
+      rm: vi.fn().mockResolvedValue(undefined),
       stat: vi.fn().mockRejectedValue(Object.assign(new Error("ENOENT"), { code: "ENOENT" })),
       writeFile: vi.fn(),
     };
     const fs = await import("node:fs/promises");
-    Object.assign(fs.default, mockFs);
+    mockCiphertext = vi
+      .fn()
+      .mockRejectedValue(Object.assign(new Error("Missing file"), { code: "ENOENT" }));
+    Object.assign(fs.default, mockFs, {
+      readFile: (file: string) =>
+        !path.isAbsolute(file) && file.endsWith(".enc")
+          ? mockCiphertext(file)
+          : mockFs.readFile(file),
+    });
+    vi.mocked(readPairCache).mockReset();
+    vi.mocked(writePairCache).mockReset();
 
     // Setup Datamitsu mock
     const libModule = await import("../../../../lib/index.js");
@@ -73,7 +97,7 @@ describe("encryptState", () => {
   describe("pulumiEncrypt", () => {
     it("should process files successfully", async () => {
       mockGlob.mockResolvedValue(["/repo/.pulumi/stacks/dev.json"]);
-      mockFs.readFile.mockResolvedValue(Buffer.from("test").toString("base64"));
+      mockFs.readFile.mockResolvedValue(Buffer.from("test"));
 
       await pulumiEncrypt();
 
@@ -82,6 +106,98 @@ describe("encryptState", () => {
       expect(mockDatamitsu.exec).toHaveBeenCalled();
       expect(consoleSpy).toHaveBeenCalledWith(expect.stringContaining("1/1 succeeded"));
     });
+
+    it("keeps ciphertext that appears at first publication", async () => {
+      mockGlob.mockResolvedValue(["/repo/.pulumi/stacks/dev.json"]);
+      mockFs.readFile.mockResolvedValue(Buffer.from("{}"));
+      let destination: Buffer | undefined;
+      mockFs.link.mockImplementation(async () => {
+        destination = Buffer.from("concurrent ciphertext");
+        throw Object.assign(new Error("Already exists"), { code: "EEXIST" });
+      });
+      mockFs.rename.mockImplementation(async () => {
+        destination = Buffer.from("replacement ciphertext");
+      });
+
+      await pulumiEncrypt();
+
+      expect(destination?.toString()).toBe("concurrent ciphertext");
+      expect(processExitSpy).toHaveBeenCalledWith(1);
+      expect(writePairCache).not.toHaveBeenCalled();
+    });
+
+    it("reports unsupported hard links without replacing the destination", async () => {
+      mockGlob.mockResolvedValue(["/repo/.pulumi/stacks/dev.json"]);
+      mockFs.readFile.mockResolvedValue(Buffer.from("{}"));
+      mockFs.link.mockRejectedValue(
+        Object.assign(new Error("Operation not supported"), { code: "ENOTSUP" }),
+      );
+
+      await pulumiEncrypt();
+
+      expect(consoleErrorSpy).toHaveBeenCalledWith(
+        expect.stringContaining("Error during encryption"),
+        expect.objectContaining({
+          message: expect.stringContaining("must support and permit hard links"),
+        }),
+      );
+      expect(processExitSpy).toHaveBeenCalledWith(1);
+      expect(mockFs.rename).not.toHaveBeenCalled();
+      expect(writePairCache).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      { baseline: "missing", decrypted: '{"stacks":2}', expected: "conflict" },
+      { baseline: "changed", decrypted: '{"stacks":2}', expected: "conflict" },
+      { baseline: "changed", decrypted: '{"stacks":1}', expected: "verified" },
+      { baseline: "missing", decrypted: '{"stacks":1}', expected: "verified" },
+      { baseline: "local-only", decrypted: "", expected: "encrypt" },
+      { baseline: "exact", decrypted: "", expected: "skip" },
+    ])(
+      "handles $baseline baseline as $expected ($decrypted)",
+      async ({ baseline, decrypted, expected }) => {
+        const local = Buffer.from('{"stacks":1}');
+        const ciphertext = Buffer.from("original ciphertext");
+        const digest = (value: Buffer | string) => createHash("sha256").update(value).digest("hex");
+        mockGlob.mockResolvedValue(["/repo/.pulumi/stacks/dev.json"]);
+        mockFs.readFile.mockResolvedValue(local);
+        mockCiphertext.mockResolvedValue(ciphertext);
+        mockDatamitsu.exec.mockResolvedValue({ stdout: decrypted });
+        if (baseline !== "missing") {
+          vi.mocked(readPairCache).mockResolvedValue({
+            ciphertextSha256: digest(baseline === "changed" ? "older ciphertext" : ciphertext),
+            plaintextSha256: digest(baseline === "exact" ? local : "older local state"),
+            version: 2,
+          });
+        }
+
+        await pulumiEncrypt();
+
+        if (expected === "conflict") {
+          expect(processExitSpy).toHaveBeenCalledWith(1);
+          expect(mockFs.writeFile).toHaveBeenCalledWith(
+            expect.stringContaining("conflicts"),
+            expect.any(String),
+            { mode: 0o600 },
+          );
+          expect(mockFs.rename).not.toHaveBeenCalled();
+          expect(writePairCache).not.toHaveBeenCalled();
+        } else {
+          expect(processExitSpy).not.toHaveBeenCalled();
+          expect(mockDatamitsu.exec).toHaveBeenCalledTimes(
+            expected === "skip" ? 0 : expected === "encrypt" ? 1 : 2,
+          );
+          if (expected === "skip") {
+            expect(mockFs.rename).not.toHaveBeenCalled();
+          } else {
+            expect(mockFs.rename).toHaveBeenCalledWith(
+              expect.any(String),
+              expect.stringMatching(/dev\.json\.enc$/),
+            );
+          }
+        }
+      },
+    );
 
     it("should handle no files found", async () => {
       mockGlob.mockResolvedValue([]);
@@ -95,7 +211,7 @@ describe("encryptState", () => {
     it("should process files in batches of 5", async () => {
       const files = Array.from({ length: 12 }, (_, i) => `/repo/.pulumi/stacks/stack${i}.json`);
       mockGlob.mockResolvedValue(files);
-      mockFs.readFile.mockResolvedValue(Buffer.from("test").toString("base64"));
+      mockFs.readFile.mockResolvedValue(Buffer.from("test"));
 
       await pulumiEncrypt();
 
@@ -106,7 +222,7 @@ describe("encryptState", () => {
 
     it("should handle SOPS exit code 200 (file unchanged)", async () => {
       mockGlob.mockResolvedValue(["/repo/.pulumi/stacks/dev.json"]);
-      mockFs.readFile.mockResolvedValue(Buffer.from("test").toString("base64"));
+      mockFs.readFile.mockResolvedValue(Buffer.from("test"));
 
       const error: any = new Error("SOPS error");
       error.exitCode = 1;
@@ -123,7 +239,7 @@ describe("encryptState", () => {
     it("should aggregate errors from multiple files", async () => {
       const files = ["/repo/.pulumi/stacks/dev.json", "/repo/.pulumi/stacks/prod.json"];
       mockGlob.mockResolvedValue(files);
-      mockFs.readFile.mockResolvedValue(Buffer.from("test").toString("base64"));
+      mockFs.readFile.mockResolvedValue(Buffer.from("test"));
 
       mockDatamitsu.exec.mockRejectedValue(new Error("Encryption failed"));
 
@@ -141,7 +257,7 @@ describe("encryptState", () => {
         "/repo/.pulumi/stacks/staging.json",
       ];
       mockGlob.mockResolvedValue(files);
-      mockFs.readFile.mockResolvedValue(Buffer.from("test").toString("base64"));
+      mockFs.readFile.mockResolvedValue(Buffer.from("test"));
 
       // First call succeeds, second fails, third succeeds
       mockDatamitsu.exec
@@ -158,7 +274,7 @@ describe("encryptState", () => {
 
     it("should detect JSON file type correctly", async () => {
       mockGlob.mockResolvedValue(["/repo/.pulumi/stacks/dev.json"]);
-      mockFs.readFile.mockResolvedValue(Buffer.from("{}").toString("base64"));
+      mockFs.readFile.mockResolvedValue(Buffer.from("{}"));
 
       await pulumiEncrypt();
 
@@ -169,7 +285,7 @@ describe("encryptState", () => {
 
     it("should detect YAML file type correctly", async () => {
       mockGlob.mockResolvedValue(["/repo/.pulumi/meta.yaml"]);
-      mockFs.readFile.mockResolvedValue(Buffer.from("version: 1").toString("base64"));
+      mockFs.readFile.mockResolvedValue(Buffer.from("version: 1"));
 
       await pulumiEncrypt();
 
@@ -180,7 +296,7 @@ describe("encryptState", () => {
 
     it("should cleanup temporary directories on success", async () => {
       mockGlob.mockResolvedValue(["/repo/.pulumi/stacks/dev.json"]);
-      mockFs.readFile.mockResolvedValue(Buffer.from("test").toString("base64"));
+      mockFs.readFile.mockResolvedValue(Buffer.from("test"));
 
       await pulumiEncrypt();
 
@@ -191,7 +307,7 @@ describe("encryptState", () => {
 
     it("should cleanup temporary directories on failure", async () => {
       mockGlob.mockResolvedValue(["/repo/.pulumi/stacks/dev.json"]);
-      mockFs.readFile.mockResolvedValue(Buffer.from("test").toString("base64"));
+      mockFs.readFile.mockResolvedValue(Buffer.from("test"));
       mockDatamitsu.exec.mockRejectedValue(new Error("Failed"));
 
       await pulumiEncrypt();
@@ -203,7 +319,7 @@ describe("encryptState", () => {
 
     it("should create editor script with correct permissions", async () => {
       mockGlob.mockResolvedValue(["/repo/.pulumi/stacks/dev.json"]);
-      mockFs.readFile.mockResolvedValue(Buffer.from("test").toString("base64"));
+      mockFs.readFile.mockResolvedValue(Buffer.from("test"));
 
       await pulumiEncrypt();
 
@@ -216,7 +332,7 @@ describe("encryptState", () => {
 
     it("should pass GPG_TTY to SOPS environment", async () => {
       mockGlob.mockResolvedValue(["/repo/.pulumi/stacks/dev.json"]);
-      mockFs.readFile.mockResolvedValue(Buffer.from("test").toString("base64"));
+      mockFs.readFile.mockResolvedValue(Buffer.from("test"));
       mockGetGPGTTY.mockResolvedValue("/dev/ttys002");
 
       await pulumiEncrypt();
@@ -228,7 +344,7 @@ describe("encryptState", () => {
 
     it("should pass EDITOR environment variable", async () => {
       mockGlob.mockResolvedValue(["/repo/.pulumi/stacks/dev.json"]);
-      mockFs.readFile.mockResolvedValue(Buffer.from("test").toString("base64"));
+      mockFs.readFile.mockResolvedValue(Buffer.from("test"));
 
       await pulumiEncrypt();
 
@@ -239,7 +355,7 @@ describe("encryptState", () => {
 
     it("should generate encrypted output path correctly", async () => {
       mockGlob.mockResolvedValue(["/repo/.pulumi/stacks/dev.json"]);
-      mockFs.readFile.mockResolvedValue(Buffer.from("test").toString("base64"));
+      mockFs.readFile.mockResolvedValue(Buffer.from("test"));
 
       await pulumiEncrypt();
 
@@ -253,7 +369,7 @@ describe("encryptState", () => {
     it("should handle exactly one batch size of files", async () => {
       const files = Array.from({ length: 5 }, (_, i) => `/repo/stack${i}.json`);
       mockGlob.mockResolvedValue(files);
-      mockFs.readFile.mockResolvedValue(Buffer.from("test").toString("base64"));
+      mockFs.readFile.mockResolvedValue(Buffer.from("test"));
 
       await pulumiEncrypt();
 
@@ -263,7 +379,7 @@ describe("encryptState", () => {
 
     it("should handle single file", async () => {
       mockGlob.mockResolvedValue(["/repo/.pulumi/meta.yaml"]);
-      mockFs.readFile.mockResolvedValue(Buffer.from("version: 1").toString("base64"));
+      mockFs.readFile.mockResolvedValue(Buffer.from("version: 1"));
 
       await pulumiEncrypt();
 
@@ -273,7 +389,7 @@ describe("encryptState", () => {
 
     it("should not exit with error code if all succeeded", async () => {
       mockGlob.mockResolvedValue(["/repo/.pulumi/stacks/dev.json"]);
-      mockFs.readFile.mockResolvedValue(Buffer.from("test").toString("base64"));
+      mockFs.readFile.mockResolvedValue(Buffer.from("test"));
 
       await pulumiEncrypt();
 
@@ -286,7 +402,7 @@ describe("encryptState", () => {
         "/repo/.pulumi/stacks/dev.json",
         "/repo/.pulumi/stacks/prod.yaml",
       ]);
-      mockFs.readFile.mockResolvedValue(Buffer.from("test").toString("base64"));
+      mockFs.readFile.mockResolvedValue(Buffer.from("test"));
 
       await pulumiEncrypt();
 
@@ -310,7 +426,7 @@ describe("encryptState", () => {
     it("should encrypt a blocked file with force and clear its conflict marker", async () => {
       mockGlob.mockResolvedValue(["/repo/.pulumi/stacks/dev.json"]);
       mockFs.stat.mockResolvedValue({});
-      mockFs.readFile.mockResolvedValue("e30=");
+      mockFs.readFile.mockResolvedValue(Buffer.from("{}"));
 
       await pulumiEncrypt({ force: true });
 
@@ -321,7 +437,7 @@ describe("encryptState", () => {
 
     it("should set SOPS_EDITOR to the generated editor", async () => {
       mockGlob.mockResolvedValue(["/repo/.pulumi/stacks/dev.json"]);
-      mockFs.readFile.mockResolvedValue("e30=");
+      mockFs.readFile.mockResolvedValue(Buffer.from("{}"));
 
       await pulumiEncrypt();
 
