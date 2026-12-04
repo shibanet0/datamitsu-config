@@ -442,10 +442,10 @@ Before proposing one, define its scope: config `ignoreRules` alone would miss ne
   `src/ignore/__tests__/eslint-traversal.test.ts` now runs ESLint's real traversal over root and
   nested ignored directories plus look-alike source files, and failed before the fix. Two comments
   that restated code were trimmed.
-- ➕ Naming split (supersedes the ls-lint parts of Tasks 6–7 and 8c above): alint now owns file
-  names (`src/datamitsu-config/alint-defaults.ts` → `.datamitsu/alint-managed.yml`, extended from
-  `.alint.yml`), and ls-lint owns directory names only. The ls-lint profile holds no lock files, the
-  base no longer folds patterns into one `**/{…}` group but expands them to fixed depths
+- Naming split (supersedes the ls-lint parts of Tasks 6–7 and 8c above): ls-lint checks only
+  directory names. A separate linter checked file names at the time and has since been removed.
+  The ls-lint profile holds no lock files. The base expands patterns to fixed depths rather
+  than folding them into one `**/{…}` group
   (`expandToDepth`, `LS_LINT_IGNORE_DEPTH`), and this repository's `.ls-lint.yml` is `ls: {}`.
   Reason: ls-lint expands every glob `ignore` entry over the whole tree before walking (upstream
   issue #246); one `**/node_modules` took minutes on a large pnpm monorepo. Reviewed by codex and a
