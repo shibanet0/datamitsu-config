@@ -1,5 +1,4 @@
 import { AGENTS_MD, upgradeAgentsReference } from "../agents-upgrade";
-import { REMOVED_SKILLS, SKILLS } from "../skills";
 import { withTrailingNewline } from "../utils";
 
 export const aiTools: config.MapOfManagedConfigs = {
@@ -41,39 +40,4 @@ export const aiTools: config.MapOfManagedConfigs = {
     linkTarget: "AGENTS.md",
     scope: "git-root",
   },
-
-  ...Object.fromEntries(
-    SKILLS.map((s) => [
-      `.claude/skills/${s.name}/SKILL.md`,
-      {
-        content: () => withTrailingNewline(s.adapters.claude),
-        scope: "git-root" as const,
-      },
-    ]),
-  ),
-
-  ...Object.fromEntries(
-    SKILLS.map((s) => [
-      `.agents/skills/${s.name}/SKILL.md`,
-      {
-        content: () => withTrailingNewline(s.adapters.codex),
-        otherFileNameList: [`.codex/prompts/${s.name}.md`],
-        scope: "git-root" as const,
-      },
-    ]),
-  ),
-
-  ...(REMOVED_SKILLS.length > 0
-    ? {
-        "removed-skills-cleanup": {
-          deleteOnly: true,
-          otherFileNameList: REMOVED_SKILLS.flatMap((name) => [
-            `.claude/skills/${name}/SKILL.md`,
-            `.agents/skills/${name}/SKILL.md`,
-            `.codex/prompts/${name}.md`,
-          ]),
-          scope: "git-root" as const,
-        },
-      }
-    : {}),
 };

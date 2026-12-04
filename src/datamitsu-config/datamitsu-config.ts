@@ -17,10 +17,29 @@ import { withTrailingNewline } from "./utils";
 
 const mapOfRuntimes = runtimes as unknown as BinManager.MapOfRuntimes;
 
+const skillBundle = "skills";
+
 function getConfig(cfg: config.Config): config.Config {
   const datamitsuAgentPrompt: string = cfg.sharedStorage?.["datamitsu-agent-prompt"] || "";
 
   const configOutput: config.Config = {
+    ai: {
+      skills: Object.fromEntries(
+        SKILLS.map((skill) => [
+          skill.managedName,
+          {
+            source: { bundle: skillBundle, path: skill.managedName },
+            targets: {
+              agents: {},
+              claude:
+                skill.claudeDescription === undefined
+                  ? {}
+                  : { description: skill.claudeDescription },
+            },
+          },
+        ]),
+      ),
+    },
     apps: mapOfApps,
     bundles: {
       agents_md: {
@@ -57,9 +76,12 @@ function getConfig(cfg: config.Config): config.Config {
           "ls-lint-managed.yml": "ls-lint-managed.yml",
         },
       },
-      skills: {
+      [skillBundle]: {
         files: Object.fromEntries(
-          SKILLS.map((s) => [`${s.name}/instructions.md`, withTrailingNewline(s.instructions)]),
+          SKILLS.flatMap((skill) => [
+            [`${skill.name}/instructions.md`, withTrailingNewline(skill.instructions)],
+            [`${skill.managedName}/SKILL.md`, withTrailingNewline(skill.adapter)],
+          ]),
         ),
         links: {
           "ai/skills": ".",
