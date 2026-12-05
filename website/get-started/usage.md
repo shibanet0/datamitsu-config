@@ -552,6 +552,9 @@ export default defineConfig({
 Overrides **extend** the shared configuration rather than replacing it. To replace something
 instead, pass a function — it receives the base configuration and returns the final one.
 
+Knip treats the managed `stylelint.config.mjs` as an entry point in each workspace. It does not
+report that file as unused, but still checks its imports.
+
 ## Common Workflows
 
 ### Setting up a new project

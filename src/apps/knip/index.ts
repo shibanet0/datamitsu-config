@@ -22,7 +22,12 @@ const KNIP_DEFAULT_ENTRY = [
 // Split by the `scope` each managed config declares — a git-root config listed
 // per workspace costs one "Refine entry pattern (no matches)" hint per
 // workspace that lacks it (391 hints against 83 on the same repository).
-const PROJECT_SCOPED_CONFIGS = ["eslint.config.mjs", "oxlint.config.mts", "prettier.config.mjs"];
+const PROJECT_SCOPED_CONFIGS = [
+  "eslint.config.mjs",
+  "oxlint.config.mts",
+  "prettier.config.mjs",
+  "stylelint.config.mjs",
+];
 
 const GIT_ROOT_SCOPED_CONFIGS = [
   ".markdownlint-cli2.mjs",

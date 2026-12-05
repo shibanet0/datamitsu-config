@@ -464,13 +464,15 @@ jobs:
       - env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         name: Publish to npm
-        # npm snapshots the publish manifest before its prepack lifecycle. Resolve workspace-only
-        # specifiers first; doing this only inside prepack leaves `catalog:` in registry metadata.
+        # Publish the prepared archive so registry metadata matches its cleaned manifest.
         run: |
           NPM_TAG="${{ steps.npm-tag.outputs.tag }}"
+          pnpm exec clean-pkg-json clean
           node scripts/resolve-publish-catalog.ts
+          PACKAGE_DIR="$(mktemp -d)"
+          npm pack --ignore-scripts --pack-destination "$PACKAGE_DIR"
           echo "Publishing with tag: $NPM_TAG"
-          npm publish --access public --provenance --tag $NPM_TAG
+          npm publish "$PACKAGE_DIR"/*.tgz --ignore-scripts --access public --provenance --tag "$NPM_TAG"
   publish-oci-bundle:
     if: |
       always() &&

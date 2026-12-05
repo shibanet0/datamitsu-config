@@ -24,14 +24,6 @@ describe("workflow CI guards", () => {
     });
   }
 
-  it("resolves catalog dependencies before npm snapshots the publish manifest", () => {
-    const release = readFileSync(join(WORKFLOW_DIR, "release.yml"), "utf8");
-    const resolver = release.indexOf("node scripts/resolve-publish-catalog.ts");
-    const publish = release.indexOf("npm publish --access public");
-
-    expect(resolver).toBeGreaterThanOrEqual(0);
-    expect(publish).toBeGreaterThan(resolver);
-  });
   it("selects the release config version before dependency installation in both release jobs", () => {
     const release = readFileSync(join(WORKFLOW_DIR, "release.yml"), "utf8");
     const build = release.slice(

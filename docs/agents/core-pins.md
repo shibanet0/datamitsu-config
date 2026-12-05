@@ -25,3 +25,10 @@ must reject the built bundle before any managed-content callback runs; the pinne
 core must initialize the bundle as the auto config and then through a before-config
 layer before reconcile/check. Testing only the dev core in a layered fixture does
 not establish compatibility with a global stable binary.
+
+## Node support floor
+
+Keep the root `package.json` template at `NODE_SUPPORT_FLOOR`. It becomes the published
+manifest, so it must not inherit Node restrictions from development tools. Those belong in
+`devEngines.runtime`. The root reconcile test checks the rendered manifest and verifies that
+incoming manifest or workspace changes stop reconciliation before it can replace either file.
