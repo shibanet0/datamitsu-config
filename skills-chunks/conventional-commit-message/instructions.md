@@ -48,7 +48,7 @@ Examples are not evidence of a change. For bundled unrelated effects, flag the a
 ## Validate and deliver
 
 1. Check the candidate against the observed change, permitted grammar, type/scope overrides, breaking behavior, and footer syntax. Verify exact identifiers and check for unsupported assertions.
-2. If execution is allowed and the managed tool is available, pass the full candidate on stdin to `pnpm dm exec commitlint --` for pnpm consumers or `datamitsu exec commitlint --` otherwise. Never use unmanaged local binaries, package-manager downloads, or installation fallbacks. Do not use history-range flags for a single candidate. Revise based on validator output.
+2. Follow the Datamitsu Agent Guide section "Finding the invocation" to verify the launcher for the intended config. If execution is allowed and the managed tool is available, pass the full candidate on stdin to `{{datamitsu}} exec commitlint --`. Never use unmanaged local binaries, package-manager downloads, or installation fallbacks. Do not use history-range flags for a single candidate. Revise based on validator output.
 3. If tooling, configuration, or permission is unavailable, review manually. When the response format permits, report that automated validation was not performed. Never claim validation passed without observing it.
 4. If asked for only the message, return it without a code fence or commentary. Otherwise include the candidate and only necessary rationale, uncertainty, and validation status.
 

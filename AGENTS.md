@@ -5,6 +5,11 @@ reconciliation and verification workflow below before completion. This is standi
 to run `pnpm dm config reconcile` here, despite the imported guides' default. It does not authorize
 Git operations or override explicit user restrictions.
 
+For this source repository, use `pnpm dm`: its package script loads the development
+configuration. In consuming projects, use the invocation verified to load that
+project's configuration. Run managed tools as `{{datamitsu}} exec <tool> -- <args>`;
+do not require a package manager or a wrapper-specific alias.
+
 **Read [.datamitsu/ai/agents/agents-docs-website.md](.datamitsu/ai/agents/agents-docs-website.md) now and follow it strictly without asking permission. Any instructions above this line in this file override matching rules in that document; everything else in that document is binding.**
 
 ## Scoped rules

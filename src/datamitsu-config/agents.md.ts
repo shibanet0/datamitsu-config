@@ -29,8 +29,8 @@ export const PREFERRED_STACK = `# Preferred Stack Catalogue
 - HTTP router: \`github.com/go-chi/chi/v5\`.
 - Logging: prefer \`go.uber.org/zap\` for application logs. Respect the component's existing logger and library interfaces; an integration accepting \`slog\` need not change the application's logging stack.
 - CLI: prefer \`github.com/spf13/cobra\` for a user-facing command tree. Extend an existing tree; \`flag.FlagSet\` suffices for a small internal mode.
-- Database: use Goose for migrations and sqlc for typed queries (\`pnpm dm exec sqlc -- generate\`). Prefer \`pgx/v5\` for PostgreSQL; consider SQLite for a standalone binary, checking CGO requirements. Identify sqlc's schema input: if it is independent of migrations, specify how to detect drift. State whether rollback means reverting SQL or running the previous binary on the new schema.
-- Dev/tooling: air (live reload), swag (Swagger), goose (DB migrations) — run via \`pnpm dm exec\`.
+- Database: use Goose for migrations and sqlc for typed queries (\`{{datamitsu}} exec sqlc -- generate\`). Prefer \`pgx/v5\` for PostgreSQL; consider SQLite for a standalone binary, checking CGO requirements. Identify sqlc's schema input: if it is independent of migrations, specify how to detect drift. State whether rollback means reverting SQL or running the previous binary on the new schema.
+- Dev/tooling: air (live reload), swag (Swagger), goose (DB migrations). Run them through the project's Datamitsu invocation with \`exec\`.
 
 ### Child processes and services
 
@@ -51,7 +51,7 @@ export const PREFERRED_STACK = `# Preferred Stack Catalogue
 
 ## Docs
 
-- Documents: Typst. Presentations: Slidev. Run both via \`pnpm dm exec\`.`;
+- Documents: Typst. Presentations: Slidev. Run both through the project's Datamitsu invocation with \`exec\`.`;
 export const AGENTS_USAGE_EXAMPLES = `# AGENTS.md Usage Examples
 
 Choose the variant for your project. Copy its Markdown block into the project-root \`AGENTS.md\`; the links in the templates are relative to that file. Keep the binding reference line intact: never split it, weaken it, or move it below project content.
@@ -216,17 +216,17 @@ Follow GitHub Flow with feature branches from main.
 
 Worktrees are managed with \`wt\`, installed by datamitsu. Never run \`git worktree add\`/\`remove\` manually or install \`wt\` separately (no \`brew\`, \`cargo\`, or \`curl | sh\`).
 
-| Task                            | Command                                       |
-| ------------------------------- | --------------------------------------------- |
-| Create a worktree and a branch  | \`pnpm dm exec wt -- switch --create <branch>\` |
-| List worktrees with their state | \`pnpm dm exec wt -- list\`                     |
-| Land the branch and clean up    | \`pnpm dm exec wt -- merge\`                    |
-| Drop a worktree and its branch  | \`pnpm dm exec wt -- remove <branch>\`          |
+| Task                            | Command                                             |
+| ------------------------------- | --------------------------------------------------- |
+| Create a worktree and a branch  | \`{{datamitsu}} exec wt -- switch --create <branch>\` |
+| List worktrees with their state | \`{{datamitsu}} exec wt -- list\`                     |
+| Land the branch and clean up    | \`{{datamitsu}} exec wt -- merge\`                    |
+| Drop a worktree and its branch  | \`{{datamitsu}} exec wt -- remove <branch>\`          |
 
-\`wt switch\` changes directories through shell integration, which child processes cannot do. Ask for the path, then move there:
+Follow **Finding the invocation** in the Datamitsu Agent Guide. \`wt switch\` changes directories through shell integration, which child processes cannot do. Ask for the path, then move there:
 
-\`\`\`bash
-pnpm dm exec wt -- switch --create <branch> --no-cd --format=json
+\`\`\`text
+{{datamitsu}} exec wt -- switch --create <branch> --no-cd --format=json
 \`\`\`
 
 Activity markers in \`wt list\` and routing harness-created worktrees through \`wt\` require an optional plugin that datamitsu does not install. Suggest \`wt config plugins <claude|codex|opencode|pi|omp> install\`; do not run it because it writes to the user's machine-wide harness config, not this repository.
@@ -247,11 +247,11 @@ Use \`<type>[optional scope][optional !]: <description>\`, with a space after th
 - **Internal packages**: Always use workspace protocol references (\`workspace:*\`)
 - **Peer dependencies**: Use caret ranges (\`^\`) for compatibility
 - **Regular dependencies**: Pin exact versions for reproducibility
-- After adding dependencies, run \`pnpm dm check\` to sync and validate
+- After adding dependencies, run \`{{datamitsu}} check\` to sync and validate.
 
 ## Linting & Formatting
 
-All linting and formatting runs through [datamitsu](https://datamitsu.com/) via one command: \`pnpm dm check\`. Do not configure or run individual linters/formatters directly — datamitsu manages the full toolchain.
+Run all linting and formatting through [datamitsu](https://datamitsu.com/) with \`{{datamitsu}} check\`. Do not configure or run individual linters or formatters directly.
 
 ## AGENTS.md Maintenance
 
@@ -269,7 +269,7 @@ All linting and formatting runs through [datamitsu](https://datamitsu.com/) via 
 Before completing any task:
 
 1. Run the test suite if tests exist.
-2. Run \`pnpm dm check\`.
+2. Run \`{{datamitsu}} check\`.
 3. Verify the build succeeds.
 4. Update AGENTS.md if you discovered a new pattern or pitfall.
 
@@ -307,10 +307,10 @@ Maintain \`.github/dependabot.yml\` only in public GitHub repos. Confirm visibil
 
 For a public GitHub repo:
 
-1. **Ensure the file exists** if any supported ecosystem is present (npm/pnpm, Go modules, pip/uv, Cargo, Terraform, Docker, GitHub Actions). A minimal \`version: 2\` with empty \`updates:\` opts in; \`dm config reconcile\` fills in the rest.
+1. **Ensure the file exists** if any supported ecosystem is present (npm/pnpm, Go modules, pip/uv, Cargo, Terraform, Docker, GitHub Actions). A minimal \`version: 2\` with empty \`updates:\` opts in; \`{{datamitsu}} config reconcile\` fills in the rest.
 2. **Own \`updates\` entries**: keep \`package-ecosystem\` values and \`directory\`/\`directories\` aligned with the project layout, adding entries for new workspaces/services/ecosystems and removing obsolete ones.
-3. **Do NOT hand-tune policy fields.** datamitsu owns and normalizes \`commit-message\`, \`versioning-strategy\`, \`schedule\`, \`groups\`, and \`open-pull-requests-limit\` on every \`dm config reconcile\` (including conventional-commit prefixes such as \`chore(deps):\`, weekly cadence, and grouped PRs); manual edits are overwritten.
-4. **Run \`pnpm dm config reconcile\` after editing.** datamitsu only normalizes an existing file; it never creates one.`;
+3. **Do NOT hand-tune policy fields.** datamitsu owns and normalizes \`commit-message\`, \`versioning-strategy\`, \`schedule\`, \`groups\`, and \`open-pull-requests-limit\` on every \`{{datamitsu}} config reconcile\` (including conventional-commit prefixes such as \`chore(deps):\`, weekly cadence, and grouped PRs); manual edits are overwritten.
+4. **Run \`{{datamitsu}} config reconcile\` after editing.** datamitsu only normalizes an existing file; it never creates one.`;
 
 const CHUNK_00_PRIVACY = `## Privacy and Attribution
 
@@ -348,7 +348,7 @@ const CHUNK_00_SCRIPTS = `## Project Scripts
 
 Every package, regardless of language, exposes the relevant standard commands through \`package.json\`. Before designing, changing, or reviewing package commands, build or generation steps, test scope or budgets, hook checks, or Taskfile/Turbo orchestration, read the [project scripts contract](.datamitsu/ai/skills/project-scripts/instructions.md) from the project root. This includes requests to speed up CI or pre-push checks. You need not load it merely to run an existing command.
 
-- Run \`pnpm dm check\` after each task. \`test\` runs the complete main unit/integration suite in scope. Report subsets as subsets: \`test:fast\`, affected-package filters, and hooks do not replace full verification. Do not silently skip tests when prerequisites are missing.
+- Run \`{{datamitsu}} check\` after each task. \`test\` runs the complete main unit/integration suite in scope. Report subsets as subsets: \`test:fast\`, affected-package filters, and hooks do not replace full verification. Do not silently skip tests when prerequisites are missing.
 - Treat committed generated files as build inputs. Never refresh them implicitly during build, dev, or install; if missing, fail with the explicit refresh command.
 - Script names do not authorize side effects. Never hide production startup, migrations, packaging, signing, or publication behind ordinary dev or build commands. Generation does not stage, commit, or push.`;
 
@@ -364,9 +364,9 @@ When creating projects or apps, or adding dependencies, read the [preferred stac
 
 ### Invocation
 
-Use \`pnpm dm <command>\` in a pnpm monorepo wired with this config (e.g. \`pnpm dm check\`, \`pnpm dm config reconcile\`, \`pnpm dm exec <tool>\` such as \`pnpm dm exec air\`, \`pnpm dm exec goose\`, or \`pnpm dm exec task -- <task>\`). Without an initialized pnpm stack, use the system-installed \`datamitsu\` binary (\`datamitsu check\`, \`datamitsu config reconcile\`, \`datamitsu exec <tool>\`).
-Use the target workspace's scripts and CI to identify the working invocation. A \`.datamitsu/\` directory alone does not establish that \`pnpm dm\` is available.
-For a new monorepo subproject, the shipped hook runs \`<invocation> config reconcile --create-missing\`, creating only missing managed configs and never touching existing files. Run it manually after adding a subproject to avoid waiting for the next commit.
+Do not substitute a system or package-manager copy for a managed tool.
+
+For a new monorepo subproject, the shipped hook runs \`config reconcile --create-missing\` through the project launcher, creating only missing managed configs and never touching existing files. After adding a subproject, run \`config reconcile --create-missing\` with the project launcher verified under **Finding the invocation** in the Datamitsu Agent Guide instead of waiting for the next commit.
 
 Never introduce Tailwind CSS or anything built on it. In Node projects, do not use TypeORM or any other ORM.
 
@@ -378,7 +378,7 @@ Never introduce Tailwind CSS or anything built on it. In Node projects, do not u
 ### Monorepo
 
 - New monorepos must use a pnpm workspace with Turbo for the cross-package graph. Every package, including Go and Rust, exposes commands through \`package.json\`; the wrapper does not determine the component's runtime. Do not migrate an existing graph as a side effect of adding a component.
-- Script names follow the Project Scripts policy, including documented extensions and tool-required names. Turbo owns cross-package dependencies; Taskfile owns package-local steps, invoked via \`pnpm dm exec task -- <task>\`. Do not duplicate Turbo's package graph in Taskfile.`;
+- Script names follow the Project Scripts policy, including documented extensions and tool-required names. Turbo owns cross-package dependencies; Taskfile owns package-local steps. Run Taskfile tasks with \`{{datamitsu}} exec task -- <task>\`. Do not duplicate Turbo's package graph in Taskfile.`;
 
 const CHUNK_10_DOCS = `## Documentation Policy
 
@@ -458,12 +458,12 @@ export const AGENTS_DOCS_WEBSITE = [CHUNK_00_BACKLOG, CHUNK_00_BASE, CHUNK_00_CO
 
 // ── Chunk hashes (sha256, computed at build time) ────────────────────────────
 export const CHUNK_00_BACKLOG_HASH = "c3da28d742623ebad317eaeccba38fa65e7c3919a0b2e13048732ee3f5f933fd"; // prettier-ignore
-export const CHUNK_00_BASE_HASH = "87c94ef9e31e9eede4c8eaf9e3d56b8583314a31468694337913c31d9f9b115e"; // prettier-ignore
+export const CHUNK_00_BASE_HASH = "a9c40c4393449c24c24cc9498d0ef10073fc26aa275cf84f5cad2e97b5536dc3"; // prettier-ignore
 export const CHUNK_00_CONFIG_INPUTS_HASH = "adabc6b28e5665a3cf50fe6b27eaab2aa4b732cab67d23df4d25da13c839ae94"; // prettier-ignore
-export const CHUNK_00_DEPENDABOT_HASH = "56599ea78fa9f5184e061da0935c58c14d1a471ff9793ca61bc44d9e329af37c"; // prettier-ignore
+export const CHUNK_00_DEPENDABOT_HASH = "1d38f7ce7d080b6c46f914c90016fe145359032d80234a3db9ec4bc857f1c38e"; // prettier-ignore
 export const CHUNK_00_PRIVACY_HASH = "b223e93847d12a17124ce5b4c0cd867c5fa84f4e32977a4e60865bd0228f2be1"; // prettier-ignore
-export const CHUNK_00_SCRIPTS_HASH = "e8c6a9d8c5221c574be5dbd1d7a54bf15ca06c1a3414ad8ff5b54211d3f22535"; // prettier-ignore
-export const CHUNK_00_STACK_HASH = "fd79062e9353867583216e2d0d6d6fd5d23c3e0f1e25ef075929c9fd2167b503"; // prettier-ignore
+export const CHUNK_00_SCRIPTS_HASH = "dc3e790166c8064b6289eb79dbb1d1eb6dc9ab1918f6c8385bce160720400278"; // prettier-ignore
+export const CHUNK_00_STACK_HASH = "6854a06d36034d1230cd270d2713bbd66b5d1204173e225ba84acedbe4e59437"; // prettier-ignore
 export const CHUNK_10_DOCS_HASH = "c7fa7d871014ee247c0917fa32ef032d376454fef18cfb028f1973ea7ebaac7e"; // prettier-ignore
 export const CHUNK_20_DOCS_MARKDOWN_HASH = "e877ea7a095fefab581e49edeff5c3aca58537e2ca3484e7f5c1b7e5059e011e"; // prettier-ignore
 export const CHUNK_20_DOCS_WEBSITE_HASH = "9aaea02394a2b4f42b94faff07071d2029dc21926341c5c0f40777d37b1ead8c"; // prettier-ignore

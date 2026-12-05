@@ -50,17 +50,17 @@ Follow GitHub Flow with feature branches from main.
 
 Worktrees are managed with `wt`, installed by datamitsu. Never run `git worktree add`/`remove` manually or install `wt` separately (no `brew`, `cargo`, or `curl | sh`).
 
-| Task                            | Command                                       |
-| ------------------------------- | --------------------------------------------- |
-| Create a worktree and a branch  | `pnpm dm exec wt -- switch --create <branch>` |
-| List worktrees with their state | `pnpm dm exec wt -- list`                     |
-| Land the branch and clean up    | `pnpm dm exec wt -- merge`                    |
-| Drop a worktree and its branch  | `pnpm dm exec wt -- remove <branch>`          |
+| Task                            | Command                                             |
+| ------------------------------- | --------------------------------------------------- |
+| Create a worktree and a branch  | `{{datamitsu}} exec wt -- switch --create <branch>` |
+| List worktrees with their state | `{{datamitsu}} exec wt -- list`                     |
+| Land the branch and clean up    | `{{datamitsu}} exec wt -- merge`                    |
+| Drop a worktree and its branch  | `{{datamitsu}} exec wt -- remove <branch>`          |
 
-`wt switch` changes directories through shell integration, which child processes cannot do. Ask for the path, then move there:
+Follow **Finding the invocation** in the Datamitsu Agent Guide. `wt switch` changes directories through shell integration, which child processes cannot do. Ask for the path, then move there:
 
-```bash
-pnpm dm exec wt -- switch --create <branch> --no-cd --format=json
+```text
+{{datamitsu}} exec wt -- switch --create <branch> --no-cd --format=json
 ```
 
 Activity markers in `wt list` and routing harness-created worktrees through `wt` require an optional plugin that datamitsu does not install. Suggest `wt config plugins <claude|codex|opencode|pi|omp> install`; do not run it because it writes to the user's machine-wide harness config, not this repository.
@@ -81,11 +81,11 @@ Use `<type>[optional scope][optional !]: <description>`, with a space after the 
 - **Internal packages**: Always use workspace protocol references (`workspace:*`)
 - **Peer dependencies**: Use caret ranges (`^`) for compatibility
 - **Regular dependencies**: Pin exact versions for reproducibility
-- After adding dependencies, run `pnpm dm check` to sync and validate
+- After adding dependencies, run `{{datamitsu}} check` to sync and validate.
 
 ## Linting & Formatting
 
-All linting and formatting runs through [datamitsu](https://datamitsu.com/) via one command: `pnpm dm check`. Do not configure or run individual linters/formatters directly — datamitsu manages the full toolchain.
+Run all linting and formatting through [datamitsu](https://datamitsu.com/) with `{{datamitsu}} check`. Do not configure or run individual linters or formatters directly.
 
 ## AGENTS.md Maintenance
 
@@ -103,7 +103,7 @@ All linting and formatting runs through [datamitsu](https://datamitsu.com/) via 
 Before completing any task:
 
 1. Run the test suite if tests exist.
-2. Run `pnpm dm check`.
+2. Run `{{datamitsu}} check`.
 3. Verify the build succeeds.
 4. Update AGENTS.md if you discovered a new pattern or pitfall.
 

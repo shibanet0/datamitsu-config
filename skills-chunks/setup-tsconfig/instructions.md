@@ -12,7 +12,7 @@ Writing `tsconfig.json` is destructive. Always propose → confirm → apply; ne
 
 1. Read `.datamitsu/tsconfig.md` from the project root.
 2. If the file is missing, abort:
-   > `.datamitsu/tsconfig.md` not found. Run `pnpm dm init` (or your equivalent) to regenerate `.datamitsu/`, then re-run this skill.
+   > `.datamitsu/tsconfig.md` not found. To restore it, use `{{datamitsu}} init` with the launcher verified as described in the Datamitsu Agent Guide section "Finding the invocation". If none is verified, report the missing prerequisite rather than installing tooling or guessing a command. Re-run this skill once the file is restored.
 3. Parse "Quick Selection": project type + monorepo flag → preset filename.
 4. Parse "Configuration Descriptions": additions to `base.json` by preset.
 5. Parse "Common Mistakes" for Step 3's negative checks.
@@ -148,7 +148,7 @@ Why: <one-sentence justification, citing the row in the table>
 
 <list any of these that apply; omit section if none:>
 
-- TypeScript version is `<x.y.z>`, preset requires >= 6.0.0. Update with `pnpm add -D typescript@^6`.
+- TypeScript version is `<x.y.z>`, preset requires >= 6.0.0. Recommend `typescript@^6` through the project's dependency workflow.
 - <if @typescript/native-preview or a tsgo script is present:> `@typescript/native-preview` is superseded by TypeScript 7 and can be dropped.
 - Source imports `node:*` but `types: ["node"]` was not previously set. Will add it.
 - Existing `tsconfig.json` had `<surprising option>` that the preset does not include. Will be removed unless you object.
@@ -192,9 +192,9 @@ Preset: `@shibanet0/datamitsu-config/tsconfig/<preset>.json`
 
 Next steps:
 
-- Run `pnpm tsc --noEmit` to verify the new config compiles.
+- Use the project's verified type-check command for this config. If it uses managed `tsc`, run `{{datamitsu}} exec tsc -- --noEmit`; report missing tooling instead of installing it or switching runners.
 - <if monorepo + shared-*:> Add a `references` entry from consumer packages to this package.
-- <if TS version was flagged:> Update TypeScript: `pnpm add -D typescript@^6`.
+- <if TS version was flagged:> Update to `typescript@^6` through the project's dependency workflow.
 ```
 
 ---

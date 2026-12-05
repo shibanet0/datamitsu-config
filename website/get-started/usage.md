@@ -25,13 +25,15 @@ with. The package pins Datamitsu 0.6.2 and its matching parser module; a separat
 installed global binary does not inherit that pin. An older core cannot provide the
 verified Python provisioning and named-runtime execution this configuration uses.
 
-To bypass a shell alias that routes `dm` to a global binary, invoke the wrapper directly:
+If `dm` or `datamitsu` runs a separately installed core instead of this
+wrapper, invoke the wrapper directly to load its base configuration:
 
 ```bash
 node node_modules/@shibanet0/datamitsu-config/bin/datamitsu.js init
+node node_modules/@shibanet0/datamitsu-config/bin/datamitsu.js config reconcile
 ```
 
-This installs managed tool binaries. To initialize configuration files, run:
+`init` installs managed tool binaries. When `pnpm dm` selects the wrapper, create managed configuration files with:
 
 ```bash
 pnpm dm config reconcile
@@ -141,6 +143,9 @@ find the base installation before the new worktree has installed dependencies, w
 global `datamitsu` command. WorkTrunk escapes the source path, including spaces and apostrophes.
 This does not install dependencies for other project hooks or bootstrap custom scripts that
 themselves require files under the new worktree's `node_modules`.
+
+If the recorded command resolves to another installation, rerun `init` with
+`--binary-command` set to the command that loads your configuration.
 
 Existing string, table, and pipeline `post-start` hooks are preserved. A string hook becomes a
 named command in a table and runs alongside cache copy. In a pipeline, an existing cache-copy

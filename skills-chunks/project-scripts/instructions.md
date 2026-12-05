@@ -47,7 +47,7 @@ Changed/affected-package selection is scope reduction, not a test type or comple
 
 #### Quality
 
-Always run `pnpm dm check` after a task. It runs fixers (formatters, auto-fixes), then linters (type checking, ESLint), and should finish without errors.
+Follow the Datamitsu Agent Guide section "Finding the invocation" to verify the launcher for the intended config. After a task, run `{{datamitsu}} check`. It runs fixers (formatters, auto-fixes), then linters (type checking, ESLint), and should finish without errors. If the invocation is unavailable, report the missing prerequisite rather than installing tooling or switching runners.
 
 #### Misc
 
@@ -65,7 +65,7 @@ Move scripts exceeding one command (multiple steps, parallelism, dependencies, c
 
 In Turborepo workspaces, Turbo owns cross-package dependencies; Taskfile owns steps within a package. Declare package dependencies in workspace manifests and task ordering in `turbo.json`. A package Taskfile must not build siblings with `pnpm --filter ... build` or start a second Turbo graph from a task already run by Turbo. A root entry point may invoke Turbo once; targeted builds needing dependency builds must enter that same root graph with an explicit package/dependency filter, not a second Taskfile graph.
 
-For example, keep build and explicit refresh separate in `package.json`:
+Run managed tools as `{{datamitsu}} exec <tool> -- <args>`. For example, in a project wired for `pnpm dm` with managed `task`, keep build and explicit refresh separate in `package.json`:
 
 ```json
 {
@@ -83,6 +83,8 @@ Build does not refresh committed files. Add only the applicable script subset an
 - Every task has a `desc` field.
 - `deps` for parallel prerequisites, `cmds` for sequential steps.
 - Namespacing matches script names: `generate:*`, `codegen:*`, `build:*`, `test:*`, `dev:*`.
+
+This example uses pnpm with project-local build and code generation tools. If a tool is managed instead, use the project's verified managed invocation.
 
 ```yaml
 version: "3"

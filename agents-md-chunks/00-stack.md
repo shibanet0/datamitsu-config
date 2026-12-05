@@ -10,9 +10,9 @@ When creating projects or apps, or adding dependencies, read the [preferred stac
 
 ### Invocation
 
-Use `pnpm dm <command>` in a pnpm monorepo wired with this config (e.g. `pnpm dm check`, `pnpm dm config reconcile`, `pnpm dm exec <tool>` such as `pnpm dm exec air`, `pnpm dm exec goose`, or `pnpm dm exec task -- <task>`). Without an initialized pnpm stack, use the system-installed `datamitsu` binary (`datamitsu check`, `datamitsu config reconcile`, `datamitsu exec <tool>`).
-Use the target workspace's scripts and CI to identify the working invocation. A `.datamitsu/` directory alone does not establish that `pnpm dm` is available.
-For a new monorepo subproject, the shipped hook runs `<invocation> config reconcile --create-missing`, creating only missing managed configs and never touching existing files. Run it manually after adding a subproject to avoid waiting for the next commit.
+Do not substitute a system or package-manager copy for a managed tool.
+
+For a new monorepo subproject, the shipped hook runs `config reconcile --create-missing` through the project launcher, creating only missing managed configs and never touching existing files. After adding a subproject, run `config reconcile --create-missing` with the project launcher verified under **Finding the invocation** in the Datamitsu Agent Guide instead of waiting for the next commit.
 
 Never introduce Tailwind CSS or anything built on it. In Node projects, do not use TypeORM or any other ORM.
 
@@ -24,4 +24,4 @@ Never introduce Tailwind CSS or anything built on it. In Node projects, do not u
 ### Monorepo
 
 - New monorepos must use a pnpm workspace with Turbo for the cross-package graph. Every package, including Go and Rust, exposes commands through `package.json`; the wrapper does not determine the component's runtime. Do not migrate an existing graph as a side effect of adding a component.
-- Script names follow the Project Scripts policy, including documented extensions and tool-required names. Turbo owns cross-package dependencies; Taskfile owns package-local steps, invoked via `pnpm dm exec task -- <task>`. Do not duplicate Turbo's package graph in Taskfile.
+- Script names follow the Project Scripts policy, including documented extensions and tool-required names. Turbo owns cross-package dependencies; Taskfile owns package-local steps. Run Taskfile tasks with `{{datamitsu}} exec task -- <task>`. Do not duplicate Turbo's package graph in Taskfile.

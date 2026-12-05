@@ -25,8 +25,8 @@
 - HTTP router: `github.com/go-chi/chi/v5`.
 - Logging: prefer `go.uber.org/zap` for application logs. Respect the component's existing logger and library interfaces; an integration accepting `slog` need not change the application's logging stack.
 - CLI: prefer `github.com/spf13/cobra` for a user-facing command tree. Extend an existing tree; `flag.FlagSet` suffices for a small internal mode.
-- Database: use Goose for migrations and sqlc for typed queries (`pnpm dm exec sqlc -- generate`). Prefer `pgx/v5` for PostgreSQL; consider SQLite for a standalone binary, checking CGO requirements. Identify sqlc's schema input: if it is independent of migrations, specify how to detect drift. State whether rollback means reverting SQL or running the previous binary on the new schema.
-- Dev/tooling: air (live reload), swag (Swagger), goose (DB migrations) — run via `pnpm dm exec`.
+- Database: use Goose for migrations and sqlc for typed queries (`{{datamitsu}} exec sqlc -- generate`). Prefer `pgx/v5` for PostgreSQL; consider SQLite for a standalone binary, checking CGO requirements. Identify sqlc's schema input: if it is independent of migrations, specify how to detect drift. State whether rollback means reverting SQL or running the previous binary on the new schema.
+- Dev/tooling: air (live reload), swag (Swagger), goose (DB migrations). Run them through the project's Datamitsu invocation with `exec`.
 
 ### Child processes and services
 
@@ -47,4 +47,4 @@
 
 ## Docs
 
-- Documents: Typst. Presentations: Slidev. Run both via `pnpm dm exec`.
+- Documents: Typst. Presentations: Slidev. Run both through the project's Datamitsu invocation with `exec`.

@@ -894,7 +894,7 @@ A \`## Cache\` section describes build-cache internals, and \`docs/architecture/
 
 **Bootstrap line points to a file outside \`.datamitsu/\`.** Abort. This skill is only for datamitsu-managed projects.
 
-**Active chunk file does not exist on disk** (\`.datamitsu/\` was deleted or never generated). Abort: report the missing installed chunk and recommend \`pnpm dm init\` (or \`datamitsu init\` without a pnpm stack). Do not initialize the repository as part of analysis.
+**Active chunk file does not exist on disk** (\`.datamitsu/\` was deleted or never generated). Abort and report the missing installed chunk. Recommend \`{{datamitsu}} init\` only if the launcher has been verified as described in the Datamitsu Agent Guide section "Finding the invocation". Do not install tooling or initialize the repository as part of analysis.
 
 **\`AGENTS.md\` is empty or has only the bootstrap line.** Nothing to clean. Print: "AGENTS.md has no project content beyond the bootstrap. Nothing to do." Exit cleanly.
 
@@ -958,7 +958,7 @@ Use for user-requested changelog generation, updates, or review. Reviews are rea
 ## Select and preview the configured workflow
 
 1. Check the release command for side effects: version writes, commits, tags, pushes, publication, or others. A changelog request authorizes none. Use a documented safe preview mode if available; otherwise draft manually from evidence instead of running the pipeline.
-2. The source repository provides the managed Conventional Changelog CLI. In a consumer repository, first verify availability and permission to run it. Before recommending flags, inspect \`pnpm dm exec conventional-changelog -- --help\` (non-pnpm: \`datamitsu exec conventional-changelog -- --help\`). Inspect configured wrapper help as appropriate. Never assume flags or preset behavior across versions, install packages, download runners, or substitute a local binary for managed tooling.
+2. The source repository provides the managed Conventional Changelog CLI. In a consumer repository, verify tool availability and permission. Follow the Datamitsu Agent Guide section "Finding the invocation" to verify the launcher for the intended config. Before recommending flags, inspect \`{{datamitsu}} exec conventional-changelog -- --help\`. Inspect configured wrapper help as appropriate. Never assume flags or preset behavior across versions, install packages, download runners, or substitute a local binary for managed tooling.
 3. Use only observed, supported options matching the configured preset and confirmed boundaries. Prefer stdout or a permitted temporary location; never overwrite the changelog to preview. If the exact range cannot be previewed safely without prohibited side effects, stop tool execution and explain why.
 4. Inspect the preview before applying. Trace entries to authorized evidence, group by existing format, remove accidental duplicates, and distinguish consumer changes from internal maintenance. Explain breaking changes and migration steps, including changes to managed defaults, in consumer terms. Preserve exact identifiers and verified issue references.
 5. Never claim all conventional types appear or universally imply a specific SemVer bump. Hidden types, breaking markers, release recommendations, and grouping depend on the actual preset and options. Check omissions for important consumer effects; flag discrepancies. Never invent or automatically bump a release version.
@@ -1051,7 +1051,7 @@ Examples are not evidence of a change. For bundled unrelated effects, flag the a
 ## Validate and deliver
 
 1. Check the candidate against the observed change, permitted grammar, type/scope overrides, breaking behavior, and footer syntax. Verify exact identifiers and check for unsupported assertions.
-2. If execution is allowed and the managed tool is available, pass the full candidate on stdin to \`pnpm dm exec commitlint --\` for pnpm consumers or \`datamitsu exec commitlint --\` otherwise. Never use unmanaged local binaries, package-manager downloads, or installation fallbacks. Do not use history-range flags for a single candidate. Revise based on validator output.
+2. Follow the Datamitsu Agent Guide section "Finding the invocation" to verify the launcher for the intended config. If execution is allowed and the managed tool is available, pass the full candidate on stdin to \`{{datamitsu}} exec commitlint --\`. Never use unmanaged local binaries, package-manager downloads, or installation fallbacks. Do not use history-range flags for a single candidate. Revise based on validator output.
 3. If tooling, configuration, or permission is unavailable, review manually. When the response format permits, report that automated validation was not performed. Never claim validation passed without observing it.
 4. If asked for only the message, return it without a code fence or commentary. Otherwise include the candidate and only necessary rationale, uncertainty, and validation status.
 
@@ -1125,7 +1125,7 @@ Changed/affected-package selection is scope reduction, not a test type or comple
 
 #### Quality
 
-Always run \`pnpm dm check\` after a task. It runs fixers (formatters, auto-fixes), then linters (type checking, ESLint), and should finish without errors.
+Follow the Datamitsu Agent Guide section "Finding the invocation" to verify the launcher for the intended config. After a task, run \`{{datamitsu}} check\`. It runs fixers (formatters, auto-fixes), then linters (type checking, ESLint), and should finish without errors. If the invocation is unavailable, report the missing prerequisite rather than installing tooling or switching runners.
 
 #### Misc
 
@@ -1143,7 +1143,7 @@ Move scripts exceeding one command (multiple steps, parallelism, dependencies, c
 
 In Turborepo workspaces, Turbo owns cross-package dependencies; Taskfile owns steps within a package. Declare package dependencies in workspace manifests and task ordering in \`turbo.json\`. A package Taskfile must not build siblings with \`pnpm --filter ... build\` or start a second Turbo graph from a task already run by Turbo. A root entry point may invoke Turbo once; targeted builds needing dependency builds must enter that same root graph with an explicit package/dependency filter, not a second Taskfile graph.
 
-For example, keep build and explicit refresh separate in \`package.json\`:
+Run managed tools as \`{{datamitsu}} exec <tool> -- <args>\`. For example, in a project wired for \`pnpm dm\` with managed \`task\`, keep build and explicit refresh separate in \`package.json\`:
 
 \`\`\`json
 {
@@ -1161,6 +1161,8 @@ Build does not refresh committed files. Add only the applicable script subset an
 - Every task has a \`desc\` field.
 - \`deps\` for parallel prerequisites, \`cmds\` for sequential steps.
 - Namespacing matches script names: \`generate:*\`, \`codegen:*\`, \`build:*\`, \`test:*\`, \`dev:*\`.
+
+This example uses pnpm with project-local build and code generation tools. If a tool is managed instead, use the project's verified managed invocation.
 
 \`\`\`yaml
 version: "3"
@@ -1457,7 +1459,7 @@ Use the linked catalogue and loaded Version Policy, Invocation, Monorepo, and se
 - Classify the component by what runs it, who consumes it, and what gets deployed or published. A \`package.json\` that delegates to another toolchain is a script wrapper, not evidence of a Node runtime.
 - Find the nearest workspace that actually includes the target. Check pnpm inclusion and exclusion globs, Go module roots and \`go.work\` use entries, or Cargo workspace members and exclusions as applicable. Distinguish native build membership from orchestration membership. For a new path, state any membership change needed.
 - Inspect a comparable package in that workspace if one exists. Trace its script through the underlying build and CI packaging or release step to the final artifact. Use that evidence for placement, commands, and outputs; flag gaps rather than inventing a pipeline.
-- Preserve working local and CI invocations. Use \`pnpm dm exec\` only where the project's pnpm setup provides \`dm\`; \`.datamitsu/\` alone proves neither workspace membership nor command availability. Use direct \`datamitsu\` where appropriate. If a prerequisite is missing, identify it; do not silently bootstrap a stack.
+- Preserve working local and CI invocations. Follow the Datamitsu Agent Guide section "Finding the invocation" to verify the launcher for the intended config. Run managed tools as \`{{datamitsu}} exec <tool> -- <args>\`. \`.datamitsu/\` alone proves neither workspace membership nor command availability. Report missing prerequisites instead of installing tooling or switching runners.
 - New monorepos must use pnpm workspaces and Turbo for the cross-package task graph. Give participating packages, including native components, thin \`package.json\` scripts for relevant tasks. Keep Taskfile steps package-local. Extend existing orchestration in place; do not migrate it as a side effect.
 
 ## Resolve dependencies
@@ -1497,10 +1499,12 @@ name: dm-scaffold-stack
 
 Read \`.datamitsu/ai/skills/scaffold-stack/instructions.md\` from the project root and follow it precisely.
 
+Follow the Datamitsu Agent Guide section "Finding the invocation" to verify the launcher for the intended config.
+
 The instructions file is regenerated automatically by \`datamitsu\` from the central \`datamitsu-config\` repository, so it always reflects the current Preferred Stack rules.
 `;
 
-const SKILL_SCAFFOLD_STACK_CLAUDE_DESCRIPTION = `Scaffold or extend a project using the preferred stack — pick libraries from the Preferred Stack catalogue, resolve the correct versions (match the repo, else latest stable), and wire the pnpm-workspace / Turborepo / Taskfile conventions. Detects what is being built (Go service, Node service, Vite+React web app, monorepo, Typst/Slidev docs) and whether a pnpm stack is present (choosing \`pnpm dm exec\` vs a direct \`datamitsu\` call). Use whenever the user asks to create, init, scaffold, bootstrap, or set up a new app/service/library/monorepo, or to add a major library to an existing one — even phrased informally as "start a React app", "new Go service", "set up a monorepo", "add a database layer".`;
+const SKILL_SCAFFOLD_STACK_CLAUDE_DESCRIPTION = `Scaffold or extend a project using the preferred stack — pick libraries from the Preferred Stack catalogue, resolve the correct versions (match the repo, else latest stable), and wire the pnpm-workspace / Turborepo / Taskfile conventions. Use whenever the user asks to create, init, scaffold, bootstrap, or set up a new app/service/library/monorepo, or to add a major library to an existing one — even phrased informally as "start a React app", "new Go service", "set up a monorepo", "add a database layer".`;
 
 // ── Skill: setup-tsconfig ──────────────────────────────────────────────────
 
@@ -1518,7 +1522,7 @@ Writing \`tsconfig.json\` is destructive. Always propose → confirm → apply; 
 
 1. Read \`.datamitsu/tsconfig.md\` from the project root.
 2. If the file is missing, abort:
-   > \`.datamitsu/tsconfig.md\` not found. Run \`pnpm dm init\` (or your equivalent) to regenerate \`.datamitsu/\`, then re-run this skill.
+   > \`.datamitsu/tsconfig.md\` not found. To restore it, use \`{{datamitsu}} init\` with the launcher verified as described in the Datamitsu Agent Guide section "Finding the invocation". If none is verified, report the missing prerequisite rather than installing tooling or guessing a command. Re-run this skill once the file is restored.
 3. Parse "Quick Selection": project type + monorepo flag → preset filename.
 4. Parse "Configuration Descriptions": additions to \`base.json\` by preset.
 5. Parse "Common Mistakes" for Step 3's negative checks.
@@ -1654,7 +1658,7 @@ Why: <one-sentence justification, citing the row in the table>
 
 <list any of these that apply; omit section if none:>
 
-- TypeScript version is \`<x.y.z>\`, preset requires >= 6.0.0. Update with \`pnpm add -D typescript@^6\`.
+- TypeScript version is \`<x.y.z>\`, preset requires >= 6.0.0. Recommend \`typescript@^6\` through the project's dependency workflow.
 - <if @typescript/native-preview or a tsgo script is present:> \`@typescript/native-preview\` is superseded by TypeScript 7 and can be dropped.
 - Source imports \`node:*\` but \`types: ["node"]\` was not previously set. Will add it.
 - Existing \`tsconfig.json\` had \`<surprising option>\` that the preset does not include. Will be removed unless you object.
@@ -1698,9 +1702,9 @@ Preset: \`@shibanet0/datamitsu-config/tsconfig/<preset>.json\`
 
 Next steps:
 
-- Run \`pnpm tsc --noEmit\` to verify the new config compiles.
+- Use the project's verified type-check command for this config. If it uses managed \`tsc\`, run \`{{datamitsu}} exec tsc -- --noEmit\`; report missing tooling instead of installing it or switching runners.
 - <if monorepo + shared-*:> Add a \`references\` entry from consumer packages to this package.
-- <if TS version was flagged:> Update TypeScript: \`pnpm add -D typescript@^6\`.
+- <if TS version was flagged:> Update to \`typescript@^6\` through the project's dependency workflow.
 \`\`\`
 
 ---
@@ -1851,17 +1855,17 @@ export const SKILLS: SkillDefinition[] = [
 // ── Hashes (sha256, computed at build time) ────────────────────────────────
 export const SKILL_BACKLOG_INSTRUCTIONS_HASH = "a96490d857e388a1c425d40aeee5a8b28e8d4a4b6f771efcb51c6e1e0dc4938e"; // prettier-ignore
 export const SKILL_BACKLOG_ADAPTER_HASH = "377412bed82a99117a68728dd9457f29b5ada66067316d3acf4e3b8b70d77e93"; // prettier-ignore
-export const SKILL_CLEANUP_AGENTS_MD_INSTRUCTIONS_HASH = "5a4fa05b72e8b0ced94a831f3b984c24bcbeea149704959214d32de7cd145295"; // prettier-ignore
+export const SKILL_CLEANUP_AGENTS_MD_INSTRUCTIONS_HASH = "c46e18ddd45080263632265eeeef8f51ef025e7fc60a573ca9bf3f5ce4b36d94"; // prettier-ignore
 export const SKILL_CLEANUP_AGENTS_MD_ADAPTER_HASH = "12eee4d0b25860950b41d66aa6bd8ee0f0b981c28580546505a3e7e22e816366"; // prettier-ignore
-export const SKILL_CONVENTIONAL_CHANGELOG_INSTRUCTIONS_HASH = "cda2689103e2baf3616a98e39bdfef94820b20d056844bce85d62163e974c357"; // prettier-ignore
+export const SKILL_CONVENTIONAL_CHANGELOG_INSTRUCTIONS_HASH = "bc2239bede3b57282b00a455217363a3eaf147e41b0705b67df0a4ce1a2cfd21"; // prettier-ignore
 export const SKILL_CONVENTIONAL_CHANGELOG_ADAPTER_HASH = "05cc33dffbc1099ebbc1ea172ad4faea36c113b78db53e034618ee7e3919daca"; // prettier-ignore
-export const SKILL_CONVENTIONAL_COMMIT_MESSAGE_INSTRUCTIONS_HASH = "906bfd6e0b4bef84796130d1a6e3d33943e0a84fb8bb4f1e215d34d139cafec5"; // prettier-ignore
+export const SKILL_CONVENTIONAL_COMMIT_MESSAGE_INSTRUCTIONS_HASH = "784bbbe815a9c5b0c3b6a26ab0c5fda0e31e4cab38c25753e1f674222a4a03b7"; // prettier-ignore
 export const SKILL_CONVENTIONAL_COMMIT_MESSAGE_ADAPTER_HASH = "7d7e79698d83c16d25228d72584f36846eaf96659ea078d4109221e60f054f39"; // prettier-ignore
-export const SKILL_PROJECT_SCRIPTS_INSTRUCTIONS_HASH = "a6bb746b097562d86abb40c2740cff419764ab49e5e81716ed55ba0a201de217"; // prettier-ignore
+export const SKILL_PROJECT_SCRIPTS_INSTRUCTIONS_HASH = "c3150fc3f7c71991fb24358f212dceb4426161475389384464a88f62264b8bcc"; // prettier-ignore
 export const SKILL_PROJECT_SCRIPTS_ADAPTER_HASH = "eefa959e07ac0e4d1cdfc8dc1903f85ff64fef41c1b1c6ff4766dd498fd2c938"; // prettier-ignore
 export const SKILL_RELEASE_PIPELINES_INSTRUCTIONS_HASH = "0bfc9eb2269b1f64ecc17c06502677e85600142f29a9afbbe4b27c883ed419ec"; // prettier-ignore
 export const SKILL_RELEASE_PIPELINES_ADAPTER_HASH = "ac31b75a836103a9b77b43b0f8397b62a2d6a0898e4c1c4a1f03c11e99e3da17"; // prettier-ignore
-export const SKILL_SCAFFOLD_STACK_INSTRUCTIONS_HASH = "aba0c286354da8589a0cf177ea7e8d59991db93882655cd561eb9623b8a008c7"; // prettier-ignore
-export const SKILL_SCAFFOLD_STACK_ADAPTER_HASH = "481165b57e7d148e8efef92d85ae245f4d0d380e24255e6bd3ee5ebc9c4deb19"; // prettier-ignore
-export const SKILL_SETUP_TSCONFIG_INSTRUCTIONS_HASH = "9bc2ea1662ec092e8906681767226ec510e357f720e9ac0a7de3aecbd47ba732"; // prettier-ignore
+export const SKILL_SCAFFOLD_STACK_INSTRUCTIONS_HASH = "09b08476027b86ab85a730314989f2f87652d879a7f4ddbc226ae9b6e9bdb8dc"; // prettier-ignore
+export const SKILL_SCAFFOLD_STACK_ADAPTER_HASH = "1069acbcd2128039ce5e36ecd8697008c0cd4e7af00360cf880606e7fd2475b3"; // prettier-ignore
+export const SKILL_SETUP_TSCONFIG_INSTRUCTIONS_HASH = "022d0eca8a0c3fe4b6d1d6fbd1bce300ac9c6b9cf5e70cb03b1e03601bf0d5aa"; // prettier-ignore
 export const SKILL_SETUP_TSCONFIG_ADAPTER_HASH = "81d6c7306487ed1d294c8cc64b0a406fbd2c02409eb871af27d096d8f6a1fdbf"; // prettier-ignore

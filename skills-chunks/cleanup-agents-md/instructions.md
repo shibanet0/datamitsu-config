@@ -716,7 +716,7 @@ A `## Cache` section describes build-cache internals, and `docs/architecture/cac
 
 **Bootstrap line points to a file outside `.datamitsu/`.** Abort. This skill is only for datamitsu-managed projects.
 
-**Active chunk file does not exist on disk** (`.datamitsu/` was deleted or never generated). Abort: report the missing installed chunk and recommend `pnpm dm init` (or `datamitsu init` without a pnpm stack). Do not initialize the repository as part of analysis.
+**Active chunk file does not exist on disk** (`.datamitsu/` was deleted or never generated). Abort and report the missing installed chunk. Recommend `{{datamitsu}} init` only if the launcher has been verified as described in the Datamitsu Agent Guide section "Finding the invocation". Do not install tooling or initialize the repository as part of analysis.
 
 **`AGENTS.md` is empty or has only the bootstrap line.** Nothing to clean. Print: "AGENTS.md has no project content beyond the bootstrap. Nothing to do." Exit cleanly.
 
