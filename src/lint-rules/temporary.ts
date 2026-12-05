@@ -31,6 +31,8 @@ const DEPENDENCY_UPDATE_RULES: Partial<Record<KnownRuleName, string>> = {
   "@eslint-react/unstable-exhaustive-deps":
     "new in @eslint-react/eslint-plugin 5.30.1 — off until decided",
   "@typescript-eslint/no-generated-empty-object-type": "new in oxlint 1.86.0 — off until decided",
+  "@typescript-eslint/no-unsafe-class-instance-assignment":
+    "new in oxlint 1.95.0 — off until decided",
   "@typescript-eslint/no-unsafe-enum-assignment": "new in oxlint 1.93.0 — off until decided",
   "escompat/no-bigint-function": "new in eslint-plugin-escompat 4.1 — off until decided",
   "escompat/no-private-in": "new in eslint-plugin-escompat 4.0 — off until decided",
@@ -45,6 +47,8 @@ const DEPENDENCY_UPDATE_RULES: Partial<Record<KnownRuleName, string>> = {
   "security/detect-invisible-characters": "new in eslint-plugin-security 4.2.0 — off until decided",
   "sonarjs/avoid-mutating-nested-properties-of-shallow-clones":
     "new in eslint-plugin-sonarjs 4.2.1 — off until decided",
+  "sonarjs/links-identical-texts-different-targets":
+    "new in eslint-plugin-sonarjs 4.2.3 — off until decided",
   "sonarjs/no-debounce-throttle-in-render":
     "new in eslint-plugin-sonarjs 4.2.1 — off until decided",
   "sonarjs/no-duplicate-parameterized-test-case":
@@ -107,11 +111,14 @@ const DEPENDENCY_UPDATE_RULES: Partial<Record<KnownRuleName, string>> = {
   "unicorn/prefer-iterator-zip":
     "new in eslint-plugin-unicorn 76 — off until decided; Iterator.zip is in neither TypeScript 6's lib nor Node 26",
   "unicorn/prefer-literal-ascii": "new in eslint-plugin-unicorn 77.0.0 — off until decided",
+  "unicorn/prefer-options-parameter": "new in eslint-plugin-unicorn 80.0.0 — off until decided",
   "unicorn/prefer-promise-static-methods":
     "new in eslint-plugin-unicorn 77.0.0 — off until decided",
+  "unicorn/prefer-regexp-exec": "new in eslint-plugin-unicorn 80.0.0 — off until decided",
   "unicorn/prefer-short-escape-sequences":
     "new in eslint-plugin-unicorn 77.0.0 — off until decided",
   "unicorn/prefer-temporal-conversion": "new in eslint-plugin-unicorn 76 — off until decided",
+  "unicorn/require-spread-parentheses": "new in eslint-plugin-unicorn 80.0.0 — off until decided",
   "unicorn/require-text-decoder-streaming":
     "new in eslint-plugin-unicorn 77.0.0 — off until decided",
 };

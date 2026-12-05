@@ -1,7 +1,7 @@
 {
   "bun": {
     "bun": {
-      "bunVersion": "1.4.4",
+      "bunVersion": "1.4.5",
       "pnpmRuntime": "pnpm"
     },
     "kind": "bun",
@@ -13,8 +13,8 @@
               "binaryPath": "bun-darwin-x64/bun",
               "contentType": "zip",
               "extractDir": true,
-              "hash": "sha256:50a3491f73abc2fe81673171a85762d3bc2cc1680ccecadd983de99adf77977e",
-              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.4/bun-darwin-x64.zip"
+              "hash": "sha256:a4972e778cce4b6a194d7d289f326aa61576d71d80b7a53e9da2f3739566e5fd",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-darwin-x64.zip"
             }
           },
           "arm64": {
@@ -22,8 +22,8 @@
               "binaryPath": "bun-darwin-aarch64/bun",
               "contentType": "zip",
               "extractDir": true,
-              "hash": "sha256:c240d7f0ccb90c263a849fcdb09b7ee62630d921348ed6aafda86b9d577bc510",
-              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.4/bun-darwin-aarch64.zip"
+              "hash": "sha256:b5d6bc2e13caf14e57c89661e89efd073ff16165b41bfe43882616410609cd10",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-darwin-aarch64.zip"
             }
           }
         },
@@ -33,15 +33,15 @@
               "binaryPath": "bun-linux-x64/bun",
               "contentType": "zip",
               "extractDir": true,
-              "hash": "sha256:bf8ccbfb2b0b80159e0f9a6d15c55317add8077534dbc6130a3edb52fccb395c",
-              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.4/bun-linux-x64.zip"
+              "hash": "sha256:94559b3b528995a49452f9f2404cec74f2efd7d06e0a000a8cd214b02c3666eb",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64.zip"
             },
             "musl": {
               "binaryPath": "bun-linux-x64-musl/bun",
               "contentType": "zip",
               "extractDir": true,
-              "hash": "sha256:a5a8ccc5e74dcb883fe974f125a7bdb3b41e5195ed1b870e73f17effd3eb2b2d",
-              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.4/bun-linux-x64-musl.zip"
+              "hash": "sha256:9b6bdba1fa0914b6adfe48e4438212e2c106d9199b77ba642a9b8a3968a49a59",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64-musl.zip"
             }
           },
           "arm64": {
@@ -49,15 +49,15 @@
               "binaryPath": "bun-linux-aarch64/bun",
               "contentType": "zip",
               "extractDir": true,
-              "hash": "sha256:baa6bb36f51d6e58561e02bbea825038a9df454f673d6d776e8bbf86f8c7850e",
-              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.4/bun-linux-aarch64.zip"
+              "hash": "sha256:18656a3bf0ea5641f5796ae4213b75255579a70a0fded2f337933785568cdf84",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-aarch64.zip"
             },
             "musl": {
               "binaryPath": "bun-linux-aarch64-musl/bun",
               "contentType": "zip",
               "extractDir": true,
-              "hash": "sha256:57f01b02ac7113c61c935f28f38c2eab849e3c970dab21f8b640a87b1ef65009",
-              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.4/bun-linux-aarch64-musl.zip"
+              "hash": "sha256:d655765d3a0c0fdf707e27c7aa1a4f2c84f1bbc1f759db7e6e3d3c5be414396c",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-aarch64-musl.zip"
             }
           }
         },
@@ -67,8 +67,8 @@
               "binaryPath": "bun-windows-x64/bun.exe",
               "contentType": "zip",
               "extractDir": true,
-              "hash": "sha256:cd2c0fccc78f3ede1f50ca827a15f063eda13d4d150a3d0674f4f6e323d864a5",
-              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.4/bun-windows-x64.zip"
+              "hash": "sha256:815ab45ec7f549abf87e6869584b506eab088e24225683957b7e150b47d6de30",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-windows-x64.zip"
             }
           },
           "arm64": {
@@ -76,8 +76,8 @@
               "binaryPath": "bun-windows-aarch64/bun.exe",
               "contentType": "zip",
               "extractDir": true,
-              "hash": "sha256:2d57a0eec0cb44d95c918c3f9734f60455a1306ae5085d76fc68f44e3ee30d09",
-              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.4/bun-windows-aarch64.zip"
+              "hash": "sha256:41f57d49c3c6811888d9633c569e40b4eb1f7e92b5e5336e3abd3af03187d77a",
+              "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-windows-aarch64.zip"
             }
           }
         }
@@ -166,56 +166,56 @@
         "darwin": {
           "arm64": {
             "unknown": {
-              "binaryPath": "jdk-27.0.1.0.2+1/Contents/Home/bin/java",
+              "binaryPath": "jdk-27.0.1.1+4/Contents/Home/bin/java",
               "contentType": "tar.gz",
               "extractDir": true,
-              "hash": "sha256:c2619cb73ff1d296edd0644d92ae8ed94039bc1bdd43282398835b7f88134fb6",
-              "url": "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.0.2%2B1/OpenJDK27U-jdk_aarch64_mac_hotspot_27.0.1.0.2_1.tar.gz"
+              "hash": "sha256:bd5ff11de5e247372e8b27df700938bd02fe8fe81e24cd297e1daeb027d3151b",
+              "url": "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.1%2B4/OpenJDK27U-jdk_aarch64_mac_hotspot_27.0.1.1_4.tar.gz"
             }
           }
         },
         "linux": {
           "amd64": {
             "glibc": {
-              "binaryPath": "jdk-27.0.1.0.2+1/bin/java",
+              "binaryPath": "jdk-27.0.1.1+4/bin/java",
               "contentType": "tar.gz",
               "extractDir": true,
-              "hash": "sha256:30cb129f6cf299c852cec0feca9ea2a596d2ee9f26d8605d3a253951f6c8b20f",
-              "url": "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.0.2%2B1/OpenJDK27U-jdk_x64_linux_hotspot_27.0.1.0.2_1.tar.gz"
+              "hash": "sha256:005e57ee860978acfeeff1be2b30f770664fe2b941e9b803c61c76992086d107",
+              "url": "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.1%2B4/OpenJDK27U-jdk_x64_linux_hotspot_27.0.1.1_4.tar.gz"
             },
             "musl": {
-              "binaryPath": "jdk-27.0.1.0.2+1/bin/java",
+              "binaryPath": "jdk-27.0.1.1+4/bin/java",
               "contentType": "tar.gz",
               "extractDir": true,
-              "hash": "sha256:576a3b8ba79aa5a8bc7f1cb8b54aeffab8b2d1fb84a8fde4f8f3035ac65dfca1",
-              "url": "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.0.2%2B1/OpenJDK27U-jdk_x64_alpine-linux_hotspot_27.0.1.0.2_1.tar.gz"
+              "hash": "sha256:5ac34cbeed56fba0456cf94d1d8df3568ab852e196f54abf5172257f3d167dda",
+              "url": "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.1%2B4/OpenJDK27U-jdk_x64_alpine-linux_hotspot_27.0.1.1_4.tar.gz"
             }
           },
           "arm64": {
             "glibc": {
-              "binaryPath": "jdk-27.0.1.0.2+1/bin/java",
+              "binaryPath": "jdk-27.0.1.1+4/bin/java",
               "contentType": "tar.gz",
               "extractDir": true,
-              "hash": "sha256:5ddacf925244a00b60cac828b61ff2f67a68cd32b8dfe5cee1405e333b4589e5",
-              "url": "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.0.2%2B1/OpenJDK27U-jdk_aarch64_linux_hotspot_27.0.1.0.2_1.tar.gz"
+              "hash": "sha256:fc6986815165fc9506eb6a01ace00942f5c91c993102355ab01cea3e2de9736d",
+              "url": "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.1%2B4/OpenJDK27U-jdk_aarch64_linux_hotspot_27.0.1.1_4.tar.gz"
             },
             "musl": {
-              "binaryPath": "jdk-27.0.1.0.2+1/bin/java",
+              "binaryPath": "jdk-27.0.1.1+4/bin/java",
               "contentType": "tar.gz",
               "extractDir": true,
-              "hash": "sha256:d6e8d5e5c101d9319a995405de1e800b02f718ac226dccd8c3b11dae46479ae0",
-              "url": "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.0.2%2B1/OpenJDK27U-jdk_aarch64_alpine-linux_hotspot_27.0.1.0.2_1.tar.gz"
+              "hash": "sha256:59acad2d59372019deed763257b4f0b3413399f964462bd64bbf4cf9af6e8367",
+              "url": "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.1%2B4/OpenJDK27U-jdk_aarch64_alpine-linux_hotspot_27.0.1.1_4.tar.gz"
             }
           }
         },
         "windows": {
           "amd64": {
             "unknown": {
-              "binaryPath": "jdk-27.0.1.0.2+1/bin/java.exe",
+              "binaryPath": "jdk-27.0.1.1+4/bin/java.exe",
               "contentType": "zip",
               "extractDir": true,
-              "hash": "sha256:5fac419f00d2256941a6b1253a827bb8b904da215a1ec0667035e5592811c1dc",
-              "url": "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.0.2%2B1/OpenJDK27U-jdk_x64_windows_hotspot_27.0.1.0.2_1.zip"
+              "hash": "sha256:e3e9ac4d0f9213ae8b79021063bcfe3111aabf42b94b9a28e836fe75e719fd87",
+              "url": "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.1%2B4/OpenJDK27U-jdk_x64_windows_hotspot_27.0.1.1_4.zip"
             }
           }
         }
@@ -319,8 +319,8 @@
               "binaryPath": "pnpm",
               "contentType": "tar.gz",
               "extractDir": true,
-              "hash": "sha256:f73bc7acac50d34243f7902d3e0a2eddc508fedec0c92e044b8ccbc752272b9c",
-              "url": "https://github.com/pnpm/pnpm/releases/download/v12.19.0/pnpm-darwin-x64.tar.gz"
+              "hash": "sha256:8e582cc1474c6cae67a10ab56362323a7f2f0a66f5827f3198c9664e5f42936b",
+              "url": "https://github.com/pnpm/pnpm/releases/download/v12.24.0/pnpm-darwin-x64.tar.gz"
             }
           },
           "arm64": {
@@ -328,8 +328,8 @@
               "binaryPath": "pnpm",
               "contentType": "tar.gz",
               "extractDir": true,
-              "hash": "sha256:034aa9694d02e9345e56ffa2e6660b5c6ace2f27c99f6ea84db9bf50034315d6",
-              "url": "https://github.com/pnpm/pnpm/releases/download/v12.19.0/pnpm-darwin-arm64.tar.gz"
+              "hash": "sha256:ea91160035f953190935084d392f0ae43f7a34eb27de5d447fa3485c57f97a64",
+              "url": "https://github.com/pnpm/pnpm/releases/download/v12.24.0/pnpm-darwin-arm64.tar.gz"
             }
           }
         },
@@ -339,15 +339,15 @@
               "binaryPath": "pnpm",
               "contentType": "tar.gz",
               "extractDir": true,
-              "hash": "sha256:bf37edf4e26c3b31c1cac42c769ffabcb9231e9bc728762aeb1ee86bc711684a",
-              "url": "https://github.com/pnpm/pnpm/releases/download/v12.19.0/pnpm-linux-x64.tar.gz"
+              "hash": "sha256:1c67021e5203fb4c9cf11d9a4ade225417b299e6ef0316203e15b85cbe374585",
+              "url": "https://github.com/pnpm/pnpm/releases/download/v12.24.0/pnpm-linux-x64.tar.gz"
             },
             "musl": {
               "binaryPath": "pnpm",
               "contentType": "tar.gz",
               "extractDir": true,
-              "hash": "sha256:b41d7b2d8f47187fdf9b3df170f984ffb02ef14bd27d353ccff704cef0d1af6e",
-              "url": "https://github.com/pnpm/pnpm/releases/download/v12.19.0/pnpm-linux-x64-musl.tar.gz"
+              "hash": "sha256:f7b7a384a90de37823ea3ce7d0ee20699365ba94285c8a4750ba342846bccb5d",
+              "url": "https://github.com/pnpm/pnpm/releases/download/v12.24.0/pnpm-linux-x64-musl.tar.gz"
             }
           },
           "arm64": {
@@ -355,15 +355,15 @@
               "binaryPath": "pnpm",
               "contentType": "tar.gz",
               "extractDir": true,
-              "hash": "sha256:c30fc6f9619fe190f491d844f8bb11c6a52dd2d932337d05edf2029a1988ac32",
-              "url": "https://github.com/pnpm/pnpm/releases/download/v12.19.0/pnpm-linux-arm64.tar.gz"
+              "hash": "sha256:25d9b8ba9f192fa645240f4070380db80ce69b329aebd2b10155683dbb3e10ff",
+              "url": "https://github.com/pnpm/pnpm/releases/download/v12.24.0/pnpm-linux-arm64.tar.gz"
             },
             "musl": {
               "binaryPath": "pnpm",
               "contentType": "tar.gz",
               "extractDir": true,
-              "hash": "sha256:cf6a59cbbd06800575d8274cd5f84eb9de74794ec495630b554bfef341ecd0d8",
-              "url": "https://github.com/pnpm/pnpm/releases/download/v12.19.0/pnpm-linux-arm64-musl.tar.gz"
+              "hash": "sha256:adb56a4e1757bc35563773f7b7cf0f33ce4ac8cfb2c76fc8597d82f474103e17",
+              "url": "https://github.com/pnpm/pnpm/releases/download/v12.24.0/pnpm-linux-arm64-musl.tar.gz"
             }
           }
         },
@@ -373,8 +373,8 @@
               "binaryPath": "pnpm.exe",
               "contentType": "zip",
               "extractDir": true,
-              "hash": "sha256:1fa21198d4b9dfebabac985b6ab863bd4138d83ad07457d4eb0910cc2b3286c5",
-              "url": "https://github.com/pnpm/pnpm/releases/download/v12.19.0/pnpm-win32-x64.zip"
+              "hash": "sha256:1477274e0c9d4713fcfedcbec74202a655d0086a11f83276bcfc42c190f279d7",
+              "url": "https://github.com/pnpm/pnpm/releases/download/v12.24.0/pnpm-win32-x64.zip"
             }
           },
           "arm64": {
@@ -382,8 +382,8 @@
               "binaryPath": "pnpm.exe",
               "contentType": "zip",
               "extractDir": true,
-              "hash": "sha256:abfc566f2c03405485bee6a7add01bd589426e6b972958f2ce549d3b6026d605",
-              "url": "https://github.com/pnpm/pnpm/releases/download/v12.19.0/pnpm-win32-arm64.zip"
+              "hash": "sha256:0a6d764147209a5cad8092a863ea2f6082bd9a22c3eb14e3336c2e710c20d4f7",
+              "url": "https://github.com/pnpm/pnpm/releases/download/v12.24.0/pnpm-win32-arm64.zip"
             }
           }
         }
@@ -391,7 +391,7 @@
     },
     "mode": "managed",
     "pnpm": {
-      "pnpmVersion": "12.19.0"
+      "pnpmVersion": "12.24.0"
     }
   },
   "uv": {
@@ -403,16 +403,16 @@
             "unknown": {
               "binaryPath": "uv",
               "contentType": "tar.gz",
-              "hash": "sha256:20c47e4c1f630b8abaff8c291fa9b9aa300fef92c4fbff95adf198b55287cda7",
-              "url": "https://github.com/astral-sh/uv/releases/download/0.13.7/uv-x86_64-apple-darwin.tar.gz"
+              "hash": "sha256:153e03197588204c04fc4c81cc4bafbfa4280222a385e4ee36a87aeec0ae63b4",
+              "url": "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-x86_64-apple-darwin.tar.gz"
             }
           },
           "arm64": {
             "unknown": {
               "binaryPath": "uv",
               "contentType": "tar.gz",
-              "hash": "sha256:81b811b57e4624df7ed3aac148e0359100d9962f3d9dce00aec533dc2e086731",
-              "url": "https://github.com/astral-sh/uv/releases/download/0.13.7/uv-aarch64-apple-darwin.tar.gz"
+              "hash": "sha256:e419bf07533bdbf48795fc793601c834dd79db57a8c49ce8e25cfe3a8639958d",
+              "url": "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-aarch64-apple-darwin.tar.gz"
             }
           }
         },
@@ -421,28 +421,28 @@
             "glibc": {
               "binaryPath": "uv",
               "contentType": "tar.gz",
-              "hash": "sha256:c5221ff41b7892bfc223543883600125f6a47fe845093e0f5bdff4f359196d83",
-              "url": "https://github.com/astral-sh/uv/releases/download/0.13.7/uv-x86_64-unknown-linux-gnu.tar.gz"
+              "hash": "sha256:bf65ac1a0af10f92c522d91ac096c7c0a39657647b155577e7836c2cbbb4526c",
+              "url": "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-x86_64-unknown-linux-gnu.tar.gz"
             },
             "musl": {
               "binaryPath": "uv",
               "contentType": "tar.gz",
-              "hash": "sha256:287491da03f2a785c70fa75b13e1f849918c2f2b5415fe84876b8214eeb792f9",
-              "url": "https://github.com/astral-sh/uv/releases/download/0.13.7/uv-x86_64-unknown-linux-musl.tar.gz"
+              "hash": "sha256:5597970380083a340b7983af05a84824b4db1c62b7059c796935b7fd6dc95fd2",
+              "url": "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-x86_64-unknown-linux-musl.tar.gz"
             }
           },
           "arm64": {
             "glibc": {
               "binaryPath": "uv",
               "contentType": "tar.gz",
-              "hash": "sha256:71279f8d3c67241e807b9d8db872d1bf541579fb9f08b7d1eb1682196d1e57dc",
-              "url": "https://github.com/astral-sh/uv/releases/download/0.13.7/uv-aarch64-unknown-linux-gnu.tar.gz"
+              "hash": "sha256:14590f644805a6234ffe071154340669e38137f38e60aa9629690119704107d2",
+              "url": "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-aarch64-unknown-linux-gnu.tar.gz"
             },
             "musl": {
               "binaryPath": "uv",
               "contentType": "tar.gz",
-              "hash": "sha256:2d3ec076a0c4c0e8250bb6418c44080828b544f1a3be0b6e46adf9fb6923de45",
-              "url": "https://github.com/astral-sh/uv/releases/download/0.13.7/uv-aarch64-unknown-linux-musl.tar.gz"
+              "hash": "sha256:68174084fe40b6300361c5b2038066120dc62c92920c22a0f31f6fc74b066b57",
+              "url": "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-aarch64-unknown-linux-musl.tar.gz"
             }
           }
         },
@@ -451,16 +451,16 @@
             "unknown": {
               "binaryPath": "uv.exe",
               "contentType": "zip",
-              "hash": "sha256:0cdc5b38fe5a8168ed6a25814f5ba43c21d313dd3187314fccb37b7cec46e021",
-              "url": "https://github.com/astral-sh/uv/releases/download/0.13.7/uv-x86_64-pc-windows-msvc.zip"
+              "hash": "sha256:297b3881fe1adfb922becc2c1613202abb41dc83ea5ff43d472aa087ca1f8683",
+              "url": "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-x86_64-pc-windows-msvc.zip"
             }
           },
           "arm64": {
             "unknown": {
               "binaryPath": "uv.exe",
               "contentType": "zip",
-              "hash": "sha256:505d9e65e7692bac3ddf98c66754aa26c5050c409c184af30a881a0a72cc85e3",
-              "url": "https://github.com/astral-sh/uv/releases/download/0.13.7/uv-aarch64-pc-windows-msvc.zip"
+              "hash": "sha256:f223bcd3fa010174ffeeb885cc1d5334bb81388640c65baa5b8b42b47017337e",
+              "url": "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-aarch64-pc-windows-msvc.zip"
             }
           }
         }
@@ -474,8 +474,8 @@
             "family": "aarch64",
             "variant": ""
           },
-          "build": "20261026",
-          "hash": "sha256:1b1b03fca8aa351698403f3d100ee83db7a5d99748fc7707681ac31a6a846ad9",
+          "build": "20261124",
+          "hash": "sha256:2cc8874f034f7a0deff879530020108ebe6d318f5e8c6689673a866ab5fb7fdc",
           "libc": "none",
           "major": 3,
           "minor": 15,
@@ -483,7 +483,7 @@
           "os": "darwin",
           "patch": 2,
           "prerelease": "",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.15.2%2B20261026-aarch64-apple-darwin-install_only_stripped.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.15.2%2B20261124-aarch64-apple-darwin-install_only_stripped.tar.gz",
           "variant": ""
         },
         "cpython-3.15.2-darwin-x86_64-none": {
@@ -491,8 +491,8 @@
             "family": "x86_64",
             "variant": ""
           },
-          "build": "20261026",
-          "hash": "sha256:6ec04346b578656b5d5597144cbe0f4773acea6af6048cb8fe0cac3e92c702ac",
+          "build": "20261124",
+          "hash": "sha256:f076837c5fb804e6f200841c3be3b2050633f7e19ea97934f81fd9727ada6b71",
           "libc": "none",
           "major": 3,
           "minor": 15,
@@ -500,7 +500,7 @@
           "os": "darwin",
           "patch": 2,
           "prerelease": "",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.15.2%2B20261026-x86_64-apple-darwin-install_only_stripped.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.15.2%2B20261124-x86_64-apple-darwin-install_only_stripped.tar.gz",
           "variant": ""
         },
         "cpython-3.15.2-linux-aarch64-gnu": {
@@ -508,8 +508,8 @@
             "family": "aarch64",
             "variant": ""
           },
-          "build": "20261026",
-          "hash": "sha256:0f23351c03b39beb880de668976074fcc3c082d9c3b03d0b43185632b2b270a0",
+          "build": "20261124",
+          "hash": "sha256:dac9832fe240524c092015b99ed76fcef1a32a096d744fcb39eafa980d1a0ffa",
           "libc": "gnu",
           "major": 3,
           "minor": 15,
@@ -517,7 +517,7 @@
           "os": "linux",
           "patch": 2,
           "prerelease": "",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.15.2%2B20261026-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.15.2%2B20261124-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
           "variant": ""
         },
         "cpython-3.15.2-linux-aarch64-musl": {
@@ -525,8 +525,8 @@
             "family": "aarch64",
             "variant": ""
           },
-          "build": "20261026",
-          "hash": "sha256:2996760114a56a9cbe9111f8a55e8a2e67735c1ff5b5da1bbdedf06ccc26dbb4",
+          "build": "20261124",
+          "hash": "sha256:64786e91bbd687c003c3e6b3dc4a616bc379164dd923f3b38745af650df1eca6",
           "libc": "musl",
           "major": 3,
           "minor": 15,
@@ -534,7 +534,7 @@
           "os": "linux",
           "patch": 2,
           "prerelease": "",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.15.2%2B20261026-aarch64-unknown-linux-musl-install_only_stripped.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.15.2%2B20261124-aarch64-unknown-linux-musl-install_only_stripped.tar.gz",
           "variant": ""
         },
         "cpython-3.15.2-linux-x86_64-gnu": {
@@ -542,8 +542,8 @@
             "family": "x86_64",
             "variant": ""
           },
-          "build": "20261026",
-          "hash": "sha256:7b03163a980c607ba8194709d4a4086735a7a9c488cc475b098157306927b36b",
+          "build": "20261124",
+          "hash": "sha256:d94bcba1ca1c63f591fa63109c3eeaacc76ee6796844ac7bdf2ae10715646f05",
           "libc": "gnu",
           "major": 3,
           "minor": 15,
@@ -551,7 +551,7 @@
           "os": "linux",
           "patch": 2,
           "prerelease": "",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.15.2%2B20261026-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.15.2%2B20261124-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
           "variant": ""
         },
         "cpython-3.15.2-linux-x86_64-musl": {
@@ -559,8 +559,8 @@
             "family": "x86_64",
             "variant": ""
           },
-          "build": "20261026",
-          "hash": "sha256:9723f525ec21a52e5e3b18165ad3d553f1af38aba76125ddae25b156ed9c9202",
+          "build": "20261124",
+          "hash": "sha256:2f3a1407f26d14938b592de39195e0de78de501268beac14dbc8be3b14b9c6e4",
           "libc": "musl",
           "major": 3,
           "minor": 15,
@@ -568,7 +568,7 @@
           "os": "linux",
           "patch": 2,
           "prerelease": "",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.15.2%2B20261026-x86_64-unknown-linux-musl-install_only_stripped.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.15.2%2B20261124-x86_64-unknown-linux-musl-install_only_stripped.tar.gz",
           "variant": ""
         },
         "cpython-3.15.2-windows-aarch64-none": {
@@ -576,8 +576,8 @@
             "family": "aarch64",
             "variant": ""
           },
-          "build": "20261026",
-          "hash": "sha256:8218fe27434a1d69d54deea9caa338cd2351f65aaf2b409bcb6b25d009f53258",
+          "build": "20261124",
+          "hash": "sha256:7614d46d133cfddd056b80d206ed627ffae154356f73d410efe2b4c8dab362b7",
           "libc": "none",
           "major": 3,
           "minor": 15,
@@ -585,7 +585,7 @@
           "os": "windows",
           "patch": 2,
           "prerelease": "",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.15.2%2B20261026-aarch64-pc-windows-msvc-install_only_stripped.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.15.2%2B20261124-aarch64-pc-windows-msvc-install_only_stripped.tar.gz",
           "variant": ""
         },
         "cpython-3.15.2-windows-x86_64-none": {
@@ -593,8 +593,8 @@
             "family": "x86_64",
             "variant": ""
           },
-          "build": "20261026",
-          "hash": "sha256:02e532b60e720aa3d77e757c349ae9cc945441c05851fa646336fc9ff0403041",
+          "build": "20261124",
+          "hash": "sha256:547cdbb844edc425b235513fdf0267f64e8e59c8f484527bb7ef92d3aad91dd9",
           "libc": "none",
           "major": 3,
           "minor": 15,
@@ -602,7 +602,7 @@
           "os": "windows",
           "patch": 2,
           "prerelease": "",
-          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.15.2%2B20261026-x86_64-pc-windows-msvc-install_only_stripped.tar.gz",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.15.2%2B20261124-x86_64-pc-windows-msvc-install_only_stripped.tar.gz",
           "variant": ""
         }
       },

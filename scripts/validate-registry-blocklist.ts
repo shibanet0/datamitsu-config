@@ -1,3 +1,4 @@
+import assert from "node:assert/strict";
 import fsPromise from "node:fs/promises";
 import path from "node:path";
 
@@ -119,9 +120,16 @@ export async function main(): Promise<void> {
     const binaryPath = path.join(registriesDir, "binaryApps.json");
     const binaryContent = await fsPromise.readFile(binaryPath, "utf8");
     const binaryRegistry = JSON.parse(binaryContent) as {
-      apps?: Record<string, any>;
-      binaries?: Record<string, any>;
+      apps?: Record<string, { tag?: string }>;
+      binaries?: Record<string, { source?: { tag?: string } }>;
     };
+    const swagTag = "v2.0.0-rc5";
+    assert.equal(binaryRegistry.apps?.["swag"]?.tag, swagTag, `apps.swag.tag must be ${swagTag}`);
+    assert.equal(
+      binaryRegistry.binaries?.["swag"]?.source?.tag,
+      swagTag,
+      `binaries.swag.source.tag must be ${swagTag}`,
+    );
     const binaryErrors = validateBinaryRegistry(binaryRegistry, blocklist.binary);
     allErrors.push(...binaryErrors);
   } catch (error) {
