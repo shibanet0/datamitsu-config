@@ -273,6 +273,16 @@
       "source": "github",
       "tag": "v2.0.0-rc5"
     },
+    "swiftformat": {
+      "repository": "nicklockwood/SwiftFormat",
+      "source": "github",
+      "tag": "0.64.7"
+    },
+    "swiftlint": {
+      "repository": "realm/SwiftLint",
+      "source": "github",
+      "tag": "0.65.1"
+    },
     "syft": {
       "repository": "anchore/syft",
       "source": "github",
@@ -3858,6 +3868,68 @@
         "apiUrl": "https://api.github.com",
         "repository": "swaggo/swag",
         "tag": "v2.0.0-rc5",
+        "type": "github",
+        "url": "https://github.com"
+      }
+    },
+    "swiftformat": {
+      "binaries": {
+        "linux": {
+          "amd64": {
+            "glibc": {
+              "binaryPath": "swiftformat_linux",
+              "contentType": "zip",
+              "hash": "sha256:819aea026e1c630f46b234ed84481e56d9eb3cfe7024cd51b1af55169c8e13bb",
+              "url": "https://github.com/nicklockwood/SwiftFormat/releases/download/0.64.7/swiftformat_linux.zip"
+            }
+          },
+          "arm64": {
+            "glibc": {
+              "binaryPath": "swiftformat_linux_aarch64",
+              "contentType": "zip",
+              "hash": "sha256:f42267d050f863047f6a90a1e268dd90e2145ab6c81144c304afbdc438617efd",
+              "url": "https://github.com/nicklockwood/SwiftFormat/releases/download/0.64.7/swiftformat_linux_aarch64.zip"
+            }
+          }
+        }
+      },
+      "configHash": "1c42a53e575de0ef71655eb4688bdd20",
+      "description": "A command-line tool and Xcode Extension for formatting Swift code",
+      "source": {
+        "apiUrl": "https://api.github.com",
+        "repository": "nicklockwood/SwiftFormat",
+        "tag": "0.64.7",
+        "type": "github",
+        "url": "https://github.com"
+      }
+    },
+    "swiftlint": {
+      "binaries": {
+        "linux": {
+          "amd64": {
+            "glibc": {
+              "binaryPath": "swiftlint-static",
+              "contentType": "zip",
+              "hash": "sha256:caeed6f4a679c35539ffaf124f6c4ab4a8416917f7d8796279dc52b74026059d",
+              "url": "https://github.com/realm/SwiftLint/releases/download/0.65.1/swiftlint_linux_amd64.zip"
+            }
+          },
+          "arm64": {
+            "glibc": {
+              "binaryPath": "swiftlint-static",
+              "contentType": "zip",
+              "hash": "sha256:9ffa52f478e6d8eb485d37d14715ffac90abc81c58f3370d598bf75be05605f8",
+              "url": "https://github.com/realm/SwiftLint/releases/download/0.65.1/swiftlint_linux_arm64.zip"
+            }
+          }
+        }
+      },
+      "configHash": "64d465ae1396a5f0eef7394466ecff5e",
+      "description": "A tool to enforce Swift style and conventions.",
+      "source": {
+        "apiUrl": "https://api.github.com",
+        "repository": "realm/SwiftLint",
+        "tag": "0.65.1",
         "type": "github",
         "url": "https://github.com"
       }

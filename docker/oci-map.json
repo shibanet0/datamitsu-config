@@ -443,6 +443,16 @@
       "app": "swag"
     },
     {
+      "subtree": ".bin/swiftformat",
+      "kind": "binary",
+      "app": "swiftformat"
+    },
+    {
+      "subtree": ".bin/swiftlint",
+      "kind": "binary",
+      "app": "swiftlint"
+    },
+    {
       "subtree": ".bin/syft",
       "kind": "binary",
       "app": "syft"

@@ -134,6 +134,85 @@ const protocApp: BinManager.App = {
   },
 };
 
+const swiftlintRegistry = otherBinaryApps.swiftlint;
+if (!swiftlintRegistry?.binary) {
+  throw new Error("binaryApps registry no longer defines swiftlint");
+}
+const swiftlintAssetVersion = "0.65.1";
+if (swiftlintRegistry.binary.version !== swiftlintAssetVersion) {
+  throw new Error(
+    `SwiftLint binary registry moved to ${swiftlintRegistry.binary.version}; verify the new universal macOS asset and both Linux static archive members before updating this override`,
+  );
+}
+const swiftlintLinux = swiftlintRegistry.binary.binaries.linux;
+if (
+  swiftlintLinux?.amd64?.glibc?.binaryPath !== "swiftlint-static" ||
+  swiftlintLinux?.arm64?.glibc?.binaryPath !== "swiftlint-static"
+) {
+  throw new Error(
+    "SwiftLint Linux registry must use swiftlint-static for both glibc architectures; verify both archive members before updating this override",
+  );
+}
+// 0.65.1 API marks this asset universal; keep its verified SHA-256 and executable path here.
+const swiftlintPortableMac = {
+  binaryPath: "swiftlint",
+  contentType: "zip",
+  hash: "sha256:c1e429b0599cf1b516f369a2d9ec04eaf0e436f3c12b637df8851fa52ff694d0",
+  url: `https://github.com/realm/SwiftLint/releases/download/${swiftlintAssetVersion}/portable_swiftlint.zip`,
+};
+const swiftlintApp: BinManager.App = {
+  ...swiftlintRegistry,
+  binary: {
+    ...swiftlintRegistry.binary,
+    binaries: {
+      ...swiftlintRegistry.binary.binaries,
+      darwin: {
+        amd64: { unknown: swiftlintPortableMac },
+        arm64: { unknown: swiftlintPortableMac },
+      },
+    } as BinManager.MapOfBinaries,
+  },
+};
+const swiftformatRegistry = otherBinaryApps.swiftformat;
+if (!swiftformatRegistry?.binary) {
+  throw new Error("binaryApps registry no longer defines swiftformat");
+}
+const swiftformatAssetVersion = "0.64.7";
+if (swiftformatRegistry.binary.version !== swiftformatAssetVersion) {
+  throw new Error(
+    `SwiftFormat binary registry moved to ${swiftformatRegistry.binary.version}; verify the new universal macOS asset and Linux archive members before updating this override`,
+  );
+}
+const swiftformatLinux = swiftformatRegistry.binary.binaries.linux;
+if (
+  swiftformatLinux?.amd64?.glibc?.binaryPath !== "swiftformat_linux" ||
+  swiftformatLinux?.arm64?.glibc?.binaryPath !== "swiftformat_linux_aarch64"
+) {
+  throw new Error(
+    "SwiftFormat Linux binary paths must match the verified release archive members; update the pin and guard",
+  );
+}
+// pull-releases does not recognize this universal macOS asset; keep its release-API digest here.
+const swiftformatMac = {
+  binaryPath: "swiftformat",
+  contentType: "zip",
+  hash: "sha256:e82e224325cbd3403fc7b68caf6c917926dc106de3af875fca4b87e3c4634038",
+  url: `https://github.com/nicklockwood/SwiftFormat/releases/download/${swiftformatAssetVersion}/swiftformat.zip`,
+};
+const swiftformatApp: BinManager.App = {
+  ...swiftformatRegistry,
+  binary: {
+    ...swiftformatRegistry.binary,
+    binaries: {
+      ...swiftformatRegistry.binary.binaries,
+      darwin: {
+        amd64: { unknown: swiftformatMac },
+        arm64: { unknown: swiftformatMac },
+      },
+    } as BinManager.MapOfBinaries,
+  },
+};
+
 const allApps: BinManager.MapOfApps = {
   ...otherBinaryApps,
   ...externalApps,
@@ -548,6 +627,8 @@ const allApps: BinManager.MapOfApps = {
     },
   },
   stylelint: stylelintApp,
+  swiftformat: swiftformatApp,
+  swiftlint: swiftlintApp,
   syncpack: {
     description: nodeVersions.syncpack.description,
     files: {

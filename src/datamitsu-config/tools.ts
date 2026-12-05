@@ -28,6 +28,7 @@ import {
   shellGlobs,
   sqlGlobs,
   stylelintGlobs,
+  swiftGlobs,
   syncpackGlobs,
   tomlGlobs,
   tscGlobs,
@@ -81,6 +82,9 @@ type Tool =
   | "sqruff"
   | "stylelint"
   | "stylua"
+  | "swiftformat"
+  | "swiftlint"
+  | "swiftlint-fix"
   | "syncpack"
   | "terraform-docs"
   | "terraform-fmt"
@@ -134,6 +138,9 @@ const _fixPriority: Tool[] = [
   "dotenv-linter",
   "shfmt",
   "rustfmt",
+  // SwiftLint corrections may rewrite source; SwiftFormat settles layout afterward.
+  "swiftlint-fix",
+  "swiftformat",
   "toml",
   "tflint",
   "terraform-fmt",
@@ -173,6 +180,8 @@ const _lintPriority: Tool[] = [
   "golangci-lint-fmt",
   "ruff",
   "ruff-format",
+  "swiftlint",
+  "swiftformat",
   "sqruff",
   "ty",
   "ktfmt",
@@ -209,6 +218,21 @@ const _lintPriority: Tool[] = [
 
 const fixPriority = toPriorityMap(_fixPriority);
 const lintPriority = toPriorityMap(_lintPriority);
+
+const swiftformatArgs = [
+  "--indent",
+  String(indentSettings.indentWidth),
+  "--max-width",
+  String(indentSettings.lineWidth),
+  "--trailing-commas",
+  "never",
+  "--cache",
+  "ignore",
+  "--reporter",
+  "xml",
+  "--",
+  "{files}",
+] as const;
 
 const runtimeFacts = facts();
 const isCI =
@@ -1526,6 +1550,80 @@ export const toolsConfig: config.MapOfTools = {
         scope: "per-file",
       },
     },
+  },
+  swiftformat: {
+    name: "SwiftFormat - Swift Formatter",
+    operations: {
+      fix: {
+        app: "swiftformat",
+        // SwiftFormat discovers .swiftformat files natively; shared layout options come from indentSettings.
+        args: [...swiftformatArgs],
+        cache: false,
+        globs: swiftGlobs,
+        priority: fixPriority.swiftformat,
+        scope: "per-project",
+      },
+      lint: {
+        app: "swiftformat",
+        // Keep the reporter machine-readable so Datamitsu can parse the lint result.
+        args: ["--lint", ...swiftformatArgs],
+        cache: false,
+        failOn: "warning",
+        globs: swiftGlobs,
+        priority: lintPriority.swiftformat,
+        scope: "per-project",
+      },
+    },
+    outputParser: { module: "core", parser: "checkstyle-xml" },
+    projectTypes: ["swift-project"],
+    skip:
+      (runtimeFacts.os !== "darwin" || !["amd64", "arm64"].includes(runtimeFacts.arch)) &&
+      (runtimeFacts.os !== "linux" ||
+        !["amd64", "arm64"].includes(runtimeFacts.arch) ||
+        runtimeFacts.libc !== "glibc"),
+    skipReason: "no verified SwiftFormat binary for this host platform",
+  },
+  swiftlint: {
+    name: "SwiftLint - Swift Linter",
+    operations: {
+      lint: {
+        app: "swiftlint",
+        // SwiftLint discovers the native .swiftlint.yml hierarchy. Its `included` list does not
+        // constrain explicit paths; --force-exclude applies native exclusions to the selected files.
+        // Enable SwiftLint's zero-file allowance when selected paths can all be excluded.
+        // Its default fails when no Swift files remain, and Datamitsu preserves that exit status.
+        args: ["lint", "--reporter", "json", "--force-exclude", "--no-cache", "--", "{files}"],
+        cache: false,
+        failOn: "warning",
+        globs: swiftGlobs,
+        priority: lintPriority.swiftlint,
+        scope: "per-project",
+      },
+    },
+    outputParser: { module: "core", parser: "swiftlint" },
+    projectTypes: ["swift-project"],
+    skip:
+      (runtimeFacts.os !== "darwin" || !["amd64", "arm64"].includes(runtimeFacts.arch)) &&
+      (runtimeFacts.os !== "linux" ||
+        !["amd64", "arm64"].includes(runtimeFacts.arch) ||
+        runtimeFacts.libc !== "glibc"),
+    skipReason: "no verified SwiftLint binary for this host platform",
+  },
+  "swiftlint-fix": {
+    name: "SwiftLint - Opt-In Corrections",
+    operations: {
+      fix: {
+        app: "swiftlint",
+        args: ["lint", "--fix", "--force-exclude", "--no-cache", "--", "{files}"],
+        cache: false,
+        globs: swiftGlobs,
+        priority: fixPriority["swiftlint-fix"],
+        scope: "per-project",
+      },
+    },
+    projectTypes: ["swift-project"],
+    skip: true,
+    skipReason: "opt-in: enable only after reviewing SwiftLint's correctable rules",
   },
   syncpack: {
     name: "syncpack",
