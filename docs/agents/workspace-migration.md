@@ -1,0 +1,7 @@
+# pnpm workspace migration rules
+
+## pnpm Workspace Migration
+
+The `pnpm_workspace_yaml` managed config converts legacy `trustPolicy: { allowDowngrade: [...] }` into `trustPolicy: no-downgrade` and `trustPolicyExclude` during reconciliation. Merge existing exclusions without duplicates and preserve package selectors exactly. Modern scalar policies must retain their value. Keep this migration in the content callback so it applies to consuming projects; editing this repository's workspace file cannot migrate consumers. Test with isolated YAML inputs, including repeated reconciliation and malformed lists.
+
+The same callback brings a file up to pnpm 12, which fails every command on a workspace setting it does not recognize (`ERR_PNPM_UNRECOGNIZED_WORKSPACE_SETTINGS`). It drops the settings pnpm 12 removed — `confirmModulesPurge`, `ignoreDepScripts`, `ignorePatchFailures`, `managePackageManagerVersions`, `packageManagerStrict`, `packageManagerStrictVersion` and `useNodeVersion` — carries `allowNonAppliedPatches` over to `allowUnusedPatches` unless the file already has the new name, and replaces the deprecated `auditLevel` with `audit.level`, keeping everything else the project holds under `audit` (`pnpm audit --ignore` writes its exceptions there). A non-mapping `audit` stops reconciliation rather than being overwritten. The rejected keys were measured against the pinned pnpm 12.5.1; check a new pnpm major the same way before trusting the list.

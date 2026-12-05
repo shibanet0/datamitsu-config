@@ -1,0 +1,135 @@
+{
+  "expected": {
+    "identity": {
+      "attempt": 1,
+      "epoch": "first",
+      "event": "push",
+      "group": "math",
+      "mode": "stable",
+      "number": 12,
+      "owner": "Release",
+      "productSha": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "publisher": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "repository": "example/tools",
+      "run": "42",
+      "tag": "v1.0.0",
+      "time": "2026-11-29T12:00:00.000Z",
+      "versions": {
+        "math": "1.0.0"
+      },
+      "workflow": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "locator": "run/42/artifact/math-index",
+    "producers": {
+      "math-npm": {
+        "artifact": "math-tarball",
+        "attempt": 1,
+        "run": "42"
+      }
+    },
+    "seal": "f29ffe9523a122c1cb236ee1c25a9d896625facc17db2d86a4bc3da89dd3219a",
+    "targets": [
+      {
+        "channel": "npm.example/@acme/math@latest",
+        "coordinate": "npm.example/@acme/math@1.0.0",
+        "finalize": false,
+        "id": "math-npm",
+        "kind": "file",
+        "platform": "any",
+        "product": "math",
+        "version": "1.0.0"
+      }
+    ]
+  },
+  "preparation": {
+    "artifacts": [
+      {
+        "blobs": [],
+        "manifests": [],
+        "producer": {
+          "artifact": "math-tarball",
+          "attempt": 1,
+          "run": "42"
+        },
+        "target": {
+          "channel": "npm.example/@acme/math@latest",
+          "coordinate": "npm.example/@acme/math@1.0.0",
+          "finalize": false,
+          "id": "math-npm",
+          "kind": "file",
+          "platform": "any",
+          "product": "math",
+          "version": "1.0.0"
+        },
+        "transport": "212a91feb458e9a0b496ec54cd73e0ee93cedf1aae206dd7ea48bb81988ba398",
+        "unsigned": "d5a86fccc544337a4b960d3aa969a7d226aefa6f65c7663d449bf473c6830e54"
+      }
+    ],
+    "identity": {
+      "attempt": 1,
+      "epoch": "first",
+      "event": "push",
+      "group": "math",
+      "mode": "stable",
+      "number": 12,
+      "owner": "Release",
+      "productSha": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "publisher": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "repository": "example/tools",
+      "run": "42",
+      "tag": "v1.0.0",
+      "time": "2026-11-29T12:00:00.000Z",
+      "versions": {
+        "math": "1.0.0"
+      },
+      "workflow": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "schema": 1
+  },
+  "records": [
+    {
+      "after": "d5a86fccc544337a4b960d3aa969a7d226aefa6f65c7663d449bf473c6830e54",
+      "before": null,
+      "executor": "publisher-123",
+      "operation": "publish",
+      "phase": "intent",
+      "schema": 1,
+      "seal": "f29ffe9523a122c1cb236ee1c25a9d896625facc17db2d86a4bc3da89dd3219a",
+      "seq": 1,
+      "target": "math-npm"
+    },
+    {
+      "after": "d5a86fccc544337a4b960d3aa969a7d226aefa6f65c7663d449bf473c6830e54",
+      "before": null,
+      "executor": "publisher-123",
+      "operation": "publish",
+      "phase": "receipt",
+      "schema": 1,
+      "seal": "f29ffe9523a122c1cb236ee1c25a9d896625facc17db2d86a4bc3da89dd3219a",
+      "seq": 2,
+      "target": "math-npm"
+    },
+    {
+      "after": "d5a86fccc544337a4b960d3aa969a7d226aefa6f65c7663d449bf473c6830e54",
+      "before": null,
+      "executor": "publisher-123",
+      "operation": "promote",
+      "phase": "intent",
+      "schema": 1,
+      "seal": "f29ffe9523a122c1cb236ee1c25a9d896625facc17db2d86a4bc3da89dd3219a",
+      "seq": 3,
+      "target": "math-npm"
+    },
+    {
+      "after": "d5a86fccc544337a4b960d3aa969a7d226aefa6f65c7663d449bf473c6830e54",
+      "before": null,
+      "executor": "publisher-123",
+      "operation": "promote",
+      "phase": "receipt",
+      "schema": 1,
+      "seal": "f29ffe9523a122c1cb236ee1c25a9d896625facc17db2d86a4bc3da89dd3219a",
+      "seq": 4,
+      "target": "math-npm"
+    }
+  ]
+}

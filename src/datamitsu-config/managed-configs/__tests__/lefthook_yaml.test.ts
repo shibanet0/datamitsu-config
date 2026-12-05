@@ -5,7 +5,12 @@ import { lefthookYaml } from "../lefthook_yaml.js";
 // The goja YAML/facts globals aren't available under vitest. Stub YAML with a
 // JSON round-trip and facts with fixed identities so we can exercise the merge
 // and read the rendered config back.
-const render = (originalContent?: string): Record<string, any> => {
+const render = (originalContent?: string, packageName = "datamitsu"): Record<string, any> => {
+  (globalThis as Record<string, unknown>).facts = () => ({
+    binaryCommand: "node bin/datamitsu.js",
+    env: {},
+    packageName,
+  });
   const out = lefthookYaml.content!({ originalContent } as never);
   return JSON.parse(out as string) as Record<string, any>;
 };
@@ -19,11 +24,6 @@ describe("lefthookYaml", () => {
       parse: (text: string) => (text ? JSON.parse(text) : undefined),
       stringify: (value: unknown) => JSON.stringify(value),
     };
-    (globalThis as Record<string, unknown>).facts = () => ({
-      binaryCommand: "node bin/datamitsu.js",
-      env: {},
-      packageName: "datamitsu",
-    });
   });
 
   it("sorts and validates the lefthook config via tools, not bespoke hook jobs", () => {
@@ -50,17 +50,12 @@ describe("lefthookYaml", () => {
 
   it("provisions new monorepo subprojects before check via create-missing", () => {
     const commands = preCommitCommands();
-    expect(commands["datamitsu-ensure-configs"].run).toBe(
-      "node bin/datamitsu.js config reconcile --create-missing --no-verify-hash",
-    );
-    // post-checkout gets the same treatment right after init: a branch switch
-    // can bring in a new subproject.
-    const postCheckout = render()["post-checkout"].commands as Record<string, any>;
-    expect(postCheckout["datamitsu-ensure-configs"]).toEqual({
-      priority: 3,
+    expect(commands["datamitsu-ensure-configs"]).toMatchObject({
       run: "node bin/datamitsu.js config reconcile --create-missing --no-verify-hash",
+      stage_fixed: true,
     });
-    expect(postCheckout["init datamitsu"].priority).toBeLessThan(3);
+    const postCheckout = render()["post-checkout"].commands as Record<string, any>;
+    expect(postCheckout["datamitsu-ensure-configs"]).toBeUndefined();
   });
 
   it("keeps hooks sequential so priority is honoured", () => {
@@ -82,18 +77,27 @@ describe("lefthookYaml", () => {
     expect(commands["datamitsu-init"]).toBeDefined();
   });
 
-  it("preserves pre-existing post-checkout commands when merging", () => {
+  it("removes the obsolete post-checkout provisioning command but preserves custom commands", () => {
     const existing = JSON.stringify({
       "post-checkout": {
-        commands: { "restore state": { priority: 3, run: "echo restore {3}" } },
+        commands: {
+          "custom-ensure-configs": { run: "pnpm dm config reconcile --create-missing" },
+          "datamitsu-ensure-configs": { run: "pnpm dm config reconcile --create-missing" },
+          "other-ensure-configs": { run: "echo keep" },
+          "restore state": { priority: 3, run: "echo restore {3}" },
+        },
         parallel: false,
       },
     });
-    const config = render(existing);
+    const config = render(existing, "custom");
     const commands = config["post-checkout"].commands as Record<string, any>;
+    expect(commands).not.toHaveProperty("datamitsu-ensure-configs");
+    expect(commands).not.toHaveProperty("custom-ensure-configs");
+    expect(commands["other-ensure-configs"]).toEqual({ run: "echo keep" });
+    expect(config["pre-commit"].commands["custom-ensure-configs"].stage_fixed).toBe(true);
     expect(commands["restore state"]).toEqual({ priority: 3, run: "echo restore {3}" });
     expect(commands["install deps"]).toBeDefined();
-    expect(commands["init datamitsu"]).toBeDefined();
+    expect(commands["init custom"]).toBeDefined();
     expect(config["post-checkout"].parallel).toBe(false);
   });
 

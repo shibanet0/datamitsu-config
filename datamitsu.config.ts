@@ -235,6 +235,7 @@ pre-commit:
     ensure configs:
       priority: 15
       run: pnpm dm config reconcile --create-missing --no-verify-hash
+      stage_fixed: true
     sync-datamitsu-version:
       priority: 20
       run: "node bin/datamitsu.js exec task -- sync:datamitsu-version && node bin/datamitsu.js exec task -- docker:generate && git add datamitsu.config.ts src/datamitsu-config/datamitsu-config.ts src/datamitsu-config/parsers.ts docker/Dockerfile docker/Dockerfile.alpine docker/oci-map.json docker/oci-map.alpine.json"
@@ -279,9 +280,6 @@ post-checkout:
     init datamitsu:
       priority: 2
       run: node bin/datamitsu.js init
-    ensure configs:
-      priority: 3
-      run: node bin/datamitsu.js config reconcile --create-missing --no-verify-hash
   parallel: false
 `,
       // No expectChainHash here, deliberately: the upstream render embeds
@@ -493,7 +491,7 @@ catalog:
   "@commitlint/config-conventional": 21.2.4
   "@commitlint/format": 21.2.3
   "@commitlint/types": 21.2.3
-  "@datamitsu/datamitsu": 0.0.0-unstable.202612040614.47279757589.1
+  "@datamitsu/datamitsu": 0.0.0-unstable.202612050024.47454086560.1
   "@e18e/eslint-plugin": 0.8.1
   "@eslint-community/eslint-plugin-eslint-comments": 4.8.1
   "@eslint-react/eslint-plugin": 5.30.1
@@ -621,7 +619,7 @@ updateNotifier: false
 verifyDepsBeforeRun: install
 verifyStoreIntegrity: true
 `,
-      expectChainHash: "xxh3:e189dac28c4e98aeda9896426c4530ee",
+      expectChainHash: "xxh3:3ef72301a57f60a138356659515a98ab",
     },
   },
   tools: {
@@ -673,6 +671,8 @@ const cspellWords: string[] = [
   "govulncheck",
   "GOPATH",
   "depguard",
+  "daemonpilot",
+  "procguard",
   "hashutil",
   "forbidigo",
   "gosec",
@@ -865,4 +865,9 @@ const cspellWords: string[] = [
   "digitalstudium",
   "helmfmt",
   "gotmpl",
+  "GHES",
+  "GOARCH",
+  "goreleaser",
+  "multiarch",
+  "postpublish",
 ];

@@ -16,6 +16,7 @@ const CORE_CLI = join(
 );
 const fixtures: string[] = [];
 
+const baseConfigPath = join(ROOT, "datamitsu.config.base.js");
 afterEach(() => {
   for (const fixture of fixtures.splice(0)) {
     rmSync(fixture, { force: true, recursive: true });
@@ -115,5 +116,61 @@ function getConfig(input) {
       expect(readFileSync(join(prompts, `${skill.name}.md`), "utf8")).toBe(`# /${skill.name}\n`);
     }
     expect(readFileSync(legacy)).toEqual(legacyContent);
+  });
+  it("installs references on init and resolves both adapters from the consumer root", () => {
+    const cwd = mkdtempSync(join(tmpdir(), "datamitsu-skills-init-"));
+    fixtures.push(cwd);
+    const env = fixtureEnvironment();
+    execFileSync("git", ["init", "--quiet", cwd], { env });
+    writeFileSync(
+      join(cwd, "datamitsu.config.js"),
+      `function getMinVersion() { return "0.5.1"; }
+function getConfig(input) {
+  return { ...input, bundles: { skills: input.bundles.skills }, initCommands: [], tools: {},
+    managedConfigs: Object.fromEntries(Object.entries(input.managedConfigs).filter(([name]) =>
+      name.startsWith(".agents/skills/") || name.startsWith(".claude/skills/"))) };
+}
+`,
+    );
+
+    const cli = [CORE_CLI, "--before-config", baseConfigPath];
+    execFileSync(process.execPath, [...cli, "init"], { cwd, env, stdio: "pipe" });
+    const resourcesRoot = join(cwd, ".datamitsu/ai/skills");
+    const installed = SKILLS.flatMap((skill) =>
+      Object.entries(skill.references).map(([name, contents]) => {
+        const resource = join(resourcesRoot, skill.name, "references", name);
+        expect(readFileSync(resource, "utf8")).toBe(contents);
+        return [skill.name, name, contents] as const;
+      }),
+    );
+    const args = [...cli, "config", "reconcile", "--skip-fix"];
+    execFileSync(process.execPath, args, { cwd, env, stdio: "pipe" });
+    for (const adapterRoot of [".agents/skills", ".claude/skills"]) {
+      const adapter = readFileSync(join(cwd, adapterRoot, "dm-release-pipelines/SKILL.md"), "utf8");
+      const instructionPath = /`([^`]+\/release-pipelines\/instructions\.md)`/u.exec(adapter)?.[1];
+      expect(instructionPath).toBe(".datamitsu/ai/skills/release-pipelines/instructions.md");
+      expect(readFileSync(join(cwd, instructionPath!), "utf8")).toContain("Release pipelines");
+      expect(
+        readFileSync(
+          join(cwd, ".datamitsu/ai/skills/release-pipelines/references/build.md"),
+          "utf8",
+        ),
+      ).toContain("Go");
+    }
+    const skillPaths = SKILLS.flatMap((skill) =>
+      [".agents/skills", ".claude/skills"].map((root) =>
+        join(cwd, root, skill.managedName, "SKILL.md"),
+      ),
+    );
+    const first = skillPaths.map((file) => readFileSync(file, "utf8"));
+    execFileSync(process.execPath, args, { cwd, env, stdio: "pipe" });
+    expect(skillPaths.map((file) => readFileSync(file, "utf8"))).toEqual(first);
+    expect(
+      SKILLS.flatMap((skill) =>
+        Object.keys(skill.references).map((name) =>
+          readFileSync(join(resourcesRoot, skill.name, "references", name), "utf8"),
+        ),
+      ),
+    ).toEqual(installed.map((entry) => entry[2]));
   });
 });

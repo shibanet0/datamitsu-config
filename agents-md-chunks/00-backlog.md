@@ -1,43 +1,27 @@
 ## Backlog
 
-If `docs/backlog/` exists, it holds work that was deliberately deferred — one Markdown file per
-item, written at the moment the problem was understood, by whoever had just finished investigating
-it.
+If `docs/backlog/` exists, it holds deliberately deferred work, one Markdown file per item, written by whoever finished investigating when the problem was understood.
 
-**Search it before you start investigating anything.** Search the bodies, not just the filenames:
+**Search entry bodies, not just filenames**, before any investigation (including debugging defects or investigating performance or correctness), writing a plan, proposing a design change, or explaining why something is the way it is:
 
 ```bash
 rg -i "<symptom or subsystem>" docs/backlog/
 ```
 
-Do this before debugging a defect, before a performance or correctness investigation, before
-writing a plan, before proposing a design change, and whenever the user asks why something is the
-way it is. An entry may already hold the reproduction, the measurement, the approach that was tried
-and failed, or the constraint that rules out the obvious fix.
+A hit **re-opens triage**; it does not settle it. Read the current reasoning, check whether its premises still hold, and say so. For `worth: later` and `worth: no`, `added:` dates the entry, not necessarily the decision.
 
-A hit **re-opens the triage decision**, it does not close it. `worth: later` and `worth: no` were
-judgments made under the circumstances of the `added:` date. Read the reasoning, check whether its
-premises still hold, and say so rather than silently inheriting the old verdict.
-
-Treat an entry as evidence, not as truth: verify its `where:` anchor before relying on it, because
-the code may have moved since.
+Treat entries as evidence, not truth. Verify every `where:` anchor before relying on it; code may have moved.
 
 ### Where a finding goes
 
-Three places, and they are not interchangeable. Put a finding in exactly one:
+A finding worth recording goes to exactly one of these places:
 
-| Place                | Holds                                                               | Test                                              |
-| -------------------- | ------------------------------------------------------------------- | ------------------------------------------------- |
-| `AGENTS.md`          | A rule a contributor must follow to work correctly **now**          | Not knowing it makes you do the wrong thing today |
-| `docs/backlog/`      | Work on this repository that was deliberately deferred              | Somebody could pick it up and act on it           |
-| Agent-private memory | How **this user** works — preferences, corrections, session context | It is about the person, not the codebase          |
+- **`AGENTS.md`** — obligations a contributor must follow to work correctly **now**.
+- **`docs/backlog/`** — concrete findings about this project that were deliberately deferred, with the reasons for their triage.
+- **Agent-private memory** — how **this user** works: preferences, corrections, and session context.
 
-Agent-private facts must never be committed. Conversely, a real finding must not be left in
-agent-private memory, where the next contributor, the next agent and CI will never see it.
+Never commit agent-private facts. Do not leave project findings in private memory, where contributors, agents, and CI cannot see them.
 
-**The backlog is not a notebook.** It is not a place to park session notes, observations, ideas you
-have not examined, or anything an agent wants to remember. Every entry is a claim that something
-about this codebase is wrong or missing and that acting on it is possible. If a note fails that
-test, it does not become a backlog entry just because it has nowhere else to go.
+**The backlog is not a notebook.** A backlog entry is about something wrong or missing in this codebase that someone can fix, assess the value of fixing, or understand the reason not to fix. Do not park session notes, passing observations, unexamined ideas, or reminders there. The backlog is not a fallback: do not add a note just because it has nowhere else to go.
 
 The `dm-backlog` skill holds the format and the workflow.

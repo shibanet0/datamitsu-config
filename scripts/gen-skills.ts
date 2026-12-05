@@ -3,6 +3,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { parse, stringify } from "yaml";
 
+import { skillInstructionsPath } from "../src/datamitsu-config/agent-bundle-paths.ts";
 import { generatedSourceBanner } from "../tsdown.config-banner.ts";
 
 const skillsDir = path.join(import.meta.dirname, "../skills-chunks");
@@ -19,27 +20,72 @@ interface SkillSource {
   instructions: string;
   managedName: string;
   name: string;
+  references: Record<string, string>;
   varName: string;
 }
 
 const skills: SkillSource[] = await Promise.all(
   skillDirs.map(async (dir) => {
     const skillPath = path.join(skillsDir, dir.name);
+    const instructionsPath = skillInstructionsPath(dir.name);
 
     const instructions = await fs
       .readFile(path.join(skillPath, "instructions.md"), "utf8")
       .then((r) => r.trim());
+
     const managedName = `dm-${dir.name}`;
     const adapterPath = path.join(skillPath, "adapter.md");
     const { adapter, claudeDescription } = renderAdapter(
-      await fs.readFile(adapterPath, "utf8"),
+      (await fs.readFile(adapterPath, "utf8")).replaceAll(
+        "{{skillInstructionsPath}}",
+        instructionsPath,
+      ),
       dir.name,
       managedName,
     );
 
-    const varName = `SKILL_${dir.name.replaceAll("-", "_").toUpperCase()}`;
+    const references: Record<string, string> = {};
+    const referencesPath = path.join(skillPath, "references");
+    let referenceEntries;
+    try {
+      const referencesStat = await fs.lstat(referencesPath);
+      if (!referencesStat.isDirectory()) {
+        throw new Error(`Skill references path must be a directory: ${dir.name}/references`);
+      }
+      referenceEntries = await fs.readdir(referencesPath, { withFileTypes: true });
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+      referenceEntries = [];
+    }
+    for (const entry of referenceEntries.sort((a, b) => a.name.localeCompare(b.name))) {
+      if (!/^[A-Za-z0-9][A-Za-z0-9._-]*\.(?:md|json|mjs)$/u.test(entry.name)) {
+        throw new Error(`Unexpected skill reference name: ${dir.name}/references/${entry.name}`);
+      }
+      if (!entry.isFile()) {
+        throw new Error(
+          `Skill reference must be a regular file: ${dir.name}/references/${entry.name}`,
+        );
+      }
+      references[entry.name] = await fs.readFile(path.join(referencesPath, entry.name), "utf8");
+    }
+    if (dir.name === "release-pipelines") {
+      for (const module of ["contract.mjs", "profiles.mjs"]) {
+        if (!Object.hasOwn(references, module)) {
+          throw new Error(`Missing compiled skill reference: ${module}; run build:skills`);
+        }
+      }
+    }
 
-    return { adapter, claudeDescription, instructions, managedName, name: dir.name, varName };
+    const varName = `SKILL_${dir.name.replaceAll("-", "_").toUpperCase()}`;
+    return {
+      adapter,
+      claudeDescription,
+      instructions,
+      managedName,
+      name: dir.name,
+      references,
+      varName,
+    };
   }),
 );
 
@@ -112,6 +158,12 @@ for (const skill of skills) {
     lines.push(`const ${skill.varName}_CLAUDE_DESCRIPTION = \`${description}\`;`, "");
   }
 }
+for (const skill of skills) {
+  lines.push(
+    `const ${skill.varName}_REFERENCES: Record<string, string> = ${JSON.stringify(skill.references)};`,
+    "",
+  );
+}
 
 lines.push(
   "// ── Exports ─────────────────────────────────────────────────────────────────",
@@ -122,6 +174,7 @@ lines.push(
   "  instructions: string;",
   "  managedName: string;",
   "  name: string;",
+  "  references: Record<string, string>;",
   "}",
   "",
   "export const SKILLS: SkillDefinition[] = [",
@@ -137,6 +190,7 @@ for (const skill of skills) {
     `    instructions: ${skill.varName}_INSTRUCTIONS,`,
     `    managedName: ${JSON.stringify(skill.managedName)},`,
     `    name: "${skill.name}",`,
+    `    references: ${skill.varName}_REFERENCES,`,
     "  },",
   );
 }
