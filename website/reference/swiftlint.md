@@ -14,3 +14,24 @@ If all selected Swift files can be excluded, set `allow_zero_lintable_files: tru
 SwiftLint JSON diagnostics keep their native `Error` or `Warning` severity. The tool fails on warnings (`failOn: warning`), including when SwiftLint exits 0 for warning-only output. SwiftLint's own non-zero exit status also remains a failure.
 
 The pinned assets support macOS amd64/arm64 and Linux glibc amd64/arm64. Linux uses the verified static archive member `swiftlint-static`. Windows and Alpine are not enabled. On Linux, SwiftLint reports that `statement_position` is skipped because SourceKit access is unavailable; this integration does not claim macOS rule parity.
+
+## Opt-in fixes
+
+The separate `swiftlint-fix` fix-only tool is skipped by default, leaving SwiftFormat as the only default Swift writer. When enabled, SwiftLint's native `.swiftlint.yml` rules and exclusions still apply. The fix-only tool does not report remaining violations; run `datamitsu lint --tools swiftlint` to report and gate unfixable findings.
+
+Enable the tool in a consumer config layer after reviewing its correctable rules:
+
+```js
+function getConfig(config) {
+  return merge(config, {
+    tools: {
+      "swiftlint-fix": { skip: false },
+    },
+  });
+}
+
+globalThis.getConfig = getConfig;
+globalThis.getMinVersion = () => "0.5.2";
+```
+
+Then run `datamitsu fix --tools swiftlint-fix`. The tool invokes SwiftLint's `lint --fix` and does not use SwiftLint's `--format` mode.

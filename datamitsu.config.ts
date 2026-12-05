@@ -665,6 +665,7 @@ const cspellWords: string[] = [
   "swiftlint",
   "lintable",
   "minamijoyo",
+  "nicklockwood",
   "hclfmt",
   "ktfmt",
   "alphabetised",

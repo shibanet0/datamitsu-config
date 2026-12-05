@@ -373,6 +373,10 @@ FROM dm-build AS app-swag
 COPY --link --from=config-split /slices/app-swag.js /opt/datamitsu-config/datamitsu.config.js
 RUN datamitsu --config /opt/datamitsu-config/datamitsu.config.js install swag
 
+FROM dm-build AS app-swiftformat
+COPY --link --from=config-split /slices/app-swiftformat.js /opt/datamitsu-config/datamitsu.config.js
+RUN datamitsu --config /opt/datamitsu-config/datamitsu.config.js install swiftformat
+
 FROM dm-build AS app-swiftlint
 COPY --link --from=config-split /slices/app-swiftlint.js /opt/datamitsu-config/datamitsu.config.js
 RUN datamitsu --config /opt/datamitsu-config/datamitsu.config.js install swiftlint
@@ -566,6 +570,7 @@ COPY --link --from=app-sops /dm/store/.bin/sops /dm/store/.bin/sops
 COPY --link --from=app-sqlc /dm/store/.bin/sqlc /dm/store/.bin/sqlc
 COPY --link --from=app-stylua /dm/store/.bin/stylua /dm/store/.bin/stylua
 COPY --link --from=app-swag /dm/store/.bin/swag /dm/store/.bin/swag
+COPY --link --from=app-swiftformat /dm/store/.bin/swiftformat /dm/store/.bin/swiftformat
 COPY --link --from=app-swiftlint /dm/store/.bin/swiftlint /dm/store/.bin/swiftlint
 COPY --link --from=app-syft /dm/store/.bin/syft /dm/store/.bin/syft
 COPY --link --from=app-task /dm/store/.bin/task /dm/store/.bin/task

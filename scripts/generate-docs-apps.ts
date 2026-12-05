@@ -129,6 +129,7 @@ export const APP_CATEGORIES: Record<string, string[]> = {
     "sort-package-json",
     "sqruff",
     "stylelint",
+    "swiftformat",
     "swiftlint",
     "stylua",
     "syncpack",

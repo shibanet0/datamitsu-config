@@ -27,6 +27,7 @@ export default defineConfig((prev) => {
     "swiftlint",
     "lintable",
     "minamijoyo",
+    "nicklockwood",
     "hclfmt",
     "ktfmt",
     "alphabetised",

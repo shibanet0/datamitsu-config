@@ -173,6 +173,45 @@ const swiftlintApp: BinManager.App = {
     } as BinManager.MapOfBinaries,
   },
 };
+const swiftformatRegistry = otherBinaryApps.swiftformat;
+if (!swiftformatRegistry?.binary) {
+  throw new Error("binaryApps registry no longer defines swiftformat");
+}
+const swiftformatAssetVersion = "0.64.7";
+if (swiftformatRegistry.binary.version !== swiftformatAssetVersion) {
+  throw new Error(
+    `SwiftFormat binary registry moved to ${swiftformatRegistry.binary.version}; verify the new universal macOS asset and Linux archive members before updating this override`,
+  );
+}
+const swiftformatLinux = swiftformatRegistry.binary.binaries.linux;
+if (
+  swiftformatLinux?.amd64?.glibc?.binaryPath !== "swiftformat_linux" ||
+  swiftformatLinux?.arm64?.glibc?.binaryPath !== "swiftformat_linux_aarch64"
+) {
+  throw new Error(
+    "SwiftFormat Linux binary paths must match the verified release archive members; update the pin and guard",
+  );
+}
+// pull-releases does not recognize this universal macOS asset; keep its release-API digest here.
+const swiftformatMac = {
+  binaryPath: "swiftformat",
+  contentType: "zip",
+  hash: "sha256:e82e224325cbd3403fc7b68caf6c917926dc106de3af875fca4b87e3c4634038",
+  url: `https://github.com/nicklockwood/SwiftFormat/releases/download/${swiftformatAssetVersion}/swiftformat.zip`,
+};
+const swiftformatApp: BinManager.App = {
+  ...swiftformatRegistry,
+  binary: {
+    ...swiftformatRegistry.binary,
+    binaries: {
+      ...swiftformatRegistry.binary.binaries,
+      darwin: {
+        amd64: { unknown: swiftformatMac },
+        arm64: { unknown: swiftformatMac },
+      },
+    } as BinManager.MapOfBinaries,
+  },
+};
 
 const allApps: BinManager.MapOfApps = {
   ...otherBinaryApps,
@@ -588,6 +627,7 @@ const allApps: BinManager.MapOfApps = {
     },
   },
   stylelint: stylelintApp,
+  swiftformat: swiftformatApp,
   swiftlint: swiftlintApp,
   syncpack: {
     description: nodeVersions.syncpack.description,
