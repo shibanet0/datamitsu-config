@@ -134,6 +134,46 @@ const protocApp: BinManager.App = {
   },
 };
 
+const swiftlintRegistry = otherBinaryApps.swiftlint;
+if (!swiftlintRegistry?.binary) {
+  throw new Error("binaryApps registry no longer defines swiftlint");
+}
+const swiftlintAssetVersion = "0.65.1";
+if (swiftlintRegistry.binary.version !== swiftlintAssetVersion) {
+  throw new Error(
+    `SwiftLint binary registry moved to ${swiftlintRegistry.binary.version}; verify the new universal macOS asset and both Linux static archive members before updating this override`,
+  );
+}
+const swiftlintLinux = swiftlintRegistry.binary.binaries.linux;
+if (
+  swiftlintLinux?.amd64?.glibc?.binaryPath !== "swiftlint-static" ||
+  swiftlintLinux?.arm64?.glibc?.binaryPath !== "swiftlint-static"
+) {
+  throw new Error(
+    "SwiftLint Linux registry must use swiftlint-static for both glibc architectures; verify both archive members before updating this override",
+  );
+}
+// 0.65.1 API marks this asset universal; keep its verified SHA-256 and executable path here.
+const swiftlintPortableMac = {
+  binaryPath: "swiftlint",
+  contentType: "zip",
+  hash: "sha256:c1e429b0599cf1b516f369a2d9ec04eaf0e436f3c12b637df8851fa52ff694d0",
+  url: `https://github.com/realm/SwiftLint/releases/download/${swiftlintAssetVersion}/portable_swiftlint.zip`,
+};
+const swiftlintApp: BinManager.App = {
+  ...swiftlintRegistry,
+  binary: {
+    ...swiftlintRegistry.binary,
+    binaries: {
+      ...swiftlintRegistry.binary.binaries,
+      darwin: {
+        amd64: { unknown: swiftlintPortableMac },
+        arm64: { unknown: swiftlintPortableMac },
+      },
+    } as BinManager.MapOfBinaries,
+  },
+};
+
 const allApps: BinManager.MapOfApps = {
   ...otherBinaryApps,
   ...externalApps,
@@ -548,6 +588,7 @@ const allApps: BinManager.MapOfApps = {
     },
   },
   stylelint: stylelintApp,
+  swiftlint: swiftlintApp,
   syncpack: {
     description: nodeVersions.syncpack.description,
     files: {

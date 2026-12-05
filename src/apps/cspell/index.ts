@@ -193,6 +193,7 @@ const words: string[] = [
   "stylelintcache",
   "svinarev",
   "swaggo",
+  "swiftlint",
   "syft",
   "syncpackrc",
   "synctex",

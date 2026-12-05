@@ -28,6 +28,7 @@ import {
   shellGlobs,
   sqlGlobs,
   stylelintGlobs,
+  swiftGlobs,
   syncpackGlobs,
   tomlGlobs,
   tscGlobs,
@@ -81,6 +82,7 @@ type Tool =
   | "sqruff"
   | "stylelint"
   | "stylua"
+  | "swiftlint"
   | "syncpack"
   | "terraform-docs"
   | "terraform-fmt"
@@ -173,6 +175,7 @@ const _lintPriority: Tool[] = [
   "golangci-lint-fmt",
   "ruff",
   "ruff-format",
+  "swiftlint",
   "sqruff",
   "ty",
   "ktfmt",
@@ -1526,6 +1529,32 @@ export const toolsConfig: config.MapOfTools = {
         scope: "per-file",
       },
     },
+  },
+  swiftlint: {
+    name: "SwiftLint - Swift Linter",
+    operations: {
+      lint: {
+        app: "swiftlint",
+        // SwiftLint discovers the native .swiftlint.yml hierarchy. Its `included` list does not
+        // constrain explicit paths; --force-exclude applies native exclusions to the selected files.
+        // Enable SwiftLint's zero-file allowance when selected paths can all be excluded.
+        // Its default fails when no Swift files remain, and Datamitsu preserves that exit status.
+        args: ["lint", "--reporter", "json", "--force-exclude", "--no-cache", "--", "{files}"],
+        cache: false,
+        failOn: "warning",
+        globs: swiftGlobs,
+        priority: lintPriority.swiftlint,
+        scope: "per-project",
+      },
+    },
+    outputParser: { module: "core", parser: "swiftlint" },
+    projectTypes: ["swift-project"],
+    skip:
+      (runtimeFacts.os !== "darwin" || !["amd64", "arm64"].includes(runtimeFacts.arch)) &&
+      (runtimeFacts.os !== "linux" ||
+        !["amd64", "arm64"].includes(runtimeFacts.arch) ||
+        runtimeFacts.libc !== "glibc"),
+    skipReason: "no verified SwiftLint binary for this host platform",
   },
   syncpack: {
     name: "syncpack",

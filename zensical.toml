@@ -80,6 +80,7 @@ Reference = [
   { Apps = "reference/apps.md" },
   { "Lua Formatting" = "reference/lua.md" },
   { Tools = "reference/tools.md" },
+  { SwiftLint = "reference/swiftlint.md" },
   { "Kotlin Configuration" = "reference/kotlin.md" },
   { "Project Types" = "reference/project-types.md" },
   { "Managed Configs" = "reference/managed-configs.md" },

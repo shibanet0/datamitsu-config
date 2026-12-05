@@ -253,3 +253,4 @@ export const lefthookConfigGlobs: string[] = [
 ];
 
 export const kotlinGlobs: string[] = ["**/*.kt", "**/*.kts"];
+export const swiftGlobs: string[] = ["**/*.swift"];

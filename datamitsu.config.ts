@@ -491,7 +491,7 @@ catalog:
   "@commitlint/config-conventional": 21.2.4
   "@commitlint/format": 21.2.3
   "@commitlint/types": 21.2.3
-  "@datamitsu/datamitsu": 0.0.0-unstable.202612050024.47454086560.1
+  "@datamitsu/datamitsu": 0.0.0-unstable.202612051219.47518977178.1
   "@e18e/eslint-plugin": 0.8.1
   "@eslint-community/eslint-plugin-eslint-comments": 4.8.1
   "@eslint-react/eslint-plugin": 5.30.1
@@ -619,7 +619,7 @@ updateNotifier: false
 verifyDepsBeforeRun: install
 verifyStoreIntegrity: true
 `,
-      expectChainHash: "xxh3:3ef72301a57f60a138356659515a98ab",
+      expectChainHash: "xxh3:946d53c4b2e8297c8ab3c954fc8aad48",
     },
   },
   tools: {
@@ -662,6 +662,8 @@ const cspellWords: string[] = [
   "goja",
   "unrs",
   "tfupdate",
+  "swiftlint",
+  "lintable",
   "minamijoyo",
   "hclfmt",
   "ktfmt",

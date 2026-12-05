@@ -273,6 +273,11 @@
       "source": "github",
       "tag": "v2.0.0-rc5"
     },
+    "swiftlint": {
+      "repository": "realm/SwiftLint",
+      "source": "github",
+      "tag": "0.65.1"
+    },
     "syft": {
       "repository": "anchore/syft",
       "source": "github",
@@ -3866,6 +3871,37 @@
         "apiUrl": "https://api.github.com",
         "repository": "swaggo/swag",
         "tag": "v2.0.0-rc5",
+        "type": "github",
+        "url": "https://github.com"
+      }
+    },
+    "swiftlint": {
+      "binaries": {
+        "linux": {
+          "amd64": {
+            "glibc": {
+              "binaryPath": "swiftlint-static",
+              "contentType": "zip",
+              "hash": "sha256:caeed6f4a679c35539ffaf124f6c4ab4a8416917f7d8796279dc52b74026059d",
+              "url": "https://github.com/realm/SwiftLint/releases/download/0.65.1/swiftlint_linux_amd64.zip"
+            }
+          },
+          "arm64": {
+            "glibc": {
+              "binaryPath": "swiftlint-static",
+              "contentType": "zip",
+              "hash": "sha256:9ffa52f478e6d8eb485d37d14715ffac90abc81c58f3370d598bf75be05605f8",
+              "url": "https://github.com/realm/SwiftLint/releases/download/0.65.1/swiftlint_linux_arm64.zip"
+            }
+          }
+        }
+      },
+      "configHash": "64d465ae1396a5f0eef7394466ecff5e",
+      "description": "A tool to enforce Swift style and conventions.",
+      "source": {
+        "apiUrl": "https://api.github.com",
+        "repository": "realm/SwiftLint",
+        "tag": "0.65.1",
         "type": "github",
         "url": "https://github.com"
       }
