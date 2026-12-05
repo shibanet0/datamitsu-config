@@ -24,6 +24,8 @@ export default defineConfig((prev) => {
     "goja",
     "unrs",
     "tfupdate",
+    "swiftlint",
+    "lintable",
     "minamijoyo",
     "hclfmt",
     "ktfmt",
