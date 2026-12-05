@@ -462,7 +462,7 @@ post-checkout:
   },
   "packageManager": "pnpm@12.24.0",
   "engines": {
-    "node": ">=22.13.0 <23 || >=24.0.0"
+    "node": ">=22.12.0"
   },
   "devEngines": {
     "runtime": {
