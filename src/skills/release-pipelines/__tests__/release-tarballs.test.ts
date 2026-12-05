@@ -224,7 +224,8 @@ describe("offline npm tarball consumers", () => {
       (pkg: Record<string, unknown>) => {
         delete (pkg.exports as Record<string, unknown>)["./data.json"];
       },
-      "import '@acme/math/data.json'",
+      "import '@acme/math/data.json' with { type: 'json' }",
+      /\[ERR_PACKAGE_PATH_NOT_EXPORTED\]/,
     ],
     [
       "missing types file",
@@ -234,6 +235,7 @@ describe("offline npm tarball consumers", () => {
         pkg.files = ["package.json"];
       },
       "import type { Point } from '@acme/math'; const point: Point = { x: 1, y: 2 }; void point;",
+      undefined,
     ],
     [
       "missing bin file",
@@ -242,6 +244,7 @@ describe("offline npm tarball consumers", () => {
         pkg.bin = { "acme-math": "./bin/missing.js" };
       },
       "",
+      undefined,
     ],
     [
       "excluded resource",
@@ -249,9 +252,10 @@ describe("offline npm tarball consumers", () => {
       (pkg: Record<string, unknown>) => {
         pkg.files = ["src"];
       },
-      "import '@acme/math/data.json'",
+      "import '@acme/math/data.json' with { type: 'json' }",
+      /\[ERR_MODULE_NOT_FOUND\]/,
     ],
-  ] as const)("rejects %s in the installed consumer", (_label, kind, mutate, source) => {
+  ] as const)("rejects %s in the installed consumer", (_label, kind, mutate, source, error) => {
     const p = packed(kind, mutate);
     try {
       if (kind === "cli")
@@ -276,7 +280,7 @@ describe("offline npm tarball consumers", () => {
       } else
         expect(() =>
           run(process.execPath, ["--input-type=module", "-e", source], p.consumer),
-        ).toThrow();
+        ).toThrow(error);
     } finally {
       rmSync(p.temp, { force: true, recursive: true });
     }
