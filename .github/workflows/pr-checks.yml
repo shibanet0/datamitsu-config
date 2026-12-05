@@ -119,6 +119,28 @@ jobs:
         variant:
           - debian
           - alpine
+  docker-required:
+    if: ${{ always() }}
+    name: Docker Build Test (${{ matrix.variant }})
+    needs:
+      - docker-build
+    permissions: {}
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          DOCKER_RESULT: ${{ needs.docker-build.result }}
+        name: Require the full Docker matrix to pass
+        run: |
+          if [[ "$DOCKER_RESULT" != success ]]; then
+            echo "::error::Docker build and smoke matrix returned $DOCKER_RESULT"
+            exit 1
+          fi
+    strategy:
+      fail-fast: false
+      matrix:
+        variant:
+          - debian
+          - alpine
   fresh-init:
     name: Fresh Init Smoke Test
     runs-on: ubuntu-latest
