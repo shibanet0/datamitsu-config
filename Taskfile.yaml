@@ -334,7 +334,7 @@ tasks:
     cmds:
       - node scripts/test-core-compatibility.ts
       - node scripts/test-fresh-init.ts
-    desc: "Check unsupported stable-core rejection, then smoke-test auto and layered init, reconcile and check (requires build first)"
+    desc: "Check stable-core rejection, then pack/install the wrapper and smoke-test its workspace-member probe, root init/reconcile, pnpm lock sync, clean full check and scoped create-missing (requires build first)"
   test:platform:darwin:
     cmds:
       - node scripts/test-platforms.ts darwin --skip-passed

@@ -131,10 +131,9 @@ setting it does not recognize. The settings pnpm 12 removed — `confirmModulesP
 `allowNonAppliedPatches` becomes `allowUnusedPatches` with its value, and `auditLevel` gives way to
 `audit.level`. Everything else under `audit`, such as the `audit.ignore` list, is kept.
 
-pnpm 12 records the `packageManager` version in `pnpm-lock.yaml`. The managed `package.json` pins
-the pnpm version this package ships with, so a reconciliation that moves it leaves the lockfile out
-of date, and `pnpm install --frozen-lockfile` fails in CI. Run `pnpm install` after reconciling and
-commit `pnpm-lock.yaml` together with `package.json`.
+pnpm 12 records the `packageManager` version in `pnpm-lock.yaml`. Reconciliation can change
+that pin and leave the lockfile out of date. Run `pnpm install --no-frozen-lockfile` after
+reconciling, then commit `pnpm-lock.yaml` together with `package.json`.
 
 The managed `.config/wt.toml` cache-copy hook uses the launcher recorded by `datamitsu init`
 (`facts().binaryCommand`). It keeps the new worktree as the destination and adds the base
