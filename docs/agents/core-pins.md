@@ -20,11 +20,21 @@ generators use native `merge`, introduced in stable 0.5.2; 0.5.1 is unsupported.
 The package-local wrapper pins 0.6.0; named-runtime execution and verified CPython
 provisioning require that stable core. Keep the parser pin and generated Docker base tags aligned.
 
-`task test:fresh-init` checks both sides: a SHA-256-verified published 0.5.1 binary
-must reject the built bundle before any managed-content callback runs; the pinned
-core must initialize the bundle as the auto config and then through a before-config
-layer before reconcile/check. Testing only the dev core in a layered fixture does
-not establish compatibility with a global stable binary.
+`task test:fresh-init` keeps the stable-floor rejection check: the SHA-256-verified
+published 0.5.1 binary must reject the built bundle before a managed-content callback
+runs. The fresh-init fixture packs the built wrapper payload in a disposable copy,
+installs it in a new Git pnpm workspace, and invokes read-only `pnpm datamitsu config show`
+from a workspace member. A probe in `sharedStorage` exposes `facts().binaryCommand` with
+no launcher marker present, so the wrapper must resolve the package-local pnpm command.
+It then runs `init` and reconcile at the Git root. Reconcile rewrites the installed wrapper
+dependency to its published catalog spec, so the test reapplies the packed tarball through
+a workspace override in the disposable consumer only; it does not change the config branch.
+It runs `pnpm install --no-frozen-lockfile` to sync the generated pnpm version into the lock,
+then requires full `check` to leave Git status clean. A separate create-missing scenario
+checks only the new project changes and that an existing custom file stays untouched.
+The probe asserts pnpm only; it does not promise auto-detection for other launchers.
+Wrappers must pass `--binary-command` or set `DATAMITSU_BINARY_COMMAND`.
+Pass `--core-dev-link <path>` to override the core only in the disposable consumer while testing an unpublished core build.
 
 ## Node support floor
 

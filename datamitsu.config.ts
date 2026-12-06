@@ -475,6 +475,7 @@ post-checkout:
 `,
       expectChainHash: "xxh3:64cd8c5ef331dc5b9bd48586fef4e162",
     },
+    // This root package does not depend on itself, so its workspace catalog omits the upstream self entry.
     "pnpm-workspace.yaml": {
       ...config.managedConfigs?.["pnpm-workspace.yaml"],
       content: () => /*yaml*/ `allowBuilds:
@@ -491,7 +492,7 @@ catalog:
   "@commitlint/config-conventional": 21.2.4
   "@commitlint/format": 21.2.3
   "@commitlint/types": 21.2.3
-  "@datamitsu/datamitsu": 0.0.0-unstable.202612051219.47518977178.1
+  "@datamitsu/datamitsu": 0.0.0-unstable.202612052305.47580478335.1
   "@e18e/eslint-plugin": 0.8.1
   "@eslint-community/eslint-plugin-eslint-comments": 4.8.1
   "@eslint-react/eslint-plugin": 5.30.7
@@ -619,7 +620,7 @@ updateNotifier: false
 verifyDepsBeforeRun: install
 verifyStoreIntegrity: true
 `,
-      expectChainHash: "xxh3:31b4d588f41a3accebcd4bb8d4e47bba",
+      expectChainHash: "xxh3:2b4d1886936b882f35de8b43ad692a41",
     },
   },
   tools: {
