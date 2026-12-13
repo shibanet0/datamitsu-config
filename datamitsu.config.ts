@@ -606,6 +606,9 @@ packageExtensions:
   eslint-plugin-compat:
     dependencies:
       caniuse-lite: "*"
+permissions:
+  tsdown:
+    skills: false
 preferFrozenLockfile: true
 resolutionMode: lowest-direct
 savePrefix: ""
@@ -620,7 +623,7 @@ updateNotifier: false
 verifyDepsBeforeRun: install
 verifyStoreIntegrity: true
 `,
-      expectChainHash: "xxh3:4bfea8b3f82273b8b1e8c888ad70d083",
+      expectChainHash: "xxh3:bd6afa686d79f8205071373c31b495ba",
     },
   },
   tools: {

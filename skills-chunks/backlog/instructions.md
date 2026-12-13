@@ -132,6 +132,10 @@ Create or update entries only when the user has authorized changes. Otherwise re
 
 ---
 
+## What should we tackle next?
+
+Answer in chat: recommend one actionable entry, or explain why none is ready. Explain why now using facts you verified in the current repository: who or what is affected, what waiting costs, and what evidence points to the effort or blast radius. A worth label alone is not evidence. An unresolved blocker makes the dependent entry less ready; the work it would unlock can make the prerequisite a higher priority. Skip per-entry questionnaires and save a full walkthrough for when it is requested. This is advice only: do not change files or start work without a separate explicit request.
+
 ## Working an entry
 
 When asked to work on a backlog item, before touching anything:

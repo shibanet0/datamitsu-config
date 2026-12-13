@@ -24,6 +24,14 @@ describe("pnpmWorkspaceYaml", () => {
     expect(render("{}").catalog[selfName]).toBe(selfVersion);
   });
 
+  it("disables tsdown skills even in a previously opted-in workspace", () => {
+    expect(render("").permissions).toEqual({ tsdown: { skills: false } });
+    const permissions = { other: { skills: true }, tsdown: { skills: true } };
+    expect(render(stringify({ permissions })).permissions).toEqual({
+      other: { skills: true },
+      tsdown: { skills: false },
+    });
+  });
   it("preserves existing catalog entries and sorts keys", () => {
     const result = render(JSON.stringify({ catalog: { zod: "3.0.0" } }));
 

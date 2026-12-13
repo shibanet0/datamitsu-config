@@ -2,6 +2,13 @@
 
 When designing or reviewing scripts, check names, test scope and budgets, build and generation dependencies, hook checks, and orchestration against this contract. Preserve explicit project overrides. This contract does not authorize running scripts, performing destructive operations, or deploying.
 
+## TypeScript Script Runtime
+
+- Default to `node path/to/script.ts` with native type stripping on the project's Node version. Do not add flags, loaders, or `NODE_OPTIONS` workarounds.
+- Prefer erasable TypeScript syntax, explicit file extensions in relative imports (e.g. `./helpers.ts`), and `import type` for type-only imports. Node strips types without type checking or transforming `tsconfig.json` path aliases.
+- If direct Node execution is impractical, use `{{datamitsu}} exec bun -- path/to/script.ts` as a last resort, never ambient Bun.
+- Avoid new `tsx` calls because of startup overhead. When working on a script invoked through `tsx`, migrate the call if doing so preserves behavior.
+
 ## Package Contract
 
 Every repository package, regardless of language (TypeScript, Go, Python, Rust, Swift, Kotlin), exposes a `package.json` with unified scripts so monorepo entry points stay consistent and Turbo can orchestrate them.
@@ -40,6 +47,8 @@ Implement the relevant subset; names and meanings are fixed.
 - **`test:snapshots`** — Separate visual/screenshot tests, excluded from `test` by default. Ordinary text, object, and inline snapshot assertions stay in unit/integration suites; snapshots alone do not make them visual tests.
 - **`test:snapshots:update`** — Update screenshot baselines.
 - **`test:update`** — Update inline snapshots.
+
+When testing a change of state, start with the old state, run the supported operation, and check the result where the user sees it. A clean install with a feature disabled can show that its files are not installed. To verify removal, start with the files installed, disable the feature, and check that the files are gone.
 
 Set a fast-run budget where feedback is needed: package speed does not establish root speed. Specify runner resources, parallelism, cache conditions, and setup costs; cache hits alone do not prove speed. No universal time threshold applies. If growth exceeds budget, optimize or explicitly revise the subset, budget, or hook placement; never silently drop tests from the complete suite.
 
