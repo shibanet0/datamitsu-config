@@ -1215,7 +1215,7 @@ When designing or reviewing scripts, check names, test scope and budgets, build 
 
 - Default to \`node path/to/script.ts\` with native type stripping on the project's Node version. Do not add flags, loaders, or \`NODE_OPTIONS\` workarounds.
 - Prefer erasable TypeScript syntax, explicit file extensions in relative imports (e.g. \`./helpers.ts\`), and \`import type\` for type-only imports. Node strips types without type checking or transforming \`tsconfig.json\` path aliases.
-- If direct Node execution is impractical, use \`{{datamitsu}} exec bun -- path/to/script.ts\` as a last resort, never ambient Bun.
+- If direct Node execution is impractical, use \`{{datamitsu}} runtime run bun -- path/to/script.ts\` as a last resort, never ambient Bun.
 - Avoid new \`tsx\` calls because of startup overhead. When working on a script invoked through \`tsx\`, migrate the call if doing so preserves behavior.
 
 ## Package Contract
@@ -2045,7 +2045,7 @@ export const SKILL_OPERATOR_RUNBOOK_INSTRUCTIONS_HASH = "aa238620393f2f3c37c7b3b
 export const SKILL_OPERATOR_RUNBOOK_ADAPTER_HASH = "ce85d7c4870cdb96d078e6e35e27a588741cb85716632748504466890844c5a6"; // prettier-ignore
 export const SKILL_PR_DESCRIPTION_INSTRUCTIONS_HASH = "566529521d54bcca0d0ce03d99f796610ca680bf7d38ca80ca7a5de8f0e8d7ce"; // prettier-ignore
 export const SKILL_PR_DESCRIPTION_ADAPTER_HASH = "717413f64f499a37d4a2f172c8a3625473ed4af0c11822848e67d2ac9527a8e0"; // prettier-ignore
-export const SKILL_PROJECT_SCRIPTS_INSTRUCTIONS_HASH = "b2a2631094072a597a00df66b79c86f8911c3fa66882e5bff93fd6c911b5e9c6"; // prettier-ignore
+export const SKILL_PROJECT_SCRIPTS_INSTRUCTIONS_HASH = "7e114c17cf341f79f98a63e5f109aeadc2f716c9bc1631b6a3cfd695a698bb18"; // prettier-ignore
 export const SKILL_PROJECT_SCRIPTS_ADAPTER_HASH = "eefa959e07ac0e4d1cdfc8dc1903f85ff64fef41c1b1c6ff4766dd498fd2c938"; // prettier-ignore
 export const SKILL_RELEASE_PIPELINES_INSTRUCTIONS_HASH = "0bfc9eb2269b1f64ecc17c06502677e85600142f29a9afbbe4b27c883ed419ec"; // prettier-ignore
 export const SKILL_RELEASE_PIPELINES_ADAPTER_HASH = "ac31b75a836103a9b77b43b0f8397b62a2d6a0898e4c1c4a1f03c11e99e3da17"; // prettier-ignore

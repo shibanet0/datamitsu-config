@@ -6,7 +6,7 @@ When designing or reviewing scripts, check names, test scope and budgets, build 
 
 - Default to `node path/to/script.ts` with native type stripping on the project's Node version. Do not add flags, loaders, or `NODE_OPTIONS` workarounds.
 - Prefer erasable TypeScript syntax, explicit file extensions in relative imports (e.g. `./helpers.ts`), and `import type` for type-only imports. Node strips types without type checking or transforming `tsconfig.json` path aliases.
-- If direct Node execution is impractical, use `{{datamitsu}} exec bun -- path/to/script.ts` as a last resort, never ambient Bun.
+- If direct Node execution is impractical, use `{{datamitsu}} runtime run bun -- path/to/script.ts` as a last resort, never ambient Bun.
 - Avoid new `tsx` calls because of startup overhead. When working on a script invoked through `tsx`, migrate the call if doing so preserves behavior.
 
 ## Package Contract
