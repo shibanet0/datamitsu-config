@@ -11,6 +11,10 @@ Documentation is required for every user-facing change. Update it in the same PR
 ### Documentation Quality
 
 - Review documentation as rigorously as code for clarity, accuracy, and completeness.
+- Check that the documentation uses the same term for the same concept. Do not switch terms just for variety.
+- Check that each quick start ends with a result the reader can observe and explains how to recognize it. A successful command alone does not show that the feature works.
+- Check that a task guide shows only the choices its task needs and links to the authoritative reference for the full list of options or presets instead of duplicating it.
+- Before a guide asks readers to make a choice, check that it has explained the concepts they need to decide or explicitly listed them as prerequisites.
 - **Test every code example before merging.**
 
 ### Diagrams

@@ -94,6 +94,10 @@ export const pnpmWorkspaceYaml: config.ManagedConfig = {
       engineStrict: true,
       hoistPattern: [],
       optimisticRepeatInstall: true,
+      permissions: {
+        ...base.permissions,
+        tsdown: { ...base.permissions?.tsdown, skills: false },
+      },
       resolutionMode: "lowest-direct",
       savePrefix: "",
       strictSsl: true,

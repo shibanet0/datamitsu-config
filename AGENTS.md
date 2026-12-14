@@ -61,6 +61,11 @@ register legacy paths for automatic deletion; a consumer may have customized the
 In both adapter templates, use `{{skillInstructionsPath}}` for the skill's instructions.
 The generator resolves it from the installed skills directory and the skill name.
 
+After the build, follow the path in the installed adapter and compare the
+instructions at that path with the authored source. Check both the `.agents`
+and `.claude` variants when changing an adapter. Regenerating `skills.ts` alone
+does not verify what an agent reads.
+
 ## Documentation Generation
 
 Documentation is built with Zensical from `website/`, with its theme overrides in `overrides/`.
@@ -420,6 +425,11 @@ Before completing a change to configuration sources or their generators in this 
    or conflicts with the user's work. Resolve conflicts before writing; do not overwrite user changes.
 3. Run `pnpm dm config reconcile` to apply the rebuilt configuration to this repository.
 4. Inspect the rendered files and exercise the affected tools, then run `pnpm dm check`.
+
+When reviewing a configuration change, start with the affected contract and one
+project that uses it. Expand coverage when the change affects compatibility,
+override precedence, or files written by reconciliation. For a merge change,
+verify that an explicit project override survives in the rendered file.
 
 This workflow authorizes reconciliation here without a separate request, unless the user has
 restricted writes for the current task. Build, init and dry-run alone do not complete a

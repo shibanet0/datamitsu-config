@@ -382,7 +382,7 @@ async function main(): Promise<void> {
     const coreBin = path.join(corePackageRoot, "bin", "index.js");
 
     // pnpm may add exact release-age exceptions for the core package and its platform binaries.
-    const expectedReleaseAgeExclusions = coreDevLink
+    const allowedReleaseAgeExclusions = coreDevLink
       ? []
       : [
           `${corePackageManifest.name}@${corePackageManifest.version}`,
@@ -415,7 +415,8 @@ async function main(): Promise<void> {
     if (
       invalidReleaseAgeExclusions ||
       !isDeepStrictEqual(initialWorkspacePolicy, installedWorkspacePolicy) ||
-      JSON.stringify(actualReleaseAgeExclusions) !== JSON.stringify(expectedReleaseAgeExclusions)
+      new Set(actualReleaseAgeExclusions).size !== actualReleaseAgeExclusions.length ||
+      actualReleaseAgeExclusions.some((value) => !allowedReleaseAgeExclusions.includes(value))
     ) {
       throw new Error(
         `pnpm install added unexpected workspace policy: ${JSON.stringify(rawReleaseAgeExclusions)}`,
@@ -424,7 +425,7 @@ async function main(): Promise<void> {
     const expectedInstallPaths = [
       "package.json",
       "pnpm-lock.yaml",
-      ...(expectedReleaseAgeExclusions.length > 0 ? ["pnpm-workspace.yaml"] : []),
+      ...(rawReleaseAgeExclusions !== undefined ? ["pnpm-workspace.yaml"] : []),
     ].sort();
 
     const installStatus = await run(
@@ -600,7 +601,21 @@ async function main(): Promise<void> {
     if (workspaceWithWrapperOverride === workspaceAfterReconcile) {
       throw new Error("could not reapply the packed-wrapper override in the disposable workspace");
     }
-    await writeFile(path.join(work, "pnpm-workspace.yaml"), workspaceWithWrapperOverride);
+    const workspaceDocuments = parseYamlDocuments(workspaceWithWrapperOverride);
+    const workspacePolicy = workspaceDocuments[0];
+    if (!workspacePolicy) throw new Error("Missing reconciled workspace policy");
+    if (allowedReleaseAgeExclusions.length > 0) {
+      const existing = workspacePolicy.get("minimumReleaseAgeExclude", true)?.toJSON() as
+        | string[]
+        | undefined;
+      workspacePolicy.set("minimumReleaseAgeExclude", [
+        ...new Set([...(existing ?? []), ...allowedReleaseAgeExclusions]),
+      ]);
+    }
+    await writeFile(
+      path.join(work, "pnpm-workspace.yaml"),
+      workspaceDocuments.map((document) => document.toString()).join(""),
+    );
     const workspaceAfterOverride = await readFile(path.join(work, "pnpm-workspace.yaml"), "utf8");
     if (!workspaceAfterOverride.includes(path.basename(wrapperTarball))) {
       throw new Error("scratch workspace override does not identify the packed wrapper tarball");
