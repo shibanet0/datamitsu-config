@@ -475,6 +475,7 @@ post-checkout:
 `,
       expectChainHash: "xxh3:74c5309f4d82dde7c500a80bd67b86be",
     },
+    // This root package does not depend on itself, so its workspace catalog omits the upstream self entry.
     "pnpm-workspace.yaml": {
       ...config.managedConfigs?.["pnpm-workspace.yaml"],
       content: () => /*yaml*/ `allowBuilds:
@@ -605,6 +606,9 @@ packageExtensions:
   eslint-plugin-compat:
     dependencies:
       caniuse-lite: "*"
+permissions:
+  tsdown:
+    skills: false
 preferFrozenLockfile: true
 resolutionMode: lowest-direct
 savePrefix: ""
@@ -619,7 +623,7 @@ updateNotifier: false
 verifyDepsBeforeRun: install
 verifyStoreIntegrity: true
 `,
-      expectChainHash: "xxh3:3e3a51689610b0fb583b8810f5a6bd50",
+      expectChainHash: "xxh3:bd0c2fb8af3e54e677026b1af80fed5d",
     },
   },
   tools: {

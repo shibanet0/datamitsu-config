@@ -158,7 +158,7 @@ function getConfig(cfg: config.Config): config.Config {
 globalThis.getConfig = getConfig;
 
 const getMinVersion = (): string => {
-  return "0.6.2";
+  return "0.7.3";
 };
 
 globalThis.getMinVersion = getMinVersion;

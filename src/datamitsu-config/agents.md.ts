@@ -393,6 +393,10 @@ Documentation is required for every user-facing change. Update it in the same PR
 ### Documentation Quality
 
 - Review documentation as rigorously as code for clarity, accuracy, and completeness.
+- Check that the documentation uses the same term for the same concept. Do not switch terms just for variety.
+- Check that each quick start ends with a result the reader can observe and explains how to recognize it. A successful command alone does not show that the feature works.
+- Check that a task guide shows only the choices its task needs and links to the authoritative reference for the full list of options or presets instead of duplicating it.
+- Before a guide asks readers to make a choice, check that it has explained the concepts they need to decide or explicitly listed them as prerequisites.
 - **Test every code example before merging.**
 
 ### Diagrams
@@ -464,7 +468,7 @@ export const CHUNK_00_DEPENDABOT_HASH = "1d38f7ce7d080b6c46f914c90016fe145359032
 export const CHUNK_00_PRIVACY_HASH = "b223e93847d12a17124ce5b4c0cd867c5fa84f4e32977a4e60865bd0228f2be1"; // prettier-ignore
 export const CHUNK_00_SCRIPTS_HASH = "dc3e790166c8064b6289eb79dbb1d1eb6dc9ab1918f6c8385bce160720400278"; // prettier-ignore
 export const CHUNK_00_STACK_HASH = "6854a06d36034d1230cd270d2713bbd66b5d1204173e225ba84acedbe4e59437"; // prettier-ignore
-export const CHUNK_10_DOCS_HASH = "c7fa7d871014ee247c0917fa32ef032d376454fef18cfb028f1973ea7ebaac7e"; // prettier-ignore
+export const CHUNK_10_DOCS_HASH = "9997422dc7d3081f983123e8c789e100cae1010551463fd2fc2372ce20aac99c"; // prettier-ignore
 export const CHUNK_20_DOCS_MARKDOWN_HASH = "e877ea7a095fefab581e49edeff5c3aca58537e2ca3484e7f5c1b7e5059e011e"; // prettier-ignore
 export const CHUNK_20_DOCS_WEBSITE_HASH = "9aaea02394a2b4f42b94faff07071d2029dc21926341c5c0f40777d37b1ead8c"; // prettier-ignore
 

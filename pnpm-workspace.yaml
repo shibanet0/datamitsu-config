@@ -126,6 +126,9 @@ packageExtensions:
   eslint-plugin-compat:
     dependencies:
       caniuse-lite: "*"
+permissions:
+  tsdown:
+    skills: false
 preferFrozenLockfile: true
 resolutionMode: lowest-direct
 savePrefix: ""
