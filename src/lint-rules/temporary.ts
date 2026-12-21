@@ -41,6 +41,10 @@ const DEPENDENCY_UPDATE_RULES: Partial<Record<KnownRuleName, string>> = {
     "new in eslint-plugin-import-x 4.18.1 — off until decided",
   "import-x/avoid-namespace-import": "new in eslint-plugin-import-x 4.18.1 — off until decided",
   "import-x/avoid-re-export-all": "new in eslint-plugin-import-x 4.18.1 — off until decided",
+  "jsdoc/no-bad-blocks": "new in oxlint 1.97.0 — off until decided",
+  "jsdoc/require-asterisk-prefix": "new in oxlint 1.97.0 — off until decided",
+  "jsdoc/require-hyphen-before-param-description": "new in oxlint 1.97.0 — off until decided",
+  "jsdoc/require-template-description": "new in oxlint 1.97.0 — off until decided",
   "perfectionist/sort-constructor-parameters":
     "new in eslint-plugin-perfectionist 5.13.0 — off until decided",
   "playwright/no-identical-title": "new in eslint-plugin-playwright 2.12 — off until decided",
@@ -74,6 +78,8 @@ const DEPENDENCY_UPDATE_RULES: Partial<Record<KnownRuleName, string>> = {
     "new in eslint-plugin-sonarjs 4.2.1 — off until decided",
   "sonarjs/vitest-mock-at-module-scope":
     "new in eslint-plugin-sonarjs 4.2.1 — off until decided; may duplicate oxlint's vitest/hoisted-apis-on-top",
+  "storybook/static-csf-properties": "new in eslint-plugin-storybook 11.0.5 — off until decided",
+  "unicorn/no-adjacent-block-comments": "new in eslint-plugin-unicorn 81.0.1 — off until decided",
   "unicorn/no-asterisk-prefix-in-documentation-comments":
     "new in eslint-plugin-unicorn 77.0.0 — off until decided",
   "unicorn/no-async-iterator-callback": "new in eslint-plugin-unicorn 76 — off until decided",
@@ -97,6 +103,7 @@ const DEPENDENCY_UPDATE_RULES: Partial<Record<KnownRuleName, string>> = {
   "unicorn/no-invalid-url-protocol-comparison":
     "new in eslint-plugin-unicorn 77.0.0 — off until decided",
   "unicorn/no-leading-empty-lines": "new in eslint-plugin-unicorn 77.0.0 — off until decided",
+  "unicorn/no-magic-escape-sequences": "new in eslint-plugin-unicorn 81.0.1 — off until decided",
   "unicorn/no-prevent-default-in-passive-listener":
     "new in eslint-plugin-unicorn 77.0.0 — off until decided",
   "unicorn/no-unnecessary-parameters": "new in eslint-plugin-unicorn 77.0.0 — off until decided",
@@ -111,16 +118,26 @@ const DEPENDENCY_UPDATE_RULES: Partial<Record<KnownRuleName, string>> = {
   "unicorn/prefer-iterator-zip":
     "new in eslint-plugin-unicorn 76 — off until decided; Iterator.zip is in neither TypeScript 6's lib nor Node 26",
   "unicorn/prefer-literal-ascii": "new in eslint-plugin-unicorn 77.0.0 — off until decided",
+  "unicorn/prefer-map-get": "new in eslint-plugin-unicorn 81.0.1 — off until decided",
+  "unicorn/prefer-named-character-references":
+    "new in eslint-plugin-unicorn 81.0.1 — off until decided",
   "unicorn/prefer-options-parameter": "new in eslint-plugin-unicorn 80.0.0 — off until decided",
   "unicorn/prefer-promise-static-methods":
     "new in eslint-plugin-unicorn 77.0.0 — off until decided",
   "unicorn/prefer-regexp-exec": "new in eslint-plugin-unicorn 80.0.0 — off until decided",
   "unicorn/prefer-short-escape-sequences":
     "new in eslint-plugin-unicorn 77.0.0 — off until decided",
+  "unicorn/prefer-string-coercion": "new in eslint-plugin-unicorn 81.0.1 — off until decided",
   "unicorn/prefer-temporal-conversion": "new in eslint-plugin-unicorn 76 — off until decided",
   "unicorn/require-spread-parentheses": "new in eslint-plugin-unicorn 80.0.0 — off until decided",
   "unicorn/require-text-decoder-streaming":
     "new in eslint-plugin-unicorn 77.0.0 — off until decided",
+  "vitest/padding-around-after-each-blocks": "new in oxlint 1.97.0 — off until decided",
+  "vitest/padding-around-all": "new in oxlint 1.97.0 — off until decided",
+  "vitest/padding-around-before-all-blocks": "new in oxlint 1.97.0 — off until decided",
+  "vitest/padding-around-before-each-blocks": "new in oxlint 1.97.0 — off until decided",
+  "vitest/padding-around-describe-blocks": "new in oxlint 1.97.0 — off until decided",
+  "vitest/padding-around-expect-groups": "new in oxlint 1.97.0 — off until decided",
 };
 
 /**

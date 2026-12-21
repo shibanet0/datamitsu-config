@@ -566,7 +566,7 @@ jobs:
         run: |
           TAG_REF="${{ needs.determine-release-type.outputs.checkout_ref }}"
           TAG_COMMIT=$(git rev-parse "$TAG_REF")
-          if ! git branch -r --contains "$TAG_COMMIT" | grep -q 'origin/main'; then
+          if ! git merge-base --is-ancestor "$TAG_COMMIT" refs/remotes/origin/main; then
             echo "Error: Tag $TAG_REF is not on main branch"
             exit 1
           fi

@@ -2,27 +2,27 @@
   "@antebudimir/eslint-plugin-vanilla-extract": {
     "description": "Comprehensive ESLint plugin for vanilla-extract with CSS property ordering, style validation, and best practices enforcement. Supports alphabetical, concentric and custom CSS ordering, auto-fixing, and zero-runtime safety.",
     "packageName": "@antebudimir/eslint-plugin-vanilla-extract",
-    "version": "2.0.0"
+    "version": "2.0.4"
   },
   "@commitlint/cli": {
     "description": "Lint your commit messages",
     "packageName": "@commitlint/cli",
-    "version": "21.2.4"
+    "version": "21.3.0"
   },
   "@commitlint/config-conventional": {
     "description": "Shareable commitlint config enforcing conventional commits",
     "packageName": "@commitlint/config-conventional",
-    "version": "21.2.4"
+    "version": "21.3.0"
   },
   "@commitlint/format": {
     "description": "Format commitlint reports",
     "packageName": "@commitlint/format",
-    "version": "21.2.3"
+    "version": "21.3.0"
   },
   "@commitlint/types": {
     "description": "Shared types for commitlint packages",
     "packageName": "@commitlint/types",
-    "version": "21.2.3"
+    "version": "21.3.0"
   },
   "@cspell/dict-ru_ru": {
     "description": "Russian dictionary for cspell.",
@@ -42,7 +42,7 @@
   "@eslint-react/eslint-plugin": {
     "description": "ESLint React's unified ESLint plugin that combines all individual plugins into one.",
     "packageName": "@eslint-react/eslint-plugin",
-    "version": "5.30.7"
+    "version": "5.30.9"
   },
   "@eslint/config-helpers": {
     "description": "Helper utilities for creating ESLint configuration",
@@ -57,7 +57,7 @@
   "@next/eslint-plugin-next": {
     "description": "ESLint plugin for Next.js.",
     "packageName": "@next/eslint-plugin-next",
-    "version": "16.4.6"
+    "version": "16.5.1"
   },
   "@prettier/plugin-xml": {
     "description": "prettier plugin for XML",
@@ -71,12 +71,12 @@
   },
   "@stylistic/eslint-plugin": {
     "packageName": "@stylistic/eslint-plugin",
-    "version": "6.0.1"
+    "version": "6.1.0"
   },
   "@typescript-eslint/utils": {
     "description": "Utilities for working with TypeScript + ESLint together",
     "packageName": "@typescript-eslint/utils",
-    "version": "8.74.0"
+    "version": "8.76.0"
   },
   "@vitest/eslint-plugin": {
     "description": "ESLint plugin for Vitest",
@@ -86,7 +86,7 @@
   "caniuse-lite": {
     "description": "A smaller version of caniuse-db, with only the essentials!",
     "packageName": "caniuse-lite",
-    "version": "1.0.30001828"
+    "version": "1.0.30001833"
   },
   "conventional-changelog": {
     "description": "Generate a changelog from git metadata.",
@@ -101,7 +101,7 @@
   "cspell": {
     "description": "A Spelling Checker for Code!",
     "packageName": "cspell",
-    "version": "10.5.2"
+    "version": "10.7.0"
   },
   "dclint": {
     "description": "A command-line tool for validating and enforcing best practices in Docker Compose files.",
@@ -111,12 +111,12 @@
   "eslint": {
     "description": "An AST-based pattern checker for JavaScript.",
     "packageName": "eslint",
-    "version": "10.16.0"
+    "version": "10.17.0"
   },
   "eslint-config-prettier": {
     "description": "Turns off all rules that are unnecessary or might conflict with Prettier.",
     "packageName": "eslint-config-prettier",
-    "version": "10.1.9"
+    "version": "10.2.0"
   },
   "eslint-flat-config-utils": {
     "description": "Utils for managing and manipulating ESLint flat config arrays",
@@ -126,7 +126,7 @@
   "eslint-import-resolver-typescript": {
     "description": "This plugin adds `TypeScript` support to `eslint-plugin-import`",
     "packageName": "eslint-import-resolver-typescript",
-    "version": "4.4.5"
+    "version": "4.4.6"
   },
   "eslint-plugin-array-func": {
     "description": "Rules dealing with Array functions and methods.",
@@ -206,12 +206,12 @@
   "eslint-plugin-import-x": {
     "description": "Import with sanity.",
     "packageName": "eslint-plugin-import-x",
-    "version": "4.18.1"
+    "version": "4.20.2"
   },
   "eslint-plugin-jsdoc": {
     "description": "JSDoc linting rules for ESLint.",
     "packageName": "eslint-plugin-jsdoc",
-    "version": "65.6.0"
+    "version": "65.8.2"
   },
   "eslint-plugin-json": {
     "description": "eslint plugin for JSON files",
@@ -231,7 +231,7 @@
   "eslint-plugin-jsx-a11y-x": {
     "description": "An ESLint plugin to apply various a11y rules to JSX templates",
     "packageName": "eslint-plugin-jsx-a11y-x",
-    "version": "0.2.0"
+    "version": "0.2.1"
   },
   "eslint-plugin-n": {
     "description": "Additional ESLint's rules for Node.js",
@@ -251,7 +251,7 @@
   "eslint-plugin-oxlint": {
     "description": "Turn off all rules already supported by oxlint",
     "packageName": "eslint-plugin-oxlint",
-    "version": "1.95.0"
+    "version": "1.98.0"
   },
   "eslint-plugin-perfectionist": {
     "description": "ESLint plugin for sorting various data such as objects, imports, types, enums, JSX props, etc.",
@@ -261,7 +261,7 @@
   "eslint-plugin-playwright": {
     "description": "ESLint plugin for Playwright testing.",
     "packageName": "eslint-plugin-playwright",
-    "version": "2.12.2"
+    "version": "2.12.3"
   },
   "eslint-plugin-pnpm": {
     "description": "ESLint Plugin for pnpm",
@@ -291,7 +291,7 @@
   "eslint-plugin-react-you-might-not-need-an-effect": {
     "description": "ESLint plugin to catch unnecessary React effects for simpler, faster, safer code.",
     "packageName": "eslint-plugin-react-you-might-not-need-an-effect",
-    "version": "1.3.3"
+    "version": "1.4.0"
   },
   "eslint-plugin-regexp": {
     "description": "ESLint plugin for finding RegExp mistakes and RegExp style guide violations.",
@@ -311,7 +311,7 @@
   "eslint-plugin-storybook": {
     "description": "Storybook ESLint Plugin: Best practice rules for writing stories",
     "packageName": "eslint-plugin-storybook",
-    "version": "10.6.9"
+    "version": "11.0.5"
   },
   "eslint-plugin-svelte": {
     "description": "ESLint plugin for Svelte using AST",
@@ -321,12 +321,12 @@
   "eslint-plugin-turbo": {
     "description": "ESLint plugin for Turborepo",
     "packageName": "eslint-plugin-turbo",
-    "version": "2.11.13"
+    "version": "2.11.14"
   },
   "eslint-plugin-unicorn": {
     "description": "More than 300 powerful ESLint rules",
     "packageName": "eslint-plugin-unicorn",
-    "version": "80.0.0"
+    "version": "81.0.2"
   },
   "eslint-plugin-unused-imports": {
     "description": "Report and remove unused es6 modules",
@@ -336,12 +336,12 @@
   "globals": {
     "description": "Global identifiers from different JavaScript environments",
     "packageName": "globals",
-    "version": "17.14.0"
+    "version": "17.15.0"
   },
   "knip": {
     "description": "Find and fix unused dependencies, exports and files in your TypeScript and JavaScript projects",
     "packageName": "knip",
-    "version": "6.49.0"
+    "version": "6.56.0"
   },
   "markdownlint-cli2": {
     "description": "A fast, flexible, configuration-based command-line interface for linting Markdown/CommonMark files with the `markdownlint` library",
@@ -356,12 +356,12 @@
   "oxfmt": {
     "description": "Formatter for the JavaScript Oxidation Compiler",
     "packageName": "oxfmt",
-    "version": "0.80.0"
+    "version": "0.83.0"
   },
   "oxlint": {
     "description": "Linter for the JavaScript Oxidation Compiler",
     "packageName": "oxlint",
-    "version": "1.95.0"
+    "version": "1.98.0"
   },
   "oxlint-tsgolint": {
     "description": "High-performance type-aware TypeScript linter powered by typescript-go, for use with oxlint.",
@@ -371,12 +371,12 @@
   "playwright-chromium": {
     "description": "A high-level API to automate Chromium",
     "packageName": "playwright-chromium",
-    "version": "1.65.1"
+    "version": "1.66.0"
   },
   "pnpm": {
     "description": "Fast, disk space efficient package manager",
     "packageName": "pnpm",
-    "version": "12.24.0"
+    "version": "12.29.0"
   },
   "postcss-html": {
     "description": "PostCSS syntax for parsing HTML (and HTML-like)",
@@ -386,7 +386,7 @@
   "prettier": {
     "description": "Prettier is an opinionated code formatter",
     "packageName": "prettier",
-    "version": "3.10.1"
+    "version": "3.10.3"
   },
   "prettier-plugin-embed": {
     "description": "A configurable Prettier plugin to format embedded languages in JS/TS files.",
@@ -411,7 +411,7 @@
   "slidev": {
     "description": "Presentation slides for developers",
     "packageName": "@slidev/cli",
-    "version": "53.2.0"
+    "version": "53.3.1"
   },
   "sort-package-json": {
     "description": "Sort an Object or package.json based on the well-known package.json keys",
@@ -421,7 +421,7 @@
   "stylelint": {
     "description": "A mighty CSS linter that helps you avoid errors and enforce conventions.",
     "packageName": "stylelint",
-    "version": "18.1.0"
+    "version": "18.2.0"
   },
   "stylelint-config-html": {
     "description": "The shareable HTML config for Stylelint.",
@@ -446,17 +446,17 @@
   "svelte": {
     "description": "Cybernetically enhanced web apps",
     "packageName": "svelte",
-    "version": "5.59.2"
+    "version": "5.61.0"
   },
   "svelte-eslint-parser": {
     "description": "Svelte parser for ESLint",
     "packageName": "svelte-eslint-parser",
-    "version": "1.12.0"
+    "version": "1.13.0"
   },
   "syncpack": {
     "description": "Consistent dependency versions in large JavaScript Monorepos",
     "packageName": "syncpack",
-    "version": "15.3.4"
+    "version": "15.5.0"
   },
   "typescript": {
     "description": "TypeScript is a language for application scale JavaScript development",
@@ -466,7 +466,7 @@
   "typescript-eslint": {
     "description": "Tooling which enables you to use TypeScript with ESLint",
     "packageName": "typescript-eslint",
-    "version": "8.74.0"
+    "version": "8.76.0"
   },
   "yaml": {
     "description": "JavaScript parser and stringifier for YAML",
