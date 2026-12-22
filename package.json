@@ -79,7 +79,7 @@
     "fast-glob": "3.3.3",
     "tsx": "4.23.16",
     "type-fest": "6.0.3",
-    "typescript": "6.0.3"
+    "typescript": "7.0.2"
   },
   "devDependencies": {
     "@antebudimir/eslint-plugin-vanilla-extract": "2.0.4",
@@ -124,7 +124,7 @@
     "eslint-plugin-html": "8.2.1",
     "eslint-plugin-i18next": "6.1.5",
     "eslint-plugin-import-x": "4.20.2",
-    "eslint-plugin-jsdoc": "65.8.2",
+    "eslint-plugin-jsdoc": "65.8.3",
     "eslint-plugin-json": "5.0.0",
     "eslint-plugin-json-schema-validator": "6.3.2",
     "eslint-plugin-jsonc": "3.4.2",

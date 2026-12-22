@@ -12,7 +12,7 @@ catalog:
   "@commitlint/config-conventional": 21.2.4
   "@commitlint/format": 21.2.3
   "@commitlint/types": 21.2.3
-  "@datamitsu/datamitsu": 0.0.0-unstable.202612211848.50873220190.1
+  "@datamitsu/datamitsu": 0.7.3
   "@e18e/eslint-plugin": 0.8.1
   "@eslint-community/eslint-plugin-eslint-comments": 4.8.1
   "@eslint-react/eslint-plugin": 5.30.7
@@ -24,7 +24,7 @@ catalog:
   "@stylistic/eslint-plugin": 6.0.1
   "@types/node": 26.6.12
   "@types/remove-markdown": 0.3.4
-  "@typescript-eslint/utils": 8.74.0
+  "@typescript-eslint/utils": 8.76.0
   "@vitest/coverage-v8": 5.1.2
   "@vitest/eslint-plugin": 1.6.28
   caniuse-lite: 1.0.30001828
@@ -51,7 +51,7 @@ catalog:
   eslint-plugin-html: 8.2.1
   eslint-plugin-i18next: 6.1.5
   eslint-plugin-import-x: 4.18.1
-  eslint-plugin-jsdoc: 65.6.0
+  eslint-plugin-jsdoc: 65.8.3
   eslint-plugin-json: 5.0.0
   eslint-plugin-json-schema-validator: 6.3.2
   eslint-plugin-jsonc: 3.4.2
@@ -79,7 +79,7 @@ catalog:
   eslint-typegen: 2.3.2
   execa: 10.2.1
   fast-glob: 3.3.3
-  globals: 17.14.0
+  globals: 17.15.0
   json-schema-to-typescript: 16.0.0
   knip: 6.49.0
   oxfmt: 0.80.0
@@ -94,7 +94,7 @@ catalog:
   tsdown: 0.23.10
   tsx: 4.23.16
   type-fest: 6.0.3
-  typescript: 6.0.3
+  typescript: 7.0.2
   typescript-eslint: 8.74.0
   unrun: 0.3.1
   vitest: 5.1.2
