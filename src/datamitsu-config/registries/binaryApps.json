@@ -8,27 +8,27 @@
     "age": {
       "repository": "FiloSottile/age",
       "source": "github",
-      "tag": "v1.3.2"
+      "tag": "v1.4.0"
     },
     "age-keygen": {
       "repository": "FiloSottile/age",
       "source": "github",
-      "tag": "v1.3.2"
+      "tag": "v1.4.0"
     },
     "air": {
       "repository": "air-verse/air",
       "source": "github",
-      "tag": "v1.67.4"
+      "tag": "v1.67.6"
     },
     "allurectl": {
       "repository": "allure-framework/allurectl",
       "source": "github",
-      "tag": "2.24.3"
+      "tag": "2.24.4"
     },
     "ast-grep": {
       "repository": "ast-grep/ast-grep",
       "source": "github",
-      "tag": "0.51.3"
+      "tag": "0.51.4"
     },
     "bearer": {
       "repository": "Bearer/bearer",
@@ -38,12 +38,12 @@
     "buf": {
       "repository": "bufbuild/buf",
       "source": "github",
-      "tag": "v1.75.0"
+      "tag": "v1.76.0"
     },
     "cargo-deny": {
       "repository": "EmbarkStudios/cargo-deny",
       "source": "github",
-      "tag": "0.22.2"
+      "tag": "0.22.3"
     },
     "checkmake": {
       "repository": "checkmake/checkmake",
@@ -68,12 +68,12 @@
     "d2": {
       "repository": "d2lang/d2",
       "source": "github",
-      "tag": "v0.10.0"
+      "tag": "v0.11.0"
     },
     "dasel": {
       "repository": "TomWright/dasel",
       "source": "github",
-      "tag": "v3.11.2"
+      "tag": "v3.12.1"
     },
     "dive": {
       "hashes": {
@@ -146,17 +146,17 @@
     "hadolint": {
       "repository": "hadolint/hadolint",
       "source": "github",
-      "tag": "v2.15.1"
+      "tag": "v2.16.1"
     },
     "harper-cli": {
       "repository": "Automattic/harper",
       "source": "github",
-      "tag": "v3.3.0"
+      "tag": "v3.4.0"
     },
     "helmfmt": {
       "repository": "digitalstudium/helmfmt",
       "source": "github",
-      "tag": "v0.7.0"
+      "tag": "v0.7.2"
     },
     "jq": {
       "repository": "jqlang/jq",
@@ -181,7 +181,7 @@
     "lefthook": {
       "repository": "evilmartians/lefthook",
       "source": "github",
-      "tag": "v2.2.4"
+      "tag": "v2.3.3"
     },
     "ls-lint": {
       "repository": "loeffel-io/ls-lint",
@@ -216,7 +216,7 @@
     "protoc": {
       "repository": "protocolbuffers/protobuf",
       "source": "github",
-      "tag": "v36.2"
+      "tag": "v37.0"
     },
     "protolint": {
       "repository": "yoheimuta/protolint",
@@ -226,7 +226,7 @@
     "ruff": {
       "repository": "astral-sh/ruff",
       "source": "github",
-      "tag": "0.17.6"
+      "tag": "0.17.7"
     },
     "scorecard": {
       "repository": "ossf/scorecard",
@@ -236,17 +236,17 @@
     "shellcheck": {
       "repository": "koalaman/shellcheck",
       "source": "github",
-      "tag": "v0.11.0"
+      "tag": "v0.12.0"
     },
     "shfmt": {
       "repository": "mvdan/sh",
       "source": "github",
-      "tag": "v3.14.1"
+      "tag": "v3.15.0"
     },
     "snyk": {
       "repository": "snyk/cli",
       "source": "github",
-      "tag": "v1.1308.0"
+      "tag": "v1.1309.1"
     },
     "sops": {
       "repository": "getsops/sops",
@@ -276,7 +276,7 @@
     "swiftformat": {
       "repository": "nicklockwood/SwiftFormat",
       "source": "github",
-      "tag": "0.64.7"
+      "tag": "0.64.8"
     },
     "swiftlint": {
       "repository": "realm/SwiftLint",
@@ -291,7 +291,7 @@
     "task": {
       "repository": "go-task/task",
       "source": "github",
-      "tag": "v3.54.0"
+      "tag": "v3.55.0"
     },
     "terraform-docs": {
       "repository": "terraform-docs/terraform-docs",
@@ -301,7 +301,7 @@
     "terragrunt": {
       "repository": "gruntwork-io/terragrunt",
       "source": "github",
-      "tag": "v1.1.6"
+      "tag": "v1.2.4"
     },
     "tflint": {
       "repository": "terraform-linters/tflint",
@@ -316,17 +316,17 @@
     "tofu": {
       "repository": "opentofu/opentofu",
       "source": "github",
-      "tag": "v1.13.1"
+      "tag": "v1.13.11"
     },
     "tombi": {
       "repository": "tombi-toml/tombi",
       "source": "github",
-      "tag": "v1.11.3"
+      "tag": "v1.12.0"
     },
     "trivy": {
       "repository": "aquasecurity/trivy",
       "source": "github",
-      "tag": "v0.76.2"
+      "tag": "v0.77.0"
     },
     "trufflehog": {
       "repository": "trufflesecurity/trufflehog",
@@ -336,12 +336,12 @@
     "ty": {
       "repository": "astral-sh/ty",
       "source": "github",
-      "tag": "0.0.112"
+      "tag": "1.4.0"
     },
     "typos": {
       "repository": "crate-ci/typos",
       "source": "github",
-      "tag": "v1.51.1"
+      "tag": "v1.53.0"
     },
     "typst": {
       "repository": "typst/typst",
@@ -351,7 +351,7 @@
     "typstyle": {
       "repository": "typstyle-rs/typstyle",
       "source": "github",
-      "tag": "v0.15.3"
+      "tag": "v0.15.4"
     },
     "utpm": {
       "repository": "typst-community/utpm",
@@ -366,12 +366,12 @@
     "vale": {
       "repository": "vale-cli/vale",
       "source": "github",
-      "tag": "v3.29.0"
+      "tag": "v3.31.0"
     },
     "wt": {
       "repository": "max-sixty/worktrunk",
       "source": "github",
-      "tag": "v0.83.0"
+      "tag": "v0.85.1"
     },
     "xh": {
       "repository": "ducaale/xh",
@@ -386,7 +386,7 @@
     "yq": {
       "repository": "mikefarah/yq",
       "source": "github",
-      "tag": "v4.54.3"
+      "tag": "v4.55.1"
     },
     "zizmor": {
       "repository": "zizmorcore/zizmor",
@@ -477,74 +477,74 @@
         "darwin": {
           "amd64": {
             "unknown": {
-              "binaryPath": "age-v1.3.2/age",
+              "binaryPath": "age-v1.4.0/age",
               "contentType": "tar.gz",
-              "hash": "sha256:1d1e4bc66e1427edad7739ae7616157de0e79db8b6d2a1497d7d9925fb06a539",
-              "url": "https://github.com/FiloSottile/age/releases/download/v1.3.2/age-v1.3.2-darwin-amd64.tar.gz"
+              "hash": "sha256:1e85787809b37cd1917f67029f47f47ee9c9940545beb1f60e08ee5feac3fade",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-darwin-amd64.tar.gz"
             }
           },
           "arm64": {
             "unknown": {
-              "binaryPath": "age-v1.3.2/age",
+              "binaryPath": "age-v1.4.0/age",
               "contentType": "tar.gz",
-              "hash": "sha256:e2020b073c44f692685a24d6abc378817eb81ffaaf49fd0531ef8565f767f2f5",
-              "url": "https://github.com/FiloSottile/age/releases/download/v1.3.2/age-v1.3.2-darwin-arm64.tar.gz"
+              "hash": "sha256:4df1e454ac5385da12332df159e74c1c834cd59aac80dc084d0dcac3a9ce4876",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-darwin-arm64.tar.gz"
             }
           }
         },
         "freebsd": {
           "amd64": {
             "unknown": {
-              "binaryPath": "age-v1.3.2/age",
+              "binaryPath": "age-v1.4.0/age",
               "contentType": "tar.gz",
-              "hash": "sha256:d4687997d3ebfcc352ac529208e953edff68a652786de2701a03fec701a1e798",
-              "url": "https://github.com/FiloSottile/age/releases/download/v1.3.2/age-v1.3.2-freebsd-amd64.tar.gz"
+              "hash": "sha256:db3d17de0f5fcc70146d105394c0c3627d1b981c6440e980ff79ac3d22cafbce",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-freebsd-amd64.tar.gz"
             }
           }
         },
         "linux": {
           "amd64": {
             "glibc": {
-              "binaryPath": "age-v1.3.2/age",
+              "binaryPath": "age-v1.4.0/age",
               "contentType": "tar.gz",
-              "hash": "sha256:cbe24006683f8eb669266162894b9a522a1af52f2665fbc63a4bb032ed26ac10",
-              "url": "https://github.com/FiloSottile/age/releases/download/v1.3.2/age-v1.3.2-linux-amd64.tar.gz"
+              "hash": "sha256:63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-linux-amd64.tar.gz"
             }
           },
           "arm64": {
             "glibc": {
-              "binaryPath": "age-v1.3.2/age",
+              "binaryPath": "age-v1.4.0/age",
               "contentType": "tar.gz",
-              "hash": "sha256:6b8dc4333c53a5a57c9e5834e3a48f92605d7154014cd07269ff3327db5d37f4",
-              "url": "https://github.com/FiloSottile/age/releases/download/v1.3.2/age-v1.3.2-linux-arm64.tar.gz"
+              "hash": "sha256:2d6f8a8c3eb30f365103993601a71fce71e57eeccf6a4c43c42192f899eab436",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-linux-arm64.tar.gz"
             }
           }
         },
         "windows": {
           "amd64": {
             "unknown": {
-              "binaryPath": "age-v1.3.2/age.exe",
+              "binaryPath": "age-v1.4.0/age.exe",
               "contentType": "zip",
-              "hash": "sha256:f48d8f8f9ebe903ab5027ed067652f2cc1db94bc206976430133b905dcd8e8c7",
-              "url": "https://github.com/FiloSottile/age/releases/download/v1.3.2/age-v1.3.2-windows-amd64.zip"
+              "hash": "sha256:127128b0b996b289f83515cf623665c720260cbfbb3546fbf5954e5f50b7b45f",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-windows-amd64.zip"
             }
           },
           "arm64": {
             "unknown": {
-              "binaryPath": "age-v1.3.2/age.exe",
+              "binaryPath": "age-v1.4.0/age.exe",
               "contentType": "zip",
-              "hash": "sha256:fae351336c8d5f30f93cc3ccdec16d1ed7851d68cdd6656d41955cc31a447c9d",
-              "url": "https://github.com/FiloSottile/age/releases/download/v1.3.2/age-v1.3.2-windows-arm64.zip"
+              "hash": "sha256:30ba340886f9841ba92b6b53c486356ba80d6f8646894e7397cce73d7b5d22a3",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-windows-arm64.zip"
             }
           }
         }
       },
-      "configHash": "31e95fac38d5819e6d16689ab534cc7c",
+      "configHash": "24c64ff8d21a2fe5266acf034b9f37a1",
       "description": "A simple, modern and secure encryption tool (and Go library) with small explicit keys, no config options, and UNIX-style composability.",
       "source": {
         "apiUrl": "https://api.github.com",
         "repository": "FiloSottile/age",
-        "tag": "v1.3.2",
+        "tag": "v1.4.0",
         "type": "github",
         "url": "https://github.com"
       }
@@ -554,74 +554,74 @@
         "darwin": {
           "amd64": {
             "unknown": {
-              "binaryPath": "age-v1.3.2/age-keygen",
+              "binaryPath": "age-v1.4.0/age-keygen",
               "contentType": "tar.gz",
-              "hash": "sha256:1d1e4bc66e1427edad7739ae7616157de0e79db8b6d2a1497d7d9925fb06a539",
-              "url": "https://github.com/FiloSottile/age/releases/download/v1.3.2/age-v1.3.2-darwin-amd64.tar.gz"
+              "hash": "sha256:1e85787809b37cd1917f67029f47f47ee9c9940545beb1f60e08ee5feac3fade",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-darwin-amd64.tar.gz"
             }
           },
           "arm64": {
             "unknown": {
-              "binaryPath": "age-v1.3.2/age-keygen",
+              "binaryPath": "age-v1.4.0/age-keygen",
               "contentType": "tar.gz",
-              "hash": "sha256:e2020b073c44f692685a24d6abc378817eb81ffaaf49fd0531ef8565f767f2f5",
-              "url": "https://github.com/FiloSottile/age/releases/download/v1.3.2/age-v1.3.2-darwin-arm64.tar.gz"
+              "hash": "sha256:4df1e454ac5385da12332df159e74c1c834cd59aac80dc084d0dcac3a9ce4876",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-darwin-arm64.tar.gz"
             }
           }
         },
         "freebsd": {
           "amd64": {
             "unknown": {
-              "binaryPath": "age-v1.3.2/age-keygen",
+              "binaryPath": "age-v1.4.0/age-keygen",
               "contentType": "tar.gz",
-              "hash": "sha256:d4687997d3ebfcc352ac529208e953edff68a652786de2701a03fec701a1e798",
-              "url": "https://github.com/FiloSottile/age/releases/download/v1.3.2/age-v1.3.2-freebsd-amd64.tar.gz"
+              "hash": "sha256:db3d17de0f5fcc70146d105394c0c3627d1b981c6440e980ff79ac3d22cafbce",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-freebsd-amd64.tar.gz"
             }
           }
         },
         "linux": {
           "amd64": {
             "glibc": {
-              "binaryPath": "age-v1.3.2/age-keygen",
+              "binaryPath": "age-v1.4.0/age-keygen",
               "contentType": "tar.gz",
-              "hash": "sha256:cbe24006683f8eb669266162894b9a522a1af52f2665fbc63a4bb032ed26ac10",
-              "url": "https://github.com/FiloSottile/age/releases/download/v1.3.2/age-v1.3.2-linux-amd64.tar.gz"
+              "hash": "sha256:63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-linux-amd64.tar.gz"
             }
           },
           "arm64": {
             "glibc": {
-              "binaryPath": "age-v1.3.2/age-keygen",
+              "binaryPath": "age-v1.4.0/age-keygen",
               "contentType": "tar.gz",
-              "hash": "sha256:6b8dc4333c53a5a57c9e5834e3a48f92605d7154014cd07269ff3327db5d37f4",
-              "url": "https://github.com/FiloSottile/age/releases/download/v1.3.2/age-v1.3.2-linux-arm64.tar.gz"
+              "hash": "sha256:2d6f8a8c3eb30f365103993601a71fce71e57eeccf6a4c43c42192f899eab436",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-linux-arm64.tar.gz"
             }
           }
         },
         "windows": {
           "amd64": {
             "unknown": {
-              "binaryPath": "age-v1.3.2/age-keygen.exe",
+              "binaryPath": "age-v1.4.0/age-keygen.exe",
               "contentType": "zip",
-              "hash": "sha256:f48d8f8f9ebe903ab5027ed067652f2cc1db94bc206976430133b905dcd8e8c7",
-              "url": "https://github.com/FiloSottile/age/releases/download/v1.3.2/age-v1.3.2-windows-amd64.zip"
+              "hash": "sha256:127128b0b996b289f83515cf623665c720260cbfbb3546fbf5954e5f50b7b45f",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-windows-amd64.zip"
             }
           },
           "arm64": {
             "unknown": {
-              "binaryPath": "age-v1.3.2/age-keygen.exe",
+              "binaryPath": "age-v1.4.0/age-keygen.exe",
               "contentType": "zip",
-              "hash": "sha256:fae351336c8d5f30f93cc3ccdec16d1ed7851d68cdd6656d41955cc31a447c9d",
-              "url": "https://github.com/FiloSottile/age/releases/download/v1.3.2/age-v1.3.2-windows-arm64.zip"
+              "hash": "sha256:30ba340886f9841ba92b6b53c486356ba80d6f8646894e7397cce73d7b5d22a3",
+              "url": "https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-windows-arm64.zip"
             }
           }
         }
       },
-      "configHash": "31e95fac38d5819e6d16689ab534cc7c",
+      "configHash": "24c64ff8d21a2fe5266acf034b9f37a1",
       "description": "A simple, modern and secure encryption tool (and Go library) with small explicit keys, no config options, and UNIX-style composability.",
       "source": {
         "apiUrl": "https://api.github.com",
         "repository": "FiloSottile/age",
-        "tag": "v1.3.2",
+        "tag": "v1.4.0",
         "type": "github",
         "url": "https://github.com"
       }
@@ -631,36 +631,36 @@
         "darwin": {
           "amd64": {
             "unknown": {
-              "binaryPath": "air-1.67.4/air",
+              "binaryPath": "air-1.67.6/air",
               "contentType": "tar.gz",
-              "hash": "sha256:a6eccc0afea79497d74edb2f0fc603fd518ac9825a83e487d9e419ee5786035c",
-              "url": "https://github.com/air-verse/air/releases/download/v1.67.4/air_1.67.4_darwin_amd64.tar.gz"
+              "hash": "sha256:7e1fac9d1e6aa4aaea400fd7768799aa02b113e3ce35f883380f1b5547f8ab7d",
+              "url": "https://github.com/air-verse/air/releases/download/v1.67.6/air_1.67.6_darwin_amd64.tar.gz"
             }
           },
           "arm64": {
             "unknown": {
-              "binaryPath": "air-1.67.4/air",
+              "binaryPath": "air-1.67.6/air",
               "contentType": "tar.gz",
-              "hash": "sha256:377e3f6ad87dc27a1fe665a78229c619188cf70d05ddc24d62ba065ee0824934",
-              "url": "https://github.com/air-verse/air/releases/download/v1.67.4/air_1.67.4_darwin_arm64.tar.gz"
+              "hash": "sha256:0618d8d3b803be5e1069903a572fa9752bfe82779fc562eadbb274d5a84ff3b3",
+              "url": "https://github.com/air-verse/air/releases/download/v1.67.6/air_1.67.6_darwin_arm64.tar.gz"
             }
           }
         },
         "linux": {
           "amd64": {
             "glibc": {
-              "binaryPath": "air-1.67.4/air",
+              "binaryPath": "air-1.67.6/air",
               "contentType": "tar.gz",
-              "hash": "sha256:c8cc405210e557e2681275688ce700441eac53db9fb42bb58764874ee9aa783d",
-              "url": "https://github.com/air-verse/air/releases/download/v1.67.4/air_1.67.4_linux_amd64.tar.gz"
+              "hash": "sha256:1f8e5c61929326e74b938828ea33ace87a78b30f00605e35f199c8755858cca3",
+              "url": "https://github.com/air-verse/air/releases/download/v1.67.6/air_1.67.6_linux_amd64.tar.gz"
             }
           },
           "arm64": {
             "glibc": {
-              "binaryPath": "air-1.67.4/air",
+              "binaryPath": "air-1.67.6/air",
               "contentType": "tar.gz",
-              "hash": "sha256:3b138e3cc01c6f1f077f555baa1db45215c02f1aa57db8ab0b5b082a76a45743",
-              "url": "https://github.com/air-verse/air/releases/download/v1.67.4/air_1.67.4_linux_arm64.tar.gz"
+              "hash": "sha256:3108d992e90890d1cd1dc59a78162b4f03a7c0d0e3b2a01d48b53eeeabe1e87c",
+              "url": "https://github.com/air-verse/air/releases/download/v1.67.6/air_1.67.6_linux_arm64.tar.gz"
             }
           }
         },
@@ -668,25 +668,25 @@
           "amd64": {
             "unknown": {
               "contentType": "binary",
-              "hash": "sha256:b7f986b24fae6fa2941b37d63f7f7e82f7716033fd739f8f3e7c272e0903e9d5",
-              "url": "https://github.com/air-verse/air/releases/download/v1.67.4/air_1.67.4_windows_amd64.exe"
+              "hash": "sha256:143d1cd53174ad76fbf73d9010924c5ab250d8944bf94ff83b81d1ef93a3121d",
+              "url": "https://github.com/air-verse/air/releases/download/v1.67.6/air_1.67.6_windows_amd64.exe"
             }
           },
           "arm64": {
             "unknown": {
               "contentType": "binary",
-              "hash": "sha256:4e61b04f9aae3e33893535208162cf120f3d18eadc0143368669f6ad9a2b472b",
-              "url": "https://github.com/air-verse/air/releases/download/v1.67.4/air_1.67.4_windows_arm64.exe"
+              "hash": "sha256:14567c1174d7cbfa0d9232aad28b91b2cd6a2830bf7bc3d10cb90815eb5c75cf",
+              "url": "https://github.com/air-verse/air/releases/download/v1.67.6/air_1.67.6_windows_arm64.exe"
             }
           }
         }
       },
-      "configHash": "4f98afd72fc8accfe071454215667eb0",
+      "configHash": "1fa552183b0f2998252a132e0256fd83",
       "description": "☁️ Live reload for Go apps",
       "source": {
         "apiUrl": "https://api.github.com",
         "repository": "air-verse/air",
-        "tag": "v1.67.4",
+        "tag": "v1.67.6",
         "type": "github",
         "url": "https://github.com"
       }
@@ -697,15 +697,15 @@
           "amd64": {
             "unknown": {
               "contentType": "binary",
-              "hash": "sha256:1406d17904969f60cb7ffdeac702fdcd1989a1b1d3e875e151357e40b8df61a7",
-              "url": "https://github.com/allure-framework/allurectl/releases/download/2.24.3/allurectl_darwin_amd64"
+              "hash": "sha256:197fc235906258e68a418db6a07b30bade3d0196868af298b8f71d0371cefe98",
+              "url": "https://github.com/allure-framework/allurectl/releases/download/2.24.4/allurectl_darwin_amd64"
             }
           },
           "arm64": {
             "unknown": {
               "contentType": "binary",
-              "hash": "sha256:e87fc15c85bd2eff77339480f934510cc1adf1dc8f35b9434f995643c3ea21ae",
-              "url": "https://github.com/allure-framework/allurectl/releases/download/2.24.3/allurectl_darwin_arm64"
+              "hash": "sha256:803cba303bc80573255519a6b5140c2893579a32caa2a189452d5100f83f75b1",
+              "url": "https://github.com/allure-framework/allurectl/releases/download/2.24.4/allurectl_darwin_arm64"
             }
           }
         },
@@ -713,15 +713,15 @@
           "amd64": {
             "glibc": {
               "contentType": "binary",
-              "hash": "sha256:1e357ea587a0c51327eae6a15ba64be5a26eaaebbbae805a9158bf806ff86461",
-              "url": "https://github.com/allure-framework/allurectl/releases/download/2.24.3/allurectl_linux_amd64"
+              "hash": "sha256:c295d3b0a88ad9687abb3a16198eb8e9f145b92427c53c48176ade58411da848",
+              "url": "https://github.com/allure-framework/allurectl/releases/download/2.24.4/allurectl_linux_amd64"
             }
           },
           "arm64": {
             "glibc": {
               "contentType": "binary",
-              "hash": "sha256:ce457839f90759195266ca5d2d59fd36299d5e5eb98152b62a24bd9d9f04502b",
-              "url": "https://github.com/allure-framework/allurectl/releases/download/2.24.3/allurectl_linux_arm64"
+              "hash": "sha256:d8eac8fe20c0aff06b61056e392a68700e892c461f2592a61bfa6dccfd91c2ce",
+              "url": "https://github.com/allure-framework/allurectl/releases/download/2.24.4/allurectl_linux_arm64"
             }
           }
         },
@@ -729,25 +729,25 @@
           "amd64": {
             "unknown": {
               "contentType": "binary",
-              "hash": "sha256:fe3dc8452ab90603f60adb9bccd89bc1f3d85394dff512b8fc37f6dcf946b0cb",
-              "url": "https://github.com/allure-framework/allurectl/releases/download/2.24.3/allurectl_windows_amd64.exe"
+              "hash": "sha256:905228fe6e369a5ffc886ad7e4d8159ce1750170891a3210596a127a4137cec9",
+              "url": "https://github.com/allure-framework/allurectl/releases/download/2.24.4/allurectl_windows_amd64.exe"
             }
           },
           "arm64": {
             "unknown": {
               "contentType": "binary",
-              "hash": "sha256:0e6d335299e2a9c5aa5cbc7557d872b21e91a1cb5f7fd02b8abc2ed0cd1f62af",
-              "url": "https://github.com/allure-framework/allurectl/releases/download/2.24.3/allurectl_windows_arm64.exe"
+              "hash": "sha256:e841939cc4ce10f9251e534f923cd200eb959edf164a3ddf18f34f171fb546e3",
+              "url": "https://github.com/allure-framework/allurectl/releases/download/2.24.4/allurectl_windows_arm64.exe"
             }
           }
         }
       },
-      "configHash": "cae218c20d7e35af681a5e98ada4704e",
+      "configHash": "e6836b23fa6b059c4d56b1d915768882",
       "description": "Allure TestOps Command line tool",
       "source": {
         "apiUrl": "https://api.github.com",
         "repository": "allure-framework/allurectl",
-        "tag": "2.24.3",
+        "tag": "2.24.4",
         "type": "github",
         "url": "https://github.com"
       }
@@ -759,16 +759,16 @@
             "unknown": {
               "binaryPath": "ast-grep",
               "contentType": "zip",
-              "hash": "sha256:af04ed50179e51316a0139b8bb39502a3841d6c8e9fd9a4bac40987a8c7c3acd",
-              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.51.3/app-x86_64-apple-darwin.zip"
+              "hash": "sha256:ac58607739258f84bcfa3ca1dac5cfff91f264135a9ade70893f4d2bae826ff3",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.51.4/app-x86_64-apple-darwin.zip"
             }
           },
           "arm64": {
             "unknown": {
               "binaryPath": "ast-grep",
               "contentType": "zip",
-              "hash": "sha256:7954eab1e2803d1485f263377be7f359db6d3915312b5d773cd575eb009330b1",
-              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.51.3/app-aarch64-apple-darwin.zip"
+              "hash": "sha256:84f40ecf1732d4c3adf62a1a5e4b4d02f825f05cf82acdfcd71a85e7100fea2c",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.51.4/app-aarch64-apple-darwin.zip"
             }
           }
         },
@@ -777,28 +777,28 @@
             "glibc": {
               "binaryPath": "ast-grep",
               "contentType": "zip",
-              "hash": "sha256:22803eb0c5bf83164fb7fd76d4721d355ecf0c8466ef47342c1ec7d80897ca47",
-              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.51.3/app-x86_64-unknown-linux-gnu.zip"
+              "hash": "sha256:d45e3e09868fe7feda84a8d3ea507529c651b5a251e4a39b628a4030180b02e1",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.51.4/app-x86_64-unknown-linux-gnu.zip"
             },
             "musl": {
               "binaryPath": "ast-grep",
               "contentType": "zip",
-              "hash": "sha256:eb8eb81d91cc7a90284068bc69ed0c2427174ba6d3ac60139cf4018d7641e6c6",
-              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.51.3/app-x86_64-unknown-linux-musl.zip"
+              "hash": "sha256:10a99323a6318be293dcbc3e4b796a51594153251e0731befe07d6242044b88a",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.51.4/app-x86_64-unknown-linux-musl.zip"
             }
           },
           "arm64": {
             "glibc": {
               "binaryPath": "ast-grep",
               "contentType": "zip",
-              "hash": "sha256:5b44fd68e78744934b359b07badce347d4197ed50b341d50f1f99d056ecedb08",
-              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.51.3/app-aarch64-unknown-linux-gnu.zip"
+              "hash": "sha256:f69f77886e2facaf1ef953566f2dc50cbdc8a6ee0f491d77bbb213443fc7113b",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.51.4/app-aarch64-unknown-linux-gnu.zip"
             },
             "musl": {
               "binaryPath": "ast-grep",
               "contentType": "zip",
-              "hash": "sha256:9398d5c057aa9638a67f9fbe75ebe2c68ebce7bce90e65db288e9b11ba6a7b59",
-              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.51.3/app-aarch64-unknown-linux-musl.zip"
+              "hash": "sha256:dd80e9d76ba86a3e4fe038eeaeec1d97392d29db158a69cd1dc2d5e0768d9c48",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.51.4/app-aarch64-unknown-linux-musl.zip"
             }
           }
         },
@@ -807,26 +807,26 @@
             "unknown": {
               "binaryPath": "ast-grep.exe",
               "contentType": "zip",
-              "hash": "sha256:1f27ff60ee033bdfe5d7ea781a869e410b2d882d6c84a6afea8280fc4bbf0716",
-              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.51.3/app-x86_64-pc-windows-msvc.zip"
+              "hash": "sha256:815abb95d923b4468dc5cae419b8e5af337de2622711cff51545539294114295",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.51.4/app-x86_64-pc-windows-msvc.zip"
             }
           },
           "arm64": {
             "unknown": {
               "binaryPath": "ast-grep.exe",
               "contentType": "zip",
-              "hash": "sha256:6a0f389cd8bbf15ff29231fedf728c08e1be414ffc88389d03732415c4110c5e",
-              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.51.3/app-aarch64-pc-windows-msvc.zip"
+              "hash": "sha256:6b7802e86c7a954222471320ddcceea1937d8f1932667bec2e0a0dbd815d9de5",
+              "url": "https://github.com/ast-grep/ast-grep/releases/download/0.51.4/app-aarch64-pc-windows-msvc.zip"
             }
           }
         }
       },
-      "configHash": "dc3a5169633870b156a85bfa53e55c77",
+      "configHash": "cab2eb7bba00dcf9121b9375bbc38436",
       "description": "⚡A CLI tool for code structural search, lint and rewriting. Written in Rust",
       "source": {
         "apiUrl": "https://api.github.com",
         "repository": "ast-grep/ast-grep",
-        "tag": "0.51.3",
+        "tag": "0.51.4",
         "type": "github",
         "url": "https://github.com"
       }
@@ -887,16 +887,16 @@
             "unknown": {
               "binaryPath": "buf/bin/buf",
               "contentType": "tar.gz",
-              "hash": "sha256:d04292081e76c19c613d2411b2d0b3619d6d49d54ce6cbcf9e12f72edce0532b",
-              "url": "https://github.com/bufbuild/buf/releases/download/v1.75.0/buf-Darwin-x86_64.tar.gz"
+              "hash": "sha256:48fa91fba8f3c252ddc8d36ccda57c7e3521eff496a9ef1d63ecc4e869982415",
+              "url": "https://github.com/bufbuild/buf/releases/download/v1.76.0/buf-Darwin-x86_64.tar.gz"
             }
           },
           "arm64": {
             "unknown": {
               "binaryPath": "buf/bin/buf",
               "contentType": "tar.gz",
-              "hash": "sha256:5478531c4645c5b80866e87d76d73f0e8bf5a35644b12c92cbdcc408e7c8b9d3",
-              "url": "https://github.com/bufbuild/buf/releases/download/v1.75.0/buf-Darwin-arm64.tar.gz"
+              "hash": "sha256:07731b0eb0043094255d25ebc984993ad893ce7fd3f6fad6d3a30a3bab9f2c13",
+              "url": "https://github.com/bufbuild/buf/releases/download/v1.76.0/buf-Darwin-arm64.tar.gz"
             }
           }
         },
@@ -905,16 +905,16 @@
             "unknown": {
               "binaryPath": "buf/bin/buf",
               "contentType": "tar.gz",
-              "hash": "sha256:24270343a1540465b4e01fb04fd663f2b07f8d50dc540365bc8665e40bc0d23e",
-              "url": "https://github.com/bufbuild/buf/releases/download/v1.75.0/buf-FreeBSD-x86_64.tar.gz"
+              "hash": "sha256:ce71263c6e1580927bbd008635721239e3576dc8128c1c396fe2baaf1c13fd95",
+              "url": "https://github.com/bufbuild/buf/releases/download/v1.76.0/buf-FreeBSD-x86_64.tar.gz"
             }
           },
           "arm64": {
             "unknown": {
               "binaryPath": "buf/bin/buf",
               "contentType": "tar.gz",
-              "hash": "sha256:b00fa4a4e245da137d7f29a5468258df2dff23fc7d7e5ea0c292ced83cd48be5",
-              "url": "https://github.com/bufbuild/buf/releases/download/v1.75.0/buf-FreeBSD-arm64.tar.gz"
+              "hash": "sha256:1f445b0e96acb1c262e1382d128667825fb07109960342181305e538e1dd538d",
+              "url": "https://github.com/bufbuild/buf/releases/download/v1.76.0/buf-FreeBSD-arm64.tar.gz"
             }
           }
         },
@@ -923,16 +923,16 @@
             "glibc": {
               "binaryPath": "buf/bin/buf",
               "contentType": "tar.gz",
-              "hash": "sha256:7168a06e29bd5eb8d1530848f242264f7a86b9b8af3b2e811570fbea0c929a30",
-              "url": "https://github.com/bufbuild/buf/releases/download/v1.75.0/buf-Linux-x86_64.tar.gz"
+              "hash": "sha256:438d5cb18211b3109897eeb2b5665c4e34a649613cbec305f3088417a4e07f1d",
+              "url": "https://github.com/bufbuild/buf/releases/download/v1.76.0/buf-Linux-x86_64.tar.gz"
             }
           },
           "arm64": {
             "glibc": {
               "binaryPath": "buf/bin/buf",
               "contentType": "tar.gz",
-              "hash": "sha256:0fe2cf43cff973e27a09219e611d98101cb22b0fee398f10f2be2256dd7f892e",
-              "url": "https://github.com/bufbuild/buf/releases/download/v1.75.0/buf-Linux-aarch64.tar.gz"
+              "hash": "sha256:bf15ce48679360f6294238e62d2414ae6144d95f73ccc76e2b48c2edc3c10595",
+              "url": "https://github.com/bufbuild/buf/releases/download/v1.76.0/buf-Linux-aarch64.tar.gz"
             }
           }
         },
@@ -941,16 +941,16 @@
             "unknown": {
               "binaryPath": "buf/bin/buf",
               "contentType": "tar.gz",
-              "hash": "sha256:6ddd4257865e2df8c200dc6564a1e2b34ed0d946deeb400d2bc72b3b864bd554",
-              "url": "https://github.com/bufbuild/buf/releases/download/v1.75.0/buf-OpenBSD-x86_64.tar.gz"
+              "hash": "sha256:123eb7914e9d956028080ee07d79941037c85eb00562a6e30647d93c26fe387e",
+              "url": "https://github.com/bufbuild/buf/releases/download/v1.76.0/buf-OpenBSD-x86_64.tar.gz"
             }
           },
           "arm64": {
             "unknown": {
               "binaryPath": "buf/bin/buf",
               "contentType": "tar.gz",
-              "hash": "sha256:30557918665fc17574ca3660fc8b1c50c90b3086f714c419f2fc61cc1f2db138",
-              "url": "https://github.com/bufbuild/buf/releases/download/v1.75.0/buf-OpenBSD-arm64.tar.gz"
+              "hash": "sha256:ddb5325f007223ddf4b32e18a0ffb63449f7e7ba6fb872583d2197fc212f8789",
+              "url": "https://github.com/bufbuild/buf/releases/download/v1.76.0/buf-OpenBSD-arm64.tar.gz"
             }
           }
         },
@@ -958,25 +958,25 @@
           "amd64": {
             "unknown": {
               "contentType": "binary",
-              "hash": "sha256:de35b288e7962ac72aefee5048aff80551a4f0e6ac865a21f838693461ac8b8d",
-              "url": "https://github.com/bufbuild/buf/releases/download/v1.75.0/buf-Windows-x86_64.exe"
+              "hash": "sha256:afa9d3ec29d0cfe48b6e93470b77391fe2416c24ed6428a39840fe55f1361a74",
+              "url": "https://github.com/bufbuild/buf/releases/download/v1.76.0/buf-Windows-x86_64.exe"
             }
           },
           "arm64": {
             "unknown": {
               "contentType": "binary",
-              "hash": "sha256:57fdfac407c0538707a7d8f7ddc13fcd8770e3c58dcffe7d55e7d8f1804cca61",
-              "url": "https://github.com/bufbuild/buf/releases/download/v1.75.0/buf-Windows-arm64.exe"
+              "hash": "sha256:69fdda804a9d1cd350a40aaa7e5a946ccc8f0745057e10b22c2fcdb72909982b",
+              "url": "https://github.com/bufbuild/buf/releases/download/v1.76.0/buf-Windows-arm64.exe"
             }
           }
         }
       },
-      "configHash": "6257a7bfea200014e3b96db3016e7055",
+      "configHash": "565e8a0c9832fc0d2d7dc34f5c44c3ae",
       "description": "The best way of working with Protocol Buffers.",
       "source": {
         "apiUrl": "https://api.github.com",
         "repository": "bufbuild/buf",
-        "tag": "v1.75.0",
+        "tag": "v1.76.0",
         "type": "github",
         "url": "https://github.com"
       }
@@ -986,48 +986,48 @@
         "darwin": {
           "arm64": {
             "unknown": {
-              "binaryPath": "cargo-deny-0.22.2/cargo-deny",
+              "binaryPath": "cargo-deny-0.22.3/cargo-deny",
               "contentType": "tar.gz",
-              "hash": "sha256:901e729e66a544985d85762b75d6e109e06a67372c8176a4faf7ef30ec2468cd",
-              "url": "https://github.com/EmbarkStudios/cargo-deny/releases/download/0.22.2/cargo-deny-0.22.2-aarch64-apple-darwin.tar.gz"
+              "hash": "sha256:be9bf38764d7b87998a27cd1897e507161bd6ac18fca12609cb292b6853ba4c9",
+              "url": "https://github.com/EmbarkStudios/cargo-deny/releases/download/0.22.3/cargo-deny-0.22.3-aarch64-apple-darwin.tar.gz"
             }
           }
         },
         "linux": {
           "amd64": {
             "musl": {
-              "binaryPath": "cargo-deny-0.22.2/cargo-deny",
+              "binaryPath": "cargo-deny-0.22.3/cargo-deny",
               "contentType": "tar.gz",
-              "hash": "sha256:9f831cfb5d03a5093c0810091a7bd3b5e4724a1288cbe5718d8ce8cef2590adf",
-              "url": "https://github.com/EmbarkStudios/cargo-deny/releases/download/0.22.2/cargo-deny-0.22.2-x86_64-unknown-linux-musl.tar.gz"
+              "hash": "sha256:f035cdae94653ba549241b4ef9e442b35649e9f7f5c1ee462381571763a9ff8c",
+              "url": "https://github.com/EmbarkStudios/cargo-deny/releases/download/0.22.3/cargo-deny-0.22.3-x86_64-unknown-linux-musl.tar.gz"
             }
           },
           "arm64": {
             "musl": {
-              "binaryPath": "cargo-deny-0.22.2/cargo-deny",
+              "binaryPath": "cargo-deny-0.22.3/cargo-deny",
               "contentType": "tar.gz",
-              "hash": "sha256:e35a08517fd126a360361b316af76fbbbb55e608ce765010a9b5a537851b80fd",
-              "url": "https://github.com/EmbarkStudios/cargo-deny/releases/download/0.22.2/cargo-deny-0.22.2-aarch64-unknown-linux-musl.tar.gz"
+              "hash": "sha256:7058ed596d0c395c793f8b9da2a5f9c1701bcf80988bead0e3774b30fc15b68d",
+              "url": "https://github.com/EmbarkStudios/cargo-deny/releases/download/0.22.3/cargo-deny-0.22.3-aarch64-unknown-linux-musl.tar.gz"
             }
           }
         },
         "windows": {
           "amd64": {
             "unknown": {
-              "binaryPath": "cargo-deny-0.22.2/cargo-deny.exe",
+              "binaryPath": "cargo-deny-0.22.3/cargo-deny.exe",
               "contentType": "tar.gz",
-              "hash": "sha256:da696b3647f5a661d599807cadb13ed120e56fb421ee3ef113082c274194572c",
-              "url": "https://github.com/EmbarkStudios/cargo-deny/releases/download/0.22.2/cargo-deny-0.22.2-x86_64-pc-windows-msvc.tar.gz"
+              "hash": "sha256:244ce1116e926a0c16dec32fffcaac92f6580c14768c8609c3be6861291d724c",
+              "url": "https://github.com/EmbarkStudios/cargo-deny/releases/download/0.22.3/cargo-deny-0.22.3-x86_64-pc-windows-msvc.tar.gz"
             }
           }
         }
       },
-      "configHash": "b7f70b4a0b72d5079616309ba5247629",
+      "configHash": "e27e625ca8dc2418fd49d6a24223fe5a",
       "description": "❌ Cargo plugin for linting your dependencies 🦀",
       "source": {
         "apiUrl": "https://api.github.com",
         "repository": "EmbarkStudios/cargo-deny",
-        "tag": "0.22.2",
+        "tag": "0.22.3",
         "type": "github",
         "url": "https://github.com"
       }
@@ -1295,64 +1295,64 @@
         "darwin": {
           "amd64": {
             "unknown": {
-              "binaryPath": "d2-v0.10.0/d2",
+              "binaryPath": "d2-v0.11.0/d2",
               "contentType": "tar.gz",
-              "hash": "sha256:5e5411a7ccb7e16d1625a287ae462f41f9108e9c5d200e16029adabcc3406c02",
-              "url": "https://github.com/d2lang/d2/releases/download/v0.10.0/d2-v0.10.0-macos-amd64.tar.gz"
+              "hash": "sha256:bc9c3629aa76873f99049e6e2b82302856b2f99f44db8ddeaec3bb4a11d9994b",
+              "url": "https://github.com/d2lang/d2/releases/download/v0.11.0/d2-v0.11.0-macos-amd64.tar.gz"
             }
           },
           "arm64": {
             "unknown": {
-              "binaryPath": "d2-v0.10.0/d2",
+              "binaryPath": "d2-v0.11.0/d2",
               "contentType": "tar.gz",
-              "hash": "sha256:69dd590f9723d85013f3af23a014acd73cd86ebe3bac665fed7add1c5c457c09",
-              "url": "https://github.com/d2lang/d2/releases/download/v0.10.0/d2-v0.10.0-macos-arm64.tar.gz"
+              "hash": "sha256:d36b9d028b62578224aae55c102a1919ef9dc77fb404723e488456aebafa676b",
+              "url": "https://github.com/d2lang/d2/releases/download/v0.11.0/d2-v0.11.0-macos-arm64.tar.gz"
             }
           }
         },
         "linux": {
           "amd64": {
             "glibc": {
-              "binaryPath": "d2-v0.10.0/d2",
+              "binaryPath": "d2-v0.11.0/d2",
               "contentType": "tar.gz",
-              "hash": "sha256:8d0431301a1c2cccb73e4895dc8144113b37fdc56d00c7666f6177b9ec90cd9a",
-              "url": "https://github.com/d2lang/d2/releases/download/v0.10.0/d2-v0.10.0-linux-amd64.tar.gz"
+              "hash": "sha256:ea30b3d25ff70632f54f57d53970c8e782d50ae5448f3328897feea1fc280460",
+              "url": "https://github.com/d2lang/d2/releases/download/v0.11.0/d2-v0.11.0-linux-amd64.tar.gz"
             }
           },
           "arm64": {
             "glibc": {
-              "binaryPath": "d2-v0.10.0/d2",
+              "binaryPath": "d2-v0.11.0/d2",
               "contentType": "tar.gz",
-              "hash": "sha256:65e7b3a287fc97a49ffe3dc7762a570db978024127b1cd257f8f17f48c76f3df",
-              "url": "https://github.com/d2lang/d2/releases/download/v0.10.0/d2-v0.10.0-linux-arm64.tar.gz"
+              "hash": "sha256:8720aed8dde8b69508fb6d4dd860db1788bf22732cd2e08c127c1e7cdff59d8e",
+              "url": "https://github.com/d2lang/d2/releases/download/v0.11.0/d2-v0.11.0-linux-arm64.tar.gz"
             }
           }
         },
         "windows": {
           "amd64": {
             "unknown": {
-              "binaryPath": "d2-v0.10.0/d2.exe",
+              "binaryPath": "d2-v0.11.0/d2.exe",
               "contentType": "tar.gz",
-              "hash": "sha256:cf82cb391dc88acd670efe41f468a6807b01296906f1f92ec6c9c1c6da797435",
-              "url": "https://github.com/d2lang/d2/releases/download/v0.10.0/d2-v0.10.0-windows-amd64.tar.gz"
+              "hash": "sha256:a6a0c400a561bd10d4cecea772a3f61b301314ff5b22714de36a1073e50a2440",
+              "url": "https://github.com/d2lang/d2/releases/download/v0.11.0/d2-v0.11.0-windows-amd64.tar.gz"
             }
           },
           "arm64": {
             "unknown": {
-              "binaryPath": "d2-v0.10.0/d2.exe",
+              "binaryPath": "d2-v0.11.0/d2.exe",
               "contentType": "tar.gz",
-              "hash": "sha256:d4d992af47246b3d3c893a9027c5042006ad4814bf8cf60d7e4cc2b425b070ec",
-              "url": "https://github.com/d2lang/d2/releases/download/v0.10.0/d2-v0.10.0-windows-arm64.tar.gz"
+              "hash": "sha256:48f9d0223d96d818316d22219870cccf2db93cd68e488103b29142ac89319b2d",
+              "url": "https://github.com/d2lang/d2/releases/download/v0.11.0/d2-v0.11.0-windows-arm64.tar.gz"
             }
           }
         }
       },
-      "configHash": "1fe2d26ffe20ce20cd886376f71e049e",
+      "configHash": "237f687018462efdd2e110cb27e1cc75",
       "description": "D2 is a modern diagram scripting language that turns text to diagrams.",
       "source": {
         "apiUrl": "https://api.github.com",
         "repository": "d2lang/d2",
-        "tag": "v0.10.0",
+        "tag": "v0.11.0",
         "type": "github",
         "url": "https://github.com"
       }
@@ -1363,15 +1363,15 @@
           "amd64": {
             "unknown": {
               "contentType": "gz",
-              "hash": "sha256:68c73f534d969599fbe1412cbcb220438c544ca6bef29fa6f6037361556f21b4",
-              "url": "https://github.com/TomWright/dasel/releases/download/v3.11.2/dasel_darwin_amd64.gz"
+              "hash": "sha256:f57929f0933f6732ae40a4fe49bf14b1a29763d1a8cf7c00d3574b3a43bed38c",
+              "url": "https://github.com/TomWright/dasel/releases/download/v3.12.1/dasel_darwin_amd64.gz"
             }
           },
           "arm64": {
             "unknown": {
               "contentType": "gz",
-              "hash": "sha256:df63be20fd7707a770ca8a3a0ccc871ab71a48c79324cbd27e36bd3d708fc155",
-              "url": "https://github.com/TomWright/dasel/releases/download/v3.11.2/dasel_darwin_arm64.gz"
+              "hash": "sha256:e36678d8481e43587891f1d6cd6de05e1cdcd784fe2637e8388aa33523540d26",
+              "url": "https://github.com/TomWright/dasel/releases/download/v3.12.1/dasel_darwin_arm64.gz"
             }
           }
         },
@@ -1379,15 +1379,15 @@
           "amd64": {
             "glibc": {
               "contentType": "gz",
-              "hash": "sha256:1af4fc41087c91dd59ab10aa13dc66a87d291e26b24bdec51480fe96cfd3ccf1",
-              "url": "https://github.com/TomWright/dasel/releases/download/v3.11.2/dasel_linux_amd64.gz"
+              "hash": "sha256:9b33eeb53ec486ce1b62f619ccacb610b97d5faf3328017b7f98b295f5015b98",
+              "url": "https://github.com/TomWright/dasel/releases/download/v3.12.1/dasel_linux_amd64.gz"
             }
           },
           "arm64": {
             "glibc": {
               "contentType": "gz",
-              "hash": "sha256:6f783edc1ff8e41c6bab901227740209506eecb6d67a87b3b7dda9e762c860a2",
-              "url": "https://github.com/TomWright/dasel/releases/download/v3.11.2/dasel_linux_arm64.gz"
+              "hash": "sha256:47c911803963a2c2ac0fb9d42f9845386f7fa042803ce661efd3240a60d68cdb",
+              "url": "https://github.com/TomWright/dasel/releases/download/v3.12.1/dasel_linux_arm64.gz"
             }
           }
         },
@@ -1395,18 +1395,18 @@
           "amd64": {
             "unknown": {
               "contentType": "binary",
-              "hash": "sha256:7f37a5aba88c702884edca3bcf2ad0a67b3f2533cbfbf1f6bc414e25e2fe1d24",
-              "url": "https://github.com/TomWright/dasel/releases/download/v3.11.2/dasel_windows_amd64.exe"
+              "hash": "sha256:29d73c87bec630fe3188309f043e022d3a1dcb5e282609a1f5727b57f36f2c5a",
+              "url": "https://github.com/TomWright/dasel/releases/download/v3.12.1/dasel_windows_amd64.exe"
             }
           }
         }
       },
-      "configHash": "845ba5fced827131f53b8bebdf5ce9fa",
+      "configHash": "6e5c65ef8dfeb92d185b5b6bb81f8c35",
       "description": "Unified querying, transformation, and modification of JSON, TOML, YAML, XML, INI, HCL, KDL and CSV.",
       "source": {
         "apiUrl": "https://api.github.com",
         "repository": "TomWright/dasel",
-        "tag": "v3.11.2",
+        "tag": "v3.12.1",
         "type": "github",
         "url": "https://github.com"
       }
@@ -2212,15 +2212,15 @@
           "amd64": {
             "unknown": {
               "contentType": "binary",
-              "hash": "sha256:ffe9bb18b23d5ed1eae50237aecdbb523d016e96da0bd4e7aa432040acfc3fde",
-              "url": "https://github.com/hadolint/hadolint/releases/download/v2.15.1/hadolint-macos-x86_64"
+              "hash": "sha256:a92fe0bfefe1d4aa5082c54ad051f1e9c8b5b21f0a9cfa475867ee1cd5882672",
+              "url": "https://github.com/hadolint/hadolint/releases/download/v2.16.1/hadolint-macos-x86_64"
             }
           },
           "arm64": {
             "unknown": {
               "contentType": "binary",
-              "hash": "sha256:5c09f3213f8e40406abe048233d985eebef336d4a6a20021be47fadb6cf480a2",
-              "url": "https://github.com/hadolint/hadolint/releases/download/v2.15.1/hadolint-macos-arm64"
+              "hash": "sha256:9c04539bd0eb6306b07bb42431013ddc2099f3d3e2363449df11709008d61712",
+              "url": "https://github.com/hadolint/hadolint/releases/download/v2.16.1/hadolint-macos-arm64"
             }
           }
         },
@@ -2228,15 +2228,15 @@
           "amd64": {
             "glibc": {
               "contentType": "binary",
-              "hash": "sha256:c7187db94eeeeca956519a6af171adc31453941a1e777961f6e680f697c8c507",
-              "url": "https://github.com/hadolint/hadolint/releases/download/v2.15.1/hadolint-linux-x86_64"
+              "hash": "sha256:a61d39d96e6567f80066a978f37374116392ebae7024f1e09130eb1c96402244",
+              "url": "https://github.com/hadolint/hadolint/releases/download/v2.16.1/hadolint-linux-x86_64"
             }
           },
           "arm64": {
             "glibc": {
               "contentType": "binary",
-              "hash": "sha256:f6198ef8090f404dbb771abfee086eb8c48ac177f30da7fd3510aca35b344b5d",
-              "url": "https://github.com/hadolint/hadolint/releases/download/v2.15.1/hadolint-linux-arm64"
+              "hash": "sha256:1456de767eff1cdd566a4a2f73d600f98d9f7af7e010212de98b40a02e02802e",
+              "url": "https://github.com/hadolint/hadolint/releases/download/v2.16.1/hadolint-linux-arm64"
             }
           }
         },
@@ -2244,18 +2244,18 @@
           "amd64": {
             "unknown": {
               "contentType": "binary",
-              "hash": "sha256:01d927294962b5387f9ead4f18679158452be4f17c765ad0bdffe5264b9c7b0a",
-              "url": "https://github.com/hadolint/hadolint/releases/download/v2.15.1/hadolint-windows-x86_64.exe"
+              "hash": "sha256:5a6143afe4def7cab2d0f7deb1038171ee16095c2a020df648fdb75d541301da",
+              "url": "https://github.com/hadolint/hadolint/releases/download/v2.16.1/hadolint-windows-x86_64.exe"
             }
           }
         }
       },
-      "configHash": "203f6767a525daece7bf1746702a789f",
+      "configHash": "de3301cce61fd13c91ade9a9ebdbbcde",
       "description": "Dockerfile linter, validate inline bash, written in Haskell",
       "source": {
         "apiUrl": "https://api.github.com",
         "repository": "hadolint/hadolint",
-        "tag": "v2.15.1",
+        "tag": "v2.16.1",
         "type": "github",
         "url": "https://github.com"
       }
@@ -2267,16 +2267,16 @@
             "unknown": {
               "binaryPath": "harper-cli",
               "contentType": "tar.gz",
-              "hash": "sha256:da52848619ffad5e36ad5a3e93801e665f78c3382b92270072ca8211ee13ec90",
-              "url": "https://github.com/Automattic/harper/releases/download/v3.3.0/harper-cli-x86_64-apple-darwin.tar.gz"
+              "hash": "sha256:454a1c95a45c1c7421051d1c224568670282b0418bda128f32118b507ea7c4c1",
+              "url": "https://github.com/Automattic/harper/releases/download/v3.4.0/harper-cli-x86_64-apple-darwin.tar.gz"
             }
           },
           "arm64": {
             "unknown": {
               "binaryPath": "harper-cli",
               "contentType": "tar.gz",
-              "hash": "sha256:4f6ac66c5502debd526fb2217686eef506e361ee92e568f7676617f976b7d0a4",
-              "url": "https://github.com/Automattic/harper/releases/download/v3.3.0/harper-cli-aarch64-apple-darwin.tar.gz"
+              "hash": "sha256:e69d900b99db2af761f640e0a5dc5c4fa7c40e0c69846c76e95e40b5ac454800",
+              "url": "https://github.com/Automattic/harper/releases/download/v3.4.0/harper-cli-aarch64-apple-darwin.tar.gz"
             }
           }
         },
@@ -2285,28 +2285,28 @@
             "glibc": {
               "binaryPath": "harper-cli",
               "contentType": "tar.gz",
-              "hash": "sha256:2717831c144fbba3cdad947c273b030621f4195dffce3c999b7010adb8ee1b1f",
-              "url": "https://github.com/Automattic/harper/releases/download/v3.3.0/harper-cli-x86_64-unknown-linux-gnu.tar.gz"
+              "hash": "sha256:7e6770372e3cb8add29c7923c0c2b8bec95ccb43fcbb5eadf7684caa53c2b98b",
+              "url": "https://github.com/Automattic/harper/releases/download/v3.4.0/harper-cli-x86_64-unknown-linux-gnu.tar.gz"
             },
             "musl": {
               "binaryPath": "harper-cli",
               "contentType": "tar.gz",
-              "hash": "sha256:8f5cb4deb60c6a85258973c7853d7d749c72a90cba9cbce5860f7e2ec0e5fcd0",
-              "url": "https://github.com/Automattic/harper/releases/download/v3.3.0/harper-cli-x86_64-unknown-linux-musl.tar.gz"
+              "hash": "sha256:efb4c3c532fd974bd7332f148eea0dabd7ff2239b7bfc9d6d65d20740cfbb605",
+              "url": "https://github.com/Automattic/harper/releases/download/v3.4.0/harper-cli-x86_64-unknown-linux-musl.tar.gz"
             }
           },
           "arm64": {
             "glibc": {
               "binaryPath": "harper-cli",
               "contentType": "tar.gz",
-              "hash": "sha256:a5688de8b7f31bba671fcc2c2c665c60485c589c57316b26245ac3d86f03d613",
-              "url": "https://github.com/Automattic/harper/releases/download/v3.3.0/harper-cli-aarch64-unknown-linux-gnu.tar.gz"
+              "hash": "sha256:fa074c772b43f95c9e99192d85db7ca543b439e04efe23acca0fc5c7a5d2e4e0",
+              "url": "https://github.com/Automattic/harper/releases/download/v3.4.0/harper-cli-aarch64-unknown-linux-gnu.tar.gz"
             },
             "musl": {
               "binaryPath": "harper-cli",
               "contentType": "tar.gz",
-              "hash": "sha256:c03c7eeedae37967b69ee2f8ddf6e4a6015f2b10f7ebbe66cd9154916f41eced",
-              "url": "https://github.com/Automattic/harper/releases/download/v3.3.0/harper-cli-aarch64-unknown-linux-musl.tar.gz"
+              "hash": "sha256:a9737811534bcc8630b6817db1703e69d86ed1801e853f30e7621d7f179ca4fc",
+              "url": "https://github.com/Automattic/harper/releases/download/v3.4.0/harper-cli-aarch64-unknown-linux-musl.tar.gz"
             }
           }
         },
@@ -2315,18 +2315,18 @@
             "unknown": {
               "binaryPath": "harper-cli.exe",
               "contentType": "zip",
-              "hash": "sha256:805b72675415ea9ceda387c9004c0e8e7eff6361655630ceed8e95955f938f1b",
-              "url": "https://github.com/Automattic/harper/releases/download/v3.3.0/harper-cli-x86_64-pc-windows-msvc.zip"
+              "hash": "sha256:116503f6ceef1cb7d562dfe46da9313109e9d66c0227f36330c3482cde11e1e3",
+              "url": "https://github.com/Automattic/harper/releases/download/v3.4.0/harper-cli-x86_64-pc-windows-msvc.zip"
             }
           }
         }
       },
-      "configHash": "9bdc28aa5915a1bac0f87066e01bb418",
+      "configHash": "75f759e1d7a6b3cb8494987cc7a6d2a1",
       "description": "Offline, privacy-first grammar checker. Fast, open-source, Rust-powered",
       "source": {
         "apiUrl": "https://api.github.com",
         "repository": "Automattic/harper",
-        "tag": "v3.3.0",
+        "tag": "v3.4.0",
         "type": "github",
         "url": "https://github.com"
       }
@@ -2338,16 +2338,16 @@
             "unknown": {
               "binaryPath": "helmfmt",
               "contentType": "tar.gz",
-              "hash": "sha256:fb0531e4844695360c9e0979e538f1eaeea9faeb49bb24e39e90590840cade46",
-              "url": "https://github.com/digitalstudium/helmfmt/releases/download/v0.7.0/helmfmt_Darwin_x86_64.tar.gz"
+              "hash": "sha256:191a196729033e8ece07b1e702bd8d7acfb5fdfabdd99590abc0d433d9fa5d62",
+              "url": "https://github.com/digitalstudium/helmfmt/releases/download/v0.7.2/helmfmt_Darwin_x86_64.tar.gz"
             }
           },
           "arm64": {
             "unknown": {
               "binaryPath": "helmfmt",
               "contentType": "tar.gz",
-              "hash": "sha256:4de4d9425f41c5ac3cb79a745609a1e086d087072eafba48e59424091da77ef4",
-              "url": "https://github.com/digitalstudium/helmfmt/releases/download/v0.7.0/helmfmt_Darwin_arm64.tar.gz"
+              "hash": "sha256:9649df5c591c04c40bcb72c3d0efdfbbe37f0fbd5486e2792e28a58f3f73ceb5",
+              "url": "https://github.com/digitalstudium/helmfmt/releases/download/v0.7.2/helmfmt_Darwin_arm64.tar.gz"
             }
           }
         },
@@ -2356,16 +2356,16 @@
             "glibc": {
               "binaryPath": "helmfmt",
               "contentType": "tar.gz",
-              "hash": "sha256:56d1724e08188bfda84f32eaf447a0fba7f67c60b1423691e94a2ab3783d66b3",
-              "url": "https://github.com/digitalstudium/helmfmt/releases/download/v0.7.0/helmfmt_Linux_x86_64.tar.gz"
+              "hash": "sha256:6aaa60aeae4d7a925cf4b8f9cf2db9664a7dc5c01b611c5c1e98969b7d6dc5de",
+              "url": "https://github.com/digitalstudium/helmfmt/releases/download/v0.7.2/helmfmt_Linux_x86_64.tar.gz"
             }
           },
           "arm64": {
             "glibc": {
               "binaryPath": "helmfmt",
               "contentType": "tar.gz",
-              "hash": "sha256:06bf4a4f78fa4028d3ced7772d5d55718d82a63bb10456c9ec59619a5f96b7e4",
-              "url": "https://github.com/digitalstudium/helmfmt/releases/download/v0.7.0/helmfmt_Linux_arm64.tar.gz"
+              "hash": "sha256:81865adc988aef8aaeb0e506ef6db16837e7972e1cf1b61c2a49d5ad9691b552",
+              "url": "https://github.com/digitalstudium/helmfmt/releases/download/v0.7.2/helmfmt_Linux_arm64.tar.gz"
             }
           }
         },
@@ -2374,26 +2374,26 @@
             "unknown": {
               "binaryPath": "helmfmt.exe",
               "contentType": "tar.gz",
-              "hash": "sha256:43091637ea68b297322b6cd69f3711c822195150de2e704705203f4d1ed3377c",
-              "url": "https://github.com/digitalstudium/helmfmt/releases/download/v0.7.0/helmfmt_Windows_x86_64.tar.gz"
+              "hash": "sha256:7a05ba73d90b544daef0ab263a32dcf829347875f4d98b43c8accb4aa1578c19",
+              "url": "https://github.com/digitalstudium/helmfmt/releases/download/v0.7.2/helmfmt_Windows_x86_64.tar.gz"
             }
           },
           "arm64": {
             "unknown": {
               "binaryPath": "helmfmt.exe",
               "contentType": "tar.gz",
-              "hash": "sha256:7c2b8cf3362b4f005afa01e0f6eb18f4f3351dc25323076702e754b8d6cf263c",
-              "url": "https://github.com/digitalstudium/helmfmt/releases/download/v0.7.0/helmfmt_Windows_arm64.tar.gz"
+              "hash": "sha256:1c2f458c2ca6e02d005fcc0019b8bfa592114ecee48d0c2e4d0252235a5ec2eb",
+              "url": "https://github.com/digitalstudium/helmfmt/releases/download/v0.7.2/helmfmt_Windows_arm64.tar.gz"
             }
           }
         }
       },
-      "configHash": "0a762024550588c7cf3593cef31f2a57",
+      "configHash": "3c8b31b8ce239aac8bac0991a366dcfa",
       "description": "Code formatter for helm charts",
       "source": {
         "apiUrl": "https://api.github.com",
         "repository": "digitalstudium/helmfmt",
-        "tag": "v0.7.0",
+        "tag": "v0.7.2",
         "type": "github",
         "url": "https://github.com"
       }
@@ -2664,15 +2664,15 @@
           "amd64": {
             "unknown": {
               "contentType": "gz",
-              "hash": "sha256:8f05ba19dfe0de79ff6246990896537f5f4b4b0d802d584be4c766c29b8a04c4",
-              "url": "https://github.com/evilmartians/lefthook/releases/download/v2.2.4/lefthook_2.2.4_MacOS_x86_64.gz"
+              "hash": "sha256:1396dee8c16e67812cbded4ccb32c93798fe22d0e067ee801af2932f89b3ff3e",
+              "url": "https://github.com/evilmartians/lefthook/releases/download/v2.3.3/lefthook_2.3.3_MacOS_x86_64.gz"
             }
           },
           "arm64": {
             "unknown": {
               "contentType": "gz",
-              "hash": "sha256:d021736a6f73d308f65284f64b162675c8c579ee88baa8fd278c51c73edf7c40",
-              "url": "https://github.com/evilmartians/lefthook/releases/download/v2.2.4/lefthook_2.2.4_MacOS_arm64.gz"
+              "hash": "sha256:7263bd64b50c92107b132bce734b365318ac87cdfa6d020b471795fd99c0bbfd",
+              "url": "https://github.com/evilmartians/lefthook/releases/download/v2.3.3/lefthook_2.3.3_MacOS_arm64.gz"
             }
           }
         },
@@ -2680,15 +2680,15 @@
           "amd64": {
             "unknown": {
               "contentType": "gz",
-              "hash": "sha256:d4a6121fee2b5f01c925dd59beb4d6aceb73e88132ac3e55c0031259de9191a8",
-              "url": "https://github.com/evilmartians/lefthook/releases/download/v2.2.4/lefthook_2.2.4_Freebsd_x86_64.gz"
+              "hash": "sha256:d4ba3541eaa1e7886779cf0b12f581dde91e1e33c59a50c6f218ecd28998c1a1",
+              "url": "https://github.com/evilmartians/lefthook/releases/download/v2.3.3/lefthook_2.3.3_Freebsd_x86_64.gz"
             }
           },
           "arm64": {
             "unknown": {
               "contentType": "gz",
-              "hash": "sha256:9b0daf92f0e605f282020ac014270b3af048f66931e9dd8d5b221be19895310c",
-              "url": "https://github.com/evilmartians/lefthook/releases/download/v2.2.4/lefthook_2.2.4_Freebsd_arm64.gz"
+              "hash": "sha256:9d71033f2de9ff5068c202faeca41eb5dc640f97e565d846eaaa8a62a278a9f0",
+              "url": "https://github.com/evilmartians/lefthook/releases/download/v2.3.3/lefthook_2.3.3_Freebsd_arm64.gz"
             }
           }
         },
@@ -2696,15 +2696,15 @@
           "amd64": {
             "glibc": {
               "contentType": "gz",
-              "hash": "sha256:d2ab071d60703a3d3fdc3ea4ac4172cc151a97a3623b83f1003ce1a8eb68e2b3",
-              "url": "https://github.com/evilmartians/lefthook/releases/download/v2.2.4/lefthook_2.2.4_Linux_x86_64.gz"
+              "hash": "sha256:bea48e8c288466c8cd8a4dfbda120ccbab011c69d1b567f799f9f439f1df62f8",
+              "url": "https://github.com/evilmartians/lefthook/releases/download/v2.3.3/lefthook_2.3.3_Linux_x86_64.gz"
             }
           },
           "arm64": {
             "glibc": {
               "contentType": "gz",
-              "hash": "sha256:c3526916773c64e7a20a79aefd862b54eb3ec638762d2e32e054e576e9bfb08b",
-              "url": "https://github.com/evilmartians/lefthook/releases/download/v2.2.4/lefthook_2.2.4_Linux_aarch64.gz"
+              "hash": "sha256:fe05b520e4f56b548d11c628d3b6d10728d2f685e9f14456ee0d0e5e2de2b967",
+              "url": "https://github.com/evilmartians/lefthook/releases/download/v2.3.3/lefthook_2.3.3_Linux_aarch64.gz"
             }
           }
         },
@@ -2712,15 +2712,15 @@
           "amd64": {
             "unknown": {
               "contentType": "gz",
-              "hash": "sha256:21a456c2876b23b96100a875073874ca095786b76c047cb08efeff026d68f409",
-              "url": "https://github.com/evilmartians/lefthook/releases/download/v2.2.4/lefthook_2.2.4_Openbsd_x86_64.gz"
+              "hash": "sha256:ca4e4d3e01830f05afe58205e96aee8679e8a0414ee49dae1082edb07a97411b",
+              "url": "https://github.com/evilmartians/lefthook/releases/download/v2.3.3/lefthook_2.3.3_Openbsd_x86_64.gz"
             }
           },
           "arm64": {
             "unknown": {
               "contentType": "gz",
-              "hash": "sha256:a15055ddb4a46f6bd87297600cf208866030092e854c76b7ea71184c151be4e9",
-              "url": "https://github.com/evilmartians/lefthook/releases/download/v2.2.4/lefthook_2.2.4_Openbsd_arm64.gz"
+              "hash": "sha256:103ccabb92443f0b463ae299572d6321fc7590086d5579c07f4c9d16ce8c4501",
+              "url": "https://github.com/evilmartians/lefthook/releases/download/v2.3.3/lefthook_2.3.3_Openbsd_arm64.gz"
             }
           }
         },
@@ -2728,25 +2728,25 @@
           "amd64": {
             "unknown": {
               "contentType": "binary",
-              "hash": "sha256:10970a8adfcb764ad456ac50bea092626d7a410900c567b9b980ca95cd920a32",
-              "url": "https://github.com/evilmartians/lefthook/releases/download/v2.2.4/lefthook_2.2.4_Windows_x86_64.exe"
+              "hash": "sha256:145a1ebd724a9d3ef032fd8f3267a44dd5198756c73c05502894e3d35fb6a036",
+              "url": "https://github.com/evilmartians/lefthook/releases/download/v2.3.3/lefthook_2.3.3_Windows_x86_64.exe"
             }
           },
           "arm64": {
             "unknown": {
               "contentType": "binary",
-              "hash": "sha256:8ce759578650520d788e34adb7dcb97648b3c25de948e3dbe75b8934a36a0e4f",
-              "url": "https://github.com/evilmartians/lefthook/releases/download/v2.2.4/lefthook_2.2.4_Windows_arm64.exe"
+              "hash": "sha256:98880171ff195b1be75628b964259bb65210938f0a6946362ede56d89d3dbc6c",
+              "url": "https://github.com/evilmartians/lefthook/releases/download/v2.3.3/lefthook_2.3.3_Windows_arm64.exe"
             }
           }
         }
       },
-      "configHash": "f5850321b1cd0acabae3be7ae34dc0d3",
+      "configHash": "3e3737f06fc6f14ec906f261472d428a",
       "description": "Fast and powerful Git hooks manager for any type of projects.",
       "source": {
         "apiUrl": "https://api.github.com",
         "repository": "evilmartians/lefthook",
-        "tag": "v2.2.4",
+        "tag": "v2.3.3",
         "type": "github",
         "url": "https://github.com"
       }
@@ -3131,56 +3131,56 @@
         "darwin": {
           "amd64": {
             "unknown": {
-              "binaryPath": "protoc-36.2/protoc",
+              "binaryPath": "protoc-37.0/protoc",
               "contentType": "zip",
-              "hash": "sha256:228cc7add4616cc14ca5e80dee83209d44449a7aee95a914ae748fa374efb078",
-              "url": "https://github.com/protocolbuffers/protobuf/releases/download/v36.2/protoc-36.2-osx-x86_64.zip"
+              "hash": "sha256:2ae4e1a0ca71e5739b744671869cce9fde774191d49da2fe88a945c2f8429cea",
+              "url": "https://github.com/protocolbuffers/protobuf/releases/download/v37.0/protoc-37.0-osx-x86_64.zip"
             }
           },
           "arm64": {
             "unknown": {
-              "binaryPath": "protoc-36.2/protoc",
+              "binaryPath": "protoc-37.0/protoc",
               "contentType": "zip",
-              "hash": "sha256:9cd98a532c5c5e0c4161314de0225de27e4c8a323917b6ea7b1b714d3ae23466",
-              "url": "https://github.com/protocolbuffers/protobuf/releases/download/v36.2/protoc-36.2-osx-aarch_64.zip"
+              "hash": "sha256:72926acc267c6da43ae81b8d1ba099c700a6a453d517e44ee12980f05cd59be5",
+              "url": "https://github.com/protocolbuffers/protobuf/releases/download/v37.0/protoc-37.0-osx-aarch_64.zip"
             }
           }
         },
         "linux": {
           "amd64": {
             "glibc": {
-              "binaryPath": "protoc-36.2/protoc",
+              "binaryPath": "protoc-37.0/protoc",
               "contentType": "zip",
-              "hash": "sha256:121f6c7afe1d4d0e3ea6aab9432038599250134cbf4474cb1167d2c7decd4278",
-              "url": "https://github.com/protocolbuffers/protobuf/releases/download/v36.2/protoc-36.2-linux-x86_64.zip"
+              "hash": "sha256:afa8f4004b4c8f446c03359258f6819d57bf061e6a92d5d52b42949a28c6ba88",
+              "url": "https://github.com/protocolbuffers/protobuf/releases/download/v37.0/protoc-37.0-linux-x86_64.zip"
             }
           },
           "arm64": {
             "glibc": {
-              "binaryPath": "protoc-36.2/protoc",
+              "binaryPath": "protoc-37.0/protoc",
               "contentType": "zip",
-              "hash": "sha256:8b8f18bd2b30346efbc698dd5a73dd7c805f3ef8380f6dfc95c768f3f1852f6a",
-              "url": "https://github.com/protocolbuffers/protobuf/releases/download/v36.2/protoc-36.2-linux-aarch_64.zip"
+              "hash": "sha256:65c266336ad9eaa4ba9eea385ba33f226286dedb04f299bc428f359bafa78460",
+              "url": "https://github.com/protocolbuffers/protobuf/releases/download/v37.0/protoc-37.0-linux-aarch_64.zip"
             }
           }
         },
         "windows": {
           "amd64": {
             "unknown": {
-              "binaryPath": "protoc-36.2/protoc.exe",
+              "binaryPath": "protoc-37.0/protoc.exe",
               "contentType": "zip",
-              "hash": "sha256:f0c128dc0d8492eceece83bb459a4c0e316764b929ffbf1aa416357fd644edd3",
-              "url": "https://github.com/protocolbuffers/protobuf/releases/download/v36.2/protoc-36.2-win64.zip"
+              "hash": "sha256:52c6d9c7e3172f1b4fdd4fe4701f6f743acd95a0cb8cbc8d780cf540ce98ec54",
+              "url": "https://github.com/protocolbuffers/protobuf/releases/download/v37.0/protoc-37.0-win64.zip"
             }
           }
         }
       },
-      "configHash": "4f294a93613ca659a5344002ab016fe1",
+      "configHash": "951f7bda60dd1271543811c0796b1632",
       "description": "Protocol Buffers - Google's data interchange format",
       "source": {
         "apiUrl": "https://api.github.com",
         "repository": "protocolbuffers/protobuf",
-        "tag": "v36.2",
+        "tag": "v37.0",
         "type": "github",
         "url": "https://github.com"
       }
@@ -3259,16 +3259,16 @@
             "unknown": {
               "binaryPath": "ruff",
               "contentType": "tar.gz",
-              "hash": "sha256:5e554db9c2663e1b84911446cab0a9fd4aa6d9a14dc751a4869d2f92209dcb70",
-              "url": "https://github.com/astral-sh/ruff/releases/download/0.17.6/ruff-x86_64-apple-darwin.tar.gz"
+              "hash": "sha256:bc02f80afc48d0ff3d07c1eab066901f5119283eda815a315ac0c6cfbfb604a3",
+              "url": "https://github.com/astral-sh/ruff/releases/download/0.17.7/ruff-x86_64-apple-darwin.tar.gz"
             }
           },
           "arm64": {
             "unknown": {
               "binaryPath": "ruff",
               "contentType": "tar.gz",
-              "hash": "sha256:72a886253072cd1bb6a5978a33a5a7add848ee315a8b0f1589f164a11c26328d",
-              "url": "https://github.com/astral-sh/ruff/releases/download/0.17.6/ruff-aarch64-apple-darwin.tar.gz"
+              "hash": "sha256:85eeaf4bebec0a151e030f923096612a2a4eb6b55c676a8842f407ad2fac5ccf",
+              "url": "https://github.com/astral-sh/ruff/releases/download/0.17.7/ruff-aarch64-apple-darwin.tar.gz"
             }
           }
         },
@@ -3277,28 +3277,28 @@
             "glibc": {
               "binaryPath": "ruff",
               "contentType": "tar.gz",
-              "hash": "sha256:94b33791f48cd54ab35ad673a443a5c001d3e6d87effeaba9899070b700d45f3",
-              "url": "https://github.com/astral-sh/ruff/releases/download/0.17.6/ruff-x86_64-unknown-linux-gnu.tar.gz"
+              "hash": "sha256:1dedddb9cf7cf14b1e15192a5b8fc916a0fcab9517ada3a1a861f9cbcdd3a3cf",
+              "url": "https://github.com/astral-sh/ruff/releases/download/0.17.7/ruff-x86_64-unknown-linux-gnu.tar.gz"
             },
             "musl": {
               "binaryPath": "ruff",
               "contentType": "tar.gz",
-              "hash": "sha256:3c8d5a4264558df8b1587ce32409b658069b6a1ef5bfe4d279431eb1db62a183",
-              "url": "https://github.com/astral-sh/ruff/releases/download/0.17.6/ruff-x86_64-unknown-linux-musl.tar.gz"
+              "hash": "sha256:f1be1196d663ca7cb4809fdb9fa1739987e6b4bde5a34b3b699d489199cdc212",
+              "url": "https://github.com/astral-sh/ruff/releases/download/0.17.7/ruff-x86_64-unknown-linux-musl.tar.gz"
             }
           },
           "arm64": {
             "glibc": {
               "binaryPath": "ruff",
               "contentType": "tar.gz",
-              "hash": "sha256:d4eea36ee6228f6c6bbcf0aea4ebf66fe0e595eedc6cffe628d7b8ba3623390f",
-              "url": "https://github.com/astral-sh/ruff/releases/download/0.17.6/ruff-aarch64-unknown-linux-gnu.tar.gz"
+              "hash": "sha256:e89128ab7eee13d3d641b40098146ad7d4171f70bbb11a358838dc019a9dede3",
+              "url": "https://github.com/astral-sh/ruff/releases/download/0.17.7/ruff-aarch64-unknown-linux-gnu.tar.gz"
             },
             "musl": {
               "binaryPath": "ruff",
               "contentType": "tar.gz",
-              "hash": "sha256:dc96feed20df78c9498106cd2483e710a4db8b00b13a75954b2a37bc9f61e65c",
-              "url": "https://github.com/astral-sh/ruff/releases/download/0.17.6/ruff-aarch64-unknown-linux-musl.tar.gz"
+              "hash": "sha256:884bfa9e9b31a667ae92354a9ed8726db026202dd7e4acc8796c705c288793e9",
+              "url": "https://github.com/astral-sh/ruff/releases/download/0.17.7/ruff-aarch64-unknown-linux-musl.tar.gz"
             }
           }
         },
@@ -3307,26 +3307,26 @@
             "unknown": {
               "binaryPath": "ruff.exe",
               "contentType": "zip",
-              "hash": "sha256:00c5d5793d308e8575b16b7303527110dd49bd02d46db0a8668b0eefdca14c2e",
-              "url": "https://github.com/astral-sh/ruff/releases/download/0.17.6/ruff-x86_64-pc-windows-msvc.zip"
+              "hash": "sha256:e19951c2aaa3df1a94259d2f56e02e3e7eeffa4d275c094b559d1adf9dd0d7a1",
+              "url": "https://github.com/astral-sh/ruff/releases/download/0.17.7/ruff-x86_64-pc-windows-msvc.zip"
             }
           },
           "arm64": {
             "unknown": {
               "binaryPath": "ruff.exe",
               "contentType": "zip",
-              "hash": "sha256:fdb5146498cd30b7af288c8becab610a30aa7d300d899927347f49e99766dd85",
-              "url": "https://github.com/astral-sh/ruff/releases/download/0.17.6/ruff-aarch64-pc-windows-msvc.zip"
+              "hash": "sha256:291b2b6f17d5e539e105bf617e9aa19a232b4df2eed7e0d9365a67a02bf3864f",
+              "url": "https://github.com/astral-sh/ruff/releases/download/0.17.7/ruff-aarch64-pc-windows-msvc.zip"
             }
           }
         }
       },
-      "configHash": "129e2201d708a955ba57fa7e025ef434",
+      "configHash": "bee4144035c2cb949954c379e850abbb",
       "description": "An extremely fast Python linter and code formatter, written in Rust.",
       "source": {
         "apiUrl": "https://api.github.com",
         "repository": "astral-sh/ruff",
-        "tag": "0.17.6",
+        "tag": "0.17.7",
         "type": "github",
         "url": "https://github.com"
       }
@@ -3405,16 +3405,16 @@
             "unknown": {
               "binaryPath": "shellcheck",
               "contentType": "tar.gz",
-              "hash": "sha256:c2c15e08df0e8fbc374c335b230a7ee958c313fa5714817a59aa59f1aa594f51",
-              "url": "https://github.com/koalaman/shellcheck/releases/download/v0.11.0/shellcheck-v0.11.0.darwin.x86_64.tar.gz"
+              "hash": "sha256:5d7d970bb3b1f4bbc085bb832931732628969873df9e13678cd0204ab540fc65",
+              "url": "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.darwin.x86_64.tar.gz"
             }
           },
           "arm64": {
             "unknown": {
               "binaryPath": "shellcheck",
               "contentType": "tar.gz",
-              "hash": "sha256:339b930feb1ea764467013cc1f72d09cd6b869ebf1013296ba9055ab2ffbd26f",
-              "url": "https://github.com/koalaman/shellcheck/releases/download/v0.11.0/shellcheck-v0.11.0.darwin.aarch64.tar.gz"
+              "hash": "sha256:c014f7e5f766d68c9ce6f2cd322f8c2b7e531dc7ad7f008b30ec76b6d606a307",
+              "url": "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.darwin.aarch64.tar.gz"
             }
           }
         },
@@ -3423,26 +3423,26 @@
             "glibc": {
               "binaryPath": "shellcheck",
               "contentType": "tar.gz",
-              "hash": "sha256:b7af85e41cc99489dcc21d66c6d5f3685138f06d34651e6d34b42ec6d54fe6f6",
-              "url": "https://github.com/koalaman/shellcheck/releases/download/v0.11.0/shellcheck-v0.11.0.linux.x86_64.tar.gz"
+              "hash": "sha256:11b3672390576d2dc9d7172d52d51a90f917100b07e0f840a1a96bcc6bc9294e",
+              "url": "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.x86_64.tar.gz"
             }
           },
           "arm64": {
             "glibc": {
               "binaryPath": "shellcheck",
               "contentType": "tar.gz",
-              "hash": "sha256:68a8133197a50beb8803f8d42f9908d1af1c5540d4bb05fdfca8c1fa47decefc",
-              "url": "https://github.com/koalaman/shellcheck/releases/download/v0.11.0/shellcheck-v0.11.0.linux.aarch64.tar.gz"
+              "hash": "sha256:67c620344c90f87fe229844d537bc45499c9e6bb93efeb136d0ccf05b6f51aed",
+              "url": "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.aarch64.tar.gz"
             }
           }
         }
       },
-      "configHash": "f4fc5cb8e7f6262993a044549fbac9aa",
+      "configHash": "0a536e62982019a12d4b5fb6e0d2a3ac",
       "description": "ShellCheck, a static analysis tool for shell scripts",
       "source": {
         "apiUrl": "https://api.github.com",
         "repository": "koalaman/shellcheck",
-        "tag": "v0.11.0",
+        "tag": "v0.12.0",
         "type": "github",
         "url": "https://github.com"
       }
@@ -3453,15 +3453,15 @@
           "amd64": {
             "unknown": {
               "contentType": "binary",
-              "hash": "sha256:d33eee0da0f92835b3562e9767a05cee7e4eaeef47daa03bfd09da17b4b590a6",
-              "url": "https://github.com/mvdan/sh/releases/download/v3.14.1/shfmt_v3.14.1_darwin_amd64"
+              "hash": "sha256:443074cbeda9421d3733e33f2600f918f92a0e3386dfd012379a7c933f06e89d",
+              "url": "https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_darwin_amd64"
             }
           },
           "arm64": {
             "unknown": {
               "contentType": "binary",
-              "hash": "sha256:b7c872db63553ccffc7253aba3ed7d4885a27d83f1ba567b1138c6315a5847e5",
-              "url": "https://github.com/mvdan/sh/releases/download/v3.14.1/shfmt_v3.14.1_darwin_arm64"
+              "hash": "sha256:f47c095e05b61181986ae2043ff5025b6b7232ac194a75f519ab3f8e364653a9",
+              "url": "https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_darwin_arm64"
             }
           }
         },
@@ -3469,15 +3469,15 @@
           "amd64": {
             "glibc": {
               "contentType": "binary",
-              "hash": "sha256:76e77641faa025814b77f153b29796b8e6fa2fca03e0c76a691608b86c7ea7bf",
-              "url": "https://github.com/mvdan/sh/releases/download/v3.14.1/shfmt_v3.14.1_linux_amd64"
+              "hash": "sha256:f2492d84c0608cccadabf7b1f94f0b669352f17c5d19ecac5f1418b6835f5e41",
+              "url": "https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_linux_amd64"
             }
           },
           "arm64": {
             "glibc": {
               "contentType": "binary",
-              "hash": "sha256:5f2db09dae91fca848f7adbdd014632e921a383863a2ad7e0450ad3aba0c6489",
-              "url": "https://github.com/mvdan/sh/releases/download/v3.14.1/shfmt_v3.14.1_linux_arm64"
+              "hash": "sha256:80d76b688845a088c186a33842ab92678de473535e8c4a52a8777d0c69bd435a",
+              "url": "https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_linux_arm64"
             }
           }
         },
@@ -3485,18 +3485,18 @@
           "amd64": {
             "unknown": {
               "contentType": "binary",
-              "hash": "sha256:13629ce28442ca80b6b5a819f7574ab39e1c28c6e26734ca816c9714e04851df",
-              "url": "https://github.com/mvdan/sh/releases/download/v3.14.1/shfmt_v3.14.1_windows_amd64.exe"
+              "hash": "sha256:78a8d36b2e43fb791f47e34a8185f0252da0111dba89f86bc66482d0815859a5",
+              "url": "https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_windows_amd64.exe"
             }
           }
         }
       },
-      "configHash": "2cbdc06eccce79049c8ff40ebd63e1ad",
+      "configHash": "9c0e8775222b743496ec42c33242ad0d",
       "description": "A shell parser, formatter, and interpreter with bash and zsh support; includes shfmt",
       "source": {
         "apiUrl": "https://api.github.com",
         "repository": "mvdan/sh",
-        "tag": "v3.14.1",
+        "tag": "v3.15.0",
         "type": "github",
         "url": "https://github.com"
       }
@@ -3507,15 +3507,15 @@
           "amd64": {
             "unknown": {
               "contentType": "binary",
-              "hash": "sha256:4c2d46bfacbe034e6b9f13f5226731e8bd22ffbf08e46b435de65889e4eae1a1",
-              "url": "https://github.com/snyk/cli/releases/download/v1.1308.0/snyk-macos"
+              "hash": "sha256:1e9c42628e6976c635d7b972ed38522f795dcf6f020db8962978d9e6f653af89",
+              "url": "https://github.com/snyk/cli/releases/download/v1.1309.1/snyk-macos"
             }
           },
           "arm64": {
             "unknown": {
               "contentType": "binary",
-              "hash": "sha256:6439fd2ab633444ecb3e646da5e8539a28ccc8787455f7b9453529a5e7406e04",
-              "url": "https://github.com/snyk/cli/releases/download/v1.1308.0/snyk-macos-arm64"
+              "hash": "sha256:03feb7b157a1ed52703a2e58863c7f101055de8dfcbe839c4b5c6b5dcefae527",
+              "url": "https://github.com/snyk/cli/releases/download/v1.1309.1/snyk-macos-arm64"
             }
           }
         },
@@ -3523,25 +3523,25 @@
           "amd64": {
             "glibc": {
               "contentType": "binary",
-              "hash": "sha256:a916d3ec9e6c27d56cf67664459885512758a1ae94418ba430fcb92e86c32ae1",
-              "url": "https://github.com/snyk/cli/releases/download/v1.1308.0/snyk-linux"
+              "hash": "sha256:728976a87371c5c631bd51a2d6f7d8dfcdcb59033cb020894c2ea85acb498d15",
+              "url": "https://github.com/snyk/cli/releases/download/v1.1309.1/snyk-linux"
             },
             "musl": {
               "contentType": "binary",
-              "hash": "sha256:1d8f08b2cd7c159337b1c9c7a6eebde64617effcb3bd55fc8e3b22b34a1ebd4d",
-              "url": "https://github.com/snyk/cli/releases/download/v1.1308.0/snyk-alpine"
+              "hash": "sha256:96ee4b6b9702a62067ea3f92e84523d231b0cc8662b1dd4f26bb3855268e9406",
+              "url": "https://github.com/snyk/cli/releases/download/v1.1309.1/snyk-alpine"
             }
           },
           "arm64": {
             "glibc": {
               "contentType": "binary",
-              "hash": "sha256:059d33ea4fa3d53c26ade2b6f69ab61dcf567dc8cbc2225ef3060db6fcfe8664",
-              "url": "https://github.com/snyk/cli/releases/download/v1.1308.0/snyk-linux-arm64"
+              "hash": "sha256:f24207b461e084421101b2dab14911dae81c1f4436f726f5f244c8da7df02cf0",
+              "url": "https://github.com/snyk/cli/releases/download/v1.1309.1/snyk-linux-arm64"
             },
             "musl": {
               "contentType": "binary",
-              "hash": "sha256:03c91b3c2f74e07825809441bc74b346fde9994702ba1b3a3631feaa105202a1",
-              "url": "https://github.com/snyk/cli/releases/download/v1.1308.0/snyk-alpine-arm64"
+              "hash": "sha256:b9a88c84b6e5716235ad09bf23b4ad02b4f300ae31d7dd6370e04b97e54f04e7",
+              "url": "https://github.com/snyk/cli/releases/download/v1.1309.1/snyk-alpine-arm64"
             }
           }
         },
@@ -3549,18 +3549,18 @@
           "amd64": {
             "unknown": {
               "contentType": "binary",
-              "hash": "sha256:25604b23be3b07e629ff5d6dc100ff3a315e2d992852420939c09970cd0095f8",
-              "url": "https://github.com/snyk/cli/releases/download/v1.1308.0/snyk-win.exe"
+              "hash": "sha256:a9e5124a5b97484280d9f84891d331eb01f08b94d2ab4868ceda9a96a3d16627",
+              "url": "https://github.com/snyk/cli/releases/download/v1.1309.1/snyk-win.exe"
             }
           }
         }
       },
-      "configHash": "d21586ed220817277423832982f3e053",
+      "configHash": "6d37015f96d66199c832b61b8f09862e",
       "description": "Snyk CLI scans and monitors your projects for security vulnerabilities.",
       "source": {
         "apiUrl": "https://api.github.com",
         "repository": "snyk/cli",
-        "tag": "v1.1308.0",
+        "tag": "v1.1309.1",
         "type": "github",
         "url": "https://github.com"
       }
@@ -3879,26 +3879,26 @@
             "glibc": {
               "binaryPath": "swiftformat_linux",
               "contentType": "zip",
-              "hash": "sha256:819aea026e1c630f46b234ed84481e56d9eb3cfe7024cd51b1af55169c8e13bb",
-              "url": "https://github.com/nicklockwood/SwiftFormat/releases/download/0.64.7/swiftformat_linux.zip"
+              "hash": "sha256:948ceac1e546861725c884027d67af936ceeea0e28ef52d269893e625559ce32",
+              "url": "https://github.com/nicklockwood/SwiftFormat/releases/download/0.64.8/swiftformat_linux.zip"
             }
           },
           "arm64": {
             "glibc": {
               "binaryPath": "swiftformat_linux_aarch64",
               "contentType": "zip",
-              "hash": "sha256:f42267d050f863047f6a90a1e268dd90e2145ab6c81144c304afbdc438617efd",
-              "url": "https://github.com/nicklockwood/SwiftFormat/releases/download/0.64.7/swiftformat_linux_aarch64.zip"
+              "hash": "sha256:ea69b64331f3ea01a508198fee2eb62c1888ac2af1e20e07a3b85458428db996",
+              "url": "https://github.com/nicklockwood/SwiftFormat/releases/download/0.64.8/swiftformat_linux_aarch64.zip"
             }
           }
         }
       },
-      "configHash": "1c42a53e575de0ef71655eb4688bdd20",
+      "configHash": "82b2011d158f7ade71c5e741db70f102",
       "description": "A command-line tool and Xcode Extension for formatting Swift code",
       "source": {
         "apiUrl": "https://api.github.com",
         "repository": "nicklockwood/SwiftFormat",
-        "tag": "0.64.7",
+        "tag": "0.64.8",
         "type": "github",
         "url": "https://github.com"
       }
@@ -4008,16 +4008,16 @@
             "unknown": {
               "binaryPath": "task",
               "contentType": "tar.gz",
-              "hash": "sha256:0543b0844a725814c0412d3f4bed12873ce9ed0da207b15775f63a97d734aac0",
-              "url": "https://github.com/go-task/task/releases/download/v3.54.0/task_darwin_amd64.tar.gz"
+              "hash": "sha256:c52b69cddb55a495197a70926ec39c115fbeda60c018fafa50f14f931bab7088",
+              "url": "https://github.com/go-task/task/releases/download/v3.55.0/task_darwin_amd64.tar.gz"
             }
           },
           "arm64": {
             "unknown": {
               "binaryPath": "task",
               "contentType": "tar.gz",
-              "hash": "sha256:12a69fcf37bb8d5bc9150c44f9a936775b73e59ff044c2c245232f198c135637",
-              "url": "https://github.com/go-task/task/releases/download/v3.54.0/task_darwin_arm64.tar.gz"
+              "hash": "sha256:d6629cdfda5a490e4290e8cba9641c12fe50c7a821689462fc76a1b83ade4c82",
+              "url": "https://github.com/go-task/task/releases/download/v3.55.0/task_darwin_arm64.tar.gz"
             }
           }
         },
@@ -4026,16 +4026,16 @@
             "unknown": {
               "binaryPath": "task",
               "contentType": "tar.gz",
-              "hash": "sha256:bf534542c8d429d9e03db06a3afbed6da8fc51c4eff5a0a86c8eb39ee9bf3592",
-              "url": "https://github.com/go-task/task/releases/download/v3.54.0/task_freebsd_amd64.tar.gz"
+              "hash": "sha256:0c441f42d9d6c95ef64be40068f2550ceaa94748addc6fd74fe6f9d41eb0b71a",
+              "url": "https://github.com/go-task/task/releases/download/v3.55.0/task_freebsd_amd64.tar.gz"
             }
           },
           "arm64": {
             "unknown": {
               "binaryPath": "task",
               "contentType": "tar.gz",
-              "hash": "sha256:bd4d31fed39122761f2028f0fc46f6c4000cbd1256148ef2aded9fc2d7a59f16",
-              "url": "https://github.com/go-task/task/releases/download/v3.54.0/task_freebsd_arm64.tar.gz"
+              "hash": "sha256:e1a964d7ecb9016579b175f1e585519a842b13e52db054317f621f07f075b8a2",
+              "url": "https://github.com/go-task/task/releases/download/v3.55.0/task_freebsd_arm64.tar.gz"
             }
           }
         },
@@ -4044,16 +4044,16 @@
             "glibc": {
               "binaryPath": "task",
               "contentType": "tar.gz",
-              "hash": "sha256:680859dbb4d881a9c72d4d9a8f510825450849af8567deacd7302c01124416fb",
-              "url": "https://github.com/go-task/task/releases/download/v3.54.0/task_linux_amd64.tar.gz"
+              "hash": "sha256:82ed42072d958476ee5da1619366bcc6bff06cc567eb1403e83be3b03a21dd03",
+              "url": "https://github.com/go-task/task/releases/download/v3.55.0/task_linux_amd64.tar.gz"
             }
           },
           "arm64": {
             "glibc": {
               "binaryPath": "task",
               "contentType": "tar.gz",
-              "hash": "sha256:d7189d439d4a6058e39e1b2acd7c8b27acd4856691b408f23b242e4294e1df5b",
-              "url": "https://github.com/go-task/task/releases/download/v3.54.0/task_linux_arm64.tar.gz"
+              "hash": "sha256:6dadcfe592c04b1ac4cbb3175cf4388a61e01359ce699164a2ddf441a50d36db",
+              "url": "https://github.com/go-task/task/releases/download/v3.55.0/task_linux_arm64.tar.gz"
             }
           }
         },
@@ -4062,26 +4062,26 @@
             "unknown": {
               "binaryPath": "task.exe",
               "contentType": "zip",
-              "hash": "sha256:837f42f71899ea41d07a47acc81d4d6ea80cb41c68292345f915c656473efcb7",
-              "url": "https://github.com/go-task/task/releases/download/v3.54.0/task_windows_amd64.zip"
+              "hash": "sha256:f2f584bb9707daddd351c60e95f18ccee0d9215e95153364a09d78a08a9e5a4c",
+              "url": "https://github.com/go-task/task/releases/download/v3.55.0/task_windows_amd64.zip"
             }
           },
           "arm64": {
             "unknown": {
               "binaryPath": "task.exe",
               "contentType": "zip",
-              "hash": "sha256:4618ea027582738a056af9a5b78086c402e93c82c1c67df0eab2d20c649608e2",
-              "url": "https://github.com/go-task/task/releases/download/v3.54.0/task_windows_arm64.zip"
+              "hash": "sha256:ff3c3a8b317c83b44f170a2fedf0eca9968320298b65d256d86c42c061149fa7",
+              "url": "https://github.com/go-task/task/releases/download/v3.55.0/task_windows_arm64.zip"
             }
           }
         }
       },
-      "configHash": "e049905532b0319880f71762c7f77cd4",
+      "configHash": "ab632ad616b04ae9c0332a33834a9571",
       "description": "A fast, cross-platform build tool inspired by Make, designed for modern workflows.",
       "source": {
         "apiUrl": "https://api.github.com",
         "repository": "go-task/task",
-        "tag": "v3.54.0",
+        "tag": "v3.55.0",
         "type": "github",
         "url": "https://github.com"
       }
@@ -4177,15 +4177,15 @@
           "amd64": {
             "unknown": {
               "contentType": "binary",
-              "hash": "sha256:9a9cfb45fae42a9f363128c4a33c234d02a367523491e03d86be2fc1b283cdbd",
-              "url": "https://github.com/gruntwork-io/terragrunt/releases/download/v1.1.6/terragrunt_darwin_amd64"
+              "hash": "sha256:bfc94dfdc57952b01168aa533a4a3108b7ff59fbf24e3b715815583fb91e90b8",
+              "url": "https://github.com/gruntwork-io/terragrunt/releases/download/v1.2.4/terragrunt_darwin_amd64"
             }
           },
           "arm64": {
             "unknown": {
               "contentType": "binary",
-              "hash": "sha256:fd590f6eebf85ae56293c9b5de8e12505f51d13e6c44cdf6aecef56e094472a0",
-              "url": "https://github.com/gruntwork-io/terragrunt/releases/download/v1.1.6/terragrunt_darwin_arm64"
+              "hash": "sha256:6a61631afc9207326e34dc6eac2587f3ce4d20fa33d87f6c72a8d2e455b9ac2e",
+              "url": "https://github.com/gruntwork-io/terragrunt/releases/download/v1.2.4/terragrunt_darwin_arm64"
             }
           }
         },
@@ -4193,15 +4193,15 @@
           "amd64": {
             "glibc": {
               "contentType": "binary",
-              "hash": "sha256:d75a80bb264758ba00dabcb17f4b507fcdab4ca90d9e41f96750df036bf69b04",
-              "url": "https://github.com/gruntwork-io/terragrunt/releases/download/v1.1.6/terragrunt_linux_amd64"
+              "hash": "sha256:333353b0cf5de257062f8794028f6dafe3c321782776b3ae8462954afa740bf7",
+              "url": "https://github.com/gruntwork-io/terragrunt/releases/download/v1.2.4/terragrunt_linux_amd64"
             }
           },
           "arm64": {
             "glibc": {
               "contentType": "binary",
-              "hash": "sha256:44b43df99bae7a309fdb831180bd9efb84fb145cf38a80c139e490395581649d",
-              "url": "https://github.com/gruntwork-io/terragrunt/releases/download/v1.1.6/terragrunt_linux_arm64"
+              "hash": "sha256:4dcd248653a7570030e2c8ef9df81473ed0fb22854cc792a39710a43567d5539",
+              "url": "https://github.com/gruntwork-io/terragrunt/releases/download/v1.2.4/terragrunt_linux_arm64"
             }
           }
         },
@@ -4209,18 +4209,18 @@
           "amd64": {
             "unknown": {
               "contentType": "binary",
-              "hash": "sha256:609c60fbc334867cad90146cd0297ea80c19d711a81ae4690570082195f66afe",
-              "url": "https://github.com/gruntwork-io/terragrunt/releases/download/v1.1.6/terragrunt_windows_amd64.exe"
+              "hash": "sha256:abc2fe1a6969ea3649591a303e5296e98bfa5fa8bfd66c5ffe979635b6f4bc11",
+              "url": "https://github.com/gruntwork-io/terragrunt/releases/download/v1.2.4/terragrunt_windows_amd64.exe"
             }
           }
         }
       },
-      "configHash": "4b5dd86a2b68807ee4caa86c63ad7b00",
+      "configHash": "12fcd78f2c511c75de2cb358d5a0a67d",
       "description": "Terragrunt is a flexible orchestration tool that allows Infrastructure as Code written in OpenTofu/Terraform to scale.",
       "source": {
         "apiUrl": "https://api.github.com",
         "repository": "gruntwork-io/terragrunt",
-        "tag": "v1.1.6",
+        "tag": "v1.2.4",
         "type": "github",
         "url": "https://github.com"
       }
@@ -4356,84 +4356,84 @@
         "darwin": {
           "amd64": {
             "unknown": {
-              "binaryPath": "tofu-1.13.1/tofu",
+              "binaryPath": "tofu-1.13.11/tofu",
               "contentType": "tar.gz",
-              "hash": "sha256:a73720443ba38712d7d96dc1e857add02c15a790919c653ad07492e9952f8c27",
-              "url": "https://github.com/opentofu/opentofu/releases/download/v1.13.1/tofu_1.13.1_darwin_amd64.tar.gz"
+              "hash": "sha256:d0710fc9792e7a5ff5b4d5e04a60c509c0bcb36cb85dbcb7c762e63a8c64597b",
+              "url": "https://github.com/opentofu/opentofu/releases/download/v1.13.11/tofu_1.13.11_darwin_amd64.tar.gz"
             }
           },
           "arm64": {
             "unknown": {
-              "binaryPath": "tofu-1.13.1/tofu",
+              "binaryPath": "tofu-1.13.11/tofu",
               "contentType": "tar.gz",
-              "hash": "sha256:be78f659f04ef06a9dbd9b3934d46af95d787a3aa38396d459dea395261816a9",
-              "url": "https://github.com/opentofu/opentofu/releases/download/v1.13.1/tofu_1.13.1_darwin_arm64.tar.gz"
+              "hash": "sha256:c8ee182ccaef2385133724d5267143aa209908f959abfa90be327348f21d9c4e",
+              "url": "https://github.com/opentofu/opentofu/releases/download/v1.13.11/tofu_1.13.11_darwin_arm64.tar.gz"
             }
           }
         },
         "freebsd": {
           "amd64": {
             "unknown": {
-              "binaryPath": "tofu-1.13.1/tofu",
+              "binaryPath": "tofu-1.13.11/tofu",
               "contentType": "tar.gz",
-              "hash": "sha256:80fcf4dc6987ef657a490a2bef7c305c1b6b4607ae1d397c574328439ffefa23",
-              "url": "https://github.com/opentofu/opentofu/releases/download/v1.13.1/tofu_1.13.1_freebsd_amd64.tar.gz"
+              "hash": "sha256:4c450c1ea197314c27be53ca47f6b45596f8abba6422a0f2fab43f7132836ad9",
+              "url": "https://github.com/opentofu/opentofu/releases/download/v1.13.11/tofu_1.13.11_freebsd_amd64.tar.gz"
             }
           }
         },
         "linux": {
           "amd64": {
             "glibc": {
-              "binaryPath": "tofu-1.13.1/tofu",
+              "binaryPath": "tofu-1.13.11/tofu",
               "contentType": "tar.gz",
-              "hash": "sha256:378ada19d4bc70c43732004e8159be771b23b9a5afdf059e5f8a2b3fa2c70a69",
-              "url": "https://github.com/opentofu/opentofu/releases/download/v1.13.1/tofu_1.13.1_linux_amd64.tar.gz"
+              "hash": "sha256:a1a6709a90d0e83a8ad8108df9a1aeec7e9d33127670e5a4ccbe244125a79e44",
+              "url": "https://github.com/opentofu/opentofu/releases/download/v1.13.11/tofu_1.13.11_linux_amd64.tar.gz"
             }
           },
           "arm64": {
             "glibc": {
-              "binaryPath": "tofu-1.13.1/tofu",
+              "binaryPath": "tofu-1.13.11/tofu",
               "contentType": "tar.gz",
-              "hash": "sha256:9c1ef375aa1852db0b2888aa921b640c71f8140d4682aa4fec99378a64fa7dc3",
-              "url": "https://github.com/opentofu/opentofu/releases/download/v1.13.1/tofu_1.13.1_linux_arm64.tar.gz"
+              "hash": "sha256:f161e2190a1b1c743748bc73acb2a0d9f139e01334d10fbf5213ced0cf7484aa",
+              "url": "https://github.com/opentofu/opentofu/releases/download/v1.13.11/tofu_1.13.11_linux_arm64.tar.gz"
             }
           }
         },
         "openbsd": {
           "amd64": {
             "unknown": {
-              "binaryPath": "tofu-1.13.1/tofu",
+              "binaryPath": "tofu-1.13.11/tofu",
               "contentType": "tar.gz",
-              "hash": "sha256:8a8ac18b0eeb02e13fe0e1986b8f4197457f3e637d43aa563e758bcd6d1c242f",
-              "url": "https://github.com/opentofu/opentofu/releases/download/v1.13.1/tofu_1.13.1_openbsd_amd64.tar.gz"
+              "hash": "sha256:cccf3d29bf29e11a2b0c139f796946acb267b434fc7bcb2dd00af51395593d0f",
+              "url": "https://github.com/opentofu/opentofu/releases/download/v1.13.11/tofu_1.13.11_openbsd_amd64.tar.gz"
             }
           }
         },
         "windows": {
           "amd64": {
             "unknown": {
-              "binaryPath": "tofu-1.13.1/tofu.exe",
+              "binaryPath": "tofu-1.13.11/tofu.exe",
               "contentType": "tar.gz",
-              "hash": "sha256:6825ae311e9a15747ce2ede7b7e97c8bb744a4d271fa8113259eeeee3d09438c",
-              "url": "https://github.com/opentofu/opentofu/releases/download/v1.13.1/tofu_1.13.1_windows_amd64.tar.gz"
+              "hash": "sha256:fdc03676ac0eca055f540a09d219e5bcbf01572cda9aa03649ede388cd8b385d",
+              "url": "https://github.com/opentofu/opentofu/releases/download/v1.13.11/tofu_1.13.11_windows_amd64.tar.gz"
             }
           },
           "arm64": {
             "unknown": {
-              "binaryPath": "tofu-1.13.1/tofu.exe",
+              "binaryPath": "tofu-1.13.11/tofu.exe",
               "contentType": "tar.gz",
-              "hash": "sha256:cc189b6f7ecba6c80924ddff72b4d086d5f727a0c31180421cfb821a3e5c7587",
-              "url": "https://github.com/opentofu/opentofu/releases/download/v1.13.1/tofu_1.13.1_windows_arm64.tar.gz"
+              "hash": "sha256:13b961d450f5c54df2cb87fc7e2596f9e2788d1b84a114efca9db90c39514be0",
+              "url": "https://github.com/opentofu/opentofu/releases/download/v1.13.11/tofu_1.13.11_windows_arm64.tar.gz"
             }
           }
         }
       },
-      "configHash": "5f6e32f301d7394e3a4342a03eeb0be4",
+      "configHash": "b2d5ba8f77af0857350f5b24ac5ec21e",
       "description": "OpenTofu lets you declaratively manage your cloud infrastructure.",
       "source": {
         "apiUrl": "https://api.github.com",
         "repository": "opentofu/opentofu",
-        "tag": "v1.13.1",
+        "tag": "v1.13.11",
         "type": "github",
         "url": "https://github.com"
       }
@@ -4443,36 +4443,36 @@
         "darwin": {
           "amd64": {
             "unknown": {
-              "binaryPath": "tombi-cli-1.11.3-x86_64-apple-darwin/tombi",
+              "binaryPath": "tombi-cli-1.12.0-x86_64-apple-darwin/tombi",
               "contentType": "tar.gz",
-              "hash": "sha256:642900713c3cb04adf45264117649e5f4731395b62cbafee8a9a2824fa479684",
-              "url": "https://github.com/tombi-toml/tombi/releases/download/v1.11.3/tombi-cli-1.11.3-x86_64-apple-darwin.tar.gz"
+              "hash": "sha256:52c17958abb5a445fd9d06544d4c0c617e927c753cd010b7feb55609003d6a17",
+              "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.0/tombi-cli-1.12.0-x86_64-apple-darwin.tar.gz"
             }
           },
           "arm64": {
             "unknown": {
-              "binaryPath": "tombi-cli-1.11.3-aarch64-apple-darwin/tombi",
+              "binaryPath": "tombi-cli-1.12.0-aarch64-apple-darwin/tombi",
               "contentType": "tar.gz",
-              "hash": "sha256:4e7daae9197910fe3717d241e5ca85cafd0f7f0ead988056fdd0b2cf2a447600",
-              "url": "https://github.com/tombi-toml/tombi/releases/download/v1.11.3/tombi-cli-1.11.3-aarch64-apple-darwin.tar.gz"
+              "hash": "sha256:84b81a11b2ad176496d8e244aab65cc92643ca873d500d8e6a83052250e0c15a",
+              "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.0/tombi-cli-1.12.0-aarch64-apple-darwin.tar.gz"
             }
           }
         },
         "linux": {
           "amd64": {
             "musl": {
-              "binaryPath": "tombi-cli-1.11.3-x86_64-unknown-linux-musl/tombi",
+              "binaryPath": "tombi-cli-1.12.0-x86_64-unknown-linux-musl/tombi",
               "contentType": "tar.gz",
-              "hash": "sha256:36672279d05f093455f01fa5a2799a8cc2162a9195cbbb23f0f8d1107d0de497",
-              "url": "https://github.com/tombi-toml/tombi/releases/download/v1.11.3/tombi-cli-1.11.3-x86_64-unknown-linux-musl.tar.gz"
+              "hash": "sha256:54dc0e8041b5e0cf4e8ad51687789a88c251cc478f299899bf0d2a2a7dc9b474",
+              "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.0/tombi-cli-1.12.0-x86_64-unknown-linux-musl.tar.gz"
             }
           },
           "arm64": {
             "musl": {
-              "binaryPath": "tombi-cli-1.11.3-aarch64-unknown-linux-musl/tombi",
+              "binaryPath": "tombi-cli-1.12.0-aarch64-unknown-linux-musl/tombi",
               "contentType": "tar.gz",
-              "hash": "sha256:083614471a69e15f147ba68c96fe1e3ea02e8efe38d6bcdb4606b5a37ab8758a",
-              "url": "https://github.com/tombi-toml/tombi/releases/download/v1.11.3/tombi-cli-1.11.3-aarch64-unknown-linux-musl.tar.gz"
+              "hash": "sha256:cddbe3a4cf0ca32e1ad92041d5db28f27feb4403c784aca53e25bae5245179b3",
+              "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.0/tombi-cli-1.12.0-aarch64-unknown-linux-musl.tar.gz"
             }
           }
         },
@@ -4481,26 +4481,26 @@
             "unknown": {
               "binaryPath": "tombi.exe",
               "contentType": "zip",
-              "hash": "sha256:b6b2d9e6419216aaa0b8e74a5c81c48335cb193d6eb87f50a7d77468bce10073",
-              "url": "https://github.com/tombi-toml/tombi/releases/download/v1.11.3/tombi-cli-1.11.3-x86_64-pc-windows-msvc.zip"
+              "hash": "sha256:9e58fccae8a9af1d293ab905cc12cfa3a019c6ba6cdd70af8ac8ec6ccc3ea2a3",
+              "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.0/tombi-cli-1.12.0-x86_64-pc-windows-msvc.zip"
             }
           },
           "arm64": {
             "unknown": {
               "binaryPath": "tombi.exe",
               "contentType": "zip",
-              "hash": "sha256:621bf39b23546ecf9b2b4759f4203d6c5040a40ccd2abe17fa731999de1f81f0",
-              "url": "https://github.com/tombi-toml/tombi/releases/download/v1.11.3/tombi-cli-1.11.3-aarch64-pc-windows-msvc.zip"
+              "hash": "sha256:d200e19b775397fe9b76099051292e8d88edc21b5674f19f91c834d34e638233",
+              "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.0/tombi-cli-1.12.0-aarch64-pc-windows-msvc.zip"
             }
           }
         }
       },
-      "configHash": "c7d4590429ba1026da59de9013f03104",
+      "configHash": "8b9392d7a210c5514264758d415e768a",
       "description": "TOML Formatter / Linter / Language Server",
       "source": {
         "apiUrl": "https://api.github.com",
         "repository": "tombi-toml/tombi",
-        "tag": "v1.11.3",
+        "tag": "v1.12.0",
         "type": "github",
         "url": "https://github.com"
       }
@@ -4510,66 +4510,66 @@
         "darwin": {
           "amd64": {
             "unknown": {
-              "binaryPath": "trivy-0.76.2/trivy",
+              "binaryPath": "trivy-0.77.0/trivy",
               "contentType": "tar.gz",
-              "hash": "sha256:e08bb9ea449ecf66c6bfb03cbb8697c503ff33d35fc585c9747e3eaeb7ed4c7b",
-              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.76.2/trivy_0.76.2_macOS-64bit.tar.gz"
+              "hash": "sha256:80418b41b3371b2013a28d438f6051e0d430ba6619a71efb4bcb423b367fdfd7",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_macOS-64bit.tar.gz"
             }
           },
           "arm64": {
             "unknown": {
-              "binaryPath": "trivy-0.76.2/trivy",
+              "binaryPath": "trivy-0.77.0/trivy",
               "contentType": "tar.gz",
-              "hash": "sha256:ae7ea358326960406b703c77b2ac490190797d80b306b5b50c2a27221da0a5b8",
-              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.76.2/trivy_0.76.2_macOS-ARM64.tar.gz"
+              "hash": "sha256:83a0ed9b360e31c07b9bdfed3dadea01136f83fbe3b7f6f57112b2aa033783c5",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_macOS-ARM64.tar.gz"
             }
           }
         },
         "freebsd": {
           "amd64": {
             "unknown": {
-              "binaryPath": "trivy-0.76.2/trivy",
+              "binaryPath": "trivy-0.77.0/trivy",
               "contentType": "tar.gz",
-              "hash": "sha256:e5628bf9b843e18910e0d1f7a92bf6b323737f844af51793f94696c98bb8e18a",
-              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.76.2/trivy_0.76.2_FreeBSD-64bit.tar.gz"
+              "hash": "sha256:62f3f455e1ed8978feaf91367f03fdaba3292a5daad6b7bdab8b5d994e1344e8",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_FreeBSD-64bit.tar.gz"
             }
           }
         },
         "linux": {
           "amd64": {
             "glibc": {
-              "binaryPath": "trivy-0.76.2/trivy",
+              "binaryPath": "trivy-0.77.0/trivy",
               "contentType": "tar.gz",
-              "hash": "sha256:bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf",
-              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.76.2/trivy_0.76.2_Linux-64bit.tar.gz"
+              "hash": "sha256:c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz"
             }
           },
           "arm64": {
             "glibc": {
-              "binaryPath": "trivy-0.76.2/trivy",
+              "binaryPath": "trivy-0.77.0/trivy",
               "contentType": "tar.gz",
-              "hash": "sha256:ab9d51f86e6a5fb936f605faff6b593ac51bc378fff4d3e8b9d58358b9c367c3",
-              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.76.2/trivy_0.76.2_Linux-ARM64.tar.gz"
+              "hash": "sha256:fd74c0251b136a68532f1cdbe38c3a52c2da1b4f11b0b81f643babfbc36ca595",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-ARM64.tar.gz"
             }
           }
         },
         "windows": {
           "amd64": {
             "unknown": {
-              "binaryPath": "trivy-0.76.2/trivy.exe",
+              "binaryPath": "trivy-0.77.0/trivy.exe",
               "contentType": "zip",
-              "hash": "sha256:691f737a7e5566a673c3a74dab9160552ec32101e953b659e5c77443d16dddb6",
-              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.76.2/trivy_0.76.2_windows-64bit.zip"
+              "hash": "sha256:a9edb7f1fa8cc1617368dc9012a949448f37e0649f3995028bf15d0915115ceb",
+              "url": "https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_windows-64bit.zip"
             }
           }
         }
       },
-      "configHash": "89dc25e11eb7c9a93b33f41ff21a0b95",
+      "configHash": "1c7816e0efea8612e572aaad45f4165e",
       "description": "Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more",
       "source": {
         "apiUrl": "https://api.github.com",
         "repository": "aquasecurity/trivy",
-        "tag": "v0.76.2",
+        "tag": "v0.77.0",
         "type": "github",
         "url": "https://github.com"
       }
@@ -4648,16 +4648,16 @@
             "unknown": {
               "binaryPath": "ty",
               "contentType": "tar.gz",
-              "hash": "sha256:da218f2eabb207d9b0a69ac2aef7d84381aa96f6d7206fa3f9cadfe77b51ad40",
-              "url": "https://github.com/astral-sh/ty/releases/download/0.0.112/ty-x86_64-apple-darwin.tar.gz"
+              "hash": "sha256:39d5c84b3e09f443fa3af7b2a5440d53169c40e13252fdbfd8fe8920031aad6b",
+              "url": "https://github.com/astral-sh/ty/releases/download/1.4.0/ty-x86_64-apple-darwin.tar.gz"
             }
           },
           "arm64": {
             "unknown": {
               "binaryPath": "ty",
               "contentType": "tar.gz",
-              "hash": "sha256:f41132683a2ed9f05af9b8863578768e1aec2f57a61eb966aa48fb56b940634c",
-              "url": "https://github.com/astral-sh/ty/releases/download/0.0.112/ty-aarch64-apple-darwin.tar.gz"
+              "hash": "sha256:da95ca55f223889a881a1626369d627649fb89295bef5e9116ee866011f7e316",
+              "url": "https://github.com/astral-sh/ty/releases/download/1.4.0/ty-aarch64-apple-darwin.tar.gz"
             }
           }
         },
@@ -4666,28 +4666,28 @@
             "glibc": {
               "binaryPath": "ty",
               "contentType": "tar.gz",
-              "hash": "sha256:660b429933023f19f3c02516e58efbcc81745702a235a209030318e0629eaa25",
-              "url": "https://github.com/astral-sh/ty/releases/download/0.0.112/ty-x86_64-unknown-linux-gnu.tar.gz"
+              "hash": "sha256:73f8cb4e670ea6467568dc3d2314b8180794b32fe8cfa61e983465df8598dc15",
+              "url": "https://github.com/astral-sh/ty/releases/download/1.4.0/ty-x86_64-unknown-linux-gnu.tar.gz"
             },
             "musl": {
               "binaryPath": "ty",
               "contentType": "tar.gz",
-              "hash": "sha256:ab1af67c57aab7798e799413cd3c0f65f90a09b837b1d2f0b781c9ac2dc7d7ab",
-              "url": "https://github.com/astral-sh/ty/releases/download/0.0.112/ty-x86_64-unknown-linux-musl.tar.gz"
+              "hash": "sha256:80ec879076c2c97f33c19f22600ea3a60bc9bf631703beb4d17bfbb8fea7cb01",
+              "url": "https://github.com/astral-sh/ty/releases/download/1.4.0/ty-x86_64-unknown-linux-musl.tar.gz"
             }
           },
           "arm64": {
             "glibc": {
               "binaryPath": "ty",
               "contentType": "tar.gz",
-              "hash": "sha256:ebf30609c29fdf1198fe86b99206ca1c469c3fbe17e1e42f06ddc2d77f7824eb",
-              "url": "https://github.com/astral-sh/ty/releases/download/0.0.112/ty-aarch64-unknown-linux-gnu.tar.gz"
+              "hash": "sha256:b2185a4dff24defd8e21841d9767ccf6692649afcaaa5cc363c363cf7912de17",
+              "url": "https://github.com/astral-sh/ty/releases/download/1.4.0/ty-aarch64-unknown-linux-gnu.tar.gz"
             },
             "musl": {
               "binaryPath": "ty",
               "contentType": "tar.gz",
-              "hash": "sha256:151ca7d58d40488d6edb9a80f423a59046b490c4ea666a24508fe4ce13506214",
-              "url": "https://github.com/astral-sh/ty/releases/download/0.0.112/ty-aarch64-unknown-linux-musl.tar.gz"
+              "hash": "sha256:ed89cfcc99dad10d147f4c5213232ceff1a8a4add2186dbde65ff560a16f27ac",
+              "url": "https://github.com/astral-sh/ty/releases/download/1.4.0/ty-aarch64-unknown-linux-musl.tar.gz"
             }
           }
         },
@@ -4696,26 +4696,26 @@
             "unknown": {
               "binaryPath": "ty.exe",
               "contentType": "zip",
-              "hash": "sha256:8897d90673a1b06a93c36b8830631f8378880df182c340c8a7a8f5551da1025f",
-              "url": "https://github.com/astral-sh/ty/releases/download/0.0.112/ty-x86_64-pc-windows-msvc.zip"
+              "hash": "sha256:978f7b9323fca20230151fd412d38a385222dc17c7c643552f6c8be4a583359f",
+              "url": "https://github.com/astral-sh/ty/releases/download/1.4.0/ty-x86_64-pc-windows-msvc.zip"
             }
           },
           "arm64": {
             "unknown": {
               "binaryPath": "ty.exe",
               "contentType": "zip",
-              "hash": "sha256:9632c0ee729205c300636cfbb83fe3e76fc643dfffcc29a4bbc6e739e1da3e37",
-              "url": "https://github.com/astral-sh/ty/releases/download/0.0.112/ty-aarch64-pc-windows-msvc.zip"
+              "hash": "sha256:99171d1e1176c5ccca7e35e54f8af5697b8a8b9e38da467ab6bb5b09fef60a0e",
+              "url": "https://github.com/astral-sh/ty/releases/download/1.4.0/ty-aarch64-pc-windows-msvc.zip"
             }
           }
         }
       },
-      "configHash": "beefed41b1a5052e912b05da59d94f50",
+      "configHash": "561b090e9bfe9dba0490a2a682ffb2ad",
       "description": "An extremely fast Python type checker and language server, written in Rust.",
       "source": {
         "apiUrl": "https://api.github.com",
         "repository": "astral-sh/ty",
-        "tag": "0.0.112",
+        "tag": "1.4.0",
         "type": "github",
         "url": "https://github.com"
       }
@@ -4725,64 +4725,64 @@
         "darwin": {
           "amd64": {
             "unknown": {
-              "binaryPath": "typos-v1.51.1/typos",
+              "binaryPath": "typos-v1.53.0/typos",
               "contentType": "tar.gz",
-              "hash": "sha256:f3451079971633a7f769fb958fe06b0d64b5f1dc46df0854aa1ddb9a6f4031d6",
-              "url": "https://github.com/crate-ci/typos/releases/download/v1.51.1/typos-v1.51.1-x86_64-apple-darwin.tar.gz"
+              "hash": "sha256:5324d78ad8e0ee0579e515fdfb473c5730b5c76ebbc3da99832f5c48bd08e3b2",
+              "url": "https://github.com/crate-ci/typos/releases/download/v1.53.0/typos-v1.53.0-x86_64-apple-darwin.tar.gz"
             }
           },
           "arm64": {
             "unknown": {
-              "binaryPath": "typos-v1.51.1/typos",
+              "binaryPath": "typos-v1.53.0/typos",
               "contentType": "tar.gz",
-              "hash": "sha256:316d50a32c3726a80ab39c6d12141b70080498973c5e8a9b068b12cde78b10c1",
-              "url": "https://github.com/crate-ci/typos/releases/download/v1.51.1/typos-v1.51.1-aarch64-apple-darwin.tar.gz"
+              "hash": "sha256:a4877e9ec7062dcd4115a65184c31452dbdc59f06e42c81e13a2230710d92717",
+              "url": "https://github.com/crate-ci/typos/releases/download/v1.53.0/typos-v1.53.0-aarch64-apple-darwin.tar.gz"
             }
           }
         },
         "linux": {
           "amd64": {
             "musl": {
-              "binaryPath": "typos-v1.51.1/typos",
+              "binaryPath": "typos-v1.53.0/typos",
               "contentType": "tar.gz",
-              "hash": "sha256:93c301fd4120ff076e2cc2a6d6a61cab4a4bdb81899287c0938b452e56d1f454",
-              "url": "https://github.com/crate-ci/typos/releases/download/v1.51.1/typos-v1.51.1-x86_64-unknown-linux-musl.tar.gz"
+              "hash": "sha256:e9f7ad767336661a22b4977e929bdb8fef3d3d1ddb630e0cace651058e762681",
+              "url": "https://github.com/crate-ci/typos/releases/download/v1.53.0/typos-v1.53.0-x86_64-unknown-linux-musl.tar.gz"
             }
           },
           "arm64": {
             "musl": {
-              "binaryPath": "typos-v1.51.1/typos",
+              "binaryPath": "typos-v1.53.0/typos",
               "contentType": "tar.gz",
-              "hash": "sha256:2ac5e37b3236b3c07dec5cdf1527acf143aec4674a6089b0bf424d021b35e099",
-              "url": "https://github.com/crate-ci/typos/releases/download/v1.51.1/typos-v1.51.1-aarch64-unknown-linux-musl.tar.gz"
+              "hash": "sha256:836dc050ba38f728ec8ed35ecb6d47d2959a8a6a9f22003c2dac0e08e605f7e6",
+              "url": "https://github.com/crate-ci/typos/releases/download/v1.53.0/typos-v1.53.0-aarch64-unknown-linux-musl.tar.gz"
             }
           }
         },
         "windows": {
           "amd64": {
             "unknown": {
-              "binaryPath": "typos-v1.51.1/typos.exe",
+              "binaryPath": "typos-v1.53.0/typos.exe",
               "contentType": "zip",
-              "hash": "sha256:518f759fba43205f17a717656054c1d25bc883455a6296989e9d021c6edb7c59",
-              "url": "https://github.com/crate-ci/typos/releases/download/v1.51.1/typos-v1.51.1-x86_64-pc-windows-msvc.zip"
+              "hash": "sha256:275d91f4f695cd26a1f296154e4073ff1efbbe7ebbdd6d041ed5cd5dd96ebf1b",
+              "url": "https://github.com/crate-ci/typos/releases/download/v1.53.0/typos-v1.53.0-x86_64-pc-windows-msvc.zip"
             }
           },
           "arm64": {
             "unknown": {
-              "binaryPath": "typos-v1.51.1/typos.exe",
+              "binaryPath": "typos-v1.53.0/typos.exe",
               "contentType": "zip",
-              "hash": "sha256:b149fbe092d658d20c0ed40f326a25ebd382f3f2bc27a1526357672bfecdef6d",
-              "url": "https://github.com/crate-ci/typos/releases/download/v1.51.1/typos-v1.51.1-aarch64-pc-windows-msvc.zip"
+              "hash": "sha256:0f9b02f7f239fd09bcf0dca56fea07a23aec82d1cbd0f2d2b2eb1320de38eb48",
+              "url": "https://github.com/crate-ci/typos/releases/download/v1.53.0/typos-v1.53.0-aarch64-pc-windows-msvc.zip"
             }
           }
         }
       },
-      "configHash": "bffa165bf0fc22fab6ea13e236dc2476",
+      "configHash": "734cd4268c3e634e63c9249b60353dcb",
       "description": "Source code spell checker",
       "source": {
         "apiUrl": "https://api.github.com",
         "repository": "crate-ci/typos",
-        "tag": "v1.51.1",
+        "tag": "v1.53.0",
         "type": "github",
         "url": "https://github.com"
       }
@@ -4860,15 +4860,15 @@
           "amd64": {
             "unknown": {
               "contentType": "binary",
-              "hash": "sha256:04255bfcbb80734dfb2b3929cfb76cb9693c72b90ee4c68c931f7988eaff26db",
-              "url": "https://github.com/typstyle-rs/typstyle/releases/download/v0.15.3/typstyle-x86_64-apple-darwin"
+              "hash": "sha256:9876ae9ad6ddbcf2fdd531024c53a15c74cd97dcac9a6daa6b87a565350ec42d",
+              "url": "https://github.com/typstyle-rs/typstyle/releases/download/v0.15.4/typstyle-x86_64-apple-darwin"
             }
           },
           "arm64": {
             "unknown": {
               "contentType": "binary",
-              "hash": "sha256:a895316b606319bf05764402ea151c179d7de496526c4060594c2c1a5edf1224",
-              "url": "https://github.com/typstyle-rs/typstyle/releases/download/v0.15.3/typstyle-aarch64-apple-darwin"
+              "hash": "sha256:e9f38e51a2572e0c967038d5fe656278730e8233f6dce06b6c45792decbcb381",
+              "url": "https://github.com/typstyle-rs/typstyle/releases/download/v0.15.4/typstyle-aarch64-apple-darwin"
             }
           }
         },
@@ -4876,20 +4876,20 @@
           "amd64": {
             "glibc": {
               "contentType": "binary",
-              "hash": "sha256:e605da8ac55815bd343596210211994af02b54069bfd306f71d07c16542f74c2",
-              "url": "https://github.com/typstyle-rs/typstyle/releases/download/v0.15.3/typstyle-x86_64-unknown-linux-gnu"
+              "hash": "sha256:ac2069671cb114aa23fa922f7aca3344b5e982cdf97b78d8b577afc47ebe23c1",
+              "url": "https://github.com/typstyle-rs/typstyle/releases/download/v0.15.4/typstyle-x86_64-unknown-linux-gnu"
             },
             "musl": {
               "contentType": "binary",
-              "hash": "sha256:dee2de93d6218de1fb9f071edebab2e1fb7c33bf92dfde5008f56ee3126f5143",
-              "url": "https://github.com/typstyle-rs/typstyle/releases/download/v0.15.3/typstyle-x86_64-unknown-linux-musl"
+              "hash": "sha256:3a07eccb9e7153354015b13911a50cbcc07c2b10afaf753e1f41e54076793537",
+              "url": "https://github.com/typstyle-rs/typstyle/releases/download/v0.15.4/typstyle-x86_64-unknown-linux-musl"
             }
           },
           "arm64": {
             "glibc": {
               "contentType": "binary",
-              "hash": "sha256:3a8bcd929995904b4cd830cd9d6b1e620e5ed5ee9727198b1b5e2cc5f8cd48b8",
-              "url": "https://github.com/typstyle-rs/typstyle/releases/download/v0.15.3/typstyle-aarch64-unknown-linux-gnu"
+              "hash": "sha256:c46356b416adacba3d5860f2bd17858204bf62e26ba52fbdb81e811079871f4e",
+              "url": "https://github.com/typstyle-rs/typstyle/releases/download/v0.15.4/typstyle-aarch64-unknown-linux-gnu"
             }
           }
         },
@@ -4897,25 +4897,25 @@
           "amd64": {
             "unknown": {
               "contentType": "binary",
-              "hash": "sha256:840a9ba38bec7f669434743598c1407f3a5d85cf597c1cd3daa657bb842f4049",
-              "url": "https://github.com/typstyle-rs/typstyle/releases/download/v0.15.3/typstyle-x86_64-pc-windows-msvc.exe"
+              "hash": "sha256:e88855a78f2fc4582f0fa23a186c022d585657a718179024860e15f25586da3b",
+              "url": "https://github.com/typstyle-rs/typstyle/releases/download/v0.15.4/typstyle-x86_64-pc-windows-msvc.exe"
             }
           },
           "arm64": {
             "unknown": {
               "contentType": "binary",
-              "hash": "sha256:388a8b2d5954fe4df3e1c3a60719760e67eb84e7f8fbf3bfcfb147847de07971",
-              "url": "https://github.com/typstyle-rs/typstyle/releases/download/v0.15.3/typstyle-aarch64-pc-windows-msvc.exe"
+              "hash": "sha256:0146afd762120815318dbed01e577585a14577c0dd176a01caf93ced49aa17dc",
+              "url": "https://github.com/typstyle-rs/typstyle/releases/download/v0.15.4/typstyle-aarch64-pc-windows-msvc.exe"
             }
           }
         }
       },
-      "configHash": "08d87776349c13ba9d48c7a43ff84e13",
+      "configHash": "569d66a4a45751d5aaa8614bfdacfc42",
       "description": "Beautiful and reliable typst code formatter",
       "source": {
         "apiUrl": "https://api.github.com",
         "repository": "typstyle-rs/typstyle",
-        "tag": "v0.15.3",
+        "tag": "v0.15.4",
         "type": "github",
         "url": "https://github.com"
       }
@@ -5065,64 +5065,64 @@
         "darwin": {
           "amd64": {
             "unknown": {
-              "binaryPath": "vale-3.29.0/vale",
+              "binaryPath": "vale-3.31.0/vale",
               "contentType": "tar.gz",
-              "hash": "sha256:5c983d634074ea0a7a9b40e6450dff1035f2b406a3f79b130ec4cddd8ff14675",
-              "url": "https://github.com/vale-cli/vale/releases/download/v3.29.0/vale_3.29.0_macOS_64-bit.tar.gz"
+              "hash": "sha256:a8bd4e7a1fd1c812d07b77f96c45939b9df1d2b5230ff8ec7bf9cbafe579593e",
+              "url": "https://github.com/vale-cli/vale/releases/download/v3.31.0/vale_3.31.0_macOS_64-bit.tar.gz"
             }
           },
           "arm64": {
             "unknown": {
-              "binaryPath": "vale-3.29.0/vale",
+              "binaryPath": "vale-3.31.0/vale",
               "contentType": "tar.gz",
-              "hash": "sha256:62b0eb911aa9255ad4520afa5284d0b8a27f11eea5ffe40390a1eaaca9baab73",
-              "url": "https://github.com/vale-cli/vale/releases/download/v3.29.0/vale_3.29.0_macOS_arm64.tar.gz"
+              "hash": "sha256:4571cb8807e5fd5e008f1ac2c57ef390c699dd73936024328383952e8fc37e20",
+              "url": "https://github.com/vale-cli/vale/releases/download/v3.31.0/vale_3.31.0_macOS_arm64.tar.gz"
             }
           }
         },
         "linux": {
           "amd64": {
             "glibc": {
-              "binaryPath": "vale-3.29.0/vale",
+              "binaryPath": "vale-3.31.0/vale",
               "contentType": "tar.gz",
-              "hash": "sha256:00356ae1bacd1160aa415664f3ed0d34ce9ef5319c61d31123a97366ea1a2f64",
-              "url": "https://github.com/vale-cli/vale/releases/download/v3.29.0/vale_3.29.0_Linux_64-bit.tar.gz"
+              "hash": "sha256:78a1eb4c3ba135e90867cad31d4c3833aa14fb996a1ac1c8c15b1bdadf95c407",
+              "url": "https://github.com/vale-cli/vale/releases/download/v3.31.0/vale_3.31.0_Linux_64-bit.tar.gz"
             }
           },
           "arm64": {
             "glibc": {
-              "binaryPath": "vale-3.29.0/vale",
+              "binaryPath": "vale-3.31.0/vale",
               "contentType": "tar.gz",
-              "hash": "sha256:ffff63b3aaf97ca3c7e0a0c5226a8ddf7c21f21f1695e40461b0037d2189ba74",
-              "url": "https://github.com/vale-cli/vale/releases/download/v3.29.0/vale_3.29.0_Linux_arm64.tar.gz"
+              "hash": "sha256:629043e627a97d05001d1a81bf5dde2b8aa338428d126b233c070273a4f61be0",
+              "url": "https://github.com/vale-cli/vale/releases/download/v3.31.0/vale_3.31.0_Linux_arm64.tar.gz"
             }
           }
         },
         "windows": {
           "amd64": {
             "unknown": {
-              "binaryPath": "vale-3.29.0/vale.exe",
+              "binaryPath": "vale-3.31.0/vale.exe",
               "contentType": "zip",
-              "hash": "sha256:5977efcb833248b69c870759c74d368cdaf8845103ac59b986cad1467affc1a0",
-              "url": "https://github.com/vale-cli/vale/releases/download/v3.29.0/vale_3.29.0_Windows_64-bit.zip"
+              "hash": "sha256:414c2baf39a70fa38c326bc39bc9b34c5aa78aa2a0e1bb28750ea5ff0bbe4aba",
+              "url": "https://github.com/vale-cli/vale/releases/download/v3.31.0/vale_3.31.0_Windows_64-bit.zip"
             }
           },
           "arm64": {
             "unknown": {
-              "binaryPath": "vale-3.29.0/vale.exe",
+              "binaryPath": "vale-3.31.0/vale.exe",
               "contentType": "zip",
-              "hash": "sha256:139641ed5ef31b6a4b05b93570aa1be4246e64816c55fe20724abd07821d2c7c",
-              "url": "https://github.com/vale-cli/vale/releases/download/v3.29.0/vale_3.29.0_Windows_arm64.zip"
+              "hash": "sha256:521bcc94fd626ab885331c3a4ff5f2bcd219b2c5fa6b2ed7f782bdf6204f1277",
+              "url": "https://github.com/vale-cli/vale/releases/download/v3.31.0/vale_3.31.0_Windows_arm64.zip"
             }
           }
         }
       },
-      "configHash": "6c9b216db9f8c287932bca5a89bcdfa9",
+      "configHash": "77696d974cbd24491745a071e2063c34",
       "description": ":pencil: A markup-aware linter for prose built with speed and extensibility in mind.",
       "source": {
         "apiUrl": "https://api.github.com",
         "repository": "vale-cli/vale",
-        "tag": "v3.29.0",
+        "tag": "v3.31.0",
         "type": "github",
         "url": "https://github.com"
       }
@@ -5134,16 +5134,16 @@
             "unknown": {
               "binaryPath": "wt",
               "contentType": "tar.xz",
-              "hash": "sha256:9e7f92a037b7dc8cb216a0f323ece11d7ee813572a7762d62fb36c88f33ba917",
-              "url": "https://github.com/max-sixty/worktrunk/releases/download/v0.83.0/worktrunk-x86_64-apple-darwin.tar.xz"
+              "hash": "sha256:b861f3e28ad3eda738bcef6b8e352718ee722d38ee13103c4701688a079a25ab",
+              "url": "https://github.com/max-sixty/worktrunk/releases/download/v0.85.1/worktrunk-x86_64-apple-darwin.tar.xz"
             }
           },
           "arm64": {
             "unknown": {
               "binaryPath": "wt",
               "contentType": "tar.xz",
-              "hash": "sha256:5e489089672b553b6277595875ef3479df011755153021c84def90eddaeef7b8",
-              "url": "https://github.com/max-sixty/worktrunk/releases/download/v0.83.0/worktrunk-aarch64-apple-darwin.tar.xz"
+              "hash": "sha256:58e5182d116be12fd9b2d7a7b2393a8de06154ef03e3fa2aa9b3e9619995eb53",
+              "url": "https://github.com/max-sixty/worktrunk/releases/download/v0.85.1/worktrunk-aarch64-apple-darwin.tar.xz"
             }
           }
         },
@@ -5152,16 +5152,16 @@
             "musl": {
               "binaryPath": "wt",
               "contentType": "tar.xz",
-              "hash": "sha256:e0dd5e5eb365890ddc7b255183c227e441fbb7da04cab5b72e54fa80fd21818b",
-              "url": "https://github.com/max-sixty/worktrunk/releases/download/v0.83.0/worktrunk-x86_64-unknown-linux-musl.tar.xz"
+              "hash": "sha256:abda9cc2e5f1193d3634def3c4da0bddcfe00c5c223bd79824f3b4122c9b8122",
+              "url": "https://github.com/max-sixty/worktrunk/releases/download/v0.85.1/worktrunk-x86_64-unknown-linux-musl.tar.xz"
             }
           },
           "arm64": {
             "musl": {
               "binaryPath": "wt",
               "contentType": "tar.xz",
-              "hash": "sha256:92c68827a18b037c608b7728bcf7ce1d594771ac814bec7412a35129f276d4ae",
-              "url": "https://github.com/max-sixty/worktrunk/releases/download/v0.83.0/worktrunk-aarch64-unknown-linux-musl.tar.xz"
+              "hash": "sha256:359e36e01b95b9ae4d52fef8ecc53d91b628a4e133a231dc636c990dd20c25fb",
+              "url": "https://github.com/max-sixty/worktrunk/releases/download/v0.85.1/worktrunk-aarch64-unknown-linux-musl.tar.xz"
             }
           }
         },
@@ -5170,18 +5170,18 @@
             "unknown": {
               "binaryPath": "wt.exe",
               "contentType": "zip",
-              "hash": "sha256:db4f76d81db05ac076566511948a5c8fa792910a7dcb15a1ac23a5409298fae8",
-              "url": "https://github.com/max-sixty/worktrunk/releases/download/v0.83.0/worktrunk-x86_64-pc-windows-msvc.zip"
+              "hash": "sha256:eca646c420de77942c64680aeb66a361ef70304530bf853ae573f7ba5a46c893",
+              "url": "https://github.com/max-sixty/worktrunk/releases/download/v0.85.1/worktrunk-x86_64-pc-windows-msvc.zip"
             }
           }
         }
       },
-      "configHash": "db5192cf247239987c71ffc52ce6433b",
+      "configHash": "aafaef7c0d1cacb764f0368b6e0f657d",
       "description": "Worktrunk is a CLI for Git worktree management, designed for parallel AI agent workflows",
       "source": {
         "apiUrl": "https://api.github.com",
         "repository": "max-sixty/worktrunk",
-        "tag": "v0.83.0",
+        "tag": "v0.85.1",
         "type": "github",
         "url": "https://github.com"
       }
@@ -5318,15 +5318,15 @@
           "amd64": {
             "unknown": {
               "contentType": "binary",
-              "hash": "sha256:96d5105ffd693d6845c54fbd825b2d1bbdb8619e0a2ce6af95e5654e841e0984",
-              "url": "https://github.com/mikefarah/yq/releases/download/v4.54.3/yq_darwin_amd64"
+              "hash": "sha256:112156510d0b78a31ed1a6dc7277bf6c7e7b8914a5792e6df3864614e2947a4d",
+              "url": "https://github.com/mikefarah/yq/releases/download/v4.55.1/yq_darwin_amd64"
             }
           },
           "arm64": {
             "unknown": {
               "contentType": "binary",
-              "hash": "sha256:a2aebb93b5bdcb61bb76f630e42a0ef6a3ee10842a6516cd7b9e4080786ec593",
-              "url": "https://github.com/mikefarah/yq/releases/download/v4.54.3/yq_darwin_arm64"
+              "hash": "sha256:62907c8dd0e5b1679716271c7f9b1e21f09678f0a2d3b02cbad27d86b3189c13",
+              "url": "https://github.com/mikefarah/yq/releases/download/v4.55.1/yq_darwin_arm64"
             }
           }
         },
@@ -5334,8 +5334,8 @@
           "amd64": {
             "unknown": {
               "contentType": "binary",
-              "hash": "sha256:0a2627068efadf74c564ffd4d66c5ccad0c4b9fe744467b74b5acd81fe43c3b7",
-              "url": "https://github.com/mikefarah/yq/releases/download/v4.54.3/yq_freebsd_amd64"
+              "hash": "sha256:a0a6a0eff08b29213578f5db00bae052eb937e62b53523b11e4a84b7b9dabd75",
+              "url": "https://github.com/mikefarah/yq/releases/download/v4.55.1/yq_freebsd_amd64"
             }
           }
         },
@@ -5343,15 +5343,15 @@
           "amd64": {
             "glibc": {
               "contentType": "binary",
-              "hash": "sha256:129534601871538efe0ba4c5e62a34fb1d5f469bcb975c4fddeb467d82974973",
-              "url": "https://github.com/mikefarah/yq/releases/download/v4.54.3/yq_linux_amd64"
+              "hash": "sha256:6e92be74575f4a03255b0aff9f7fcba37071a26c955387d4f62ca21ed4e190e9",
+              "url": "https://github.com/mikefarah/yq/releases/download/v4.55.1/yq_linux_amd64"
             }
           },
           "arm64": {
             "glibc": {
               "contentType": "binary",
-              "hash": "sha256:89f69310b61b68d1245065a1241d1fc843f7a36cd6103ffd77ad987613bd1b67",
-              "url": "https://github.com/mikefarah/yq/releases/download/v4.54.3/yq_linux_arm64"
+              "hash": "sha256:69d0349df0e6b6bcedc7261d4672c09169505fbbbce277e4a20dcec8ee7580e9",
+              "url": "https://github.com/mikefarah/yq/releases/download/v4.55.1/yq_linux_arm64"
             }
           }
         },
@@ -5359,8 +5359,8 @@
           "amd64": {
             "unknown": {
               "contentType": "binary",
-              "hash": "sha256:7cdf952f36885473a8c5ca4426de486598d3060e4b48d40bf3bf3cbbb037f0e2",
-              "url": "https://github.com/mikefarah/yq/releases/download/v4.54.3/yq_openbsd_amd64"
+              "hash": "sha256:2afeaadb66f14872ed524794f2939beb2f0014a95a917d7282cb072c81590194",
+              "url": "https://github.com/mikefarah/yq/releases/download/v4.55.1/yq_openbsd_amd64"
             }
           }
         },
@@ -5368,25 +5368,25 @@
           "amd64": {
             "unknown": {
               "contentType": "binary",
-              "hash": "sha256:066ea0a09a282e47588ec1e1867280ff5ede458f7183617a2d99012e4e34f18a",
-              "url": "https://github.com/mikefarah/yq/releases/download/v4.54.3/yq_windows_amd64.exe"
+              "hash": "sha256:a9d709afb70d6ac5dc1a4e710560158c856b62041ca2759aa7fdb2b1f8929878",
+              "url": "https://github.com/mikefarah/yq/releases/download/v4.55.1/yq_windows_amd64.exe"
             }
           },
           "arm64": {
             "unknown": {
               "contentType": "binary",
-              "hash": "sha256:a0c37ad85f4dafdabeaaf46127e408356fd480b7096e3a41e5dede2f3e46080d",
-              "url": "https://github.com/mikefarah/yq/releases/download/v4.54.3/yq_windows_arm64.exe"
+              "hash": "sha256:61df85a6fb61fbd44fd3f73032463ebbdbe9ba630e46ab46bd0820b82ef6d1a7",
+              "url": "https://github.com/mikefarah/yq/releases/download/v4.55.1/yq_windows_arm64.exe"
             }
           }
         }
       },
-      "configHash": "0a89327d96bfde4c79f2708f587f048f",
+      "configHash": "18a49d7aa80fd56f9b9a83af41ec09e7",
       "description": "yq is a portable command-line YAML, JSON, XML, CSV, TOML, HCL  and properties processor",
       "source": {
         "apiUrl": "https://api.github.com",
         "repository": "mikefarah/yq",
-        "tag": "v4.54.3",
+        "tag": "v4.55.1",
         "type": "github",
         "url": "https://github.com"
       }

@@ -12,7 +12,7 @@ catalog:
   "@commitlint/config-conventional": 21.2.4
   "@commitlint/format": 21.2.3
   "@commitlint/types": 21.2.3
-  "@datamitsu/datamitsu": 0.7.3
+  "@datamitsu/datamitsu": 0.0.0-unstable.202612211848.50873220190.1
   "@e18e/eslint-plugin": 0.8.1
   "@eslint-community/eslint-plugin-eslint-comments": 4.8.1
   "@eslint-react/eslint-plugin": 5.30.7
@@ -22,7 +22,7 @@ catalog:
   "@ovineko/clean-pkg-json": 0.0.4
   "@prettier/plugin-xml": 3.4.2
   "@stylistic/eslint-plugin": 6.0.1
-  "@types/node": 26.6.11
+  "@types/node": 26.6.12
   "@types/remove-markdown": 0.3.4
   "@typescript-eslint/utils": 8.74.0
   "@vitest/coverage-v8": 5.1.2
@@ -88,11 +88,11 @@ catalog:
   prettier-plugin-embed: 0.8.2
   prettier-plugin-jsdoc: 1.8.1
   prettier-plugin-sql: 0.20.0
-  remove-markdown: 0.8.2
+  remove-markdown: 0.8.3
   stylelint: 18.1.0
   svelte: 5.59.2
-  tsdown: 0.23.7
-  tsx: 4.23.15
+  tsdown: 0.23.10
+  tsx: 4.23.16
   type-fest: 6.0.3
   typescript: 6.0.3
   typescript-eslint: 8.74.0
