@@ -35,9 +35,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { githubOutputPath, githubStepSummaryPath } from "./lib/env.ts";
 import type { BlobProcess } from "./lib/oci-blob-process.ts";
 
+import { githubOutputPath, githubStepSummaryPath } from "./lib/env.ts";
 import { scanBlobEntries, startBlobProcess } from "./lib/oci-blob-process.ts";
 import { resolveLayerSubtree } from "./lib/oci-layer-subtree.ts";
 

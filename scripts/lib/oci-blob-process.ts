@@ -1,6 +1,6 @@
-import { spawn } from "node:child_process";
 import type { Readable } from "node:stream";
 
+import { spawn } from "node:child_process";
 import { createGunzip, createZstdDecompress } from "node:zlib";
 
 import { TarNameParser } from "./tar-name-parser.ts";
@@ -9,22 +9,6 @@ export interface BlobProcess {
   abort: () => void;
   completion: Promise<Error | null>;
   stream: Readable;
-}
-
-export function startBlobProcess(command: string, args: string[]): BlobProcess {
-  const child = spawn(command, args, { stdio: ["ignore", "pipe", "inherit"] });
-  const { promise: completion, resolve } = Promise.withResolvers<Error | null>();
-  child.once("error", resolve);
-  child.once("close", (code, signal) => {
-    resolve(code === 0 ? null : new Error(`OCI blob transport failed (${signal ?? code})`));
-  });
-  return {
-    abort: () => {
-      child.kill();
-    },
-    completion,
-    stream: child.stdout,
-  };
 }
 
 /**
@@ -38,7 +22,7 @@ export async function scanBlobEntries(
   onEntry: (name: string) => boolean,
 ): Promise<void> {
   const { abort, completion, stream } = blob;
-  const { promise, resolve, reject } = Promise.withResolvers<Buffer>();
+  const { promise, reject, resolve } = Promise.withResolvers<Buffer>();
   stream.once("readable", () => resolve(stream.read(4) ?? Buffer.alloc(0)));
   stream.once("error", reject);
   const head = await promise;
@@ -75,4 +59,20 @@ export async function scanBlobEntries(
     decompressed.destroy();
     await completion;
   }
+}
+
+export function startBlobProcess(command: string, args: string[]): BlobProcess {
+  const child = spawn(command, args, { stdio: ["ignore", "pipe", "inherit"] });
+  const { promise: completion, resolve } = Promise.withResolvers<Error | null>();
+  child.once("error", resolve);
+  child.once("close", (code, signal) => {
+    resolve(code === 0 ? null : new Error(`OCI blob transport failed (${signal ?? code})`));
+  });
+  return {
+    abort: () => {
+      child.kill();
+    },
+    completion,
+    stream: child.stdout,
+  };
 }
