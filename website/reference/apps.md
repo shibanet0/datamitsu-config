@@ -11,7 +11,7 @@ To update, run: `pnpm dm exec task -- docs:generate`
 
 Apps are the actual applications managed by datamitsu. Unlike [Tools](tools.md) which are configurations, Apps are the binaries and packages that get installed and executed.
 
-This configuration manages **120 apps** across multiple runtimes (binary, bun, node, python, go, jvm).
+This configuration manages **121 apps** across multiple runtimes (binary, bun, node, python, go, jvm).
 
 ## Apps by Category
 
@@ -24,6 +24,7 @@ This configuration manages **120 apps** across multiple runtimes (binary, bun, n
 - **HTTP & gRPC Clients** (3 apps): grpcurl, httpstat, xh
 - **Infrastructure as Code** (5 apps): terraform, terraform-docs, terragrunt, etc.
 - **Linters & Formatters** (44 apps): actionlint, ast-grep, checkmake, etc.
+- **Multi-Repository Changes** (1 apps): multi-gitter
 - **Package Managers** (2 apps): pnpm, utpm
 - **Secrets & Signing** (4 apps): age, age-keygen, cosign, etc.
 - **Security Scanners** (20 apps): bandit, bearer, blint, etc.
@@ -96,6 +97,7 @@ This configuration manages **120 apps** across multiple runtimes (binary, bun, n
 | markdownlint-cli2             | Linters & Formatters       | node    | N/A                                                                                                                                    | A fast, flexible, configuration-based command-line interface for linting Markdown/CommonMark files with the markdownlint library                                                                        |
 | mdsf                          | Linters & Formatters       | binary  | [Info](https://github.com/hougesen/mdsf){:target="_blank"}                                                                             | Format markdown code blocks using your favorite tools                                                                                                                                                   |
 | mmdc                          | Documentation & Spelling   | node    | [Info](https://www.npmjs.com/package/@mermaid-js/mermaid-cli){:target="_blank"}                                                        | Command-line interface for mermaid                                                                                                                                                                      |
+| multi-gitter                  | Multi-Repository Changes   | binary  | [Info](https://github.com/lindell/multi-gitter){:target="_blank"}                                                                      | N/A                                                                                                                                                                                                     |
 | openapi-generator             | Code Generation            | jvm     | [Info](https://github.com/OpenAPITools/openapi-generator/releases/download/v7.26.0/openapi-generator-cli-7.26.0.jar){:target="_blank"} | OpenAPI Generator allows generation of API client libraries (SDK generation), server stubs, documentation and configuration automatically given an OpenAPI Spec (v2, v3)                                |
 | osv-scanner                   | Security Scanners          | binary  | [Info](https://github.com/google/osv-scanner){:target="_blank"}                                                                        | Vulnerability scanner written in Go which uses the data provided by https://osv.dev                                                                                                                     |
 | oxfmt                         | Linters & Formatters       | bun     | N/A                                                                                                                                    | Formatter for the JavaScript Oxidation Compiler                                                                                                                                                         |

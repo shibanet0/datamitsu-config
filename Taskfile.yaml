@@ -327,14 +327,18 @@ tasks:
     cmds:
       - node scripts/sync-parsers.ts
     desc: Repin src/datamitsu-config/parsers.ts from the installed build's parsers-oci.json
-  # ──────────────────────────────────────────────
-  # Test
-  # ──────────────────────────────────────────────
   test:fresh-init:
     cmds:
       - node scripts/test-core-compatibility.ts
       - node scripts/test-fresh-init.ts
     desc: "Check stable-core rejection, then pack/install the wrapper and smoke-test its workspace-member probe, root init/reconcile, pnpm lock sync, clean full check and scoped create-missing (requires build first)"
+  # ──────────────────────────────────────────────
+  # Test
+  # ──────────────────────────────────────────────
+  test:multi-repo-changes:
+    cmds:
+      - sh tests/multi-repo-changes.sh
+    desc: Test the documented Docker transformation in a local fixture
   test:platform:darwin:
     cmds:
       - node scripts/test-platforms.ts darwin --skip-passed

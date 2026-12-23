@@ -378,6 +378,11 @@
       "app": "lychee"
     },
     {
+      "subtree": ".bin/multi-gitter",
+      "kind": "binary",
+      "app": "multi-gitter"
+    },
+    {
       "subtree": ".bin/osv-scanner",
       "kind": "binary",
       "app": "osv-scanner"

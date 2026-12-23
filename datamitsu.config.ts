@@ -640,6 +640,11 @@ const _getMinVersion = () => "0.5.3";
 globalThis.getMinVersion = _getMinVersion;
 
 const cspellWords: string[] = [
+  "jscodeshift",
+  "lindell",
+  "nosystem",
+  "rollouts",
+  "unrequested",
   // The dotfile browserslist reads, named in the comment that explains why `compat` and `escompat`
   // are gated on the manifest field instead.
   "browserslistrc",

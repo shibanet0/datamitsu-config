@@ -70,6 +70,9 @@ Home = "index.md"
 [[project.nav]]
 "OCI Bundle Seeding" = "get-started/oci-bundle.md"
 
+[[project.nav]]
+"Multi-Repository Changes" = "guides/multi-repo-changes.md"
+
 # Exported by `task docs:inspector` into site/ at build time, never committed — see
 # scripts/export-inspector.ts. Not a page, so zensical renders the entry as a plain link.
 [[project.nav]]
