@@ -1157,7 +1157,7 @@ Choose the narrowest tool for the change. Use the managed app names from the tru
 
 - Use \`{{datamitsu}} exec ast-grep\` for structural code matches and rewrites.
 - Use \`{{datamitsu}} exec jq\` for JSON and \`{{datamitsu}} exec yq\` for YAML data changes.
-- Reserve \`{{datamitsu}} exec jscodeshift\` for programmable JavaScript or TypeScript transformations. It is not bundled. Use it only when explicitly configured as a managed app pinned to an exact version. If unavailable, stop and request that configuration rather than downloading a tool on demand.
+- Use the bundled managed app \`{{datamitsu}} exec jscodeshift\` for programmable JavaScript or TypeScript transformations when \`ast-grep\` is insufficient. Always pass \`--fail-on-error\` and have the script propagate any nonzero exit status to Multi Gitter so it cannot publish partial edits.
 - Use \`{{datamitsu}} exec multi-gitter\` to orchestrate the same reviewed transformation across the approved repositories.
 
 Prepare an idempotent script outside the target clones. Limit writes to in-scope files, validate inputs before writing and preserve unrelated content. Return success without edits for an already-correct target. Report malformed or ambiguous inputs as errors with a nonzero exit status. Keep commits and remote operations out of the script.
@@ -1166,7 +1166,7 @@ Multi-gitter runs the script with each clone as its working directory. Supply an
 
 ## Isolate every preview and apply
 
-Multi Gitter v0.64.0 loads home configuration even with an explicit \`--config\`. Before each preview and each authorized apply:
+Multi Gitter loads home configuration even with an explicit \`--config\`. Before each preview and each authorized apply:
 
 1. Build a clean, allowlisted process environment from scratch for the Datamitsu launcher and its child processes. Inherit no \`GIT_*\` or unrelated \`XDG_*\` variables. Set \`HOME\` on POSIX or \`USERPROFILE\` on Windows to the absolute path of a fresh, empty, private temporary directory. Never copy or link Multi Gitter configuration into it. Set \`XDG_CONFIG_HOME\` to a new private subdirectory, \`GIT_CONFIG_NOSYSTEM=1\` and \`GIT_CONFIG_GLOBAL\` to the absolute path of an empty private file in the temporary directory. Use a trusted \`PATH\` and add only explicitly needed credentials and variables.
 2. In that environment, verify that \`{{datamitsu}} exec multi-gitter\` resolves to the trusted Datamitsu executable, configuration and expected managed Multi Gitter version. Verify the script's managed tools from a clone-like working directory under the same environment. Select the trusted Datamitsu configuration by absolute path if needed. Stop if verification fails; do not fall back to the normal home.
@@ -2108,7 +2108,7 @@ export const SKILL_DIAGNOSE_INSTRUCTIONS_HASH = "07b81a4e7e55925b16e96ad63d47c9b
 export const SKILL_DIAGNOSE_ADAPTER_HASH = "31fbf8f18bd5454e1b463aac35d49d65fae9938f7e801dcc8405c451516fa476"; // prettier-ignore
 export const SKILL_ISSUE_TRIAGE_INSTRUCTIONS_HASH = "06cfa93bc101b59b027348324077b1f34e21ed2375c434d74ddf5ee56f0a8802"; // prettier-ignore
 export const SKILL_ISSUE_TRIAGE_ADAPTER_HASH = "ede072d969c05bfec26080e5e954c469e74f583f4340b2250ca67cedbf721ee0"; // prettier-ignore
-export const SKILL_MULTI_REPO_CHANGES_INSTRUCTIONS_HASH = "f02da97f011c41044048b438972a582c9a9561a97b45a1cad845288149b8f165"; // prettier-ignore
+export const SKILL_MULTI_REPO_CHANGES_INSTRUCTIONS_HASH = "622756284287ff9ec27b5229ba70146c588131cd8223f1ad3fc929f99a89e85b"; // prettier-ignore
 export const SKILL_MULTI_REPO_CHANGES_ADAPTER_HASH = "022ab574c194281b95ee744294fa6fd0ca64e8288c81f667420906716612ce06"; // prettier-ignore
 export const SKILL_OPERATOR_RUNBOOK_INSTRUCTIONS_HASH = "aa238620393f2f3c37c7b3b4087ac1e284b142aafd130ea98edd35951c78b542"; // prettier-ignore
 export const SKILL_OPERATOR_RUNBOOK_ADAPTER_HASH = "ce85d7c4870cdb96d078e6e35e27a588741cb85716632748504466890844c5a6"; // prettier-ignore

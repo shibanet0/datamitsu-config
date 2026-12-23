@@ -12,7 +12,7 @@ Choose the narrowest tool for the change. Use the managed app names from the tru
 
 - Use `{{datamitsu}} exec ast-grep` for structural code matches and rewrites.
 - Use `{{datamitsu}} exec jq` for JSON and `{{datamitsu}} exec yq` for YAML data changes.
-- Reserve `{{datamitsu}} exec jscodeshift` for programmable JavaScript or TypeScript transformations. It is not bundled. Use it only when explicitly configured as a managed app pinned to an exact version. If unavailable, stop and request that configuration rather than downloading a tool on demand.
+- Use the bundled managed app `{{datamitsu}} exec jscodeshift` for programmable JavaScript or TypeScript transformations when `ast-grep` is insufficient. Always pass `--fail-on-error` and have the script propagate any nonzero exit status to Multi Gitter so it cannot publish partial edits.
 - Use `{{datamitsu}} exec multi-gitter` to orchestrate the same reviewed transformation across the approved repositories.
 
 Prepare an idempotent script outside the target clones. Limit writes to in-scope files, validate inputs before writing and preserve unrelated content. Return success without edits for an already-correct target. Report malformed or ambiguous inputs as errors with a nonzero exit status. Keep commits and remote operations out of the script.
@@ -21,7 +21,7 @@ Multi-gitter runs the script with each clone as its working directory. Supply an
 
 ## Isolate every preview and apply
 
-Multi Gitter v0.64.0 loads home configuration even with an explicit `--config`. Before each preview and each authorized apply:
+Multi Gitter loads home configuration even with an explicit `--config`. Before each preview and each authorized apply:
 
 1. Build a clean, allowlisted process environment from scratch for the Datamitsu launcher and its child processes. Inherit no `GIT_*` or unrelated `XDG_*` variables. Set `HOME` on POSIX or `USERPROFILE` on Windows to the absolute path of a fresh, empty, private temporary directory. Never copy or link Multi Gitter configuration into it. Set `XDG_CONFIG_HOME` to a new private subdirectory, `GIT_CONFIG_NOSYSTEM=1` and `GIT_CONFIG_GLOBAL` to the absolute path of an empty private file in the temporary directory. Use a trusted `PATH` and add only explicitly needed credentials and variables.
 2. In that environment, verify that `{{datamitsu}} exec multi-gitter` resolves to the trusted Datamitsu executable, configuration and expected managed Multi Gitter version. Verify the script's managed tools from a clone-like working directory under the same environment. Select the trusted Datamitsu configuration by absolute path if needed. Stop if verification fails; do not fall back to the normal home.

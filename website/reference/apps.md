@@ -11,7 +11,7 @@ To update, run: `pnpm dm exec task -- docs:generate`
 
 Apps are the actual applications managed by datamitsu. Unlike [Tools](tools.md) which are configurations, Apps are the binaries and packages that get installed and executed.
 
-This configuration manages **121 apps** across multiple runtimes (binary, bun, node, python, go, jvm).
+This configuration manages **122 apps** across multiple runtimes (binary, bun, node, python, go, jvm).
 
 ## Apps by Category
 
@@ -24,7 +24,7 @@ This configuration manages **121 apps** across multiple runtimes (binary, bun, n
 - **HTTP & gRPC Clients** (3 apps): grpcurl, httpstat, xh
 - **Infrastructure as Code** (5 apps): terraform, terraform-docs, terragrunt, etc.
 - **Linters & Formatters** (44 apps): actionlint, ast-grep, checkmake, etc.
-- **Multi-Repository Changes** (1 apps): multi-gitter
+- **Multi-Repository Changes** (2 apps): jscodeshift, multi-gitter
 - **Package Managers** (2 apps): pnpm, utpm
 - **Secrets & Signing** (4 apps): age, age-keygen, cosign, etc.
 - **Security Scanners** (20 apps): bandit, bearer, blint, etc.
@@ -83,6 +83,7 @@ This configuration manages **121 apps** across multiple runtimes (binary, bun, n
 | helmfmt                       | Linters & Formatters       | binary  | [Info](https://github.com/digitalstudium/helmfmt){:target="_blank"}                                                                    | Code formatter for helm charts                                                                                                                                                                          |
 | httpstat                      | HTTP & gRPC Clients        | python  | [Info](https://pypi.org/project/httpstat){:target="_blank"}                                                                            | curl statistics made simple                                                                                                                                                                             |
 | jq                            | Data Processing            | binary  | [Info](https://github.com/jqlang/jq){:target="_blank"}                                                                                 | Command-line JSON processor                                                                                                                                                                             |
+| jscodeshift                   | Multi-Repository Changes   | node    | [Info](https://www.npmjs.com/package/jscodeshift){:target="_blank"}                                                                    | Run programmable JavaScript and TypeScript transformations                                                                                                                                              |
 | just                          | Task Runners & Dev Servers | binary  | [Info](https://github.com/casey/just){:target="_blank"}                                                                                | 🤖 Just a command runner                                                                                                                                                                                |
 | knip                          | Linters & Formatters       | node    | N/A                                                                                                                                    | Find and fix unused dependencies, exports and files in your TypeScript and JavaScript projects                                                                                                          |
 | ktfmt                         | Linters & Formatters       | jvm     | [Info](https://github.com/Kotlin/ktfmt/releases/download/v0.65/ktfmt-0.65-with-dependencies.jar){:target="_blank"}                     | A program that reformats Kotlin source code to comply with the common community standard for Kotlin code conventions.                                                                                   |

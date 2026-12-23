@@ -338,6 +338,11 @@
     "packageName": "globals",
     "version": "17.15.0"
   },
+  "jscodeshift": {
+    "description": "Run programmable JavaScript and TypeScript transformations",
+    "packageName": "jscodeshift",
+    "version": "17.4.1"
+  },
   "knip": {
     "description": "Find and fix unused dependencies, exports and files in your TypeScript and JavaScript projects",
     "packageName": "knip",

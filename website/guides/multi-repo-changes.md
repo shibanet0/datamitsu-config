@@ -4,7 +4,7 @@ Use Multi Gitter to run one reviewed transformation in independent clones and, a
 
 ## Choose a transformation tool
 
-Use ast-grep for syntax-aware changes across languages and jq or yq for JSON or YAML. For programmable JavaScript or TypeScript changes beyond ast-grep, consider jscodeshift. It is not bundled: configure an exact version and Datamitsu lockfile in your own layer before using it. Multi Gitter distributes the script; it does not define the transformation.
+Use ast-grep for syntax-aware changes across languages and jq or yq for JSON or YAML. Use the managed jscodeshift app for programmable JavaScript or TypeScript changes beyond ast-grep: `{{datamitsu}} exec jscodeshift -- --fail-on-error --parser=ts --transform /absolute/campaign/transform.cjs src/users.ts`. Propagate the nonzero exit status from the campaign script so Multi Gitter does not publish partial edits. Multi Gitter distributes the script; it does not define the transformation.
 
 ## Prepare and test locally
 
@@ -65,7 +65,7 @@ For a file where `client` is known to refer to the intended API, replace `client
 
 ## Preview and apply
 
-Run the same tested Docker script through Multi Gitter. Substitute only approved repositories and an absolute script path. In v0.64.0, [Multi Gitter still loads its home configuration](https://github.com/lindell/multi-gitter/blob/v0.64.0/cmd/config.go) after `--config` and uses it to fill unset flags. An explicit YAML file containing `{}` does not prevent home defaults from adding repositories, suppressing PR creation, or enabling automatic merge.
+Run the same tested Docker script through Multi Gitter. Substitute only approved repositories and an absolute script path. [Multi Gitter can load its home configuration](https://github.com/lindell/multi-gitter/blob/v0.64.0/cmd/config.go) even when you pass `--config`, filling unset flags from home defaults. An explicit YAML file containing `{}` does not prevent home defaults from adding repositories, suppressing PR creation, or enabling automatic merge.
 
 For **each** preview and apply, start with an empty process environment and add only the values the run needs. Use a fresh private home and XDG config directory, disable system Git configuration, and point Git's global config at a private empty file. Do not inherit `GIT_*`, XDG variables, or startup hooks from the parent shell. Use a trusted `PATH` that contains only the required executable directories. On Windows, use an equivalent process with a clean environment and set `USERPROFILE` to the private home. This isolates process-level configuration; it is not a sandbox for the script or clones.
 
