@@ -27,10 +27,15 @@
  * [--variants debian,alpine] [--plain-http] [--config datamitsu.config.js]
  */
 
+import type { Readable } from "node:stream";
+
+import { execFileSync, spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { appendFileSync } from "node:fs";
+import { appendFileSync, mkdtempSync, rmSync } from "node:fs";
 import { readFile } from "node:fs/promises";
-import { Readable } from "node:stream";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { createGunzip, createZstdDecompress } from "node:zlib";
 
 import { resolveLayerSubtree } from "./lib/oci-layer-subtree.ts";
@@ -77,132 +82,56 @@ const ANNOTATION_STORE_ROOT = "com.datamitsu.store-root";
 const ANNOTATION_CONFIG_HASH = "com.datamitsu.from-config-hash";
 const ANNOTATION_VERSION = "com.datamitsu.datamitsu-version";
 
-/**
- * Minimal OCI registry v2 client over fetch with bearer-token auth.
- */
+const transportDir = fileURLToPath(new URL("oci-transport", import.meta.url));
+
 class Registry {
-  readonly repo: string;
-  private readonly base: string;
-  private readonly host: string;
-  private token: string | undefined;
+  private readonly image: string;
+  private readonly plainHttp: boolean;
 
   constructor(image: string, plainHttp: boolean) {
-    const slash = image.indexOf("/");
-    if (slash === -1) {
-      throw new Error(`image ${image} has no repository path`);
-    }
-    this.host = image.slice(0, slash);
-    this.repo = image.slice(slash + 1);
-    this.base = `${plainHttp ? "http" : "https"}://${this.host}/v2/${this.repo}`;
+    this.image = image;
+    this.plainHttp = plainHttp;
   }
 
-  /**
-   * Streams a blob; the caller may destroy the stream early to stop the download.
-   */
   async blobStream(digest: string): Promise<{ abort: () => void; stream: Readable }> {
-    const controller = new AbortController();
-    const response = await this.request(`/blobs/${digest}`, {
-      method: "GET",
-      signal: controller.signal,
+    const child = spawn(transport, this.args("blob-get", digest), {
+      stdio: ["ignore", "pipe", "inherit"],
     });
-    if (!response.ok || !response.body) {
-      throw new Error(`GET blob ${digest}: ${response.status}`);
-    }
+    const stream = child.stdout;
+    child.on("error", (error) => stream.destroy(error));
     return {
-      abort: () => controller.abort(),
-      stream: Readable.fromWeb(response.body as import("node:stream/web").ReadableStream),
+      abort: () => {
+        child.kill();
+      },
+      stream,
     };
   }
 
   async getManifest(reference: string): Promise<{ bytes: Buffer; contentType: string }> {
-    const accept = [
-      "application/vnd.oci.image.index.v1+json",
-      "application/vnd.docker.distribution.manifest.list.v2+json",
-      "application/vnd.oci.image.manifest.v1+json",
-      "application/vnd.docker.distribution.manifest.v2+json",
-    ].join(", ");
-    const response = await this.request(`/manifests/${reference}`, { method: "GET" }, accept);
-    if (!response.ok) {
-      throw new Error(`GET manifest ${reference}: ${response.status} ${await response.text()}`);
-    }
-    const bytes = Buffer.from(await response.arrayBuffer());
-    if (reference.startsWith("sha256:") && `sha256:${sha256Hex(bytes)}` !== reference) {
-      throw new Error(`manifest body does not match requested digest ${reference}`);
-    }
+    const response = execFileSync(transport, this.args("manifest-get", reference), {
+      maxBuffer: 8 << 20,
+    });
+    const newline = response.indexOf(10);
+    if (newline === -1) throw new Error("OCI transport returned no media type");
     return {
-      bytes,
-      contentType:
-        response.headers.get("content-type") ?? "application/vnd.oci.image.manifest.v1+json",
+      bytes: response.subarray(newline + 1),
+      contentType: response.toString("utf8", 0, newline),
     };
   }
 
   async putManifest(reference: string, bytes: Uint8Array, contentType: string): Promise<string> {
-    const response = await this.request(`/manifests/${reference}`, {
-      body: bytes,
-      headers: { "Content-Type": contentType },
-      method: "PUT",
-    });
-    if (!response.ok) {
-      throw new Error(`PUT manifest ${reference}: ${response.status} ${await response.text()}`);
-    }
+    execFileSync(transport, this.args("manifest-put", reference, contentType), { input: bytes });
     return `sha256:${sha256Hex(bytes)}`;
   }
 
-  private async authenticate(challenge: string): Promise<void> {
-    const params = new Map<string, string>();
-    for (const part of challenge.replace(/^Bearer\s+/i, "").split(",")) {
-      const [key, value] = part.split("=");
-      if (key && value) {
-        params.set(key.trim(), value.trim().replaceAll('"', ""));
-      }
-    }
-    const realm = params.get("realm");
-    if (!realm) {
-      throw new Error(`unsupported auth challenge: ${challenge}`);
-    }
-    const url = new URL(realm);
-    const service = params.get("service");
-    if (service) {
-      url.searchParams.set("service", service);
-    }
-    // Request push too: the same token is reused for manifest PUTs.
-    url.searchParams.set("scope", `repository:${this.repo}:pull,push`);
-
-    const headers: Record<string, string> = {};
-    const password = process.env.GITHUB_TOKEN ?? process.env.GHCR_TOKEN;
-    if (password) {
-      headers.Authorization = `Basic ${Buffer.from(`x-access-token:${password}`).toString("base64")}`;
-    }
-    const response = await fetch(url, { headers });
-    if (!response.ok) {
-      throw new Error(`token endpoint returned ${response.status}`);
-    }
-    const payload = (await response.json()) as { access_token?: string; token?: string };
-    this.token = payload.token ?? payload.access_token;
-    if (!this.token) {
-      throw new Error("token endpoint returned no token");
-    }
-  }
-
-  private async request(path: string, init: RequestInit, accept?: string): Promise<Response> {
-    const headers = new Headers(init.headers);
-    if (accept) {
-      headers.set("Accept", accept);
-    }
-    if (this.token) {
-      headers.set("Authorization", `Bearer ${this.token}`);
-    }
-    let response = await fetch(this.base + path, { ...init, headers });
-    if (response.status === 401) {
-      const challenge = response.headers.get("www-authenticate");
-      if (!challenge) {
-        throw new Error("registry returned 401 without a challenge");
-      }
-      await this.authenticate(challenge);
-      headers.set("Authorization", `Bearer ${this.token}`);
-      response = await fetch(this.base + path, { ...init, headers });
-    }
-    return response;
+  private args(operation: string, reference: string, ...extra: string[]): string[] {
+    const separator = reference.startsWith("sha256:") ? "@" : ":";
+    return [
+      operation,
+      this.image + separator + reference,
+      ...extra,
+      ...(this.plainHttp ? ["--plain-http"] : []),
+    ];
   }
 }
 
@@ -498,4 +427,11 @@ function sha256Hex(data: Uint8Array): string {
   return createHash("sha256").update(data).digest("hex");
 }
 
-await main();
+const staging = mkdtempSync(join(tmpdir(), "datamitsu-oci-"));
+const transport = join(staging, "oci-transport");
+try {
+  execFileSync("go", ["-C", transportDir, "build", "-o", transport, "."], { stdio: "inherit" });
+  await main();
+} finally {
+  rmSync(staging, { force: true, recursive: true });
+}

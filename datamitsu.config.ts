@@ -492,7 +492,7 @@ catalog:
   "@commitlint/config-conventional": 21.2.4
   "@commitlint/format": 21.2.3
   "@commitlint/types": 21.2.3
-  "@datamitsu/datamitsu": 0.0.0-unstable.202612211848.50873220190.1
+  "@datamitsu/datamitsu": 0.0.0-unstable.202612231854.51412052321.1
   "@e18e/eslint-plugin": 0.8.1
   "@eslint-community/eslint-plugin-eslint-comments": 4.8.1
   "@eslint-react/eslint-plugin": 5.30.7
@@ -623,7 +623,7 @@ updateNotifier: false
 verifyDepsBeforeRun: install
 verifyStoreIntegrity: true
 `,
-      expectChainHash: "xxh3:bd0c2fb8af3e54e677026b1af80fed5d",
+      expectChainHash: "xxh3:05a1eb5f47a805e21216124b0db5ef2a",
     },
   },
   tools: {

@@ -235,6 +235,11 @@ jobs:
           ref: ${{ needs.determine-release-type.outputs.checkout_ref }}
       - name: Setup environment
         uses: ./.github/actions/setup-environment
+      - &setup-oci-go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: scripts/oci-transport/go.mod
+          cache: false
       - name: Download build artifacts
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -259,14 +264,11 @@ jobs:
           # bin/datamitsu.js runs below, but the smoke test after this step needs it:
           # move it aside rather than delete it.
           mv datamitsu.config.js "$RUNNER_TEMP/shipped-datamitsu.config.js"
-          # Warm up the managed crane binary so install logs never mix into
-          # command substitutions below.
-          node bin/datamitsu.js exec crane -- version
+          OCI_TRANSPORT="$RUNNER_TEMP/oci-transport"
+          go -C scripts/oci-transport build -o "$OCI_TRANSPORT" .
           VERSION="${{ needs.validate-stable.outputs.version }}"
           SRC="ghcr.io/shibanet0/datamitsu-config"
-          DST="index.docker.io/$DOCKERHUB_REPO"
-          # crane copy preserves manifests byte-for-byte, so every digest
-          # (including the bundle pin) is identical on both registries.
+          DST="docker.io/$DOCKERHUB_REPO"
           TAGS=("$VERSION" "$VERSION-alpine" "stable" "stable-alpine" "bundle-$VERSION")
           if [[ "$VERSION" != *-* ]]; then
             MAJOR_MINOR="${VERSION%.*}"
@@ -278,17 +280,26 @@ jobs:
             # that already carry the right content - the Docker Hub repo has
             # tag immutability enabled, which denies ANY PUT to an existing
             # tag, even with an identical digest.
-            SRC_DIGEST=$(node bin/datamitsu.js exec crane -- digest "$SRC:$TAG" | tail -n1)
-            DST_DIGEST=$(node bin/datamitsu.js exec crane -- digest "$DST:$TAG" 2>/dev/null | tail -n1 || true)
-            if [[ -n "$DST_DIGEST" && "$DST_DIGEST" == "$SRC_DIGEST" ]]; then
+            SRC_DIGEST=$("$OCI_TRANSPORT" digest "$SRC:$TAG")
+            DST_DIGEST=$("$OCI_TRANSPORT" probe "$DST:$TAG")
+            if [[ "$DST_DIGEST" == "$SRC_DIGEST" ]]; then
               echo "$DST:$TAG already at $SRC_DIGEST, skipping"
             else
-              node bin/datamitsu.js exec crane -- copy "$SRC:$TAG" "$DST:$TAG"
+              case "$TAG" in
+                "$VERSION"|"$VERSION-alpine"|"bundle-$VERSION")
+                  if [[ "$DST_DIGEST" != absent ]]; then
+                    echo "Refusing to overwrite immutable tag $DST:$TAG" >&2
+                    exit 1
+                  fi
+                  ;;
+              esac
+              "$OCI_TRANSPORT" copy "$SRC@$SRC_DIGEST" "$DST:$TAG"
+              [[ $("$OCI_TRANSPORT" probe "$DST:$TAG") == "$SRC_DIGEST" ]]
             fi
             echo "::endgroup::"
           done
           EXPECTED="${{ needs.publish-oci-bundle.outputs.bundle_digest }}"
-          MIRRORED=$(node bin/datamitsu.js exec crane -- digest "$DST:bundle-$VERSION" | tail -n1)
+          MIRRORED=$("$OCI_TRANSPORT" digest "$DST:bundle-$VERSION")
           if [[ "$MIRRORED" != "$EXPECTED" ]]; then
             echo "Mirrored bundle digest $MIRRORED does not match published $EXPECTED"
             exit 1
@@ -496,6 +507,7 @@ jobs:
           ref: ${{ needs.determine-release-type.outputs.checkout_ref }}
       - name: Setup environment
         uses: ./.github/actions/setup-environment
+      - *setup-oci-go
       - name: Download build artifacts
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -512,9 +524,13 @@ jobs:
             echo "name=ghcr.io/shibanet0/datamitsu-config-unstable" >> "$GITHUB_OUTPUT"
             echo "tag=${{ needs.generate-unstable-version.outputs.tag_name }}" >> "$GITHUB_OUTPUT"
           fi
-      - env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        id: bundle
+      - name: Login to GHCR
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: bundle
         name: Annotate manifests and push the bundle index
         run: |
           node scripts/oci-bundle-postprocess.ts \
