@@ -524,15 +524,19 @@ jobs:
             echo "name=ghcr.io/shibanet0/datamitsu-config-unstable" >> "$GITHUB_OUTPUT"
             echo "tag=${{ needs.generate-unstable-version.outputs.tag_name }}" >> "$GITHUB_OUTPUT"
           fi
-      - name: Login to GHCR
-        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
       - id: bundle
         name: Annotate manifests and push the bundle index
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHCR_USERNAME: ${{ github.actor }}
+        shell: bash
         run: |
+          DOCKER_CONFIG=$(mktemp -d) || exit 1
+          export DOCKER_CONFIG
+          trap 'rm -rf -- "$DOCKER_CONFIG"' EXIT
+          auth=$(printf '%s:%s' "$GHCR_USERNAME" "$GHCR_TOKEN" | base64 | tr -d '\n')
+          (umask 077; printf '{"auths":{"ghcr.io":{"auth":"%s"}}}\n' "$auth" > "$DOCKER_CONFIG/config.json")
+          unset auth GHCR_TOKEN
           node scripts/oci-bundle-postprocess.ts \
             --image "${{ steps.image-name.outputs.name }}" \
             --tag "${{ steps.image-name.outputs.tag }}" \

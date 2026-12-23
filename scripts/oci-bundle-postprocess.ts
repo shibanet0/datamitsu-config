@@ -27,19 +27,19 @@
  * [--variants debian,alpine] [--plain-http] [--config datamitsu.config.js]
  */
 
-import type { Readable } from "node:stream";
-
-import { execFileSync, spawn } from "node:child_process";
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { appendFileSync, mkdtempSync, rmSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createGunzip, createZstdDecompress } from "node:zlib";
 
+import { githubOutputPath, githubStepSummaryPath } from "./lib/env.ts";
+import type { BlobProcess } from "./lib/oci-blob-process.ts";
+
+import { scanBlobEntries, startBlobProcess } from "./lib/oci-blob-process.ts";
 import { resolveLayerSubtree } from "./lib/oci-layer-subtree.ts";
-import { TarNameParser } from "./lib/tar-name-parser.ts";
 
 interface Descriptor {
   annotations?: Record<string, string>;
@@ -93,18 +93,8 @@ class Registry {
     this.plainHttp = plainHttp;
   }
 
-  async blobStream(digest: string): Promise<{ abort: () => void; stream: Readable }> {
-    const child = spawn(transport, this.args("blob-get", digest), {
-      stdio: ["ignore", "pipe", "inherit"],
-    });
-    const stream = child.stdout;
-    child.on("error", (error) => stream.destroy(error));
-    return {
-      abort: () => {
-        child.kill();
-      },
-      stream,
-    };
+  blobStream(digest: string): BlobProcess {
+    return startBlobProcess(transport, this.args("blob-get", digest));
   }
 
   async getManifest(reference: string): Promise<{ bytes: Buffer; contentType: string }> {
@@ -296,12 +286,14 @@ async function main(): Promise<void> {
   console.log(
     `\nPin it in the config:\n  oci: { ref: "${options.image}", digest: "${bundleDigest}" }`,
   );
-  if (process.env.GITHUB_OUTPUT) {
-    appendFileSync(process.env.GITHUB_OUTPUT, `bundle_ref=${pin}\nbundle_digest=${bundleDigest}\n`);
+  const output = githubOutputPath();
+  if (output) {
+    appendFileSync(output, `bundle_ref=${pin}\nbundle_digest=${bundleDigest}\n`);
   }
-  if (process.env.GITHUB_STEP_SUMMARY) {
+  const summary = githubStepSummaryPath();
+  if (summary) {
     appendFileSync(
-      process.env.GITHUB_STEP_SUMMARY,
+      summary,
       `## OCI bundle\n\n\`${pin}\`\n\n\`\`\`ts\noci: { ref: "${options.image}", digest: "${bundleDigest}" }\n\`\`\`\n`,
     );
   }
@@ -358,69 +350,11 @@ async function resolveSubtree(
   // then its content — the matching entry appears within the first handful of
   // names, so the probe needs only the first kilobytes of the blob.
   let subtree: string | undefined;
-  await scanLayerEntries(registry, layer.digest, 16, (rawName) => {
+  await scanBlobEntries(registry.blobStream(layer.digest), 16, (rawName) => {
     subtree = resolveLayerSubtree(entry, storeRootRelative, rawName);
     return subtree !== undefined;
   });
   return subtree;
-}
-
-/**
- * Streams tar entry NAMES from a compressed layer blob. Stops the moment the caller returns true
- * from onEntry — the HTTP download is aborted, so only the first kilobytes of the blob are ever
- * fetched.
- */
-async function scanLayerEntries(
-  registry: Registry,
-  digest: string,
-  maxEntries: number,
-  onEntry: (name: string) => boolean,
-): Promise<void> {
-  const { abort, stream } = await registry.blobStream(digest);
-
-  const head: Buffer = await new Promise((resolve, reject) => {
-    stream.once("readable", () => resolve(stream.read(4) ?? Buffer.alloc(0)));
-    stream.once("error", reject);
-  });
-  stream.unshift(head);
-
-  let decompressed: Readable;
-  if (head[0] === 0x1f && head[1] === 0x8b) {
-    decompressed = stream.pipe(createGunzip());
-  } else if (head[0] === 0x28 && head[1] === 0xb5 && head[2] === 0x2f && head[3] === 0xfd) {
-    decompressed = stream.pipe(createZstdDecompress());
-  } else {
-    decompressed = stream; // uncompressed tar
-  }
-
-  // Aborting the download mid-stream surfaces as async 'error' events on both
-  // streams; without handlers Node treats them as crashes.
-  stream.on("error", () => {});
-  decompressed.on("error", () => {});
-
-  let seen = 0;
-  const parser = new TarNameParser((name) => {
-    seen += 1;
-    return onEntry(name) || seen >= maxEntries;
-  });
-  let done = false;
-  try {
-    for await (const chunk of decompressed) {
-      if (parser.push(chunk as Buffer)) {
-        done = true;
-        abort();
-        stream.destroy();
-        decompressed.destroy();
-        return;
-      }
-    }
-  } catch (error) {
-    // Tearing down an aborted download surfaces as a stream error; only
-    // genuine mid-scan failures propagate.
-    if (!done) {
-      throw error;
-    }
-  }
 }
 
 function sha256Hex(data: Uint8Array): string {
