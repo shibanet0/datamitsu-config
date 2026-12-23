@@ -48,6 +48,7 @@ const binaryApps = Object.entries(binaryBinariesJSON).reduce<BinManager.MapOfApp
         "dasel",
         "gcrane",
         "kube-linter",
+        "multi-gitter",
         "scorecard",
         "sqlc",
         "terraform-docs",
