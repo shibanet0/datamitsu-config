@@ -1,4 +1,5 @@
 import { name as selfName, version as selfVersion } from "../../../package.json";
+import { yamlStringifyOptions } from "../constants";
 
 export const pnpmWorkspaceYaml: config.ManagedConfig = {
   content: (context) => {
@@ -34,6 +35,9 @@ export const pnpmWorkspaceYaml: config.ManagedConfig = {
     const allowBuilds = {
       ...base?.allowBuilds,
     };
+    if (allowBuilds.esbuild === undefined) {
+      allowBuilds.esbuild = false;
+    }
 
     delete allowBuilds["@shibanet0/datamitsu-config"];
 
@@ -90,6 +94,10 @@ export const pnpmWorkspaceYaml: config.ManagedConfig = {
       engineStrict: true,
       hoistPattern: [],
       optimisticRepeatInstall: true,
+      permissions: {
+        ...base.permissions,
+        tsdown: { ...base.permissions?.tsdown, skills: false },
+      },
       resolutionMode: "lowest-direct",
       savePrefix: "",
       strictSsl: true,
@@ -106,6 +114,7 @@ export const pnpmWorkspaceYaml: config.ManagedConfig = {
 
     return YAML.stringify(
       Object.fromEntries(Object.entries(config).sort(([a], [b]) => a.localeCompare(b))),
+      yamlStringifyOptions,
     );
   },
   projectTypes: ["pnpm-package"],

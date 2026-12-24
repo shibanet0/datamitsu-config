@@ -33,6 +33,7 @@ import { readFile } from "node:fs/promises";
 import { Readable } from "node:stream";
 import { createGunzip, createZstdDecompress } from "node:zlib";
 
+import { resolveLayerSubtree } from "./lib/oci-layer-subtree.ts";
 import { TarNameParser } from "./lib/tar-name-parser.ts";
 
 interface Descriptor {
@@ -59,7 +60,7 @@ interface OciMap {
 
 interface OciMapEntry {
   app?: string;
-  kind: "app" | "binary" | "parser" | "prepared" | "python-data" | "runtime";
+  kind: "app" | "binary" | "parser" | "prepared" | "python-data" | "runtime" | "uv-python";
   subtree: string;
 }
 
@@ -217,22 +218,13 @@ export async function resolveSubtree(
   entry: OciMapEntry,
   storeRootRelative: string,
 ): Promise<string | undefined> {
-  const pythonData = entry.kind === "python-data";
-  const copyRoot = `${storeRootRelative}/${entry.subtree}/`;
-  let child: string | undefined;
+  if (entry.kind === "uv-python") return entry.subtree;
+  let subtree: string | undefined;
   await scanLayerEntries(registry, layer.digest, 16, (rawName) => {
-    const name = rawName.replace(/^\.?\//, "");
-    if (!name.startsWith(copyRoot)) {
-      return false;
-    }
-    const segments = name.slice(copyRoot.length).split("/");
-    if (!segments[0] || (pythonData && segments[1] !== "python")) {
-      return false;
-    }
-    child = segments[0];
-    return true;
+    subtree = resolveLayerSubtree(entry, storeRootRelative, rawName);
+    return subtree !== undefined;
   });
-  return child ? `${entry.subtree}/${child}${pythonData ? "/python" : ""}` : undefined;
+  return subtree;
 }
 
 async function annotateVariantManifest(

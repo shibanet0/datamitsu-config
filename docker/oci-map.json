@@ -463,9 +463,24 @@
       "app": "sqlc"
     },
     {
+      "subtree": ".bin/stylua",
+      "kind": "binary",
+      "app": "stylua"
+    },
+    {
       "subtree": ".bin/swag",
       "kind": "binary",
       "app": "swag"
+    },
+    {
+      "subtree": ".bin/swiftformat",
+      "kind": "binary",
+      "app": "swiftformat"
+    },
+    {
+      "subtree": ".bin/swiftlint",
+      "kind": "binary",
+      "app": "swiftlint"
     },
     {
       "subtree": ".bin/syft",
@@ -476,6 +491,11 @@
       "subtree": ".bin/task",
       "kind": "binary",
       "app": "task"
+    },
+    {
+      "subtree": ".bin/terraform",
+      "kind": "binary",
+      "app": "terraform"
     },
     {
       "subtree": ".bin/terraform-docs",

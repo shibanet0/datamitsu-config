@@ -31,7 +31,7 @@
       },
       "source": "helm",
       "urlTemplate": "https://get.helm.sh/helm-{version}-{os}-{arch}{ext}",
-      "version": "v4.3.0",
+      "version": "v4.3.3",
       "versionCheck": {
         "args": [
           "version"
@@ -59,11 +59,41 @@
       },
       "source": "kubernetes",
       "urlTemplate": "https://dl.k8s.io/release/{version}/bin/{os}/{arch}/kubectl{ext}",
-      "version": "v1.37.1",
+      "version": "v1.37.4",
       "versionCheck": {
         "args": [
           "version",
           "--client"
+        ]
+      }
+    },
+    "terraform": {
+      "binaryPathTemplate": "terraform{binExt}",
+      "checksumUrlTemplate": "https://releases.hashicorp.com/terraform/{versionBare}/terraform_{versionBare}_SHA256SUMS",
+      "contentType": "zip",
+      "description": "Terraform infrastructure as code CLI",
+      "githubRepo": "hashicorp/terraform",
+      "latestVersionType": "github-release",
+      "latestVersionUrl": "https://api.github.com/repos/hashicorp/terraform/releases/latest",
+      "platforms": {
+        "darwin": {
+          "amd64": "unknown",
+          "arm64": "unknown"
+        },
+        "linux": {
+          "amd64": "glibc",
+          "arm64": "glibc"
+        },
+        "windows": {
+          "amd64": "unknown"
+        }
+      },
+      "source": "hashicorp",
+      "urlTemplate": "https://releases.hashicorp.com/terraform/{versionBare}/terraform_{versionBare}_{os}_{arch}.zip",
+      "version": "v1.17.2",
+      "versionCheck": {
+        "args": [
+          "version"
         ]
       }
     }
@@ -76,16 +106,16 @@
             "unknown": {
               "binaryPath": "darwin-amd64/helm",
               "contentType": "tar.gz",
-              "hash": "sha256:347a784877e0e20eac865e8d1c36a80f6bb0861d6f29abd34defb6570ef95d92",
-              "url": "https://get.helm.sh/helm-v4.3.0-darwin-amd64.tar.gz"
+              "hash": "sha256:5507653dc84c6df03802241446486777b421737ea15cf16f5bc59db8b31244fe",
+              "url": "https://get.helm.sh/helm-v4.3.3-darwin-amd64.tar.gz"
             }
           },
           "arm64": {
             "unknown": {
               "binaryPath": "darwin-arm64/helm",
               "contentType": "tar.gz",
-              "hash": "sha256:d3870437e1e95b67f8edbde964156c84a26503f560821d40c542441658934fba",
-              "url": "https://get.helm.sh/helm-v4.3.0-darwin-arm64.tar.gz"
+              "hash": "sha256:f9159afca8952e25e7fd4f9b74b07cb402b11a6c38c5366f930cfd2ef27f5462",
+              "url": "https://get.helm.sh/helm-v4.3.3-darwin-arm64.tar.gz"
             }
           }
         },
@@ -94,16 +124,16 @@
             "glibc": {
               "binaryPath": "linux-amd64/helm",
               "contentType": "tar.gz",
-              "hash": "sha256:86584a54def73570558f66f5111cc53dfed56689637ae32c1201205d494f54fb",
-              "url": "https://get.helm.sh/helm-v4.3.0-linux-amd64.tar.gz"
+              "hash": "sha256:6cdf79e68da335e67f615c89c9ff090ff4733dbfef5ee8fd5f93ffbdd7460656",
+              "url": "https://get.helm.sh/helm-v4.3.3-linux-amd64.tar.gz"
             }
           },
           "arm64": {
             "glibc": {
               "binaryPath": "linux-arm64/helm",
               "contentType": "tar.gz",
-              "hash": "sha256:31c5794dd55c66a51e6b7d2e2ac7a114ae8b1de41ff1d9ba51748ac973b06a08",
-              "url": "https://get.helm.sh/helm-v4.3.0-linux-arm64.tar.gz"
+              "hash": "sha256:4df87b2eb63600185b960efb3eb16524e4cc50a0165555943639fae4ca462637",
+              "url": "https://get.helm.sh/helm-v4.3.3-linux-arm64.tar.gz"
             }
           }
         },
@@ -112,16 +142,16 @@
             "unknown": {
               "binaryPath": "windows-amd64/helm.exe",
               "contentType": "zip",
-              "hash": "sha256:304ea163cce4d9ad14e189c01846c6a34de9cfdfe48536ae54b2e8ba7884e67c",
-              "url": "https://get.helm.sh/helm-v4.3.0-windows-amd64.zip"
+              "hash": "sha256:ba71dfd72058f833fdbda342c8679afe934e5685b453c8adb5eea32ed56b8d18",
+              "url": "https://get.helm.sh/helm-v4.3.3-windows-amd64.zip"
             }
           },
           "arm64": {
             "unknown": {
               "binaryPath": "windows-arm64/helm.exe",
               "contentType": "zip",
-              "hash": "sha256:4a9eefa30d26eb73900a9a0f16e97eae678582172204db60cbd454c68acea246",
-              "url": "https://get.helm.sh/helm-v4.3.0-windows-arm64.zip"
+              "hash": "sha256:1ceedde39647d3ea2a06d1d2af3ef0e9133834400948339243c0032fb6b0a074",
+              "url": "https://get.helm.sh/helm-v4.3.3-windows-arm64.zip"
             }
           }
         }
@@ -134,15 +164,15 @@
           "amd64": {
             "unknown": {
               "contentType": "binary",
-              "hash": "sha256:6851381c486ff6edd691623e3d65c87cb9a5b02887ff8fbbb38d8a031b748387",
-              "url": "https://dl.k8s.io/release/v1.37.1/bin/darwin/amd64/kubectl"
+              "hash": "sha256:c05ca5243893c412800aae8f5fbec76408775bc4df5bff20c0d174cc8a51f410",
+              "url": "https://dl.k8s.io/release/v1.37.4/bin/darwin/amd64/kubectl"
             }
           },
           "arm64": {
             "unknown": {
               "contentType": "binary",
-              "hash": "sha256:fd65982c97ddad3106754b69ffa196d0e543aa591930ae52aed1adfb92f8c77f",
-              "url": "https://dl.k8s.io/release/v1.37.1/bin/darwin/arm64/kubectl"
+              "hash": "sha256:8d1fa50cc2f7d4bce004a0fd91c3e4d25cb4f8af4ba72c0ca2f6087c594b4e70",
+              "url": "https://dl.k8s.io/release/v1.37.4/bin/darwin/arm64/kubectl"
             }
           }
         },
@@ -150,15 +180,15 @@
           "amd64": {
             "glibc": {
               "contentType": "binary",
-              "hash": "sha256:65691ff77eb6fa44c908b77a1082c9f092c3b9733b5cefabec0d1104890e21a8",
-              "url": "https://dl.k8s.io/release/v1.37.1/bin/linux/amd64/kubectl"
+              "hash": "sha256:dbb78632a3ce9f64c5dbe98bf4200d3063ef67f806745cdf95caf0e1497f4ca8",
+              "url": "https://dl.k8s.io/release/v1.37.4/bin/linux/amd64/kubectl"
             }
           },
           "arm64": {
             "glibc": {
               "contentType": "binary",
-              "hash": "sha256:ff749f4b78d9c4f1ec87307df9b50119ed819e2094aa9810cb9acffc3286c8c7",
-              "url": "https://dl.k8s.io/release/v1.37.1/bin/linux/arm64/kubectl"
+              "hash": "sha256:266da77a984d697e61062c7e37ddfee81b95804913ea7e564a9188a04784d871",
+              "url": "https://dl.k8s.io/release/v1.37.4/bin/linux/arm64/kubectl"
             }
           }
         },
@@ -166,13 +196,64 @@
           "amd64": {
             "unknown": {
               "contentType": "binary",
-              "hash": "sha256:14b93c4916a6f37a06fbc1f46b0a1d2404c4f9741be09f00d6caf8af3b05f1d3",
-              "url": "https://dl.k8s.io/release/v1.37.1/bin/windows/amd64/kubectl.exe"
+              "hash": "sha256:f167b827e2592ab050128d6d73c6d369fad6e6092b89c27ef1c48b923688acee",
+              "url": "https://dl.k8s.io/release/v1.37.4/bin/windows/amd64/kubectl.exe"
             }
           }
         }
       },
       "description": "Kubernetes command-line tool"
+    },
+    "terraform": {
+      "binaries": {
+        "darwin": {
+          "amd64": {
+            "unknown": {
+              "binaryPath": "terraform",
+              "contentType": "zip",
+              "hash": "sha256:66b472dcc36cf770d83757ed4d002c476174842c05c68637b40a7e99519cf3e1",
+              "url": "https://releases.hashicorp.com/terraform/1.17.2/terraform_1.17.2_darwin_amd64.zip"
+            }
+          },
+          "arm64": {
+            "unknown": {
+              "binaryPath": "terraform",
+              "contentType": "zip",
+              "hash": "sha256:da0c7ef278a911347862758e7573a5907365e66485c2637cf5c217c5e227992e",
+              "url": "https://releases.hashicorp.com/terraform/1.17.2/terraform_1.17.2_darwin_arm64.zip"
+            }
+          }
+        },
+        "linux": {
+          "amd64": {
+            "glibc": {
+              "binaryPath": "terraform",
+              "contentType": "zip",
+              "hash": "sha256:e6f16b2f0b137ee5729caa8c4e79a3bae4ee261acd198a1fcfa8584a6296605b",
+              "url": "https://releases.hashicorp.com/terraform/1.17.2/terraform_1.17.2_linux_amd64.zip"
+            }
+          },
+          "arm64": {
+            "glibc": {
+              "binaryPath": "terraform",
+              "contentType": "zip",
+              "hash": "sha256:858e08c181a76b6b223e8c767a8e983922eebe2d062db949a2de66ce040c368c",
+              "url": "https://releases.hashicorp.com/terraform/1.17.2/terraform_1.17.2_linux_arm64.zip"
+            }
+          }
+        },
+        "windows": {
+          "amd64": {
+            "unknown": {
+              "binaryPath": "terraform.exe",
+              "contentType": "zip",
+              "hash": "sha256:2244b7a379ea8c4b224a2eab411b7288f41ef36316fca27ae4b51b1cf2a53024",
+              "url": "https://releases.hashicorp.com/terraform/1.17.2/terraform_1.17.2_windows_amd64.zip"
+            }
+          }
+        }
+      },
+      "description": "Terraform infrastructure as code CLI"
     }
   }
 }

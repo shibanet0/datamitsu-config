@@ -1,3 +1,5 @@
+import type { Mock } from "vitest";
+
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { pulumiCleanup } from "../cleanup-state.js";
@@ -8,8 +10,12 @@ vi.mock("fast-glob");
 vi.mock("node:fs/promises");
 vi.mock("../../../../lib/index.js");
 vi.mock("../../../utils/tty.js");
+vi.mock("../state-cache.js", () => ({
+  withCheckpointLock: (_file: string, action: () => Promise<unknown>) => action(),
+}));
 
 describe("cleanupState", () => {
+  let mockGitBlob: Mock;
   let mockExeca: any;
   let mockGlob: any;
   let mockFs: any;
@@ -63,6 +69,8 @@ describe("cleanupState", () => {
     const ttyModule = await import("../../../utils/tty.js");
     (ttyModule.getGPGTTY as any).mockResolvedValue("/dev/ttys001");
 
+    mockGitBlob = vi.fn().mockResolvedValue(Buffer.from("decrypted"));
+
     // Default git responses (safe repository)
     mockExeca.mockImplementation((cmd: string, args: string[]) => {
       if (cmd === "git" && args[0] === "rev-parse" && args[1] === "--git-dir") {
@@ -76,6 +84,9 @@ describe("cleanupState", () => {
       }
       if (cmd === "git" && args[0] === "log") {
         return Promise.resolve({ stdout: "" });
+      }
+      if (cmd === "git" && args[0] === "cat-file") {
+        return mockGitBlob().then((stdout: Buffer) => ({ stdout }));
       }
       return Promise.resolve({ exitCode: 0, stderr: "", stdout: "" });
     });
@@ -194,12 +205,29 @@ describe("cleanupState", () => {
       await pulumiCleanup();
 
       expect(mockFs.unlink).toHaveBeenCalledWith("/repo/.pulumi/stacks/dev.json");
+      expect(mockDatamitsu.exec).toHaveBeenCalledTimes(1);
       expect(consoleSpy).toHaveBeenCalledWith(expect.stringContaining("Removed:"));
     });
 
+    it.each([undefined, "older ciphertext"])(
+      "keeps plaintext if HEAD has %s",
+      async (committed) => {
+        mockGlob.mockResolvedValue(["/repo/.pulumi/stacks/dev.json.enc"]);
+        mockFs.access.mockResolvedValue();
+        mockDatamitsu.exec.mockResolvedValue({ stdout: "decrypted" });
+        if (committed === undefined) mockGitBlob.mockRejectedValue(new Error("Missing Git blob"));
+        else mockGitBlob.mockResolvedValue(Buffer.from(committed));
+
+        await pulumiCleanup();
+
+        expect(mockFs.unlink).not.toHaveBeenCalled();
+        expect(processExitSpy).toHaveBeenCalledWith(1);
+      },
+    );
+
     it("should skip if original file does not exist", async () => {
       mockGlob.mockResolvedValue(["/repo/.pulumi/stacks/dev.json.enc"]);
-      mockFs.access.mockRejectedValue(new Error("ENOENT"));
+      mockFs.access.mockRejectedValue(Object.assign(new Error("Missing file"), { code: "ENOENT" }));
 
       await pulumiCleanup();
 
@@ -234,11 +262,38 @@ describe("cleanupState", () => {
       );
     });
 
+    it.each(["plaintext", "ciphertext"])(
+      "keeps plaintext if %s changes during verification",
+      async (changed) => {
+        const plaintext = "/repo/.pulumi/stacks/dev.json";
+        const ciphertext = `${plaintext}.enc`;
+        mockGlob.mockResolvedValue([ciphertext]);
+        mockGitBlob.mockResolvedValue(Buffer.from("ciphertext"));
+        mockFs.access.mockResolvedValue();
+        let verified = false;
+        mockFs.readFile.mockImplementation(async (file: string) => {
+          const kind = file === ciphertext ? "ciphertext" : "plaintext";
+          return Buffer.from(verified && changed === kind ? "new state" : kind);
+        });
+        mockDatamitsu.exec.mockImplementation(async () => {
+          verified = true;
+          return { stdout: "plaintext" };
+        });
+
+        await pulumiCleanup();
+
+        expect(mockDatamitsu.exec).toHaveBeenCalledTimes(1);
+        expect(mockFs.unlink).not.toHaveBeenCalled();
+        expect(processExitSpy).toHaveBeenCalledWith(1);
+      },
+    );
+
     it("should remove original when only formatting differs from the encrypted file", async () => {
       mockGlob.mockResolvedValue(["/repo/.pulumi/stacks/dev.json.enc"]);
       mockFs.access.mockResolvedValue();
       mockDatamitsu.exec.mockResolvedValue({ exitCode: 0, stdout: '{\n    "a": [1, 2]\n}\n' });
       mockFs.readFile.mockResolvedValue(Buffer.from('{"a":[1,2]}'));
+      mockGitBlob.mockResolvedValue(Buffer.from('{"a":[1,2]}'));
 
       await pulumiCleanup();
 
@@ -320,6 +375,8 @@ describe("cleanupState", () => {
           "json",
           "--output-type",
           "json",
+          "--filename-override",
+          "/repo/.pulumi/stacks/dev.json.enc",
           "/repo/.pulumi/stacks/dev.json.enc",
         ],
         expect.objectContaining({

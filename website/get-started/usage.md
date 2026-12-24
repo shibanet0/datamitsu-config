@@ -21,17 +21,19 @@ pnpm dm init
 ```
 
 Use the package-local wrapper to run the exact core this configuration was tested
-with. The package pins its core dependency; a separately installed global binary
-does not inherit that pin. In particular, an older core cannot provide the verified
-Python provisioning and named-runtime execution this configuration uses.
+with. The package pins Datamitsu 0.6.2 and its matching parser module; a separately
+installed global binary does not inherit that pin. An older core cannot provide the
+verified Python provisioning and named-runtime execution this configuration uses.
 
-To bypass a shell alias that routes `dm` to a global binary, invoke the wrapper directly:
+If `dm` or `datamitsu` runs a separately installed core instead of this
+wrapper, invoke the wrapper directly to load its base configuration:
 
 ```bash
 node node_modules/@shibanet0/datamitsu-config/bin/datamitsu.js init
+node node_modules/@shibanet0/datamitsu-config/bin/datamitsu.js config reconcile
 ```
 
-This installs managed tool binaries. To initialize configuration files, run:
+`init` installs managed tool binaries. When `pnpm dm` selects the wrapper, create managed configuration files with:
 
 ```bash
 pnpm dm config reconcile
@@ -39,20 +41,62 @@ pnpm dm config reconcile
 
 This creates all necessary configuration files for the managed tools in your project.
 
+Managed root `package.json` files initialize tools from `prepare` with
+`datamitsu init --quiet`. The package manager adds local binaries to the lifecycle's
+`PATH`. An unchanged repeat suppresses routine output; managed-state changes,
+warnings, and errors remain visible. Workspace members keep their own lifecycle scripts.
+Lefthook initialization remains non-quiet so hook runs retain their normal diagnostics.
+
 The managed JVM is JDK 27, available on macOS arm64, Linux amd64/arm64 and
 Windows amd64. Intel Macs no longer have a managed JVM for ktfmt, ktlint or
 openapi-generator.
 
 The default Python is 3.15.2. Apps whose locked native dependencies lack Python
 3.15 wheels explicitly select the separate `uv-python314` runtime (Python 3.14.8).
-Both runtimes use uv 0.13.6 and explicit SHA-256-pinned Python catalogs; managed
+Both runtimes use uv 0.13.7 and explicit SHA-256-pinned Python catalogs; managed
 installs continue to prohibit source builds.
 
-Reconciliation installs Codex skills in `.agents/skills/<name>/SKILL.md`, with YAML
-`name` and `description` metadata. Codex discovers them automatically; invoke one
-with `$backlog`, `$cleanup-agents-md`, `$scaffold-stack` or `$setup-tsconfig`.
-It removes the previous managed `.codex/prompts/<name>.md` files while preserving
-unrelated custom prompts. Claude Code skills remain in `.claude/skills/`.
+Managed Semgrep 1.185.0 is unavailable on Intel macOS because upstream no longer
+publishes x86_64 macOS wheels. Apple Silicon and the other supported targets retain
+the updated app; this does not remove any other tool from Intel Macs.
+
+`datamitsu init` installs managed skills as `dm-<name>` in `.agents/skills/` for
+Codex and `.claude/skills/` for Claude Code. For example, in Codex use `$dm-backlog`,
+`$dm-cleanup-agents-md`, `$dm-scaffold-stack`, `$dm-setup-tsconfig`,
+`$dm-conventional-commit-message`, `$dm-conventional-changelog` or `$dm-release-pipelines`.
+The commit-message skill follows Conventional Commit conventions; the changelog
+skill uses the consumer's configured release tooling and project conventions.
+The release-pipelines skill audits or standardizes GitHub Actions release workflows
+with a default no-publication Verify mode and explicit Prerelease publication.
+It lets incomplete build or signing stages resume with verified inputs while keeping
+completed release artifacts immutable during publication recovery. It validates signed
+deliverables after finalization, separates publisher trust from product source, and
+guards mutable release channels against older runs replacing newer releases.
+Invoking it does not authorize creating tags, running remote workflows or publishing.
+Init and reconciliation leave legacy skill adapters and `.codex/prompts/` files
+untouched. To avoid duplicates, review and remove only obsolete copies in your
+project's own diff. Keep customized adapters.
+
+The shared script policy and scaffold skill use `test` for the complete main
+unit/integration suite. E2E (`test:e2e`) and visual checks (`test:snapshots`) run
+separately by default; a project may explicitly include them in `test`.
+Ordinary text and inline snapshots remain in their unit/integration suites.
+`test:fast` budgets the whole selected command, not individual test durations.
+
+Turbo owns dependencies between workspace packages; Taskfile orchestrates steps
+inside a package without building sibling packages again. Standard script names
+remain the default for everyday work; documented extensions and tool-required
+names are allowed for distinct operations, with prerequisites and side effects
+made explicit.
+
+Shared agent instructions default to English for documentation, code comments, and
+commit messages, without setting the language of conversation with the user.
+ASD-STE100 principles guide the writing style: prefer short sentences, familiar
+words, active voice, and direct instructions where appropriate. Accuracy and
+completeness take priority over simplicity; preserve precise technical terms,
+conditions, normative requirements, exact identifiers, and syntax. An explicit
+request for another language or style overrides this default. Formal ASD-STE100
+compliance is not required.
 
 For existing `pnpm-workspace.yaml` files, reconciliation also migrates the legacy
 `trustPolicy.allowDowngrade` list to `trustPolicyExclude`:
@@ -76,6 +120,10 @@ merging the lists. Package selectors keep their versions and ranges. Repeating
 reconciliation preserves the result; modern scalar `trustPolicy` values are left intact.
 Malformed exclusion lists stop reconciliation with an error.
 
+The managed workspace config also adds `allowBuilds.esbuild: false` when no value exists,
+including when `allowBuilds` is absent. An explicit esbuild value is preserved, as are all other
+package selectors in `allowBuilds`.
+
 Reconciliation also brings the file up to pnpm 12, which fails every command on a workspace
 setting it does not recognize. The settings pnpm 12 removed — `confirmModulesPurge`,
 `ignoreDepScripts`, `ignorePatchFailures`, `managePackageManagerVersions`,
@@ -83,10 +131,26 @@ setting it does not recognize. The settings pnpm 12 removed — `confirmModulesP
 `allowNonAppliedPatches` becomes `allowUnusedPatches` with its value, and `auditLevel` gives way to
 `audit.level`. Everything else under `audit`, such as the `audit.ignore` list, is kept.
 
-pnpm 12 records the `packageManager` version in `pnpm-lock.yaml`. The managed `package.json` pins
-the pnpm version this package ships with, so a reconciliation that moves it leaves the lockfile out
-of date, and `pnpm install --frozen-lockfile` fails in CI. Run `pnpm install` after reconciling and
-commit `pnpm-lock.yaml` together with `package.json`.
+pnpm 12 records the `packageManager` version in `pnpm-lock.yaml`. Reconciliation can change
+that pin and leave the lockfile out of date. Run `pnpm install --no-frozen-lockfile` after
+reconciling, then commit `pnpm-lock.yaml` together with `package.json`.
+
+The managed `.config/wt.toml` cache-copy hook uses the launcher recorded by `datamitsu init`
+(`facts().binaryCommand`). It keeps the new worktree as the destination and adds the base
+worktree's `node_modules/.bin` to the hook's `PATH`. Package-manager commands can therefore
+find the base installation before the new worktree has installed dependencies, without a
+global `datamitsu` command. WorkTrunk escapes the source path, including spaces and apostrophes.
+This does not install dependencies for other project hooks or bootstrap custom scripts that
+themselves require files under the new worktree's `node_modules`.
+
+If the recorded command resolves to another installation, rerun `init` with
+`--binary-command` set to the command that loads your configuration.
+
+Existing string, table, and pipeline `post-start` hooks are preserved. A string hook becomes a
+named command in a table and runs alongside cache copy. In a pipeline, an existing cache-copy
+step is updated in place; otherwise cache copy joins the last step. It can run concurrently
+with dependency installation without waiting for a long-running server. An empty pipeline
+receives a cache-only step.
 
 **When to use:**
 
@@ -315,11 +379,52 @@ Old store entries remain until an explicit `store clear`; `cache clear` does not
 remove runtime data. Clearing the store is not required for this upgrade and can
 disrupt tools already running from it.
 
+Managed Terraform, OpenTofu and Terragrunt declare `caches: ["providers"]`.
+The core creates each named app cache as a sibling beneath the same checkout-
+and app-identity-scoped parent as the implicit `default` cache. The `default`
+name is reserved; unknown names fail configuration loading. The former
+`cacheDirs` API has no compatibility path or data migration. No init command or
+separate user-directory path is needed.
+
+Terraform and OpenTofu use `TF_PLUGIN_CACHE_DIR={toolCache:providers}`.
+Terragrunt enables its provider cache server with `TG_PROVIDER_CACHE=1` and
+`TG_PROVIDER_CACHE_DIR={toolCache:providers}`. Its `terraform` and `tofu`
+dependencies put the managed native binaries before system commands on PATH;
+the engine choice is unchanged, and explicit absolute engine paths remain
+caller overrides. Standalone Terraform's plugin cache is not concurrency-safe;
+OpenTofu uses best-effort file locking. Terragrunt's provider cache server
+coordinates parallel initialization. Dependency lock-file verification stays on.
+
+For `terragrunt run --all`, select a non-default engine at stack level, for
+example `--tf-path terraform`, before `--`. Terragrunt 1.1.6 starts registry
+discovery for its cache server before per-unit `terraform_binary` overrides;
+those overrides alone can leave Terraform providers uncached when the stack
+defaults to OpenTofu. In a composed Terragrunt-to-OpenTofu source-shim run, the
+server owns provider artifacts; OpenTofu's declared standalone cache directory
+can remain empty.
+
+An app upgrade selects a fresh cache. `datamitsu cache clear` removes the
+checkout's caches without deleting installed tools. Stop affected tools before
+clearing; refresh source mode if its farm was removed, and rerun `init` for
+working directories with provider symlinks into a removed cache.
+
 golangci-lint is built from its locked Go module using the configured Go runtime,
 rather than downloaded as a prebuilt executable. Its compiler must be at least as
 new as the Go version it analyzes: the standard importer embedded in an older
 compiler may not decode newer export data. Keep the managed Go runtime aligned
 with the projects you lint; disabling `gocritic` is not the compatibility fix.
+
+### Go linter migration
+
+The shared baseline enables `exhaustruct_v5`, which checks struct field initialization.
+Reconciliation replaces legacy `exhaustruct` references in enabled/disabled linter lists
+and exclusion rules. Its old `include`, `exclude` and `allow-empty-rx` settings become
+`enforce-patterns`, `ignore-patterns` and `allow-empty-patterns`.
+
+A nonempty legacy `include` list enables `explicit-mode` to preserve opt-in checking;
+an empty list keeps implicit checking. Explicit v5 settings take precedence, and arrays
+replace migrated arrays. Repeating reconciliation preserves the result. The baseline
+already uses the supported `gomodguard_v2` and `wsl_v5` names.
 
 ### Running a specific tool
 
@@ -375,6 +480,11 @@ datamitsu integrates with [lefthook](https://github.com/evilmartians/lefthook) f
 - **commit-msg** — validates commit messages with commitlint (Conventional Commits)
 - **post-checkout** — reinstalls dependencies and reinitializes datamitsu
 
+Commit messages use `<type>[optional scope][optional !]: <description>`, with a space after
+the colon and a lowercase type. Descriptions may start with an uppercase letter and preserve
+acronyms or identifier spelling. Commitlint does not impose a header-length limit. Keep one
+concise summary in the header and put details and rationale in the body.
+
 ### Customizing Tool Behavior
 
 Individual tools (ESLint, Prettier, cspell, etc.) can be customized through their standard config files. datamitsu respects these files when present in your project root:
@@ -400,14 +510,16 @@ globalThis.getConfig = getConfig;
 pnpm dm config reconcile --tools gitleaks
 ```
 
-Naming checks are opt-in and split between two tools: alint checks file names, ls-lint checks
-directory names. Enable either with `tools["alint"].skip: false` or `tools["ls-lint"].skip: false`,
-then run `pnpm dm init` and `pnpm dm config reconcile` so both the managed base in `.datamitsu/`
-and your own file exist.
+<!-- cspell:words alint -->
 
-- `.alint.yml` extends `.datamitsu/alint-managed.yml`. Redefine a rule by its `id` (for example
-  `s0-js-ts-file-names`) to narrow it. Keep `allow_out_of_root: true`: the managed file is linked
-  from outside the repository.
+If you enabled `alint` in an older release, remove its tool overrides, its name from
+`ejectConfigs` and `.datamitsuignore`, and any `dm exec alint` calls. Datamitsu no longer runs its
+file naming and repository structure checks. Remove `.alint.yml` from your project if nothing
+else uses it; upgrading does not delete consumer-owned files.
+
+Directory naming checks are opt-in. Set `tools["ls-lint"].skip: false`, then run `pnpm dm init`
+and `pnpm dm config reconcile` to generate both the managed base and the project config.
+
 - `.ls-lint.yml` layers over `.datamitsu/ls-lint-managed.yml`. `ignore` adds exclusions, and a
   literal path such as `apps/web/src/generated` is free. Redefining `.dir` replaces the base rule,
   so include `regex:\.[a-z0-9_-]+` to keep dot-directories valid.
@@ -438,6 +550,9 @@ export default defineConfig({
 
 Overrides **extend** the shared configuration rather than replacing it. To replace something
 instead, pass a function — it receives the base configuration and returns the final one.
+
+Knip treats the managed `stylelint.config.mjs` as an entry point in each workspace. It does not
+report that file as unused, but still checks its imports.
 
 ## Common Workflows
 
@@ -580,6 +695,18 @@ With the pinned Bun 1.4.1, ESLint can report a shifted column for TypeScript syn
 
 The svelte compiler all of them need ships with the managed tools rather than being resolved from the project.
 
+## TOML manifests
+
+Tombi formats and checks TOML files. Version 1.11.2 also enables Cargo and
+pyproject metadata checks by default, including missing manifest paths and invalid
+Python dependency or entry-point declarations. These checks can fail manifests
+that passed the previous version. Project settings in `.tombi.toml` remain in
+effect; ordinary warning diagnostics do not fail unless `--error-on-warnings` is set.
+
+Cargo formatting now follows the embedded schema's updated `[features]` ordering.
+Tombi configuration inheritance uses arrays: write `extends = ["base.toml"]`,
+not a single string.
+
 ## Kotlin
 
 `pnpm dm check` formats `.kt` and `.kts` files with ktfmt and checks Kotlin naming and idioms
@@ -591,15 +718,16 @@ for the exact rule decisions, Compose support, IDE settings and parser requireme
 
 ## Helm charts
 
-`Chart.yaml` identifies each Helm chart, including charts in a monorepo. Run
-`pnpm dm config reconcile` to create each chart's `.helmfmt` and merge template
-exclusions into its `.datamitsuignore`, preserving existing project rules.
+`Chart.yaml` identifies each Helm chart, including charts in a monorepo. Reconciliation
+creates each chart's `.helmfmt`; it does not create `.datamitsuignore` files.
 
-`pnpm dm check` formats `.yaml`, `.yml`, `.tpl` and `.gotmpl` files under the chart's
-`templates/` with helmfmt. Running from one chart, or naming one of its templates,
-processes that chart's templates without touching sibling charts. `Chart.yaml`,
-`values.yaml` and other ordinary YAML stay with yamlfmt, yamllint and the YAML key
-sorter; Go templates are excluded from those three tools.
+`pnpm dm check` formats `.yaml`, `.yml`, `.tpl` and `.gotmpl` files under each chart's
+`templates/` with helmfmt. YAML-suffixed template files also reach repository-scoped
+`yamlfmt`, `yamllint` and the YAML key sorter. Datamitsu 0.6.0 has no dynamic chart-scoped
+YAML exclusion in the root configuration API, so these tools may fail on Go template syntax
+or rewrite a template. Do not use a global `templates/**` exclusion because it would also
+skip unrelated directories. `Chart.yaml`, `values.yaml` and other ordinary YAML remain on
+the YAML tool path.
 
 The generated `.helmfmt` takes its indentation from the shared formatter settings
 and preserves project overrides. Managed checks read the chart's configuration,

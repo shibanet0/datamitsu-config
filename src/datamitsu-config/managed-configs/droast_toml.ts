@@ -1,3 +1,5 @@
+import { tomlStringifyOptions } from "../constants";
+
 // droast already runs every rule by default — the `strict` preset adds nothing — so the policy here
 // is about what fails and what may be silenced, not which rules run. Everything else (`skip`,
 // `[[overrides]]`, `approved-registries`, `[required-labels]`, …) stays the project's.
@@ -20,11 +22,9 @@ const isTableArray = (value: unknown): boolean =>
   Array.isArray(value) && value.length > 0 && value.every(isTable);
 
 /**
- * Plain keys first, tables after. In TOML every key after a table header belongs to that table, so
- * the order is the meaning. datamitsu's `TOML.parse` returns keys sorted, which puts a project's
- * `[[overrides]]` between `no-roast` and `report-unused-suppressions`, and its `TOML.stringify`
- * writes an array of tables where it finds it — so the policy keys after it were written into the
- * last override, where droast reads them as override settings.
+ * Keep root keys ahead of tables for the minimum supported core, whose TOML.stringify writes array
+ * tables in property order. Newer cores fix this globally, but consumers may still use the older
+ * core allowed by getMinVersion().
  */
 export const plainKeysFirst = (data: Record<string, unknown>): Record<string, unknown> => {
   const entries = Object.entries(data);
@@ -39,7 +39,7 @@ export const droastToml: config.ManagedConfig = {
   content: (context) => {
     const data = TOML.parse(context.originalContent || "");
 
-    return TOML.stringify(plainKeysFirst({ ...data, ...policy }));
+    return TOML.stringify(plainKeysFirst({ ...data, ...policy }), tomlStringifyOptions);
   },
   // Only where droast runs: the file is one of droast's own lint inputs, so writing it into a
   // project with no Dockerfile would be the thing that starts a run with nothing to lint.

@@ -1,7 +1,13 @@
 declare const __DATAMITSU_CONFIG_VERSION__: string;
 
-import { AGENTS_BASE, AGENTS_DOCS_MARKDOWN, AGENTS_DOCS_WEBSITE } from "./agents.md";
-import { buildManagedAlintYaml } from "./alint-defaults";
+import { preferredStackFile, preferredStackLink, skillsBundleLinkRoot } from "./agent-bundle-paths";
+import {
+  AGENTS_BASE,
+  AGENTS_DOCS_MARKDOWN,
+  AGENTS_DOCS_WEBSITE,
+  AGENTS_USAGE_EXAMPLES,
+  PREFERRED_STACK,
+} from "./agents.md";
 import { mapOfApps } from "./apps";
 import { initCommands, managedConfigs } from "./cmd-managed-configs";
 import { buildManagedGitleaksToml } from "./gitleaks-defaults";
@@ -19,10 +25,29 @@ import { withTrailingNewline } from "./utils";
 
 const mapOfRuntimes = runtimes as unknown as BinManager.MapOfRuntimes;
 
+const skillBundle = "skills";
+
 function getConfig(cfg: config.Config): config.Config {
   const datamitsuAgentPrompt: string = cfg.sharedStorage?.["datamitsu-agent-prompt"] || "";
 
   const configOutput: config.Config = {
+    ai: {
+      skills: Object.fromEntries(
+        SKILLS.map((skill) => [
+          skill.managedName,
+          {
+            source: { bundle: skillBundle, path: skill.managedName },
+            targets: {
+              agents: {},
+              claude:
+                skill.claudeDescription === undefined
+                  ? {}
+                  : { description: skill.claudeDescription },
+            },
+          },
+        ]),
+      ),
+    },
     apps: mapOfApps,
     bundles: {
       agents_md: {
@@ -36,19 +61,15 @@ function getConfig(cfg: config.Config): config.Config {
           "agents-docs-website.md": withTrailingNewline(
             [AGENTS_DOCS_WEBSITE, datamitsuAgentPrompt].filter(Boolean).join("\n\n---\n\n"),
           ),
+          "example-usage.md": withTrailingNewline(AGENTS_USAGE_EXAMPLES),
+          [preferredStackFile]: withTrailingNewline(PREFERRED_STACK),
         },
         links: {
           "ai/agents/agents-base.md": "agents-base.md",
           "ai/agents/agents-docs-markdown.md": "agents-docs-markdown.md",
           "ai/agents/agents-docs-website.md": "agents-docs-website.md",
-        },
-      },
-      "alint-managed": {
-        files: {
-          "alint-managed.yml": withTrailingNewline(buildManagedAlintYaml()),
-        },
-        links: {
-          "alint-managed.yml": "alint-managed.yml",
+          "ai/agents/example-usage.md": "example-usage.md",
+          [preferredStackLink]: preferredStackFile,
         },
       },
       "gitleaks-managed": {
@@ -67,12 +88,19 @@ function getConfig(cfg: config.Config): config.Config {
           "ls-lint-managed.yml": "ls-lint-managed.yml",
         },
       },
-      skills: {
+      [skillBundle]: {
         files: Object.fromEntries(
-          SKILLS.map((s) => [`${s.name}/instructions.md`, withTrailingNewline(s.instructions)]),
+          SKILLS.flatMap((skill) => [
+            [`${skill.name}/instructions.md`, withTrailingNewline(skill.instructions)],
+            [`${skill.managedName}/SKILL.md`, withTrailingNewline(skill.adapter)],
+            ...Object.entries(skill.references).map(([name, content]) => [
+              `${skill.name}/references/${name}`,
+              content,
+            ]),
+          ]),
         ),
         links: {
-          "ai/skills": ".",
+          [skillsBundleLinkRoot]: ".",
         },
       },
       tsconfig_guide: {
@@ -131,7 +159,7 @@ function getConfig(cfg: config.Config): config.Config {
 globalThis.getConfig = getConfig;
 
 const getMinVersion = (): string => {
-  return "0.5.3";
+  return "0.7.3";
 };
 
 globalThis.getMinVersion = getMinVersion;

@@ -1,17 +1,13 @@
 #!/usr/bin/env node
 
-import { getExePath } from "@datamitsu/datamitsu/get-exe.js";
+import { getExePath, withBinaryCommand } from "@datamitsu/datamitsu/get-exe.js";
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 
-import { detectBinaryCommand } from "./detect-binary-command.js";
 import { selectDatamitsuBin } from "./lib/datamitsu-bin.js";
 
-const { bin, passthrough: args } = selectDatamitsuBin();
-
-if (!args.includes("--binary-command")) {
-  args.unshift("--binary-command", detectBinaryCommand(process.env.npm_config_user_agent));
-}
+const { bin, passthrough } = selectDatamitsuBin();
+const args = withBinaryCommand(passthrough, { caller: import.meta.url });
 
 const result = spawnSync(
   bin || getExePath(),

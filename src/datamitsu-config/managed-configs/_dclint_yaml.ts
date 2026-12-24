@@ -1,3 +1,5 @@
+import { yamlStringifyOptions } from "../constants";
+
 // Every rule dclint 3.1 ships, at error: dclint exits 0 on warnings, so a rule left at its warning
 // default runs on every file and fails nothing. A project overrides a rule under `rules` with
 // 0/1/2 (off/warning/error) or `[level, options]`; its entry wins over the one here.
@@ -54,7 +56,7 @@ export const dclintYaml: config.ManagedConfig = {
   content: (context) => {
     const data = YAML.parse(context.originalContent || "") ?? {};
 
-    return YAML.stringify({ ...data, rules: { ...rules, ...data.rules } });
+    return YAML.stringify({ ...data, rules: { ...rules, ...data.rules } }, yamlStringifyOptions);
   },
   ejectable: true,
   otherFileNameList: [

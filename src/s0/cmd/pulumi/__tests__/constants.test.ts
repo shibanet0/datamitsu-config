@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  DEFAULT_CONCURRENCY_LIMIT,
   detectFileType,
   ENCRYPTED_FILE_SUFFIX,
   getDecryptedPath,
@@ -39,10 +38,6 @@ describe("constants", () => {
         "**/*.yaml.enc",
         "**/*.yml.enc",
       ]);
-    });
-
-    it("should have correct DEFAULT_CONCURRENCY_LIMIT", () => {
-      expect(DEFAULT_CONCURRENCY_LIMIT).toBe(5);
     });
 
     it("should have correct SOPS_EXIT_CODE_UNCHANGED", () => {

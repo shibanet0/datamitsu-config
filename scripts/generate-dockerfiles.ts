@@ -135,7 +135,7 @@ const { bin, passthrough } = selectDatamitsuBin(generatorArgs);
 const outputs = resolveDockerfileOutputs(root, VARIANTS, outputDir, bin !== undefined);
 const outputRoot = outputDir === undefined ? undefined : resolve(root, outputDir);
 if (outputRoot) await mkdir(outputRoot, { recursive: true });
-const datamitsuBin = bin ?? "datamitsu";
+const datamitsuBin = bin ?? join(root, "node_modules/.bin/datamitsu");
 const beforeConfig = join(root, "datamitsu.config.base.js");
 
 for (const [index, { flags, forceInclude }] of VARIANTS.entries()) {
@@ -163,7 +163,6 @@ for (const [index, { flags, forceInclude }] of VARIANTS.entries()) {
     {
       cwd: root,
       env: { DATAMITSU_OCI_MINIMAL: "1" },
-      preferLocal: bin === undefined,
       stdio: "inherit",
     },
   );

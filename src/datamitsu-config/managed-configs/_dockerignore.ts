@@ -8,7 +8,12 @@ export const dockerignore: config.ManagedConfig = {
       ),
     );
 
-    return tools.Ignore.stringify(mergedRules.groups, mergedRules.groupOrder) + "\n";
+    return (
+      tools.Ignore.stringify(mergedRules.groups, {
+        groupOrder: mergedRules.groupOrder,
+        lineEnding: "lf",
+      }) + "\n"
+    );
   },
   scope: "git-root",
 };

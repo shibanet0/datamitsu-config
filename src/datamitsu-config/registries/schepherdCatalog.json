@@ -1,5 +1,5 @@
 {
-  "digest": "sha256:d2cb65dd400b02862cda6ecf87159a3aaf8c55fff17b87cd8153c9defa081a67",
+  "digest": "sha256:c178f91407adaed333ea1e0d951cbba95105ef8ccf886ae801edaef253ee8d32",
   "repository": "ghcr.io/ovineko/schepherd-schemas",
-  "revision": "20260929.1809"
+  "revision": "20261214.1836"
 }

@@ -24,6 +24,14 @@ describe("pnpmWorkspaceYaml", () => {
     expect(render("{}").catalog[selfName]).toBe(selfVersion);
   });
 
+  it("disables tsdown skills even in a previously opted-in workspace", () => {
+    expect(render("").permissions).toEqual({ tsdown: { skills: false } });
+    const permissions = { other: { skills: true }, tsdown: { skills: true } };
+    expect(render(stringify({ permissions })).permissions).toEqual({
+      other: { skills: true },
+      tsdown: { skills: false },
+    });
+  });
   it("preserves existing catalog entries and sorts keys", () => {
     const result = render(JSON.stringify({ catalog: { zod: "3.0.0" } }));
 
@@ -32,6 +40,29 @@ describe("pnpmWorkspaceYaml", () => {
 
     const keys = Object.keys(result.catalog);
     expect(keys).toEqual([...keys].sort());
+  });
+  it("defaults esbuild builds to denied without replacing explicit values or other selectors", () => {
+    expect(render("{}").allowBuilds).toEqual({ esbuild: false });
+    expect(render("allowBuilds:\n  other-package: true\n").allowBuilds).toEqual({
+      esbuild: false,
+      "other-package": true,
+    });
+
+    for (const value of [true, false, null]) {
+      expect(
+        render(stringify({ allowBuilds: { esbuild: value, other: true } })).allowBuilds,
+      ).toEqual({
+        esbuild: value,
+        other: true,
+      });
+    }
+
+    const existingUndefined = { allowBuilds: { esbuild: undefined, other: true } };
+    expect(render(stringify(existingUndefined)).allowBuilds).toEqual({
+      esbuild: false,
+      other: true,
+    });
+    expect(render('allowBuilds:\n  esbuild: ""\n').allowBuilds.esbuild).toBe("");
   });
 
   it("migrates nested downgrade exceptions and keeps package selectors intact", () => {

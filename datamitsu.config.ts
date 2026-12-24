@@ -17,7 +17,7 @@ const _getConfig = (config: config.Config): config.Config => ({
     },
   },
   // ejectable config lives in .datamitsu/configs/.
-  ejectConfigs: ["alint", "droast", "ls-lint", "yamlfmt"],
+  ejectConfigs: ["droast", "ls-lint", "yamlfmt"],
   managedConfigs: {
     ...config.managedConfigs,
     ".markdownlint-cli2.mjs": {
@@ -74,7 +74,7 @@ require-suppression-reason = true
 paths = ["docker/Dockerfile", "docker/Dockerfile.*"]
 skip = ["DF012", "DF022"]
 `,
-      expectChainHash: "xxh3:f400967fef3dfa89512eefc4f95cbf78",
+      expectChainHash: "xxh3:36d3bd0fd09ef8a8f8578dd6d929bced",
     },
     "eslint.config.mjs": {
       ...config.managedConfigs?.["eslint.config.mjs"],
@@ -235,6 +235,7 @@ pre-commit:
     ensure configs:
       priority: 15
       run: pnpm dm config reconcile --create-missing --no-verify-hash
+      stage_fixed: true
     sync-datamitsu-version:
       priority: 20
       run: "node bin/datamitsu.js exec task -- sync:datamitsu-version && node bin/datamitsu.js exec task -- docker:generate && git add datamitsu.config.ts src/datamitsu-config/datamitsu-config.ts src/datamitsu-config/parsers.ts docker/Dockerfile docker/Dockerfile.alpine docker/oci-map.json docker/oci-map.alpine.json"
@@ -279,9 +280,6 @@ post-checkout:
     init datamitsu:
       priority: 2
       run: node bin/datamitsu.js init
-    ensure configs:
-      priority: 3
-      run: node bin/datamitsu.js config reconcile --create-missing --no-verify-hash
   parallel: false
 `,
       // No expectChainHash here, deliberately: the upstream render embeds
@@ -350,7 +348,7 @@ post-checkout:
   "scripts": {
     "build": "./node_modules/.bin/datamitsu --no-auto-config exec task -- build",
     "build:local": "pnpm run build && cp ./datamitsu.config.base.js ~/ghq/github.com/datamitsu/datamitsu/node_modules/@shibanet0/datamitsu-config/datamitsu.config.js",
-    "datamitsu": "DATAMITSU_DEV_MODE=true DATAMITSU_PACKAGE_NAME=\\"./dist\\" bin/datamitsu.js --binary-command \\"node bin/datamitsu.js\\"",
+    "datamitsu": "DATAMITSU_DEV_MODE=true DATAMITSU_PACKAGE_NAME=\\\"./dist\\\" bin/datamitsu.js --binary-command \\\"pnpm dm\\\"",
     "dm": "pnpm --silent datamitsu",
     "docker:build": "pnpm run docker:build:amd64 && pnpm run docker:build:alpine:amd64 && pnpm run docker:build:arm64 && pnpm run docker:build:alpine:arm64",
     "docker:build:alpine:amd64": "pnpm run docker:builder && node scripts/docker-build.ts alpine:amd64",
@@ -360,55 +358,55 @@ post-checkout:
     "docker:builder": "docker buildx inspect dm-config-local >/dev/null 2>&1 || docker buildx create --name dm-config-local --driver docker-container --driver-opt network=host --config docker/buildkitd.toml --bootstrap",
     "prepack": "pnpm build && cp datamitsu.config.base.js datamitsu.config.js && clean-pkg-json clean && node scripts/resolve-publish-catalog.ts",
     "postpack": "clean-pkg-json restore && rm -f datamitsu.config.js",
-    "prepare": "pnpm build && pnpm datamitsu init",
+    "prepare": "pnpm run build INIT_QUIET=true",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:update": "vitest run --update",
     "test:watch": "vitest watch"
   },
   "dependencies": {
-    "@commander-js/extra-typings": "15.0.0",
     "@datamitsu/datamitsu": "catalog:",
-    "commander": "15.0.0",
-    "execa": "10.1.1",
+    "commander": "15.1.0",
+    "execa": "10.2.1",
     "fast-glob": "3.3.3",
-    "tsx": "4.23.15",
-    "type-fest": "5.10.0",
+    "tsx": "4.23.16",
+    "type-fest": "6.0.3",
     "typescript": "6.0.3"
   },
   "devDependencies": {
-    "@antebudimir/eslint-plugin-vanilla-extract": "1.18.1",
-    "@commitlint/cli": "21.2.3",
-    "@commitlint/config-conventional": "21.2.3",
-    "@commitlint/format": "21.2.3",
-    "@commitlint/types": "21.2.3",
+    "@antebudimir/eslint-plugin-vanilla-extract": "2.0.4",
+    "@commander-js/extra-typings": "15.1.0",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "@commitlint/format": "21.3.0",
+    "@commitlint/types": "21.3.0",
     "@e18e/eslint-plugin": "0.8.1",
     "@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
-    "@eslint-react/eslint-plugin": "5.28.1",
+    "@eslint-react/eslint-plugin": "5.30.9",
     "@eslint/config-helpers": "0.7.0",
     "@eslint/js": "10.0.1",
-    "@next/eslint-plugin-next": "16.4.2",
+    "@next/eslint-plugin-next": "16.5.1",
     "@ovineko/clean-pkg-json": "0.0.4",
     "@prettier/plugin-xml": "3.4.2",
-    "@stylistic/eslint-plugin": "5.10.0",
-    "@types/node": "26.6.5",
-    "@typescript-eslint/utils": "8.71.2",
-    "@vitest/coverage-v8": "5.0.5",
-    "@vitest/eslint-plugin": "1.6.27",
-    "caniuse-lite": "1.0.30001816",
+    "@stylistic/eslint-plugin": "6.1.0",
+    "@types/node": "26.6.12",
+    "@typescript-eslint/utils": "8.76.0",
+    "@vitest/coverage-v8": "5.1.2",
+    "@vitest/eslint-plugin": "1.6.28",
+    "caniuse-lite": "1.0.30001833",
     "conventional-changelog-conventionalcommits": "10.4.1",
-    "cspell": "10.4.0",
-    "eslint": "10.13.0",
-    "eslint-config-prettier": "10.1.8",
+    "cspell": "10.7.0",
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.2.0",
     "eslint-flat-config-utils": "3.2.0",
-    "eslint-import-resolver-typescript": "4.4.5",
+    "eslint-import-resolver-typescript": "4.4.6",
     "eslint-plugin-array-func": "5.1.1",
-    "eslint-plugin-baseline-js": "0.7.5",
-    "eslint-plugin-boundaries": "7.2.0",
+    "eslint-plugin-baseline-js": "0.7.7",
+    "eslint-plugin-boundaries": "7.4.5",
     "eslint-plugin-clsx": "0.1.0",
     "eslint-plugin-command": "4.0.0",
     "eslint-plugin-compat": "7.0.2",
-    "eslint-plugin-de-morgan": "2.2.1",
+    "eslint-plugin-de-morgan": "2.3.0",
     "eslint-plugin-decorator-position": "6.1.1",
     "eslint-plugin-depend": "1.5.0",
     "eslint-plugin-es-x": "10.1.0",
@@ -417,52 +415,52 @@ post-checkout:
     "eslint-plugin-functional": "10.0.1",
     "eslint-plugin-html": "8.2.1",
     "eslint-plugin-i18next": "6.1.5",
-    "eslint-plugin-import-x": "4.17.1",
-    "eslint-plugin-jsdoc": "65.3.11",
+    "eslint-plugin-import-x": "4.20.2",
+    "eslint-plugin-jsdoc": "65.8.2",
     "eslint-plugin-json": "5.0.0",
-    "eslint-plugin-json-schema-validator": "6.3.1",
+    "eslint-plugin-json-schema-validator": "6.3.2",
     "eslint-plugin-jsonc": "3.4.2",
-    "eslint-plugin-jsx-a11y-x": "0.2.0",
-    "eslint-plugin-n": "18.4.1",
+    "eslint-plugin-jsx-a11y-x": "0.2.1",
+    "eslint-plugin-n": "18.6.0",
     "eslint-plugin-no-unsanitized": "4.1.5",
     "eslint-plugin-no-use-extend-native": "0.7.3",
-    "eslint-plugin-oxlint": "1.88.0",
-    "eslint-plugin-perfectionist": "5.12.1",
-    "eslint-plugin-playwright": "2.12.1",
+    "eslint-plugin-oxlint": "1.98.0",
+    "eslint-plugin-perfectionist": "5.14.0",
+    "eslint-plugin-playwright": "2.12.3",
     "eslint-plugin-pnpm": "1.9.1",
     "eslint-plugin-promise": "7.3.0",
     "eslint-plugin-react-hooks": "7.1.1",
     "eslint-plugin-react-prefer-function-component": "5.0.0",
-    "eslint-plugin-react-refresh": "0.5.7",
-    "eslint-plugin-react-you-might-not-need-an-effect": "1.0.2",
-    "eslint-plugin-regexp": "3.3.1",
-    "eslint-plugin-security": "4.2.0",
-    "eslint-plugin-sonarjs": "4.2.2",
-    "eslint-plugin-storybook": "10.6.2",
-    "eslint-plugin-svelte": "3.23.1",
-    "eslint-plugin-turbo": "2.11.9",
-    "eslint-plugin-unicorn": "78.0.0",
+    "eslint-plugin-react-refresh": "0.5.8",
+    "eslint-plugin-react-you-might-not-need-an-effect": "1.4.0",
+    "eslint-plugin-regexp": "3.3.3",
+    "eslint-plugin-security": "4.2.1",
+    "eslint-plugin-sonarjs": "4.2.3",
+    "eslint-plugin-storybook": "11.0.5",
+    "eslint-plugin-svelte": "3.24.1",
+    "eslint-plugin-turbo": "2.11.14",
+    "eslint-plugin-unicorn": "81.0.2",
     "eslint-plugin-unused-imports": "4.4.1",
-    "eslint-typegen": "2.3.1",
-    "globals": "17.13.0",
+    "eslint-typegen": "2.3.2",
+    "globals": "17.15.0",
     "json-schema-to-typescript": "16.0.0",
-    "knip": "6.41.0",
-    "oxfmt": "0.73.0",
-    "oxlint": "1.88.0",
-    "prettier": "3.9.10",
-    "prettier-plugin-embed": "0.7.3",
+    "knip": "6.56.0",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
+    "prettier": "3.10.3",
+    "prettier-plugin-embed": "0.8.2",
     "prettier-plugin-jsdoc": "1.8.1",
     "prettier-plugin-sql": "0.20.0",
-    "remove-markdown": "0.8.0",
-    "stylelint": "17.16.0",
-    "svelte": "5.57.2",
-    "tsdown": "0.23.1",
-    "typescript-eslint": "8.71.2",
+    "remove-markdown": "0.8.3",
+    "stylelint": "18.2.0",
+    "svelte": "5.61.0",
+    "tsdown": "0.23.10",
+    "typescript-eslint": "8.76.0",
     "unrun": "0.3.1",
-    "vitest": "5.0.5",
+    "vitest": "5.1.2",
     "yaml": "2.9.1"
   },
-  "packageManager": "pnpm@12.14.0",
+  "packageManager": "pnpm@12.29.0",
   "engines": {
     "node": ">=22.12.0"
   },
@@ -470,13 +468,14 @@ post-checkout:
     "runtime": {
       "name": "node",
       "onFail": "warn",
-      "version": ">=26.12.1"
+      "version": ">=26.15.0"
     }
   }
 }
 `,
-      expectChainHash: "xxh3:668f21196832e2f611f7432812f401f3",
+      expectChainHash: "xxh3:74c5309f4d82dde7c500a80bd67b86be",
     },
+    // This root package does not depend on itself, so its workspace catalog omits the upstream self entry.
     "pnpm-workspace.yaml": {
       ...config.managedConfigs?.["pnpm-workspace.yaml"],
       content: () => /*yaml*/ `allowBuilds:
@@ -487,42 +486,42 @@ audit:
 autoInstallPeers: true
 blockExoticSubdeps: true
 catalog:
-  "@antebudimir/eslint-plugin-vanilla-extract": 1.18.1
-  "@commander-js/extra-typings": 15.0.0
-  "@commitlint/cli": 21.2.3
-  "@commitlint/config-conventional": 21.2.3
+  "@antebudimir/eslint-plugin-vanilla-extract": 2.0.0
+  "@commander-js/extra-typings": 15.1.0
+  "@commitlint/cli": 21.2.4
+  "@commitlint/config-conventional": 21.2.4
   "@commitlint/format": 21.2.3
   "@commitlint/types": 21.2.3
-  "@datamitsu/datamitsu": 0.0.0-unstable.20261111.8a2e8a9
+  "@datamitsu/datamitsu": 0.0.0-unstable.202612232352.51467528228.1
   "@e18e/eslint-plugin": 0.8.1
   "@eslint-community/eslint-plugin-eslint-comments": 4.8.1
-  "@eslint-react/eslint-plugin": 5.28.1
+  "@eslint-react/eslint-plugin": 5.30.7
   "@eslint/config-helpers": 0.7.0
   "@eslint/js": 10.0.1
-  "@next/eslint-plugin-next": 16.4.2
+  "@next/eslint-plugin-next": 16.4.6
   "@ovineko/clean-pkg-json": 0.0.4
   "@prettier/plugin-xml": 3.4.2
-  "@stylistic/eslint-plugin": 5.10.0
-  "@types/node": 26.6.5
+  "@stylistic/eslint-plugin": 6.0.1
+  "@types/node": 26.6.12
   "@types/remove-markdown": 0.3.4
-  "@typescript-eslint/utils": 8.71.2
-  "@vitest/coverage-v8": 5.0.5
-  "@vitest/eslint-plugin": 1.6.27
-  caniuse-lite: 1.0.30001816
-  commander: 15.0.0
+  "@typescript-eslint/utils": 8.74.0
+  "@vitest/coverage-v8": 5.1.2
+  "@vitest/eslint-plugin": 1.6.28
+  caniuse-lite: 1.0.30001828
+  commander: 15.1.0
   conventional-changelog-conventionalcommits: 10.4.1
-  cspell: 10.4.0
-  eslint: 10.13.0
-  eslint-config-prettier: 10.1.8
+  cspell: 10.5.2
+  eslint: 10.16.0
+  eslint-config-prettier: 10.1.9
   eslint-flat-config-utils: 3.2.0
   eslint-import-resolver-typescript: 4.4.5
   eslint-plugin-array-func: 5.1.1
-  eslint-plugin-baseline-js: 0.7.5
-  eslint-plugin-boundaries: 7.2.0
+  eslint-plugin-baseline-js: 0.7.7
+  eslint-plugin-boundaries: 7.4.5
   eslint-plugin-clsx: 0.1.0
   eslint-plugin-command: 4.0.0
   eslint-plugin-compat: 7.0.2
-  eslint-plugin-de-morgan: 2.2.1
+  eslint-plugin-de-morgan: 2.3.0
   eslint-plugin-decorator-position: 6.1.1
   eslint-plugin-depend: 1.5.0
   eslint-plugin-es-x: 10.1.0
@@ -531,54 +530,54 @@ catalog:
   eslint-plugin-functional: 10.0.1
   eslint-plugin-html: 8.2.1
   eslint-plugin-i18next: 6.1.5
-  eslint-plugin-import-x: 4.17.1
-  eslint-plugin-jsdoc: 65.3.11
+  eslint-plugin-import-x: 4.18.1
+  eslint-plugin-jsdoc: 65.6.0
   eslint-plugin-json: 5.0.0
-  eslint-plugin-json-schema-validator: 6.3.1
+  eslint-plugin-json-schema-validator: 6.3.2
   eslint-plugin-jsonc: 3.4.2
   eslint-plugin-jsx-a11y-x: 0.2.0
-  eslint-plugin-n: 18.4.1
+  eslint-plugin-n: 18.6.0
   eslint-plugin-no-unsanitized: 4.1.5
   eslint-plugin-no-use-extend-native: 0.7.3
-  eslint-plugin-oxlint: 1.88.0
-  eslint-plugin-perfectionist: 5.12.1
-  eslint-plugin-playwright: 2.12.1
+  eslint-plugin-oxlint: 1.95.0
+  eslint-plugin-perfectionist: 5.14.0
+  eslint-plugin-playwright: 2.12.2
   eslint-plugin-pnpm: 1.9.1
   eslint-plugin-promise: 7.3.0
   eslint-plugin-react-hooks: 7.1.1
   eslint-plugin-react-prefer-function-component: 5.0.0
-  eslint-plugin-react-refresh: 0.5.7
-  eslint-plugin-react-you-might-not-need-an-effect: 1.0.2
-  eslint-plugin-regexp: 3.3.1
-  eslint-plugin-security: 4.2.0
-  eslint-plugin-sonarjs: 4.2.2
-  eslint-plugin-storybook: 10.6.2
-  eslint-plugin-svelte: 3.23.1
-  eslint-plugin-turbo: 2.11.9
-  eslint-plugin-unicorn: 78.0.0
+  eslint-plugin-react-refresh: 0.5.8
+  eslint-plugin-react-you-might-not-need-an-effect: 1.3.3
+  eslint-plugin-regexp: 3.3.3
+  eslint-plugin-security: 4.2.1
+  eslint-plugin-sonarjs: 4.2.3
+  eslint-plugin-storybook: 10.6.9
+  eslint-plugin-svelte: 3.24.1
+  eslint-plugin-turbo: 2.11.13
+  eslint-plugin-unicorn: 80.0.0
   eslint-plugin-unused-imports: 4.4.1
-  eslint-typegen: 2.3.1
-  execa: 10.1.1
+  eslint-typegen: 2.3.2
+  execa: 10.2.1
   fast-glob: 3.3.3
-  globals: 17.13.0
+  globals: 17.14.0
   json-schema-to-typescript: 16.0.0
-  knip: 6.41.0
-  oxfmt: 0.73.0
-  oxlint: 1.88.0
-  prettier: 3.9.10
-  prettier-plugin-embed: 0.7.3
+  knip: 6.49.0
+  oxfmt: 0.80.0
+  oxlint: 1.95.0
+  prettier: 3.10.1
+  prettier-plugin-embed: 0.8.2
   prettier-plugin-jsdoc: 1.8.1
   prettier-plugin-sql: 0.20.0
-  remove-markdown: 0.8.0
-  stylelint: 17.16.0
-  svelte: 5.57.2
-  tsdown: 0.23.1
-  tsx: 4.23.15
-  type-fest: 5.10.0
+  remove-markdown: 0.8.3
+  stylelint: 18.1.0
+  svelte: 5.59.2
+  tsdown: 0.23.10
+  tsx: 4.23.16
+  type-fest: 6.0.3
   typescript: 6.0.3
-  typescript-eslint: 8.71.2
+  typescript-eslint: 8.74.0
   unrun: 0.3.1
-  vitest: 5.0.5
+  vitest: 5.1.2
   yaml: 2.9.1
 dangerouslyAllowAllBuilds: false
 dedupeDirectDeps: true
@@ -594,6 +593,7 @@ minimumReleaseAgeExclude:
   - "@ovineko/*"
 optimisticRepeatInstall: true
 overrides:
+  "@datamitsu/datamitsu": "catalog:"
   debug@4.4.3: npm:debug@3.2.7
 packageExtensions:
   # Both packages import these at runtime and declare neither a dependency nor a peer on them, so
@@ -606,6 +606,9 @@ packageExtensions:
   eslint-plugin-compat:
     dependencies:
       caniuse-lite: "*"
+permissions:
+  tsdown:
+    skills: false
 preferFrozenLockfile: true
 resolutionMode: lowest-direct
 savePrefix: ""
@@ -620,15 +623,11 @@ updateNotifier: false
 verifyDepsBeforeRun: install
 verifyStoreIntegrity: true
 `,
-      expectChainHash: "xxh3:4a129de4582311618860fbf661ed0fd5",
+      expectChainHash: "xxh3:224546d97b01c3949141feaf24ccadbd",
     },
   },
   tools: {
     ...config.tools,
-    alint: {
-      ...config.tools!["alint"]!,
-      skip: false,
-    },
     "ls-lint": {
       ...config.tools!["ls-lint"]!,
       skip: false,
@@ -637,7 +636,7 @@ verifyStoreIntegrity: true
 });
 globalThis.getConfig = _getConfig;
 
-const _getMinVersion = () => "0.0.0";
+const _getMinVersion = () => "0.5.3";
 globalThis.getMinVersion = _getMinVersion;
 
 const cspellWords: string[] = [
@@ -667,7 +666,10 @@ const cspellWords: string[] = [
   "goja",
   "unrs",
   "tfupdate",
+  "swiftlint",
+  "lintable",
   "minamijoyo",
+  "nicklockwood",
   "hclfmt",
   "ktfmt",
   "alphabetised",
@@ -676,6 +678,8 @@ const cspellWords: string[] = [
   "govulncheck",
   "GOPATH",
   "depguard",
+  "daemonpilot",
+  "procguard",
   "hashutil",
   "forbidigo",
   "gosec",
@@ -868,4 +872,9 @@ const cspellWords: string[] = [
   "digitalstudium",
   "helmfmt",
   "gotmpl",
+  "GHES",
+  "GOARCH",
+  "goreleaser",
+  "multiarch",
+  "postpublish",
 ];

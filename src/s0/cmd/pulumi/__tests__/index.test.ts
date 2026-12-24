@@ -64,7 +64,7 @@ describe("pulumi command", () => {
       await pulumiCommand.parseAsync(["decrypt-all-state"], { from: "user" });
 
       expect(mockPulumiDecrypt).toHaveBeenCalledTimes(1);
-      expect(mockPulumiDecrypt).toHaveBeenCalledWith({ force: false });
+      expect(mockPulumiDecrypt).toHaveBeenCalledWith(expect.objectContaining({ force: false }));
       expect(mockPulumiEncrypt).not.toHaveBeenCalled();
       expect(mockPulumiCleanup).not.toHaveBeenCalled();
     });
@@ -72,7 +72,7 @@ describe("pulumi command", () => {
     it("should pass --force to pulumiDecrypt", async () => {
       await pulumiCommand.parseAsync(["decrypt-all-state", "--force"], { from: "user" });
 
-      expect(mockPulumiDecrypt).toHaveBeenCalledWith({ force: true });
+      expect(mockPulumiDecrypt).toHaveBeenCalledWith(expect.objectContaining({ force: true }));
     });
 
     it("should call pulumiCleanup for cleanup-all-state", async () => {

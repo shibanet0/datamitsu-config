@@ -1,3 +1,5 @@
+import { tomlStringifyOptions } from "./constants";
+
 const gitleaksDefaultPaths: string[] = [
   // Lock files — #1 source of false positives (integrity hashes)
   "(?:^|/)package-lock\\.json$",
@@ -41,18 +43,21 @@ const gitleaksDefaultStopwords: string[] = [
 ];
 
 export function buildManagedGitleaksToml(): string {
-  return TOML.stringify({
-    allowlists: [
-      {
-        description: "datamitsu defaults: lock files, fixtures, placeholders",
-        paths: gitleaksDefaultPaths,
-        regexes: gitleaksDefaultRegexes,
-        stopwords: gitleaksDefaultStopwords,
+  return TOML.stringify(
+    {
+      allowlists: [
+        {
+          description: "datamitsu defaults: lock files, fixtures, placeholders",
+          paths: gitleaksDefaultPaths,
+          regexes: gitleaksDefaultRegexes,
+          stopwords: gitleaksDefaultStopwords,
+        },
+      ],
+      extend: {
+        useDefault: true,
       },
-    ],
-    extend: {
-      useDefault: true,
+      title: "datamitsu managed gitleaks config (regenerated on init — do not edit)",
     },
-    title: "datamitsu managed gitleaks config (regenerated on init — do not edit)",
-  });
+    tomlStringifyOptions,
+  );
 }

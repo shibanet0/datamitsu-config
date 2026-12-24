@@ -7,9 +7,7 @@ type CSpellConfig = Parameters<typeof defineCspellConfig>[0];
 const words: string[] = [
   // opt-in tool names, owners, and their config-file stems (added with the
   // droast/ty/zizmor/… tool batch).
-  "alint",
   "armv",
-  "asamarts",
   "blint",
   "containerfile",
   "containerignore",
@@ -26,6 +24,9 @@ const words: string[] = [
   "quarylabs",
   "shunsuke",
   "sqruff",
+  "stylua",
+  "styluaignore",
+  "Morganz",
   "sqruffignore",
   "templater",
   "zizmor",
@@ -147,6 +148,7 @@ const words: string[] = [
   "mtsx",
   "mvdan",
   "mvnw",
+  "nicklockwood",
   "nixpacks",
   "nuxtignore",
   "nuxtrc",
@@ -195,6 +197,8 @@ const words: string[] = [
   "stylelintcache",
   "svinarev",
   "swaggo",
+  "swiftformat",
+  "swiftlint",
   "syft",
   "syncpackrc",
   "synctex",

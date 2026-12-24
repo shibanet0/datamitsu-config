@@ -1,4 +1,4 @@
-import { indentSettings } from "../constants";
+import { indentSettings, tomlStringifyOptions } from "../constants";
 
 /**
  * Canonical non-dotted rustfmt.toml per Rust crate; the dotted variant is removed.
@@ -16,15 +16,18 @@ export const rustfmtToml: config.ManagedConfig = {
   content: (context) => {
     const data = TOML.parse(context.originalContent || "");
 
-    return TOML.stringify({
-      hard_tabs: false,
-      max_width: indentSettings.lineWidth,
-      newline_style: "Unix",
-      reorder_imports: true,
-      reorder_modules: true,
-      tab_spaces: indentSettings.indentWidth,
-      ...data,
-    });
+    return TOML.stringify(
+      {
+        hard_tabs: false,
+        max_width: indentSettings.lineWidth,
+        newline_style: "Unix",
+        reorder_imports: true,
+        reorder_modules: true,
+        tab_spaces: indentSettings.indentWidth,
+        ...data,
+      },
+      tomlStringifyOptions,
+    );
   },
   otherFileNameList: ["rustfmt.toml", ".rustfmt.toml"],
   projectTypes: ["rust-project"],

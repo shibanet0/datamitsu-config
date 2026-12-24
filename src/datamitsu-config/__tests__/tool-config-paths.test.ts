@@ -8,8 +8,6 @@ interface ConfigArg {
   tool: string;
 }
 
-type ManagedConfigs = typeof import("../cmd-managed-configs.js").managedConfigs;
-
 const placeholder = (key: string) => `{managedConfig:${key}}`;
 
 const referencedKeys = (value: string): string[] =>
@@ -28,7 +26,6 @@ const configArgs = (): ConfigArg[] =>
 // path explicitly, and nothing else — no editor extension, hook or CI action this configuration
 // sets up — finds the file by name.
 const EJECTABLE = [
-  ".alint.yml",
   ".dclint.yaml",
   ".editorconfig-checker.json",
   ".gitleaks.toml",
@@ -43,9 +40,11 @@ const EJECTABLE = [
   "hadolint.yaml",
   "mdsf.json",
   "schepherd.toml",
+  "stylua.toml",
 ];
 
 describe("tool config paths", () => {
+  type ManagedConfigs = typeof import("../cmd-managed-configs.js").managedConfigs;
   let managedConfigs: ManagedConfigs;
 
   beforeAll(async () => {
@@ -63,7 +62,6 @@ describe("tool config paths", () => {
    * explicitly, a missing file is an error in all six.
    */
   it.each([
-    ["alint", "--config", ".alint.yml"],
     ["editorconfig-checker", "-config", ".editorconfig-checker.json"],
     ["mdsf", "--config", "mdsf.json"],
     ["pinact", "--config", ".pinact.yaml"],

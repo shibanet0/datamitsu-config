@@ -72,5 +72,16 @@ describe("stateFiles", () => {
       const entries = await fs.readdir(root);
       expect(entries.filter((entry) => entry.endsWith(".tmp"))).toEqual([]);
     });
+
+    it("should not replace a target created concurrently", async () => {
+      const target = path.join(root, "new-state.json");
+      await expect(
+        writeFileAtomic(target, "stale", {
+          beforePublish: () => fs.writeFile(target, "concurrent", { flag: "wx" }),
+          noReplace: true,
+        }),
+      ).rejects.toMatchObject({ code: "EEXIST" });
+      expect(await fs.readFile(target, "utf8")).toBe("concurrent");
+    });
   });
 });

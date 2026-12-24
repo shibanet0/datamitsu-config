@@ -1,0 +1,200 @@
+{
+  "expected": {
+    "identity": {
+      "attempt": 1,
+      "epoch": "first",
+      "event": "workflow_dispatch",
+      "group": "tools",
+      "mode": "prerelease",
+      "number": 12,
+      "owner": "Release",
+      "productSha": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "publisher": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "repository": "example/tools",
+      "run": "42",
+      "tag": null,
+      "time": "2026-11-29T12:00:00.000Z",
+      "versions": {
+        "cli": "2.3.0-preview.2026-11-29T120000Z.42.1",
+        "sdk": "2.3.0-preview.2026-11-29T120000Z.42.1"
+      },
+      "workflow": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "locator": "run/42/artifact/seal-1",
+    "producers": {
+      "cli-oci": {
+        "artifact": "archive-1",
+        "attempt": 2,
+        "run": "42"
+      },
+      "sdk-npm": {
+        "artifact": "archive-0",
+        "attempt": 1,
+        "run": "42"
+      }
+    },
+    "seal": "6697c4f4b41682aebe6b0810a0d11f749bee5cef2544e248454ab42ae5b0a6ca",
+    "targets": [
+      {
+        "channel": "npm.example/sdk@next",
+        "coordinate": "npm.example/sdk@2.3.0-preview.2026-11-29T120000Z.42.1",
+        "finalize": true,
+        "id": "sdk-npm",
+        "kind": "file",
+        "platform": "any",
+        "product": "sdk",
+        "version": "2.3.0-preview.2026-11-29T120000Z.42.1"
+      },
+      {
+        "channel": "oci.example/cli:preview",
+        "coordinate": "oci.example/cli:2.3.0-preview.2026-11-29T120000Z.42.1",
+        "finalize": false,
+        "id": "cli-oci",
+        "kind": "oci",
+        "platform": "linux-arm64",
+        "product": "cli",
+        "version": "2.3.0-preview.2026-11-29T120000Z.42.1"
+      }
+    ]
+  },
+  "preparation": {
+    "artifacts": [
+      {
+        "blobs": [],
+        "manifests": [],
+        "producer": {
+          "artifact": "archive-0",
+          "attempt": 1,
+          "run": "42"
+        },
+        "target": {
+          "channel": "npm.example/sdk@next",
+          "coordinate": "npm.example/sdk@2.3.0-preview.2026-11-29T120000Z.42.1",
+          "finalize": true,
+          "id": "sdk-npm",
+          "kind": "file",
+          "platform": "any",
+          "product": "sdk",
+          "version": "2.3.0-preview.2026-11-29T120000Z.42.1"
+        },
+        "transport": "081c911ca8aecec69e69adb41cfbbaf72323d35b3d74a0dd7d50642698ed51ac",
+        "unsigned": "c8cbe09ec32e0f64165d1f5262f76a4839188f11f522446d1a217ff9b3ac547a"
+      },
+      {
+        "blobs": [
+          "b79606fb3afea5bd1609ed40b622142f1c98125abcfe89a76a661b0e8e343910",
+          "dac1d7cfa95021764849fd102524e141488c5e3a90f861dbb5a12d9ac8584f85"
+        ],
+        "manifests": [
+          "05b3abf2579a5eb66403cd78be557fd860633a1fe2103c7642030defe32c657f"
+        ],
+        "producer": {
+          "artifact": "archive-1",
+          "attempt": 2,
+          "run": "42"
+        },
+        "target": {
+          "channel": "oci.example/cli:preview",
+          "coordinate": "oci.example/cli:2.3.0-preview.2026-11-29T120000Z.42.1",
+          "finalize": false,
+          "id": "cli-oci",
+          "kind": "oci",
+          "platform": "linux-arm64",
+          "product": "cli",
+          "version": "2.3.0-preview.2026-11-29T120000Z.42.1"
+        },
+        "transport": "d1d84b511535689e863ba4fafc832c5701183800ccd98dec44485a412dcb8506",
+        "unsigned": "c4d5e43574893c3cc3d4baba65589248479a9fbfaf1f608eb1541ec0c6fe636f"
+      }
+    ],
+    "identity": {
+      "attempt": 1,
+      "epoch": "first",
+      "event": "workflow_dispatch",
+      "group": "tools",
+      "mode": "prerelease",
+      "number": 12,
+      "owner": "Release",
+      "productSha": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "publisher": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "repository": "example/tools",
+      "run": "42",
+      "tag": null,
+      "time": "2026-11-29T12:00:00.000Z",
+      "versions": {
+        "cli": "2.3.0-preview.2026-11-29T120000Z.42.1",
+        "sdk": "2.3.0-preview.2026-11-29T120000Z.42.1"
+      },
+      "workflow": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "schema": 1
+  },
+  "records": [
+    {
+      "after": null,
+      "before": "c8cbe09ec32e0f64165d1f5262f76a4839188f11f522446d1a217ff9b3ac547a",
+      "executor": "publisher-123",
+      "operation": "finalize",
+      "phase": "intent",
+      "schema": 1,
+      "seal": "6697c4f4b41682aebe6b0810a0d11f749bee5cef2544e248454ab42ae5b0a6ca",
+      "seq": 1,
+      "target": "sdk-npm"
+    },
+    {
+      "after": "1127fbca3b48cd287aa8cbc7595ab9d5126325cb60e86c2a230475cf94d922dc",
+      "before": "c8cbe09ec32e0f64165d1f5262f76a4839188f11f522446d1a217ff9b3ac547a",
+      "executor": "publisher-123",
+      "operation": "finalize",
+      "phase": "receipt",
+      "schema": 1,
+      "seal": "6697c4f4b41682aebe6b0810a0d11f749bee5cef2544e248454ab42ae5b0a6ca",
+      "seq": 2,
+      "target": "sdk-npm"
+    },
+    {
+      "after": "1127fbca3b48cd287aa8cbc7595ab9d5126325cb60e86c2a230475cf94d922dc",
+      "before": null,
+      "executor": "publisher-123",
+      "operation": "publish",
+      "phase": "intent",
+      "schema": 1,
+      "seal": "6697c4f4b41682aebe6b0810a0d11f749bee5cef2544e248454ab42ae5b0a6ca",
+      "seq": 3,
+      "target": "sdk-npm"
+    },
+    {
+      "after": "1127fbca3b48cd287aa8cbc7595ab9d5126325cb60e86c2a230475cf94d922dc",
+      "before": null,
+      "executor": "publisher-123",
+      "operation": "publish",
+      "phase": "receipt",
+      "schema": 1,
+      "seal": "6697c4f4b41682aebe6b0810a0d11f749bee5cef2544e248454ab42ae5b0a6ca",
+      "seq": 4,
+      "target": "sdk-npm"
+    },
+    {
+      "after": "c4d5e43574893c3cc3d4baba65589248479a9fbfaf1f608eb1541ec0c6fe636f",
+      "before": null,
+      "executor": "publisher-123",
+      "operation": "publish",
+      "phase": "intent",
+      "schema": 1,
+      "seal": "6697c4f4b41682aebe6b0810a0d11f749bee5cef2544e248454ab42ae5b0a6ca",
+      "seq": 5,
+      "target": "cli-oci"
+    },
+    {
+      "after": "c4d5e43574893c3cc3d4baba65589248479a9fbfaf1f608eb1541ec0c6fe636f",
+      "before": null,
+      "executor": "publisher-123",
+      "operation": "publish",
+      "phase": "receipt",
+      "schema": 1,
+      "seal": "6697c4f4b41682aebe6b0810a0d11f749bee5cef2544e248454ab42ae5b0a6ca",
+      "seq": 6,
+      "target": "cli-oci"
+    }
+  ]
+}

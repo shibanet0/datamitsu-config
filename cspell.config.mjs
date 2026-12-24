@@ -31,7 +31,10 @@ export default defineConfig((prev) => {
     "goja",
     "unrs",
     "tfupdate",
+    "swiftlint",
+    "lintable",
     "minamijoyo",
+    "nicklockwood",
     "hclfmt",
     "ktfmt",
     "alphabetised",
@@ -40,6 +43,8 @@ export default defineConfig((prev) => {
     "govulncheck",
     "GOPATH",
     "depguard",
+    "daemonpilot",
+    "procguard",
     "hashutil",
     "forbidigo",
     "gosec",
@@ -222,6 +227,11 @@ export default defineConfig((prev) => {
     "kustomization",
     "mirrord",
     "mocharc",
+    "GHES",
+    "GOARCH",
+    "goreleaser",
+    "multiarch",
+    "postpublish",
   ];
 
   return {

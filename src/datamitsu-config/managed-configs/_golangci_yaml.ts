@@ -1,10 +1,54 @@
+import { yamlStringifyOptions } from "../constants";
+
 export const golangciYaml: config.ManagedConfig = {
   content: (context) => {
     const previous = YAML.parse(context.originalContent || "") ?? {};
     const prevLinters = previous.linters ?? {};
     const prevSettings = prevLinters.settings ?? {};
     const prevExclusions = prevLinters.exclusions ?? {};
-
+    const deprecatedExhaustruct = "exhaustruct";
+    const currentExhaustruct = "exhaustruct_v5";
+    const legacySettings = prevSettings[deprecatedExhaustruct];
+    if (legacySettings !== undefined) {
+      const migratedSettings = { ...legacySettings };
+      const settingNames = [
+        ["include", "enforce-patterns"],
+        ["exclude", "ignore-patterns"],
+        ["allow-empty-rx", "allow-empty-patterns"],
+      ] as const;
+      for (const [legacyName, currentName] of settingNames) {
+        if (legacyName in migratedSettings) {
+          migratedSettings[currentName] = migratedSettings[legacyName];
+          delete migratedSettings[legacyName];
+        }
+      }
+      if (
+        Array.isArray(legacySettings.include) &&
+        legacySettings.include.length > 0 &&
+        !("explicit-mode" in migratedSettings)
+      ) {
+        migratedSettings["explicit-mode"] = true;
+      }
+      prevSettings[currentExhaustruct] = merge(
+        migratedSettings,
+        prevSettings[currentExhaustruct] ?? {},
+      );
+      delete prevSettings[deprecatedExhaustruct];
+    }
+    for (const names of [prevLinters.enable, prevLinters.disable]) {
+      if (!Array.isArray(names)) continue;
+      for (let index = 0; index < names.length; index += 1) {
+        if (names[index] === deprecatedExhaustruct) {
+          names[index] = currentExhaustruct;
+        }
+      }
+    }
+    for (const rule of prevExclusions.rules ?? []) {
+      if (!Array.isArray(rule.linters)) continue;
+      rule.linters = rule.linters.map((name: string) =>
+        name === deprecatedExhaustruct ? currentExhaustruct : name,
+      );
+    }
     // Linter selection ported from the datamitsu core .golangci.yaml (golangci-lint v2).
     // Core-specific logic is intentionally NOT brought into this shared baseline:
     // depguard (xxh3/hashutil deny), forbidigo (os.Getenv policy), the gosec
@@ -27,6 +71,7 @@ export const golangciYaml: config.ManagedConfig = {
       "durationcheck",
       "embeddedstructfieldcheck",
       "errcheck",
+      "exhaustruct_v5",
       "errchkjson",
       "errname",
       "errorlint",
@@ -100,7 +145,6 @@ export const golangciYaml: config.ManagedConfig = {
       "cyclop",
       "dupl",
       "err113",
-      "exhaustruct_v5",
       "funlen",
       "gochecknoglobals",
       "gochecknoinits",
@@ -188,40 +232,43 @@ export const golangciYaml: config.ManagedConfig = {
       "var-naming",
     ].map((name) => ({ name }));
 
-    return YAML.stringify({
-      ...previous,
-      formatters: {
-        ...previous.formatters,
-        enable: [
-          ...new Set([
-            ...(previous.formatters?.enable ?? []),
-            "gofmt",
-            "gofumpt",
-            "goimports",
-            "swaggo",
-          ]),
-        ],
-      },
-      linters: {
-        ...prevLinters,
-        disable: [...disable].sort(),
-        enable: [...enable].sort(),
-        exclusions: {
-          ...prevExclusions,
-          rules: exclusionRules,
+    return YAML.stringify(
+      {
+        ...previous,
+        formatters: {
+          ...previous.formatters,
+          enable: [
+            ...new Set([
+              ...(previous.formatters?.enable ?? []),
+              "gofmt",
+              "gofumpt",
+              "goimports",
+              "swaggo",
+            ]),
+          ],
         },
-        settings: {
-          // Since golangci-lint 2.13.2, canonicalheader accepts one spelling per header and
-          // `--fix` rewrites the other. With the default exclusions that spelling is the common
-          // one (`X-Request-ID`, `ETag`), not Go's canonical key (`X-Request-Id`, `Etag`).
-          canonicalheader: { "use-default-exclusions": true },
-          gocyclo: { "min-complexity": 20 },
-          revive: { rules: reviveRules },
-          ...prevSettings,
+        linters: {
+          ...prevLinters,
+          disable: [...disable].sort(),
+          enable: [...enable].sort(),
+          exclusions: {
+            ...prevExclusions,
+            rules: exclusionRules,
+          },
+          settings: {
+            // Since golangci-lint 2.13.2, canonicalheader accepts one spelling per header and
+            // `--fix` rewrites the other. With the default exclusions that spelling is the common
+            // one (`X-Request-ID`, `ETag`), not Go's canonical key (`X-Request-Id`, `Etag`).
+            canonicalheader: { "use-default-exclusions": true },
+            gocyclo: { "min-complexity": 20 },
+            revive: { rules: reviveRules },
+            ...prevSettings,
+          },
         },
+        version: "2",
       },
-      version: "2",
-    });
+      yamlStringifyOptions,
+    );
   },
   otherFileNameList: [".golangci.yml", ".golangci.yaml", ".golangci.toml", ".golangci.json"],
   projectTypes: ["golang-package"],

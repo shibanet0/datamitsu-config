@@ -1,3 +1,5 @@
+import { tomlStringifyOptions } from "../constants";
+
 export const tombiToml: config.ManagedConfig = {
   content: (context) => {
     const data = TOML.parse(context.originalContent || "");
@@ -9,6 +11,7 @@ export const tombiToml: config.ManagedConfig = {
         },
         data,
       ),
+      tomlStringifyOptions,
     );
   },
   otherFileNameList: ["tombi.toml", ".tombi.toml"],

@@ -68,6 +68,7 @@ export const goFormatExcludeGlobs: string[] = [
   "**/.*/**",
 ];
 
+export const luaGlobs: string[] = ["**/*.lua", "**/*.luau"];
 export const sqlGlobs: string[] = ["**/*.sql"];
 
 // Schepherd resolves catalog associations and explicit mappings, including extensionless files.
@@ -255,3 +256,4 @@ export const lefthookConfigGlobs: string[] = [
 ];
 
 export const kotlinGlobs: string[] = ["**/*.kt", "**/*.kts"];
+export const swiftGlobs: string[] = ["**/*.swift"];

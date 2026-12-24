@@ -49,6 +49,10 @@ export const projectTypes: config.MapOfProjectTypes = {
     description: "Rust crate",
     markers: ["**/Cargo.toml"],
   },
+  "swift-project": {
+    description: "Swift package",
+    markers: ["**/Package.swift"],
+  },
   "terraform-project": {
     description: "Terraform infrastructure",
     markers: ["**/*.tf"],

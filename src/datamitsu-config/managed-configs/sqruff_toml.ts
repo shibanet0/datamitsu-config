@@ -1,4 +1,4 @@
-import { indentSettings } from "../constants";
+import { indentSettings, tomlStringifyOptions } from "../constants";
 // cspell:words capitalisation ctes
 
 export const sqruffToml: config.ManagedConfig = {
@@ -73,7 +73,7 @@ export const sqruffToml: config.ManagedConfig = {
     else if (existing.sqruff) existing.sqruff = defaults;
     else if (existing.sqlfluff) existing.sqlfluff = defaults;
     else existing = { ...existing, tool: { ...existing.tool, sqruff: defaults } };
-    return TOML.stringify(existing);
+    return TOML.stringify(existing, tomlStringifyOptions);
   },
   ejectable: true,
   scope: "git-root",

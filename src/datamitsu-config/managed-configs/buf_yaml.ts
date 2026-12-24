@@ -1,3 +1,5 @@
+import { yamlStringifyOptions } from "../constants";
+
 export const bufYaml: config.ManagedConfig = {
   content: (context) => {
     const existing = YAML.parse(context.originalContent || "") || {};
@@ -11,6 +13,7 @@ export const bufYaml: config.ManagedConfig = {
         },
         existing,
       ),
+      yamlStringifyOptions,
     );
   },
   projectTypes: ["protobuf-project"],

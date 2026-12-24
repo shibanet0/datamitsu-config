@@ -1,32 +1,29 @@
 ## Documentation Policy
 
-Documentation is a required deliverable for every user-facing change — not optional.
+Documentation is required for every user-facing change. Update it in the same PR/commit:
 
-When implementing features or making changes, documentation MUST be updated in the same PR/commit:
-
-- **User-facing features** → update docs with examples and guides
-- **API changes** → update reference docs
-- **CLI commands** → update the command reference
-- **Configuration options** → update the config reference
-- **Breaking changes** → document migration path
+- **User-facing features:** add examples and guides.
+- **API changes:** update reference docs.
+- **CLI commands:** update the command reference.
+- **Configuration options:** update the config reference.
+- **Breaking changes:** document the migration path.
 
 ### Documentation Quality
 
-- Review documentation changes with the same rigor as code
-- Check for clarity, accuracy, and completeness
-- **Test all code examples before merging** — examples that don't work erode trust
+- Review documentation as rigorously as code for clarity, accuracy, and completeness.
+- Check that the documentation uses the same term for the same concept. Do not switch terms just for variety.
+- Check that each quick start ends with a result the reader can observe and explains how to recognize it. A successful command alone does not show that the feature works.
+- Check that a task guide shows only the choices its task needs and links to the authoritative reference for the full list of options or presets instead of duplicating it.
+- Before a guide asks readers to make a choice, check that it has explained the concepts they need to decide or explicitly listed them as prerequisites.
+- **Test every code example before merging.**
 
 ### Diagrams
 
-- Use Mermaid for architectural diagrams — GitHub renders them natively in Markdown
-- Keep diagrams as code for version control
-- Prefer diagrams over lengthy textual explanations for flows, architecture, and data pipelines
+- Use Mermaid for architectural diagrams. Keep diagrams as code, and prefer them to long explanations of flows, architecture, or data pipelines.
 
 ### llms.txt Maintenance
 
-If the project provides an `llms.txt` file (served via website or accessible via raw git URL, per [llmstxt.org](https://llmstxt.org/)):
+If the project provides an `llms.txt` file (via its website or raw git URL, per [llmstxt.org](https://llmstxt.org/)):
 
-- Keep it in sync with the actual documentation structure
-- All links must point to valid, existing pages
-- Update when adding new major sections, packages, or resources
-- Do not add internal or draft documentation links
+- Keep it aligned with the documentation structure, with valid links to existing pages.
+- Update it when adding major sections, packages, or resources; omit internal and draft documentation links.
