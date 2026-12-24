@@ -104,6 +104,8 @@ declare global {
    */
   const pnpmWorkspaceDefaults: Record<string, unknown>;
 
+  const datamitsuSourceFarmVarName: string;
+
   /**
    * Bounded config-evaluation input surface, injected (frozen) by the Go engine. Only fields
    * explicitly allowlisted here may be used in config JS decisions. Unlike `pnpmWorkspaceDefaults`
@@ -1952,9 +1954,10 @@ declare global {
     /**
      * Command to run this binary: the --binary-command flag (wrappers inject it), then
      * DATAMITSU_BINARY_COMMAND, then the launcher marker `datamitsu init` wrote to
-     * .datamitsu/launcher.json (how this repository's init was invoked), then the binary's absolute
-     * path. Useful for npm package wrappers and for hook commands that must invoke datamitsu the
-     * way the project installed it
+     * .datamitsu/launcher.json (how this repository's init was invoked), then `datamitsu` if PATH
+     * resolves it to the running executable, otherwise the binary's absolute path. Useful for npm
+     * package wrappers and for hook commands that must invoke datamitsu the way the project
+     * installed it
      */
     binaryCommand: string;
 
