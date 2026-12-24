@@ -4,10 +4,13 @@ import { getExePath, withBinaryCommand } from "@datamitsu/datamitsu/get-exe.js";
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 
-const args = withBinaryCommand(process.argv.slice(2), { caller: import.meta.url });
+import { selectDatamitsuBin } from "./lib/datamitsu-bin.js";
+
+const { bin, passthrough } = selectDatamitsuBin();
+const args = withBinaryCommand(passthrough, { caller: import.meta.url });
 
 const result = spawnSync(
-  getExePath(),
+  bin || getExePath(),
   ["--before-config", join(import.meta.dirname, "../datamitsu.config.base.js"), ...args],
   {
     env: {

@@ -75,6 +75,14 @@ jobs:
         with:
           name: pr-artifacts
           path: .
+      # The classic image store cannot load the full toolchain's layer chain.
+      - name: Enable the containerd image store
+        uses: docker/setup-docker-action@73d4724fbf5a35e09681793722cf06186c27f833 # v5.8.0
+        with:
+          daemon-config: "{\"features\":{\"containerd-snapshotter\":true}}"
+      - name: Verify the containerd image store
+        run: |
+          docker info --format '{{json .DriverStatus}}' | jq -e 'any(.[]; . == ["driver-type", "io.containerd.snapshotter.v1"])'
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
         with:
@@ -149,7 +157,9 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup environment
         uses: ./.github/actions/setup-environment
-      - name: Run fresh-init smoke test
+      - env:
+          GITHUB_TOKEN: ${{ github.token }}
+        name: Run fresh-init smoke test
         run: pnpm dm exec task -- test:fresh-init
   lint:
     name: Lint
@@ -159,6 +169,9 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup environment
         uses: ./.github/actions/setup-environment
+      # Catalog compilation and source-built Go tools otherwise compete during lint's pre-install.
+      - name: Prepare Schepherd catalog
+        run: pnpm dm install schepherd
       - name: Run lint
         run: pnpm dm lint --fail-fast=false
       # `validate` rather than `validate:blocklist` alone: the parser pin and the rule-inventory

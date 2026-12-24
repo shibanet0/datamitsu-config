@@ -5,9 +5,9 @@
  * Rust→WASM parser module. Tools opt in by name via `outputParser` (see ./tools.ts); a module
  * declared but unreferenced is harmless.
  *
- * The single module dispatches every tool's parser by name, so one `parsers` entry ("core") serves
- * all of them. It is downloaded once and SHA-256 verified against `hash` before it is loaded into
- * the sandboxed WASM runtime.
+ * This module dispatches the core-owned tool parsers by name. Independently released modules, such
+ * as Schepherd's, are pinned separately and combined in datamitsu.config.ts. Each module is
+ * downloaded once and SHA-256 verified before it is loaded into the sandboxed WASM runtime.
  *
  * Sourced from the registry rather than a release asset. The module is delivered over two channels
  * — a GitHub release asset (`url`) and an OCI artifact (`oci`) — and an entry declares exactly one;
@@ -23,7 +23,7 @@
  * edit. Both values change on every release even when the parser sources do not, because the
  * module's version string is compiled into it.
  *
- * Pinned to datamitsu 0.0.0-unstable.202612231854.51412052321.1.
+ * Pinned to datamitsu 0.0.0-unstable.202612232352.51467528228.1.
  */
 
 const PARSERS_OCI_REF = "ghcr.io/datamitsu/datamitsu-parsers-unstable";
@@ -31,9 +31,9 @@ const PARSERS_OCI_REF = "ghcr.io/datamitsu/datamitsu-parsers-unstable";
 // and an unwrapped line here would leave every `task refresh` with a file the formatter rewrites
 // and `validate:parsers` then rejects.
 const PARSERS_OCI_DIGEST =
-  "sha256:081689e40675bd35ea5507d800a06c4bbd8c23f3087c705a90f012992de6d389";
+  "sha256:69958cc1ec3ba8ca5631f86077428dc397c9aa08244ef92ae9c6a9919a2a73de";
 
-const CORE_PARSER_HASH = "sha256:b3024ddef5ff388d2e2005896c03a0e3f3412c77defecc8beca40a6e60f9478c";
+const CORE_PARSER_HASH = "sha256:556bdbdc997300e0af2f1c44371fed3f1a12b54b7c6eb070ef99dae08b7003b9";
 
 export const parsers: config.MapOfParsers = {
   core: {

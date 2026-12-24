@@ -1,8 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { dirname, join, resolve } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { parse } from "yaml";
 
@@ -10,13 +9,8 @@ import { fixtureEnvironment } from "../../src/apps/test-support/env.js";
 import { SKILLS } from "../../src/datamitsu-config/skills.js";
 
 const ROOT = join(import.meta.dirname, "../..");
-const CORE_CLI = join(
-  dirname(fileURLToPath(import.meta.resolve("@datamitsu/datamitsu/package.json"))),
-  "bin/index.js",
-);
 const fixtures: string[] = [];
 
-const baseConfigPath = join(ROOT, "datamitsu.config.base.js");
 afterEach(() => {
   for (const fixture of fixtures.splice(0)) {
     rmSync(fixture, { force: true, recursive: true });
@@ -65,7 +59,7 @@ function getConfig(input) {
     const customPrompt = "# Project-specific prompt\n";
     writeFileSync(join(prompts, "custom.md"), customPrompt);
 
-    const args = [CORE_CLI, "--before-config", join(ROOT, "datamitsu.config.base.js"), "init"];
+    const args = [resolve(ROOT, "bin/datamitsu.js"), "init"];
     execFileSync(process.execPath, args, { cwd, env, stdio: "pipe" });
 
     for (const skill of SKILLS) {
@@ -101,7 +95,7 @@ function getConfig(input) {
       readFileSync(join(cwd, ".agents/skills", `dm-${skill.name}`, "SKILL.md"), "utf8"),
     );
     execFileSync(process.execPath, args, { cwd, env, stdio: "pipe" });
-    execFileSync(process.execPath, [...args.slice(0, -1), "config", "reconcile", "--skip-fix"], {
+    execFileSync(process.execPath, [args[0]!, "config", "reconcile", "--skip-fix"], {
       cwd,
       env,
       stdio: "pipe",
@@ -133,7 +127,7 @@ function getConfig(input) {
 `,
     );
 
-    const cli = [CORE_CLI, "--before-config", baseConfigPath];
+    const cli = [resolve(ROOT, "bin/datamitsu.js")];
     execFileSync(process.execPath, [...cli, "init"], { cwd, env, stdio: "pipe" });
     const resourcesRoot = join(cwd, ".datamitsu/ai/skills");
     const installed = SKILLS.flatMap((skill) =>
