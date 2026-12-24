@@ -12,22 +12,22 @@ catalog:
   "@commitlint/config-conventional": 21.2.4
   "@commitlint/format": 21.2.3
   "@commitlint/types": 21.2.3
-  "@datamitsu/datamitsu": 0.0.0-unstable.202612231854.51412052321.1
+  "@datamitsu/datamitsu": 0.7.3
   "@e18e/eslint-plugin": 0.8.1
   "@eslint-community/eslint-plugin-eslint-comments": 4.8.1
   "@eslint-react/eslint-plugin": 5.30.7
   "@eslint/config-helpers": 0.7.0
   "@eslint/js": 10.0.1
-  "@next/eslint-plugin-next": 16.4.6
+  "@next/eslint-plugin-next": 16.5.2
   "@ovineko/clean-pkg-json": 0.0.4
   "@prettier/plugin-xml": 3.4.2
   "@stylistic/eslint-plugin": 6.0.1
   "@types/node": 26.6.12
   "@types/remove-markdown": 0.3.4
-  "@typescript-eslint/utils": 8.74.0
+  "@typescript-eslint/utils": 8.76.0
   "@vitest/coverage-v8": 5.1.2
   "@vitest/eslint-plugin": 1.6.28
-  caniuse-lite: 1.0.30001828
+  caniuse-lite: 1.0.30001834
   commander: 15.1.0
   conventional-changelog-conventionalcommits: 10.4.1
   cspell: 10.5.2
@@ -36,7 +36,7 @@ catalog:
   eslint-flat-config-utils: 3.2.0
   eslint-import-resolver-typescript: 4.4.5
   eslint-plugin-array-func: 5.1.1
-  eslint-plugin-baseline-js: 0.7.7
+  eslint-plugin-baseline-js: 0.7.8
   eslint-plugin-boundaries: 7.4.5
   eslint-plugin-clsx: 0.1.0
   eslint-plugin-command: 4.0.0
@@ -50,8 +50,8 @@ catalog:
   eslint-plugin-functional: 10.0.1
   eslint-plugin-html: 8.2.1
   eslint-plugin-i18next: 6.1.5
-  eslint-plugin-import-x: 4.18.1
-  eslint-plugin-jsdoc: 65.6.0
+  eslint-plugin-import-x: 4.20.3
+  eslint-plugin-jsdoc: 65.8.5
   eslint-plugin-json: 5.0.0
   eslint-plugin-json-schema-validator: 6.3.2
   eslint-plugin-jsonc: 3.4.2
@@ -71,17 +71,17 @@ catalog:
   eslint-plugin-regexp: 3.3.3
   eslint-plugin-security: 4.2.1
   eslint-plugin-sonarjs: 4.2.3
-  eslint-plugin-storybook: 10.6.9
+  eslint-plugin-storybook: 11.0.7
   eslint-plugin-svelte: 3.24.1
-  eslint-plugin-turbo: 2.11.13
+  eslint-plugin-turbo: 2.11.16
   eslint-plugin-unicorn: 80.0.0
   eslint-plugin-unused-imports: 4.4.1
   eslint-typegen: 2.3.2
   execa: 10.2.1
   fast-glob: 3.3.3
-  globals: 17.14.0
+  globals: 17.15.0
   json-schema-to-typescript: 16.0.0
-  knip: 6.49.0
+  knip: 6.56.2
   oxfmt: 0.80.0
   oxlint: 1.95.0
   prettier: 3.10.1
@@ -90,11 +90,11 @@ catalog:
   prettier-plugin-sql: 0.20.0
   remove-markdown: 0.8.3
   stylelint: 18.1.0
-  svelte: 5.59.2
+  svelte: 5.61.1
   tsdown: 0.23.10
   tsx: 4.23.16
   type-fest: 6.0.3
-  typescript: 6.0.3
+  typescript: 7.0.2
   typescript-eslint: 8.74.0
   unrun: 0.3.1
   vitest: 5.1.2
