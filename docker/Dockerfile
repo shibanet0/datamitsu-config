@@ -88,6 +88,10 @@ FROM rt-uv AS app-httpstat
 COPY --link --from=config-split /slices/app-httpstat.js /opt/datamitsu-config/datamitsu.config.js
 RUN datamitsu --config /opt/datamitsu-config/datamitsu.config.js install httpstat
 
+FROM rt-node AS app-jscodeshift
+COPY --link --from=config-split /slices/app-jscodeshift.js /opt/datamitsu-config/datamitsu.config.js
+RUN datamitsu --config /opt/datamitsu-config/datamitsu.config.js install jscodeshift
+
 FROM rt-node AS app-knip
 COPY --link --from=config-split /slices/app-knip.js /opt/datamitsu-config/datamitsu.config.js
 RUN datamitsu --config /opt/datamitsu-config/datamitsu.config.js install knip
@@ -321,6 +325,10 @@ FROM dm-build AS app-lychee
 COPY --link --from=config-split /slices/app-lychee.js /opt/datamitsu-config/datamitsu.config.js
 RUN datamitsu --config /opt/datamitsu-config/datamitsu.config.js install lychee
 
+FROM dm-build AS app-multi-gitter
+COPY --link --from=config-split /slices/app-multi-gitter.js /opt/datamitsu-config/datamitsu.config.js
+RUN datamitsu --config /opt/datamitsu-config/datamitsu.config.js install multi-gitter
+
 FROM dm-build AS app-osv-scanner
 COPY --link --from=config-split /slices/app-osv-scanner.js /opt/datamitsu-config/datamitsu.config.js
 RUN datamitsu --config /opt/datamitsu-config/datamitsu.config.js install osv-scanner
@@ -497,6 +505,7 @@ COPY --link --from=app-eslint /dm/store/.apps/bun/eslint /dm/store/.apps/bun/esl
 COPY --link --from=app-golangci-lint /dm/store/.apps/go/golangci-lint /dm/store/.apps/go/golangci-lint
 COPY --link --from=app-govulncheck /dm/store/.apps/go/govulncheck /dm/store/.apps/go/govulncheck
 COPY --link --from=app-httpstat /dm/store/.apps/uv/httpstat /dm/store/.apps/uv/httpstat
+COPY --link --from=app-jscodeshift /dm/store/.apps/node/jscodeshift /dm/store/.apps/node/jscodeshift
 COPY --link --from=app-knip /dm/store/.apps/node/knip /dm/store/.apps/node/knip
 COPY --link --from=app-ktfmt /dm/store/.apps/jvm/ktfmt /dm/store/.apps/jvm/ktfmt
 COPY --link --from=app-ktlint /dm/store/.apps/jvm/ktlint /dm/store/.apps/jvm/ktlint
@@ -557,6 +566,7 @@ COPY --link --from=app-kube-linter /dm/store/.bin/kube-linter /dm/store/.bin/kub
 COPY --link --from=app-kubeconform /dm/store/.bin/kubeconform /dm/store/.bin/kubeconform
 COPY --link --from=app-kubectl /dm/store/.bin/kubectl /dm/store/.bin/kubectl
 COPY --link --from=app-lychee /dm/store/.bin/lychee /dm/store/.bin/lychee
+COPY --link --from=app-multi-gitter /dm/store/.bin/multi-gitter /dm/store/.bin/multi-gitter
 COPY --link --from=app-osv-scanner /dm/store/.bin/osv-scanner /dm/store/.bin/osv-scanner
 COPY --link --from=app-oxipng /dm/store/.bin/oxipng /dm/store/.bin/oxipng
 COPY --link --from=app-protoc /dm/store/.bin/protoc /dm/store/.bin/protoc

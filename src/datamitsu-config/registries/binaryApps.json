@@ -198,6 +198,11 @@
       "source": "github",
       "tag": "v0.12.1"
     },
+    "multi-gitter": {
+      "repository": "lindell/multi-gitter",
+      "source": "github",
+      "tag": "v0.64.0"
+    },
     "osv-scanner": {
       "repository": "google/osv-scanner",
       "source": "github",
@@ -2926,6 +2931,65 @@
         "type": "github",
         "url": "https://github.com"
       }
+    },
+    "multi-gitter": {
+      "binaries": {
+        "darwin": {
+          "amd64": {
+            "unknown": {
+              "binaryPath": "multi-gitter",
+              "contentType": "tar.gz",
+              "hash": "sha256:988fc27da5bf51a1f4f48c02489e46cdbae42d402ea7f68fcf38452ca487461d",
+              "url": "https://github.com/lindell/multi-gitter/releases/download/v0.64.0/multi-gitter_0.64.0_Darwin_x86_64.tar.gz"
+            }
+          },
+          "arm64": {
+            "unknown": {
+              "binaryPath": "multi-gitter",
+              "contentType": "tar.gz",
+              "hash": "sha256:bb7f6bdd0fdc7514211a5110b0048924d17b62fb91131af3434b73394d58d30f",
+              "url": "https://github.com/lindell/multi-gitter/releases/download/v0.64.0/multi-gitter_0.64.0_Darwin_ARM64.tar.gz"
+            }
+          }
+        },
+        "linux": {
+          "amd64": {
+            "glibc": {
+              "binaryPath": "multi-gitter",
+              "contentType": "tar.gz",
+              "hash": "sha256:462c6bd7dc87596d5814ef6a933fd23eb7c7d0faa2ca002872ef8014cb941e1f",
+              "url": "https://github.com/lindell/multi-gitter/releases/download/v0.64.0/multi-gitter_0.64.0_Linux_x86_64.tar.gz"
+            }
+          },
+          "arm64": {
+            "glibc": {
+              "binaryPath": "multi-gitter",
+              "contentType": "tar.gz",
+              "hash": "sha256:2461cc6ff5cee579e337c90eb14a223f59b99bb6e2cb483d2f856b9549213608",
+              "url": "https://github.com/lindell/multi-gitter/releases/download/v0.64.0/multi-gitter_0.64.0_Linux_ARM64.tar.gz"
+            }
+          }
+        },
+        "windows": {
+          "amd64": {
+            "unknown": {
+              "binaryPath": "multi-gitter.exe",
+              "contentType": "tar.gz",
+              "hash": "sha256:33f8760831f326edb00e219725f67b61b02ca1224000602489a08bda805ea3b1",
+              "url": "https://github.com/lindell/multi-gitter/releases/download/v0.64.0/multi-gitter_0.64.0_Windows_x86_64.tar.gz"
+            }
+          },
+          "arm64": {
+            "unknown": {
+              "binaryPath": "multi-gitter.exe",
+              "contentType": "tar.gz",
+              "hash": "sha256:c124e44deb55726a4014021d4990ce2a0f1034a59dde7d5162c60da00bca84f7",
+              "url": "https://github.com/lindell/multi-gitter/releases/download/v0.64.0/multi-gitter_0.64.0_Windows_ARM64.tar.gz"
+            }
+          }
+        }
+      },
+      "tag": "v0.64.0"
     },
     "osv-scanner": {
       "binaries": {
