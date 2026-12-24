@@ -28,6 +28,9 @@ export default defineConfig((prev) => ({
     "src/apps/lefthook-proxy/__tests__/fixtures/fake-upstream.mjs",
   ],
 
+  // The OCI bundle workflow installs Go with setup-go, not pnpm.
+  ignoreBinaries: [...(prev.ignoreBinaries ?? []), "go"],
+
   ignoreDependencies: [
     ...(prev.ignoreDependencies ?? []),
     // Required at runtime by code no import reaches. The bundled cspell config
