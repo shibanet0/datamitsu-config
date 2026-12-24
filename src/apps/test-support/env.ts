@@ -14,3 +14,7 @@ export function fixtureEnvironment(overrides: NodeJS.ProcessEnv = {}): NodeJS.Pr
     ...overrides,
   };
 }
+
+export function githubToken(): string | undefined {
+  return process.env.GITHUB_TOKEN?.trim() || undefined;
+}
