@@ -15,8 +15,9 @@ function registryFor(entries: string[]) {
       size: blob.length,
     },
     registry: {
-      blobStream: async () => ({
+      blobStream: () => ({
         abort: () => {},
+        completion: Promise.resolve(null),
         stream: Readable.from([blob], { objectMode: false }),
       }),
     },
@@ -84,6 +85,8 @@ describe("OCI bundle subtree resolution", () => {
   it.each([
     { kind: "runtime" as const, subtree: ".runtimes/uv" },
     { kind: "app" as const, subtree: ".apps/uv/httpstat" },
+    { kind: "prepared" as const, subtree: ".prepared/schepherd" },
+    { kind: "parser" as const, subtree: ".parsers/schepherd" },
   ])("preserves hash-level $kind ownership", async (entry) => {
     const { layer, registry } = registryFor([
       `dm/store/${entry.subtree}/`,

@@ -145,6 +145,7 @@ export const APP_CATEGORIES: Record<string, string[]> = {
     "yamlfmt",
     "yamllint",
   ],
+  "Multi-Repository Changes": ["jscodeshift", "multi-gitter"],
   "Package Managers": ["pnpm", "utpm"],
   "Secrets & Signing": ["age", "age-keygen", "cosign", "sops"],
   "Security Scanners": [

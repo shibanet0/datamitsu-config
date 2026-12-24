@@ -83,6 +83,11 @@
       "app": "httpstat"
     },
     {
+      "subtree": ".apps/node/jscodeshift",
+      "kind": "app",
+      "app": "jscodeshift"
+    },
+    {
       "subtree": ".apps/node/knip",
       "kind": "app",
       "app": "knip"

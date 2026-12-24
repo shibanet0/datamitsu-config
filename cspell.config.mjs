@@ -3,6 +3,11 @@ import { defineConfig } from "./.datamitsu/cspell.config.mjs";
 export default defineConfig((prev) => {
   const words = [
     "barba",
+    "jscodeshift",
+    "lindell",
+    "nosystem",
+    "rollouts",
+    "unrequested",
     "browserslistrc",
     "datetimez",
     "extglobs",
