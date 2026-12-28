@@ -129,7 +129,7 @@ async function main(): Promise<void> {
   if (!(await exists(BASE_CONFIG))) {
     throw new Error(`Missing ${path.relative(ROOT, BASE_CONFIG)} — run \`pnpm build\` first.`);
   }
-  const base = await mkdtemp(path.join(tmpdir(), "datamitsu-fresh-init-"));
+  const base = await mkdtemp(path.join(await realpath(tmpdir()), "datamitsu-fresh-init-"));
   const work = path.join(base, "repo");
   const storeDir = path.join(base, "store");
   const packageDir = path.join(base, "package");
@@ -583,27 +583,12 @@ async function main(): Promise<void> {
     const lockPath = path.join(work, "pnpm-lock.yaml");
     const lockBeforeSync = await readFile(lockPath, "utf8");
     const wrapperOverridePath = path.relative(work, wrapperTarball).split(path.sep).join("/");
-    const wrapperOverrideLine = `  "@shibanet0/datamitsu-config": ${JSON.stringify(`file:${wrapperOverridePath}`)}\n`;
-    let workspaceWithWrapperOverride: string;
-    if (workspaceAfterReconcile.includes("overrides:\n")) {
-      workspaceWithWrapperOverride = workspaceAfterReconcile.replace(
-        "overrides:\n",
-        `overrides:\n${wrapperOverrideLine}`,
-      );
-    } else if (workspaceAfterReconcile.includes("packages:\n")) {
-      workspaceWithWrapperOverride = workspaceAfterReconcile.replace(
-        "packages:\n",
-        `overrides:\n${wrapperOverrideLine}packages:\n`,
-      );
-    } else {
-      throw new Error("reconciled workspace config has no insertion point for the scratch tarball");
-    }
-    if (workspaceWithWrapperOverride === workspaceAfterReconcile) {
-      throw new Error("could not reapply the packed-wrapper override in the disposable workspace");
-    }
-    const workspaceDocuments = parseYamlDocuments(workspaceWithWrapperOverride);
+    const workspaceDocuments = parseYamlDocuments(workspaceAfterReconcile);
     const workspacePolicy = workspaceDocuments[0];
-    if (!workspacePolicy) throw new Error("Missing reconciled workspace policy");
+    if (!workspacePolicy?.hasIn(["catalog", packageJson.name])) {
+      throw new Error("Missing reconciled wrapper catalog entry");
+    }
+    workspacePolicy.setIn(["catalog", packageJson.name], `file:${wrapperOverridePath}`);
     if (allowedReleaseAgeExclusions.length > 0) {
       const existing = workspacePolicy.get("minimumReleaseAgeExclude", true)?.toJSON() as
         | string[]
