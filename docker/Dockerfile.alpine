@@ -5,7 +5,7 @@
 
 # Shared base: datamitsu binary + writable store dir. Config-free, so config
 # edits never invalidate it or anything built FROM it.
-FROM ghcr.io/datamitsu/datamitsu-unstable:unstable-202612231854-51412052321-1-alpine AS dm-base
+FROM ghcr.io/datamitsu/datamitsu-unstable:unstable-202612261223-51947228807-1-alpine AS dm-base
 USER root
 RUN mkdir -p /dm /opt/datamitsu-config /slices && chown -R datamitsu:0 /dm /opt/datamitsu-config /slices && chmod -R g=u /dm /opt/datamitsu-config /slices
 USER datamitsu
