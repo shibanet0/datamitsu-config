@@ -27,8 +27,8 @@ installs it in a new Git pnpm workspace, and invokes read-only `pnpm datamitsu c
 from a workspace member. A probe in `sharedStorage` exposes `facts().binaryCommand` with
 no launcher marker present, so the wrapper must resolve the package-local pnpm command.
 It then runs `init` and reconcile at the Git root. Reconcile rewrites the installed wrapper
-dependency to its published catalog spec, so the test reapplies the packed tarball through
-a workspace override in the disposable consumer only; it does not change the config branch.
+dependency to its published catalog spec, so the test points the disposable consumer's
+workspace catalog entry at the packed tarball without changing `overrides`.
 It runs `pnpm install --no-frozen-lockfile` to sync the generated pnpm version into the lock,
 then requires full `check` to leave Git status clean. A separate create-missing scenario
 checks only the new project changes and that an existing custom file stays untouched.
