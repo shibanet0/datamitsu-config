@@ -8,8 +8,8 @@ const ROOT = join(import.meta.dirname, "../..");
 // that then spawns its tool in a way only POSIX can execute (a bare shebang script) fails here on
 // Windows instead of in a consumer's build.
 describe.each([
-  { expected: /^Version \d+\./, wrapper: "bin/tsc.js" },
-  { expected: /^tsx v\d+\./, wrapper: "bin/tsx.js" },
+  { expected: /^Version \d+\./, wrapper: "packages/datamitsu-config/bin/tsc.js" },
+  { expected: /^tsx v\d+\./, wrapper: "packages/datamitsu-config/bin/tsx.js" },
 ])("$wrapper", ({ expected, wrapper }) => {
   it("runs its tool and passes the arguments through", () => {
     const result = spawnSync(process.execPath, [join(ROOT, wrapper), "--version"], {

@@ -65,7 +65,7 @@ interface OciMap {
 
 interface OciMapEntry {
   app?: string;
-  kind: "app" | "binary" | "python-data" | "runtime" | "uv-python";
+  kind: "app" | "binary" | "parser" | "prepared" | "python-data" | "runtime" | "uv-python";
   subtree: string;
 }
 
@@ -83,6 +83,7 @@ const ANNOTATION_CONFIG_HASH = "com.datamitsu.from-config-hash";
 const ANNOTATION_VERSION = "com.datamitsu.datamitsu-version";
 
 const transportDir = fileURLToPath(new URL("oci-transport", import.meta.url));
+let transport: string;
 
 class Registry {
   private readonly image: string;
@@ -123,6 +124,27 @@ class Registry {
       ...(this.plainHttp ? ["--plain-http"] : []),
     ];
   }
+}
+
+/**
+ * Derives the hash-level subtree for a map entry by reading the layer's tar listing: the annotation
+ * contract is `.bin/<app>/<hash>` while the COPY root in the map is `.bin/<app>` — the single child
+ * directory observed in the layer supplies the `<hash>` segment. Python data instead owns
+ * `.runtime-data/<runtime>/<hash>/python`, not the hash directory itself.
+ */
+export async function resolveSubtree(
+  registry: Pick<Registry, "blobStream">,
+  layer: Descriptor,
+  entry: OciMapEntry,
+  storeRootRelative: string,
+): Promise<string | undefined> {
+  if (entry.kind === "uv-python") return entry.subtree;
+  let subtree: string | undefined;
+  await scanBlobEntries(registry.blobStream(layer.digest), 16, (rawName) => {
+    subtree = resolveLayerSubtree(entry, storeRootRelative, rawName);
+    return subtree !== undefined;
+  });
+  return subtree;
 }
 
 async function annotateVariantManifest(
@@ -332,40 +354,17 @@ function parseArgs(): {
   };
 }
 
-/**
- * COPY roots in the map can contain a broader directory than the owned target. Python-data layers
- * own only `<identity>/python`, not the runtime-data identity directory itself.
- */
-async function resolveSubtree(
-  registry: Registry,
-  layer: Descriptor,
-  entry: OciMapEntry,
-  storeRootRelative: string,
-): Promise<string | undefined> {
-  if (entry.kind === "uv-python") {
-    return entry.subtree; // already exact, no hash segment
-  }
-
-  // A subtree layer opens with the directory chain down to the COPY root,
-  // then its content — the matching entry appears within the first handful of
-  // names, so the probe needs only the first kilobytes of the blob.
-  let subtree: string | undefined;
-  await scanBlobEntries(registry.blobStream(layer.digest), 16, (rawName) => {
-    subtree = resolveLayerSubtree(entry, storeRootRelative, rawName);
-    return subtree !== undefined;
-  });
-  return subtree;
-}
-
 function sha256Hex(data: Uint8Array): string {
   return createHash("sha256").update(data).digest("hex");
 }
 
-const staging = mkdtempSync(join(tmpdir(), "datamitsu-oci-"));
-const transport = join(staging, "oci-transport");
-try {
-  execFileSync("go", ["-C", transportDir, "build", "-o", transport, "."], { stdio: "inherit" });
-  await main();
-} finally {
-  rmSync(staging, { force: true, recursive: true });
+if (import.meta.main) {
+  const staging = mkdtempSync(join(tmpdir(), "datamitsu-oci-"));
+  transport = join(staging, "oci-transport");
+  try {
+    execFileSync("go", ["-C", transportDir, "build", "-o", transport, "."], { stdio: "inherit" });
+    await main();
+  } finally {
+    rmSync(staging, { force: true, recursive: true });
+  }
 }

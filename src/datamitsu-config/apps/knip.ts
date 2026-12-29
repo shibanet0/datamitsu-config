@@ -1,4 +1,5 @@
-import { data as archiveKnipConfig } from "../inline-config/knip";
+import { data as archiveKnipConfig } from "@datamitsu-build/inline-tools/knip";
+
 import nodeVersions from "../registries/nodeVersions.json";
 
 export const knipApp: BinManager.App = {

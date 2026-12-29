@@ -7,7 +7,7 @@ export default defineConfig((prev) => ({
   ...prev,
   entry: [
     ...(prev.entry ?? []),
-    // One tsdown config per inline-config bundle; see tsdown.config.*.ts.
+    // Bundle entrypoints are passed to tsdown through workspace build configs.
     "src/apps/*/index.ts",
     "src/datamitsu-api/index.ts",
     "src/datamitsu-config/datamitsu-config.ts",
@@ -15,11 +15,10 @@ export default defineConfig((prev) => ({
     "src/type-fest/index.ts",
     "src/type-fest/globals/index.ts",
     // Build-time generators, run from Taskfile.yaml rather than imported.
-    "scripts/*.ts",
-    "bin/*.js",
-    "tsdown.config*.ts",
-    "vitest.config.ts",
-    "vitest.setup.ts",
+    "scripts/*.{mjs,ts}",
+    "scripts/bundling/tsdown.config*.ts",
+    "tests/vitest.config.ts",
+    "tests/vitest.setup.ts",
   ],
 
   ignore: [
@@ -110,7 +109,24 @@ export default defineConfig((prev) => ({
   // the s0 one is written relative to the bundle in dist/, not to its source.
   ignoreUnresolved: [
     ...(prev.ignoreUnresolved ?? []),
-    "bin/datamitsu.js",
+    "packages/datamitsu-config/bin/datamitsu.js",
     "../../bin/datamitsu.js",
   ],
+
+  workspaces: {
+    ...prev.workspaces,
+    "**": {
+      ...prev.workspaces?.["**"],
+      entry: [...(prev.workspaces?.["**"]?.entry ?? []), "tsdown.config.ts"],
+    },
+    "packages/datamitsu-config": {
+      entry: ["dist/s0/index.js"],
+      // The launcher resolves tsx dynamically; Turbo reads the archive build edges from the manifest.
+      ignoreDependencies: [
+        "tsx",
+        "@datamitsu-build/inline-tools",
+        "@datamitsu-build/lefthook-sort",
+      ],
+    },
+  },
 }));

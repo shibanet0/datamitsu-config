@@ -4,7 +4,7 @@
 // generator. `src/apps/oxlint/index.ts` enables all of these: a plugin left off is a whole rule
 // set switched off silently, which is the thing `src/lint-rules` exists to replace. Rules that are
 // not wanted are turned off by name, with a reason.
-import type { LintPluginOptionsSchema } from "./schema";
+import type { LintPluginOptionsSchema } from "../../../packages/inline-tools/dist/oxlint-schema";
 
 // prettier-ignore
 export const OXLINT_PLUGINS = [

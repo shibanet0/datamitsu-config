@@ -2,9 +2,10 @@ import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 
-import { generatedSourceBanner } from "../tsdown.config-banner.ts";
+import { generatedSourceBanner } from "./bundling/banner.ts";
+import { writeGeneratedOutput } from "./lib/generated-output.ts";
 
-const sourceFile = path.join(import.meta.dirname, "../website/reference/tsconfig.md");
+const sourceFile = path.join(import.meta.dirname, "../website/content/reference/tsconfig.md");
 const outFile = path.join(import.meta.dirname, "../src/datamitsu-config/tsconfig.md.ts");
 
 // Read source
@@ -37,5 +38,4 @@ const lines: string[] = [
   "",
 ];
 
-await fs.writeFile(outFile, lines.join("\n"), "utf8");
-console.log(`Generated ${outFile}`);
+await writeGeneratedOutput(outFile, lines.join("\n"), "task generate:tsconfig-md");

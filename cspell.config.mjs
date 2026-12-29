@@ -2,6 +2,16 @@ import { defineConfig } from "./.datamitsu/cspell.config.mjs";
 
 export default defineConfig((prev) => {
   const words = [
+    "barba",
+    "Fprintln",
+    "frontends",
+    "kustomization",
+    "libcs",
+    "lockfiles",
+    "mirrord",
+    "mocharc",
+    "persistable",
+    "PYTHONDONTWRITEBYTECODE",
     "jscodeshift",
     "lindell",
     "nosystem",
@@ -231,7 +241,11 @@ export default defineConfig((prev) => {
 
   return {
     ...prev,
-    ignorePaths: [...(prev.ignorePaths ?? []), "**/dependabot_schema.d.ts"],
+    ignorePaths: [
+      ...(prev.ignorePaths ?? []),
+      "**/dependabot_schema.d.ts",
+      "src/datamitsu-config/registries/schepherdCatalog.json",
+    ],
     words: [...(prev.words || []), ...words],
   };
 });

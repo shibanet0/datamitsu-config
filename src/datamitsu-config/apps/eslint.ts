@@ -1,4 +1,5 @@
-import { data as archiveEslintConfig } from "../inline-config/eslint";
+import { data as archiveEslintConfig } from "@datamitsu-build/inline-tools/eslint";
+
 import nodeVersions from "../registries/nodeVersions.json";
 import { eslintDeps } from "./eslint.deps";
 

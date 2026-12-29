@@ -1,7 +1,3 @@
-import { readFile, writeFile } from "node:fs/promises";
-import path from "node:path";
-import { parse } from "yaml";
-
 const DEPENDENCY_FIELDS = [
   "dependencies",
   "devDependencies",
@@ -37,22 +33,4 @@ export function resolvePublishCatalog(manifest: Manifest, workspace: Workspace):
   }
 
   return manifest;
-}
-
-async function main(rootDir: string): Promise<void> {
-  const manifestPath = path.join(rootDir, "package.json");
-  const workspacePath = path.join(rootDir, "pnpm-workspace.yaml");
-  const manifest = JSON.parse(await readFile(manifestPath, "utf8")) as Manifest;
-  const workspace = parse(await readFile(workspacePath, "utf8")) as Workspace;
-
-  resolvePublishCatalog(manifest, workspace);
-  await writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
-}
-
-const isDirectRun =
-  import.meta.url === `file://${process.argv[1]}` ||
-  process.argv[1]?.endsWith("/resolve-publish-catalog.ts");
-
-if (isDirectRun) {
-  await main(path.join(import.meta.dirname, ".."));
 }

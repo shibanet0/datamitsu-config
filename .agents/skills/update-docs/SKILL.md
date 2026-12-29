@@ -13,10 +13,10 @@ pnpm dm exec task -- docs:generate
 
 The task runs the generators for these pages:
 
-- `website/reference/apps.md` lists managed applications.
-- `website/reference/tools.md` lists configured tools and their operations.
-- `website/reference/project-types.md` describes project type detectors.
-- `website/reference/managed-configs.md` lists files managed by config reconciliation.
+- `website/content/reference/apps.md` lists managed applications.
+- `website/content/reference/tools.md` lists configured tools and their operations.
+- `website/content/reference/project-types.md` describes project type detectors.
+- `website/content/reference/managed-configs.md` lists files managed by config reconciliation.
 
 Review the diff for these four paths against the configuration change. Summarize which pages changed, or report that none changed. If an entry is wrong, correct the source and regenerate rather than editing the generated page. Leave unrelated changes untouched and stop before staging or committing.
 

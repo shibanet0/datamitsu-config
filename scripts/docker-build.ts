@@ -2,12 +2,11 @@
  * Docker image build wrapper.
  *
  * The generated Dockerfile COPYs `datamitsu.config.js`, but the build pipeline leaves only
- * `datamitsu.config.base.js` on disk — `build:datamitsu-config` removes the root
- * `datamitsu.config.js` so auto-discovery resolves the hand-written `.ts`. CI materializes it in a
- * dedicated step before the Docker build; this does the same locally: copy base ->
- * `datamitsu.config.js` for the build context, then remove it afterwards. Cleanup matters — a
- * lingering root `datamitsu.config.js` makes every later `pnpm dm ...` fail with "multiple config
- * files found".
+ * `datamitsu.config.base.js` on disk — `pnpm build` removes the root `datamitsu.config.js` so
+ * auto-discovery resolves the hand-written `.ts`. CI materializes it in a dedicated step before the
+ * Docker build; this does the same locally: copy base -> `datamitsu.config.js` for the build
+ * context, then remove it afterwards. Cleanup matters — a lingering root `datamitsu.config.js`
+ * makes every later `pnpm dm ...` fail with "multiple config files found".
  *
  * Usage: node scripts/docker-build.ts <amd64|arm64|alpine:amd64|alpine:arm64>
  */
@@ -22,7 +21,7 @@ interface Target {
 }
 
 const ROOT = path.resolve(import.meta.dirname, "..");
-const BASE_CONFIG = path.join(ROOT, "datamitsu.config.base.js");
+const BASE_CONFIG = path.join(ROOT, "packages/datamitsu-config/datamitsu.config.base.js");
 const MATERIALIZED = path.join(ROOT, "datamitsu.config.js");
 
 const TARGETS: Record<string, Target> = {

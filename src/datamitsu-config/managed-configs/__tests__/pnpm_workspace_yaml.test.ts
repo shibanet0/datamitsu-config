@@ -1,7 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { parse, stringify } from "yaml";
 
-import { name as selfName, version as selfVersion } from "../../../../package.json";
+import {
+  name as selfName,
+  version as selfVersion,
+} from "../../../../packages/datamitsu-config/package.json";
 import { pnpmWorkspaceYaml } from "../pnpm_workspace_yaml.js";
 
 const render = (originalContent: string): Record<string, any> =>

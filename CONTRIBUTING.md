@@ -4,7 +4,7 @@
 
 Use `pnpm dm` in this repository. Its package script sets `DATAMITSU_DEV_MODE` and
 `DATAMITSU_PACKAGE_NAME`, and records `pnpm dm` for later invocations by generated hooks.
-Calling `node bin/datamitsu.js` directly does not set those development inputs.
+Calling `node packages/datamitsu-config/bin/datamitsu.js` directly does not set those development inputs.
 
 A fresh worktree needs installed dependencies and the built configuration bundle before
 this launcher can load the local core and configuration. The recorded command is not a

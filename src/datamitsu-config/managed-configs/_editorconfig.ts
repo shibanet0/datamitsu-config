@@ -118,7 +118,7 @@ export const editorconfig: config.ManagedConfig = {
       (name) => ({ name, properties: managedProperties(name) }),
     );
 
-    return INI.stringify([...kept, ...added], iniStringifyOptions);
+    return INI.stringify([...kept, ...added], { ...iniStringifyOptions, align: true });
   },
   scope: "git-root",
   tools: ["editorconfig-checker", "ktfmt", "ktlint"],

@@ -21,50 +21,122 @@ jobs:
         with:
           fetch-depth: 0
           ref: ${{ needs.determine-release-type.outputs.checkout_ref }}
+      - name: Require workspace release layout
+        run: |
+          for file in packages/datamitsu-config/package.json scripts/stage-npm-package.ts scripts/pack-npm-package.mjs; do
+            if [[ ! -f "$file" ]]; then
+              echo "::error::Unsupported release source: the selected ref must include the workspace package migration (missing $file)."
+              exit 1
+            fi
+          done
       - env:
           RELEASE_VERSION: ${{ needs.determine-release-type.outputs.is_stable == 'true' && needs.validate-stable.outputs.version || needs.generate-unstable-version.outputs.version }}
         name: Select and persist release version
         run: node scripts/select-release-version.mjs
       - name: Setup environment
         uses: ./.github/actions/setup-environment
-      - name: Verify critical files exist
+      - name: Verify generated bundles and Oxlint metadata
+        run: pnpm dm exec task -- validate:bundles validate:oxlint-metadata
+      - name: Stage and verify the npm package
         run: |
-          test -f datamitsu.config.base.js || { echo "Error: datamitsu.config.base.js missing"; exit 1; }
-          cp datamitsu.config.base.js datamitsu.config.js
-          test -f dist-datamitsu-config/datamitsu.config.d.ts || { echo "Error: dist-datamitsu-config/datamitsu.config.d.ts missing"; exit 1; }
-          test -d dist/ || { echo "Error: dist/ directory missing"; exit 1; }
-          echo "All critical files present"
-      - name: Test npm pack
-        run: |
-          npm pack
-          echo "Packed tarball:"
-          # `./*.tgz` rather than `*.tgz`: a name beginning with a dash would otherwise be read as
-          # an option by ls, tar and rm (SC2035).
-          ls -lh ./*.tgz
-          echo "Contents:"
-          tar -tzf ./*.tgz | grep -E "(datamitsu.config.js|dist/)" | head -20
-          rm ./*.tgz
-      - name: Re-materialize shipped config for upload
-        # `npm pack` above runs postpack, which removes the root datamitsu.config.js;
-        # recreate it from the baseline so the artifact (consumed by the publish jobs)
-        # carries it.
-        run: cp datamitsu.config.base.js datamitsu.config.js
+          ARTIFACT="$RUNNER_TEMP/release-artifacts"
+          node scripts/stage-npm-package.ts "$ARTIFACT/npm"
+          cp packages/datamitsu-config/dist-datamitsu-config/datamitsu.config.d.ts "$ARTIFACT/"
+          node scripts/test-fresh-init.ts --prepared-package "$ARTIFACT/npm"
       - name: Export the Config Inspector manifest
-        # Attached to the GitHub Release below, so the datamitsu showcase can read this config's
-        # composition from releases/latest/download/datamitsu-inspector-manifest.json.
-        run: node scripts/export-inspector.ts --out-dir inspector
+        run: node scripts/export-inspector.ts --out-dir "$RUNNER_TEMP/release-artifacts/inspector"
       - name: Upload build artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-artifacts
-          path: |
-            datamitsu.config.js
-            dist/
-            inspector/
-            package.json
-            bin/
-            tsconfig/
+          path: ${{ runner.temp }}/release-artifacts
           retention-days: 1
+  build-docker:
+    if: |
+      always() &&
+      !cancelled() &&
+      needs.build.result == 'success'
+    name: Build Docker Image (${{ matrix.variant }}, ${{ matrix.arch }})
+    needs:
+      - build
+      - determine-release-type
+      - validate-stable
+      - generate-unstable-version
+    runs-on: ${{ matrix.arch == 'amd64' && 'ubuntu-latest' || 'ubuntu-24.04-arm' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.determine-release-type.outputs.checkout_ref }}
+      - name: Download build artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-artifacts
+          path: ${{ runner.temp }}/release-artifacts
+      - name: Place the shipped config in the Docker context
+        run: cp "$RUNNER_TEMP/release-artifacts/npm/datamitsu.config.js" datamitsu.config.js
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+        with:
+          buildkitd-config: docker/buildkitd.toml
+          cleanup: false
+      - name: Login to GHCR
+        uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4.6.0
+        with:
+          password: ${{ secrets.GITHUB_TOKEN }}
+          registry: ghcr.io
+          username: ${{ github.actor }}
+      - id: image-name
+        name: Determine image name
+        run: |
+          IS_STABLE="${{ needs.determine-release-type.outputs.is_stable }}"
+          if [[ "$IS_STABLE" == "true" ]]; then
+            echo "name=ghcr.io/shibanet0/datamitsu-config" >> "$GITHUB_OUTPUT"
+          else
+            echo "name=ghcr.io/shibanet0/datamitsu-config-unstable" >> "$GITHUB_OUTPUT"
+          fi
+      - id: meta
+        name: Generate Docker metadata
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        with:
+          flavor: |
+            suffix=${{ matrix.variant == 'alpine' && '-alpine' || '' }}
+          images: ${{ steps.image-name.outputs.name }}
+          labels: |
+            org.opencontainers.image.version=${{ needs.determine-release-type.outputs.is_stable == 'true' && needs.validate-stable.outputs.version || needs.generate-unstable-version.outputs.version }}
+      - id: build
+        name: Build and push image by digest
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          build-args: |
+            DATAMITSU_INSTALL_TIMEOUT=5400
+          context: .
+          file: ${{ matrix.variant == 'alpine' && './docker/Dockerfile.alpine' || './docker/Dockerfile' }}
+          labels: ${{ steps.meta.outputs.labels }}
+          outputs: type=image,name=${{ steps.image-name.outputs.name }},push-by-digest=true,name-canonical=true,push=true,compression=zstd,compression-level=19,force-compression=true,oci-mediatypes=true
+          platforms: linux/${{ matrix.arch }}
+      - env:
+          ARCH: ${{ matrix.arch }}
+          DIGEST: ${{ steps.build.outputs.digest }}
+        name: Record image digest
+        run: |
+          mkdir -p "$RUNNER_TEMP/digests"
+          printf '%s' "$DIGEST" > "$RUNNER_TEMP/digests/$ARCH.txt"
+      - name: Upload image digest
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          if-no-files-found: error
+          name: release-image-digests-${{ matrix.variant }}-${{ matrix.arch }}
+          path: ${{ runner.temp }}/digests/*.txt
+          retention-days: 1
+    strategy:
+      matrix:
+        arch:
+          - amd64
+          - arm64
+        variant:
+          - debian
+          - alpine
   determine-release-type:
     name: Determine Release Type
     outputs:
@@ -133,10 +205,10 @@ jobs:
     if: |
       always() &&
       !cancelled() &&
-      needs.build.result == 'success'
-    name: Publish Docker Images
+      needs.build-docker.result == 'success'
+    name: Publish Docker Images (${{ matrix.variant }})
     needs:
-      - build
+      - build-docker
       - determine-release-type
       - validate-stable
       - generate-unstable-version
@@ -146,18 +218,10 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ needs.determine-release-type.outputs.checkout_ref }}
-      - name: Download build artifacts
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: release-artifacts
-          path: .
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
         with:
           buildkitd-config: docker/buildkitd.toml
-          # The runner is thrown away after the job; removing the builder's state only costs time.
           cleanup: false
       - name: Login to GHCR
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
@@ -171,10 +235,8 @@ jobs:
           IS_STABLE="${{ needs.determine-release-type.outputs.is_stable }}"
           if [[ "$IS_STABLE" == "true" ]]; then
             echo "name=ghcr.io/shibanet0/datamitsu-config" >> "$GITHUB_OUTPUT"
-            echo "Image: ghcr.io/shibanet0/datamitsu-config (stable)"
           else
             echo "name=ghcr.io/shibanet0/datamitsu-config-unstable" >> "$GITHUB_OUTPUT"
-            echo "Image: ghcr.io/shibanet0/datamitsu-config-unstable (unstable)"
           fi
       - id: meta
         name: Generate Docker metadata
@@ -192,23 +254,26 @@ jobs:
             type=raw,value=latest,enable=${{ needs.determine-release-type.outputs.is_stable == 'true' && !contains(needs.validate-stable.outputs.version, '-rc.') && !contains(needs.validate-stable.outputs.version, '-alpha.') }}
             type=raw,value=unstable,enable=${{ needs.determine-release-type.outputs.is_unstable == 'true' }}
             type=raw,value=${{ needs.generate-unstable-version.outputs.tag_name }},enable=${{ needs.determine-release-type.outputs.is_unstable == 'true' }}
-      - name: Build and push
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+      - name: Download image digests
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          # Measured 2026-10-28: the app-golangci-lint stage under arm64 QEMU
-          # takes 313s on a 30-thread host and ~5min natively on a 4-vCPU
-          # arm64 runner, so a 4-vCPU QEMU leg estimates to ~40min. 5400s
-          # keeps a >2x margin; the 1200s default did not (downloads alone
-          # outran it). Move publishing to native arch runners + manifest
-          # merge if this budget is ever exceeded.
-          build-args: |
-            DATAMITSU_INSTALL_TIMEOUT=5400
-          context: .
-          file: ${{ matrix.variant == 'alpine' && './docker/Dockerfile.alpine' || './docker/Dockerfile' }}
-          labels: ${{ steps.meta.outputs.labels }}
-          outputs: type=image,push=true,compression=zstd,compression-level=19,force-compression=true,oci-mediatypes=true
-          platforms: linux/amd64,linux/arm64
-          tags: ${{ steps.meta.outputs.tags }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/digests
+          pattern: release-image-digests-${{ matrix.variant }}-*
+      - env:
+          IMAGE: ${{ steps.image-name.outputs.name }}
+          META_TAGS: ${{ steps.meta.outputs.tags }}
+        name: Create and push multi-platform image
+        run: |
+          DIGESTS=(
+            "$IMAGE@$(cat "$RUNNER_TEMP/digests/amd64.txt")"
+            "$IMAGE@$(cat "$RUNNER_TEMP/digests/arm64.txt")"
+          )
+          TAG_ARGS=()
+          while IFS= read -r TAG; do
+            [[ -z "$TAG" ]] || TAG_ARGS+=(--tag "$TAG")
+          done <<< "$META_TAGS"
+          docker buildx imagetools create "${TAG_ARGS[@]}" "${DIGESTS[@]}"
     strategy:
       matrix:
         variant:
@@ -244,7 +309,7 @@ jobs:
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: release-artifacts
-          path: .
+          path: ${{ runner.temp }}/release-artifacts
       - name: Login to GHCR
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
@@ -260,10 +325,6 @@ jobs:
       - id: mirror
         name: Mirror images and bundle by digest
         run: |
-          # The shipped config from the artifacts must not sit in the checkout while
-          # bin/datamitsu.js runs below, but the smoke test after this step needs it:
-          # move it aside rather than delete it.
-          mv datamitsu.config.js "$RUNNER_TEMP/shipped-datamitsu.config.js"
           OCI_TRANSPORT="$RUNNER_TEMP/oci-transport"
           go -C scripts/oci-transport build -o "$OCI_TRANSPORT" .
           VERSION="${{ needs.validate-stable.outputs.version }}"
@@ -318,7 +379,7 @@ jobs:
           DM_BIN="$(node -e 'import("@datamitsu/datamitsu/get-exe.js").then((m) => console.log(m.getExePath()))')"
           SMOKE="$RUNNER_TEMP/dm-dockerhub-smoke-project"
           rm -rf "$SMOKE" && mkdir -p "$SMOKE"
-          cp "$RUNNER_TEMP/shipped-datamitsu.config.js" "$SMOKE/datamitsu.config.js"
+          cp "$RUNNER_TEMP/release-artifacts/npm/datamitsu.config.js" "$SMOKE/datamitsu.config.js"
           git init -q "$SMOKE"
           export DATAMITSU_CACHE_DIR="$RUNNER_TEMP/dm-dockerhub-smoke"
           cd "$SMOKE"
@@ -349,20 +410,25 @@ jobs:
           ref: ${{ needs.determine-release-type.outputs.checkout_ref }}
       - name: Setup environment
         uses: ./.github/actions/setup-environment
+        with:
+          cache-datamitsu: "false"
+          cache-pnpm: "false"
+          install-dependencies: "false"
       - name: Download build artifacts
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: release-artifacts
-          path: .
+          path: ${{ runner.temp }}/release-artifacts
       - name: Produce the opt-in OCI config variants
+        working-directory: ${{ runner.temp }}/release-artifacts/npm
         run: |
           cp datamitsu.config.js datamitsu.config.oci-ghcr.js
-          node scripts/inject-oci-pin.ts \
+          node "$GITHUB_WORKSPACE/scripts/inject-oci-pin.ts" \
             --ref "${{ needs.publish-oci-bundle.outputs.bundle_image }}" \
             --digest "${{ needs.publish-oci-bundle.outputs.bundle_digest }}"
           if [[ "${{ needs.determine-release-type.outputs.is_stable }}" == "true" ]]; then
             cp datamitsu.config.js datamitsu.config.oci-dockerhub.js
-            node scripts/inject-oci-pin.ts \
+            node "$GITHUB_WORKSPACE/scripts/inject-oci-pin.ts" \
               --ref "index.docker.io/$DOCKERHUB_REPO" \
               --digest "${{ needs.publish-oci-bundle.outputs.bundle_digest }}" \
               --file datamitsu.config.oci-dockerhub.js
@@ -397,11 +463,11 @@ jobs:
             See commit history for details.
           draft: false
           files: |
-            datamitsu.config.js
-            datamitsu.config.oci-ghcr.js
-            datamitsu.config.oci-dockerhub.js
-            dist-datamitsu-config/datamitsu.config.d.ts
-            inspector/datamitsu-inspector-manifest.json
+            ${{ runner.temp }}/release-artifacts/npm/datamitsu.config.js
+            ${{ runner.temp }}/release-artifacts/npm/datamitsu.config.oci-ghcr.js
+            ${{ runner.temp }}/release-artifacts/npm/datamitsu.config.oci-dockerhub.js
+            ${{ runner.temp }}/release-artifacts/datamitsu.config.d.ts
+            ${{ runner.temp }}/release-artifacts/inspector/datamitsu-inspector-manifest.json
           name: Release ${{ needs.validate-stable.outputs.version }}
           prerelease: ${{ contains(needs.validate-stable.outputs.version, '-rc.') || contains(needs.validate-stable.outputs.version, '-alpha.') }}
           tag_name: ${{ github.ref_name }}
@@ -429,19 +495,18 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ needs.determine-release-type.outputs.checkout_ref }}
-      - env:
-          RELEASE_VERSION: ${{ needs.determine-release-type.outputs.is_stable == 'true' && needs.validate-stable.outputs.version || needs.generate-unstable-version.outputs.version }}
-        name: Select and persist release version
-        run: node scripts/select-release-version.mjs
       - name: Setup environment
         uses: ./.github/actions/setup-environment
         with:
+          cache-datamitsu: "false"
+          cache-pnpm: "false"
+          install-dependencies: "false"
           registry-url: "https://registry.npmjs.org"
       - name: Download build artifacts
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: release-artifacts
-          path: .
+          path: ${{ runner.temp }}/release-artifacts
       - id: npm-tag
         name: Determine npm tag
         run: |
@@ -460,14 +525,15 @@ jobs:
             echo "npm tag: unstable"
           fi
       - name: Produce the opt-in OCI config variants
+        working-directory: ${{ runner.temp }}/release-artifacts/npm
         run: |
           cp datamitsu.config.js datamitsu.config.oci-ghcr.js
-          node scripts/inject-oci-pin.ts \
+          node "$GITHUB_WORKSPACE/scripts/inject-oci-pin.ts" \
             --ref "${{ needs.publish-oci-bundle.outputs.bundle_image }}" \
             --digest "${{ needs.publish-oci-bundle.outputs.bundle_digest }}"
           if [[ "${{ needs.determine-release-type.outputs.is_stable }}" == "true" ]]; then
             cp datamitsu.config.js datamitsu.config.oci-dockerhub.js
-            node scripts/inject-oci-pin.ts \
+            node "$GITHUB_WORKSPACE/scripts/inject-oci-pin.ts" \
               --ref "index.docker.io/$DOCKERHUB_REPO" \
               --digest "${{ needs.publish-oci-bundle.outputs.bundle_digest }}" \
               --file datamitsu.config.oci-dockerhub.js
@@ -475,13 +541,11 @@ jobs:
       - env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         name: Publish to npm
-        # Publish the prepared archive so registry metadata matches its cleaned manifest.
+        # The producer supplied the baseline and manifest. Only the OCI pins are finalized here.
         run: |
           NPM_TAG="${{ steps.npm-tag.outputs.tag }}"
-          pnpm exec clean-pkg-json clean
-          node scripts/resolve-publish-catalog.ts
           PACKAGE_DIR="$(mktemp -d)"
-          npm pack --ignore-scripts --pack-destination "$PACKAGE_DIR"
+          node scripts/pack-npm-package.mjs "$RUNNER_TEMP/release-artifacts/npm" "$PACKAGE_DIR"
           echo "Publishing with tag: $NPM_TAG"
           npm publish "$PACKAGE_DIR"/*.tgz --ignore-scripts --access public --provenance --tag "$NPM_TAG"
   publish-oci-bundle:
@@ -512,7 +576,7 @@ jobs:
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: release-artifacts
-          path: .
+          path: ${{ runner.temp }}/release-artifacts
       - id: image-name
         name: Determine image name
         run: |
@@ -552,13 +616,13 @@ jobs:
           # an otherwise empty directory and drives every stage with --config,
           # so reproduce exactly that. Two things would perturb the chain here:
           # this repo's own datamitsu.config.ts, auto-discovered from the
-          # checkout, and bin/datamitsu.js, which unconditionally prepends a
+          # checkout, and the npm wrapper launcher, which unconditionally prepends a
           # locally regenerated datamitsu.config.base.js as --before-config.
           # Hence a scratch project directory and the real binary.
           DM_BIN="$(node -e 'import("@datamitsu/datamitsu/get-exe.js").then((m) => console.log(m.getExePath()))')"
           SMOKE="$RUNNER_TEMP/dm-bundle-smoke-project"
           rm -rf "$SMOKE" && mkdir -p "$SMOKE"
-          cp datamitsu.config.js "$SMOKE/datamitsu.config.js"
+          cp "$RUNNER_TEMP/release-artifacts/npm/datamitsu.config.js" "$SMOKE/datamitsu.config.js"
           git init -q "$SMOKE"
           export DATAMITSU_CACHE_DIR="$RUNNER_TEMP/dm-bundle-smoke"
           cd "$SMOKE"
@@ -609,7 +673,7 @@ on:
     inputs:
       ref:
         default: "main"
-        description: "Branch or commit to build (unstable only)"
+        description: "Branch or commit with the workspace package layout (unstable only)"
         required: false
       release_type:
         default: unstable

@@ -30,7 +30,7 @@ Rules in `docs/agents/` modules named by a `MUST read … before` bullet have th
 
 Before changing the datamitsu configuration — `src/datamitsu-config/` or the root `datamitsu.config.ts` — read [.datamitsu/ai/agents/datamitsu-config-author.md](.datamitsu/ai/agents/datamitsu-config-author.md).
 
-When reviewing this repository’s agent instructions, also review `agents-md-chunks/` for duplication and outdated guidance. Compact the existing chunks in place; do not split them. Verify that each generated variant still gives its readers the same rules.
+When reviewing this repository’s agent instructions, also review `resources/ai/agents-md-chunks/` for duplication and outdated guidance. Compact the existing chunks in place; do not split them. Verify that each generated variant still gives its readers the same rules.
 
 ## Runtime Environment
 
@@ -50,11 +50,17 @@ provider symlinks. Config publication remains blocked on a supporting core relea
 
 ## Skill Adapters
 
-Author one shared `skills-chunks/<name>/adapter.md` with YAML `name` (matching
+Keep agent instructions self-contained. Do not link from `AGENTS.md` or installed
+skill instructions to external documentation. Put needed guidance in the installed
+bundle and link to it locally. Verify that every required reference resolves from
+a consumer checkout without the source repository or network access. This does
+not remove the network requirements of separately authorized tasks.
+
+Author one shared `resources/ai/skills-chunks/<name>/adapter.md` with YAML `name` (matching
 the source directory), `description`, and optional `claude-description`. The
 generator writes the `dm-<name>` metadata; `init` installs it through `ai.skills`.
 Shared instructions stay in `.datamitsu/ai/skills/`. Regenerate
-`src/datamitsu-config/skills.ts` with `task build:skills`, never by editing it.
+`src/datamitsu-config/skills.ts` with `task generate:skills`, never by editing it.
 Remove obsolete tracked adapters only in the affected repository's diff. Do not
 register legacy paths for automatic deletion; a consumer may have customized them.
 
@@ -68,21 +74,21 @@ does not verify what an agent reads.
 
 ## Documentation Generation
 
-Documentation is built with Zensical from `website/`, with its theme overrides in `overrides/`.
+Documentation is built with Zensical from `website/content/`, with its theme overrides in `website/overrides/`.
 `docs/` holds unpublished project documentation, including backlog items and plans, outside the site's `docs_dir`.
 Zensical 0.0.70 supports `exclude_docs`, `draft_docs` and `not_in_nav`; the directory separation
 remains deliberate so internal work cannot be published by a missing exclusion.
 
 Do not edit generated pages manually; regeneration overwrites them. These generators read `pnpm dm config show`:
 
-- `website/reference/apps.md` — `scripts/generate-docs-apps.ts`
-- `website/reference/tools.md` — `scripts/generate-docs-tools.ts`
-- `website/reference/project-types.md` — `scripts/generate-docs-project-types.ts`
-- `website/reference/managed-configs.md` — `scripts/generate-docs-managed-configs.ts`
+- `website/content/reference/apps.md` — `scripts/generate-docs-apps.ts`
+- `website/content/reference/tools.md` — `scripts/generate-docs-tools.ts`
+- `website/content/reference/project-types.md` — `scripts/generate-docs-project-types.ts`
+- `website/content/reference/managed-configs.md` — `scripts/generate-docs-managed-configs.ts`
 
 Other documentation and commands:
 
-- `website/reference/tsconfig.md` — manually maintained, bundled as `.datamitsu/tsconfig.md`
+- `website/content/reference/tsconfig.md` — manually maintained, bundled as `.datamitsu/tsconfig.md`
 - Other docs — manually maintained markdown files
 - **Build site:** `pnpm dm exec task -- docs:build`
 - **Serve locally:** `pnpm dm exec task -- docs:serve` (<http://localhost:8000>)
@@ -91,9 +97,15 @@ Other documentation and commands:
 
 Lefthook pre-commit hook runs `docs:generate` automatically and stages changes (`stage_fixed: true`).
 
-Task naming follows `docs:*` namespace in `Taskfile.yaml`.
+- Owned validator frontends: `pnpm dm exec task -- test:frontends` (AJV plus locked Python environment).
+  This task runs in mandatory CI and in `task verify`; Go and Rust tests do not cover the frontend packages.
+  Before `pnpm dm check` in a clean checkout, run `pnpm dm exec task -- python:setup`; it provisions both environments from their locked uv files.
+  Jobs invoking `python:setup` install uv with the pinned setup action; Task provisions Task, not `uv`.
+  Clean CI jobs run `pnpm dm init` after frozen workspace installation and before `pnpm dm check` to render `.datamitsu/configs/`.
+- Real publisher compatibility regression: `pnpm dm exec task -- test:publisher-profiles` (installs the pinned bundler, runs frontend prerequisites and exercises the actual CLI with Sourcemeta, check-jsonschema and AJV).
+  The root `Taskfile.yaml` includes `website/Taskfile.yaml` under the `docs:*` namespace.
 
-Configuration: `zensical.toml` at project root.
+Configuration: `website/zensical.toml`. The Pages artifact is `website/site/`.
 
 ## Registry Blocklist Validation
 
@@ -282,6 +294,116 @@ Three tools see `.svelte`, and each one had a different reason for not seeing it
 - **stylelint** reads the `<style>` block, through `postcss-html` — see the Stylelint section above.
 - **No formatter claimed it.** prettier still does not: it has no parser for `.svelte` and fails with "No parser could be inferred" rather than skipping, which is why `prettierGlobs` is no longer derived from `eslintGlobs` — both now come from a shared `scriptGlobs`, and svelte is added to the ESLint half only. oxfmt owns it instead, with `svelte: true` on for every project.
 
+## JSON Schema Validation
+
+Schepherd validates configuration documents against a pinned SchemaStore-derived OCI catalog. The
+managed app materializes the catalog during installation and binds exact Sourcemeta, check-jsonschema,
+AJV and yq executables. The default processor order is Sourcemeta, check-jsonschema, then AJV; each
+processor is selected only for declared support, never retried after an invalid document. Upstream
+`--version` is a usage error; the Go launcher uses `versionCheck: ["--proxy-version"]` to verify its
+own package build, while ordinary `version` and `--version` arguments still reach the native CLI.
+
+The managed tool skips Windows ARM64 explicitly: the current Sourcemeta binary registry has no target
+there, and the default managed processor set cannot bind that required executable. Do not advertise a
+fallback-only Schepherd installation on that platform.
+
+The operation reads `run --json` through the separately pinned Schepherd WASM module in
+`src/datamitsu-config/schepherd-parser.ts`, not the generated core parser pin. Adopt the binary,
+report mode and module together. Keep `cache: false`: a project's local schema or extended config can
+change while document bytes do not. Existing generated legacy runner defaults migrate to a custom
+processor; custom runner/processor settings, mappings and local schemas remain project-owned.
+
+The validator frontends are upstream source, delivered from a SHA-256-verified release archive rather
+than duplicated here. Bun, Go, Node and UV apps must carry exact lockfiles generated by `datamitsu
+config lockfile`.
+The check-jsonschema Go launcher derives Python from its exact managed executable binding,
+sets `PYTHONPATH` to the staged source and disables bytecode writes; it never searches the host PATH.
+The managed check-jsonschema UV app ships `uv.toml` with `compile-bytecode = true`. Catalog
+preparation probes it once per schema; precompile dependency modules once rather than parsing
+their source on every read-only invocation. App files participate in the install identity, while
+app environment alone does not rebuild an existing venv. Keep runtime bytecode writes disabled.
+The generated check-jsonschema processor explicitly forwards `CHECK_JSONSCHEMA_BIN` through its
+processor `env`, so projects that set `runner.inherit_env = false` still use the exact managed UV
+interpreter. The Go bridge derives its staged source root from its own executable path.
+Its UV `dependencies` map mirrors the upstream frontend's additional exact requirements so all imports
+resolve from one locked environment. The AJV frontend uses managed Node because its `node:vm`
+sandbox/security tests target Node; its identity includes the actual Node runtime version. Bun/Node
+`APP_BIN` and UV dependency bindings require a matching core release; do not lower the wrapper minimum
+below that published feature release.
+
+The frontend commands expose `identity`, `probe` and `validate`, not a generic `--version`.
+The AJV app verifies with `identity`; the standard-library check-jsonschema Go launcher verifies
+its own build with `--proxy-version` before resolving Python. Keep these explicit version checks:
+standalone Docker app stages run `datamitsu install <app>` and verify each selected app directly,
+even when dependency provisioning has already made the same frontend usable locally.
+
+The public `schepherd` app is a standard-library Go launcher around the private
+`dm-internal-schepherd-upstream` binary dependency. Datamitsu forbids files or archives on binary
+apps, so the launcher carries the shared prepare recipe in its Go source app files; it forwards
+argv, environment, stdin/stdout/stderr, signals and exit status without validator logic.
+The private binary preserves exact registry URLs, SHA-256 digests and executable paths; its source
+map is filtered only to the intersection with Sourcemeta-supported platform targets. Generated pins
+remain untouched.
+The verified Linux binary is static; the Alpine OCI generator force-includes this private app because
+the registry has no musl entry.
+The private dependency also keeps its native `version` check; the wrapper's separate `--proxy-version`
+probe never substitutes for it.
+The launcher reports its own internal `v0.2.0` for `--proxy-version`; change it only when its
+forwarding contract changes so unrelated package releases do not invalidate prepared catalog state.
+
+The launcher's `--prepare-catalog` mode first runs native `materialize` with sixteen download workers,
+then native `materialize --compile-persistable --json` with two compilation workers. Both calls use
+one embedded project-independent TOML recipe generated from the same processor definitions as
+`schepherd.toml`, without project mappings or local schemas. Preparation records compiler
+artifacts only where they are persistable; unsupported and invocation-local cases stay visible in
+the JSON summary instead of failing as if they were infrastructure errors. The recipe is a Go app
+file and the compiler arguments are part of its app preparation identity. The app binds the compiled
+catalog under `${APP_PREPARED}`; the lint operation sets `SCHEPHERD_OFFLINE=1`, so checks verify and
+reuse those artifacts without fetching or mutating the prepared state. Local schemas remain
+invocation-local. Preparation needs the network unless its ready state was restored from an OCI
+bundle. Both Docker variants and OCI maps carry `.prepared/schepherd`, including the readiness marker,
+not just the native binary.
+
+The compiler helper has a hard 30-second probe limit, independent of `runner.timeout`. Four competing
+compilation workers make check-jsonschema's CloudFormation probe time out on constrained CI CPUs;
+using two workers for downloads too makes cold preparation exceed core's ten-minute install budget.
+Separate the native transport and compilation phases instead of extending deadlines or converting
+a timeout into an unsupported verdict. A failed fetch stops preparation before compilation.
+Cold transport-only measurements fetched all 997 schemas in 177 seconds with four workers,
+88 seconds with eight and 45 seconds with sixteen. Keep compilation at two workers rather than
+spending the saved network time on more compiler load.
+CI prepares Schepherd explicitly before whole-repository lint to avoid competing source-built Go
+tools. Isolation alone did not eliminate the fresh-init timeout; keep its full cold provisioning
+regression and the normal preparation deadline.
+
+The managed AJV processor clears `NODE_OPTIONS` and `NODE_PATH` in both its preparation recipe and
+generated defaults. pnpm injects a workspace-specific module resolver through those variables;
+inheriting it makes global compilation keys depend on whichever project first prepared the app.
+
+An unsupported catalog entry is never dropped or treated as a successful validation. The pinned v2
+`barba-cv` schema is malformed: it has no `$defs` but eight references into `$defs`. Preparation
+records the validator rejections visibly; a project file mapped to it still fails with those reasons.
+Only a real catalog revision may fix or remove the source schema.
+
+The catalog puller invokes native `pin`, which fetches the catalog descriptor without reading or
+writing `SCHEPHERD_CACHE_DIR`. Keep catalog updates separate from the installed app's prepared state.
+
+`src/datamitsu-config/registries/schepherdCatalog.json` is a generated pin containing only the OCI
+repository, immutable digest and revision. `task pull:external:update` selects the newest `catalog-*`
+revision past the minimum release age; `task pull:external` verifies the recorded pin. Do not copy
+schema lists, fileMatch patterns or validator compatibility profiles into this package. Schepherd
+owns their discovery, ambiguity checks and runtime compatibility decisions.
+
+The operation selects discovered files with `**/*` and delegates association to native
+`run --safe-catalog --ignore-unmatched`. This also covers extensionless names and custom mappings
+without a second filename catalog. Do not replace the pattern with an empty list: a repository-scoped
+operation with empty globs runs without file arguments. Unmatched files are not validation failures;
+explicit mappings and local schemas remain strict.
+
+The managed config takes its default digest from this package so its prepared state is available
+offline, and preserves a project's repository mirror. Catalog contents and compiled artifacts live
+in Schepherd's prepared cache, not in the configuration source.
+
 ## No Warn Severity
 
 Use only `error` or `off`, never `warn`. ESLint's `--quiet` hides warnings without failing the build; oxlint has no warn tier. Put rules that should not fail the build in `src/lint-rules` with a reason.
@@ -382,13 +504,13 @@ A plugin bump that adds, removes or re-categorises a rule is otherwise invisible
 
   The check rejects a stale build rather than answering against it. A stale pass reports on the previous rule set — it would green-light a changed `temporary.ts` — and is worse than no gate, because it reads as a review. How staleness is detected is under [inventory coverage](docs/agents/lint-policy.md#inventory-coverage).
 
-- `task rules:inventory` — rebuilds, then regenerates the file: accepts the current rule set as reviewed. This is the one step `task refresh` deliberately leaves to you — run it _after_ deciding what the new rules should be, not to make the build pass.
+- `task rules:inventory` — builds, accepts the current rule set as reviewed, then builds again with the generated types. `task refresh` deliberately leaves acceptance to you. Run it _after_ deciding what the new rules should be.
 
 `build` carries no inventory gate, and that is deliberate. The census is taken _from_ the built package, so a gate inside `build` can only run after the build it is gating — which makes every intentional rule change fail the first build by construction, and leaves no command able to accept the change without building first. Gate in `validate` (so `refresh` and pre-commit still refuse a drifted set), build inside `rules:inventory` (so accepting is one command), and the cycle disappears.
 
 The drift report prints rule names in the ESLint spelling the lists use, not oxlint's — it is the place those names get copied from, and printing `typescript/x` there was teaching the spelling the lists reject.
 
-The same census is also emitted as [rule-names.generated.ts](src/lint-rules/rule-names.generated.ts) — string-literal unions of every rule name both tools know. `permanent-disabled.ts`, `permanent-enabled.ts` and `temporary.ts` are keyed by `KnownRuleName`, so a typo, or a rule a plugin dropped in an upgrade, is a `tsc` error instead of a line that silently stops doing anything. Types only, so the bundle strips them — but `task build` also emits declarations with `tsc` (`tsdown.config.ts`), so a name `KnownRuleName` does not know fails the build, and `rules:inventory` builds before it regenerates the file. A rule a plugin dropped is caught the ordinary way: the regenerated union loses it and the next build names the stale entry. A rule a plugin _added_ cannot be listed first: accept the inventory once with the rule at its preset severity, then add the entry, then accept again.
+The same census is also emitted as [rule-names.generated.ts](src/lint-rules/rule-names.generated.ts) — string-literal unions of every rule name both tools know. `permanent-disabled.ts`, `permanent-enabled.ts` and `temporary.ts` are keyed by `KnownRuleName`, so a typo, or a rule a plugin dropped in an upgrade, is a `tsc` error instead of a line that silently stops doing anything. Types only, so the bundle strips them — but `task build` also emits declarations with `tsc` (`scripts/bundling/tsdown.config.ts`), so a name `KnownRuleName` does not know fails the build, and `rules:inventory` builds before it regenerates the file. A rule a plugin dropped is caught the ordinary way: the regenerated union loses it and the next build names the stale entry. A rule a plugin _added_ cannot be listed first: accept the inventory once with the rule at its preset severity, then add the entry, then accept again.
 
 ## Flat Config Block Names
 
@@ -396,12 +518,23 @@ Config blocks this package appends are named `s0/*` (`s0/ignores`, `s0/disabled-
 
 ## Commands
 
+`packages/datamitsu-config` is the only published npm package. The root workspace is private. Use `node scripts/stage-npm-package.ts <empty-directory>` after `pnpm build` to prepare an npm payload; run `node scripts/pack-npm-package.mjs <directory> <output-directory>` to pack it without building again. `packages/inline-tools` and
+`packages/lefthook-sort` produce the archives the wrapper bundles. `packages/skills`
+compiles release skill references only during explicit generation. Turbo owns the
+workspace dependency graph and caches build artifacts; Taskfile tasks own local steps.
+`pnpm build` initializes Datamitsu after the graph finishes, even on a cache hit.
+The inline-tools build generates the ignored Oxlint schema declaration under its
+`dist/` directory. Turbo restores it with the other build outputs.
+Use `pnpm exec node scripts/run-turbo.ts run build --filter=<package>` for a targeted
+producer build. Do not depend on generated archives from the old `inline-config/` path.
+
 `task refresh` is the normal command. It regenerates everything derived from the sources in this repo and then checks the result — build, docs, and the guards. Reach past it only when you know which single task you want; `task --list` shows them all. For configuration-source and generator changes, also complete the reconciliation workflow below; `refresh` does not perform it.
 
-    task refresh              build → docs:generate → validate
+    task refresh              generate → build → docker:generate → docs:generate → validate
     task refresh:registries   update every registry from upstream, then run `task refresh`
-    task build                produce the package (no gates — see Lint Rule Inventory)
-    task validate             blocklist + parsers + pins + rule-inventory
+    pnpm build                build the workspace and initialize Datamitsu
+    task generate             refresh committed build inputs without building
+    task validate             blocklist + bundles + parsers + pins + rule-inventory + oxlint-metadata
     task validate:lists       read the three rule lists as lists — not in `validate` yet, see above
     task rules:inventory      accept the current rule set as reviewed
 
@@ -472,6 +605,23 @@ An invalid exact upstream binding fails without PATH fallback to avoid switching
 Integration tests obtain this binding from the managed app's `source status --json` environment;
 never scan the store or probe binaries to discover it.
 
+Release Docker builds use the same native amd64/arm64 runner split, never QEMU. An emulated compiler
+probe can hit Schepherd's own 30-second deadline even when the install budget is much larger.
+Architecture jobs publish only image digests; the variant-level merge publishes the existing tags
+after every native build succeeds. OCI bundles and mirrors depend on that completed manifest merge,
+not on an individual architecture. Preserve zstd compression and the stable/unstable tag policy.
+
+Python data map entries use kind `python-data` and a runtime COPY root such as `.runtime-data/uv`.
+The postprocessor must resolve the identity from the layer and annotate its exact `python` child:
+`.runtime-data/uv/<identity>/python`, never the identity directory or its sibling `uv-cache`.
+Core intentionally rejects parent paths as non-owned targets; do not weaken that integrity check.
+
+The Lefthook proxy's `versionCheck.args` uses `--proxy-version` to verify the proxy artifact itself.
+Dependency-aware Docker slices also provision the private upstream. Keep the proxy version probe
+independent of upstream resolution; ordinary `version`/`--version` calls and the final image smoke
+test must still execute the upstream binary. The Alpine generator force-includes the static
+private upstream because its registry entry only declares glibc; `dependsOn` does not add platform metadata.
+
 ## Kotlin
 
 ktfmt is the only Kotlin writer. The shared Kotlin defaults live in
@@ -482,7 +632,7 @@ indentation and width derived from `indentSettings`, not Kotlin-specific copies.
 ktlint uses JSON and its `ktlint` tool parser. Its preset is off, with naming and syntax rules
 enabled individually; do not enable layout rules alongside ktfmt. `@Composable` functions need
 the explicit function-naming exemption. IntelliJ's import thresholds and package allowlist must
-agree with the wildcard-import check. See `website/reference/kotlin.md` for every enabled rule.
+agree with the wildcard-import check. See `website/content/reference/kotlin.md` for every enabled rule.
 
 Kotlin operations use the default cache and declare `.editorconfig` in `invalidateOn`. A nested
 configuration change may require a manual local execution-cache reset. CI uses a fresh execution

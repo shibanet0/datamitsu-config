@@ -1,6 +1,6 @@
 import type { PackageJson } from "type-fest";
 
-import { name as packageJsonName } from "../../../package.json";
+import { name as packageJsonName } from "../../../packages/datamitsu-config/package.json";
 import { NODE_SUPPORT_FLOOR, runtimeVersions } from "../constants";
 import nodeVersions from "../registries/nodeVersions.json";
 import { cleanDependencies } from "../utils/clean-dependencies";

@@ -56,7 +56,7 @@ from the registries, carry out the migrations the new versions require, prove it
      `package.json`. `nodeVersions.pnpm` is what consumers' managed `package.json` pins;
    - `runtimes.json` node against `runtimeVersions.node` in `src/datamitsu-config/constants.ts`,
      `.node-version` and `devEngines`. `scripts/__tests__/runtime-versions.test.ts` enforces this;
-   - a core bump: `task build` runs `sync:datamitsu-version`, which updates the literal,
+   - a core bump: `task generate` runs `sync:datamitsu-version`, which updates the literal,
      `getMinVersion` (stable versions only), `parsers.ts` and the Dockerfile `FROM` lines.
 4. On a core bump, read "Recent changes to review" in
    `.datamitsu/ai/agents/datamitsu-config-author.md` and act on every entry newer than the
@@ -65,8 +65,7 @@ from the registries, carry out the migrations the new versions require, prove it
 ## Step 2 — regenerate lock files
 
 `datamitsu config lockfile <app>` reads the **built** config, so build first
-(`pnpm exec tsdown --config ./tsdown.config.datamitsu.ts --config-loader unrun` and move the output
-to `datamitsu.config.base.js`, or `task build:datamitsu-config`).
+with `pnpm build`.
 
 - `pnpm --silent dm config lockfile` with no argument lists every lock-capable app by runtime.
 - Regenerate the locks of whatever the bump touches:
@@ -92,7 +91,7 @@ to `datamitsu.config.base.js`, or `task build:datamitsu-config`).
     amd64/arm64 and on darwin amd64/arm64. Installs use `--locked --no-build`, so a dependency
     that ships only an sdist breaks them, and the Alpine image needs musllinux wheels.
 - If `pnpm dm …` itself fails with ERR_PNPM_OUTDATED_LOCKFILE, pnpm is re-running `prepare`
-  (`verifyDepsBeforeRun: install`) and looping. Call `node bin/datamitsu.js …` directly to break the
+  (`verifyDepsBeforeRun: install`) and looping. Call `node packages/datamitsu-config/bin/datamitsu.js …` directly to break the
   loop. Everywhere else, use `pnpm dm`.
 - A new install script shows up as `ERR_PNPM_IGNORED_BUILDS`. Read the script and decide:
   - `allowBuilds: { pkg: true }` in the app's `files["pnpm-workspace.yaml"]`;
@@ -251,7 +250,7 @@ Relay the conclusions to the user; they do not see the report.
   `dependencies`.
 - `typescript` in the root stays on 6 while typescript-eslint's peer range excludes 7. The
   registry's `tsc` app can be on 7, because it only runs the binary.
-- Snapshot `datamitsu.config.base.js`, `dist/` and `dist-inline-*` before a build-tool bump, and
+- Snapshot `packages/datamitsu-config/datamitsu.config.base.js` and the `dist/` directories of the public package and inline archive producers before a build-tool bump, and
   diff after. The goja-evaluated code must not change unexpectedly.
 
 ## Cross-tool consistency
@@ -275,7 +274,7 @@ a bump touches:
 
 Only when the user allows it. It rewrites every managed file at once.
 
-- Run it through `pnpm dm`, never `node bin/datamitsu.js`. The package script sets dev mode and
+- Run it through `pnpm dm`, never `node packages/datamitsu-config/bin/datamitsu.js`. The package script sets dev mode and
   `--binary-command`, and the base content depends on both, so a direct call reports false drift.
 - Take a snapshot of every target first: the files listed by `--dry-run` and the output of
   `git diff`. Then run it with `--skip-fix`, diff every file against the snapshot, and only then
@@ -306,7 +305,7 @@ Only when the user allows it. It rewrites every managed file at once.
 - The user may have staged files. Compare the index with the intended set right before
   `git commit`, and abort on a mismatch.
 - The pre-commit hook regenerates and stages files from the working tree: the root literal,
-  `website/reference/*`, the Dockerfiles. It also builds, validates and runs the tests.
+  `website/content/reference/*`, the Dockerfiles. It also builds, validates and runs the tests.
 - commitlint reads a body line that starts with a single word and a colon as a footer, and fails. Check the message
   with `pnpm dm exec commitlint -- --edit <file>` first.
 - Commit messages explain why. Close with a `For consumers:` paragraph when behavior changes for

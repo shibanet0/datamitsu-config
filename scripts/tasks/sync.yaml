@@ -1,0 +1,11 @@
+tasks:
+  datamitsu-version:
+    cmds:
+      - node scripts/sync-datamitsu-version.ts
+      - task: parsers
+    desc: Sync the @datamitsu/datamitsu pins and the WASM parser artifact from the installed build
+  parsers:
+    cmds:
+      - node scripts/sync-parsers.ts
+    desc: Repin src/datamitsu-config/parsers.ts from the installed build's parsers-oci.json
+version: "3"

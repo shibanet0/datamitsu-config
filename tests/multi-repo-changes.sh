@@ -4,7 +4,7 @@ root=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
 fixture=$(mktemp -d)
 trap 'rm -rf "$fixture"' EXIT
 awk '/^#!\/bin\/sh$/ { copy = 1 } copy && /^```/ { exit } copy' \
-  "$root/website/guides/multi-repo-changes.md" > "$fixture/update.sh"
+  "$root/website/content/guides/multi-repo-changes.md" > "$fixture/update.sh"
 test -s "$fixture/update.sh"
 mkdir "$fixture/clone"
 cd "$fixture/clone"

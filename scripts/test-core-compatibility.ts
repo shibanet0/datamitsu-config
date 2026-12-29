@@ -5,10 +5,10 @@ import { chmod, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises
 import { tmpdir } from "node:os";
 import path from "node:path";
 
-import { fixtureEnvironment } from "../src/apps/test-support/env.ts";
+import { fixtureEnvironment, githubToken } from "../src/apps/test-support/env.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
-const BASE_CONFIG = path.join(ROOT, "datamitsu.config.base.js");
+const BASE_CONFIG = path.join(ROOT, "packages/datamitsu-config/datamitsu.config.base.js");
 const UNSUPPORTED_CORE = "0.5.1";
 const RELEASE_SOURCE = `https://api.github.com/repos/datamitsu/datamitsu/releases/tags/v${UNSUPPORTED_CORE}`;
 
@@ -20,7 +20,11 @@ try {
   assert.ok(architecture, `Unsupported compatibility-smoke architecture: ${process.arch}`);
   const assetName = `datamitsu_${UNSUPPORTED_CORE}_${platform}_${architecture}${platform === "windows" ? ".exe" : ""}`;
 
-  const response = await fetch(RELEASE_SOURCE);
+  const token = githubToken();
+  const response = await fetch(RELEASE_SOURCE, {
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+    redirect: "error",
+  });
   assert.ok(response.ok, `Cannot read the published core release: HTTP ${response.status}`);
   const release = (await response.json()) as {
     assets: { browser_download_url: string; digest: null | string; name: string }[];
@@ -38,7 +42,10 @@ try {
 
   const cwd = path.join(base, "repo");
   await mkdir(cwd);
-  const env = fixtureEnvironment({ DATAMITSU_CACHE_DIR: path.join(base, "cache") });
+  const env = fixtureEnvironment({
+    DATAMITSU_CACHE_DIR: path.join(base, "cache"),
+    GITHUB_TOKEN: undefined,
+  });
   execFileSync("git", ["init", "--quiet", cwd], { env });
   await writeFile(path.join(cwd, "datamitsu.config.js"), bundle);
   const result = spawnSync(executable, ["init"], { cwd, encoding: "utf8", env });

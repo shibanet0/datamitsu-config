@@ -17,7 +17,7 @@ export function installedBunApp(name: string) {
   const root = resolve(import.meta.dirname, "../../..");
   const result = spawnSync(
     process.execPath,
-    [resolve(root, "bin/datamitsu.js"), "source", "status", "--json"],
+    [resolve(root, "packages/datamitsu-config/bin/datamitsu.js"), "source", "status", "--json"],
     { cwd: root, encoding: "utf8", env: fixtureEnvironment() },
   );
   if (result.status !== 0) {

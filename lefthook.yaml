@@ -3,38 +3,38 @@ pre-commit:
   commands:
     datamitsu-init:
       priority: 10
-      run: node bin/datamitsu.js init
+      run: node packages/datamitsu-config/bin/datamitsu.js init
     ensure configs:
       priority: 15
       run: pnpm dm config reconcile --create-missing --no-verify-hash
       stage_fixed: true
     sync-datamitsu-version:
       priority: 20
-      run: "node bin/datamitsu.js exec task -- sync:datamitsu-version && node bin/datamitsu.js exec task -- docker:generate && git add datamitsu.config.ts src/datamitsu-config/datamitsu-config.ts src/datamitsu-config/parsers.ts docker/Dockerfile docker/Dockerfile.alpine docker/oci-map.json docker/oci-map.alpine.json"
+      run: "node packages/datamitsu-config/bin/datamitsu.js exec task -- sync:datamitsu-version && node packages/datamitsu-config/bin/datamitsu.js exec task -- docker:generate && git add datamitsu.config.ts src/datamitsu-config/datamitsu-config.ts src/datamitsu-config/parsers.ts docker/Dockerfile docker/Dockerfile.alpine docker/oci-map.json docker/oci-map.alpine.json"
       stage_fixed: true
     docs-generate:
       priority: 30
-      run: "node bin/datamitsu.js exec task -- docs:generate && git add website/reference/apps.md website/reference/tools.md website/reference/project-types.md website/reference/managed-configs.md"
+      run: "node packages/datamitsu-config/bin/datamitsu.js exec task -- docs:generate && git add website/content/reference/apps.md website/content/reference/tools.md website/content/reference/project-types.md website/content/reference/managed-configs.md"
       stage_fixed: true
     datamitsu-check:
       priority: 40
-      run: node bin/datamitsu.js check --file-scoped
+      run: node packages/datamitsu-config/bin/datamitsu.js check --file-scoped
       stage_fixed: true
     build:
       priority: 50
-      run: "node bin/datamitsu.js exec task -- build"
+      run: "pnpm build"
       stage_fixed: false
     validate-blocklist:
       priority: 100
-      run: "node bin/datamitsu.js exec task -- validate:blocklist"
+      run: "node packages/datamitsu-config/bin/datamitsu.js exec task -- validate:blocklist"
       stage_fixed: false
     validate-parsers:
       priority: 105
-      run: "node bin/datamitsu.js exec task -- validate:parsers"
+      run: "node packages/datamitsu-config/bin/datamitsu.js exec task -- validate:parsers"
       stage_fixed: false
     validate-rule-inventory:
       priority: 110
-      run: "node bin/datamitsu.js exec task -- validate:rule-inventory"
+      run: "node packages/datamitsu-config/bin/datamitsu.js exec task -- validate:rule-inventory"
       stage_fixed: false
     test:
       priority: 200
@@ -43,7 +43,7 @@ pre-commit:
 commit-msg:
   commands:
     lint commit message:
-      run: "node bin/datamitsu.js exec commitlint -- --edit {1}"
+      run: "node packages/datamitsu-config/bin/datamitsu.js exec commitlint -- --edit {1}"
 post-checkout:
   commands:
     install deps:
@@ -51,5 +51,5 @@ post-checkout:
       run: pnpm i -y
     init datamitsu:
       priority: 2
-      run: node bin/datamitsu.js init
+      run: node packages/datamitsu-config/bin/datamitsu.js init
   parallel: false

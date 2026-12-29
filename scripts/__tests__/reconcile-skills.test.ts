@@ -1,8 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { dirname, join, resolve } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { parse } from "yaml";
 
@@ -10,13 +9,8 @@ import { fixtureEnvironment } from "../../src/apps/test-support/env.js";
 import { SKILLS } from "../../src/datamitsu-config/skills.js";
 
 const ROOT = join(import.meta.dirname, "../..");
-const CORE_CLI = join(
-  dirname(fileURLToPath(import.meta.resolve("@datamitsu/datamitsu/package.json"))),
-  "bin/index.js",
-);
 const fixtures: string[] = [];
 
-const baseConfigPath = join(ROOT, "datamitsu.config.base.js");
 afterEach(() => {
   for (const fixture of fixtures.splice(0)) {
     rmSync(fixture, { force: true, recursive: true });
@@ -65,7 +59,7 @@ function getConfig(input) {
     const customPrompt = "# Project-specific prompt\n";
     writeFileSync(join(prompts, "custom.md"), customPrompt);
 
-    const args = [CORE_CLI, "--before-config", join(ROOT, "datamitsu.config.base.js"), "init"];
+    const args = [resolve(ROOT, "packages/datamitsu-config/bin/datamitsu.js"), "init"];
     execFileSync(process.execPath, args, { cwd, env, stdio: "pipe" });
 
     for (const skill of SKILLS) {
@@ -88,7 +82,15 @@ function getConfig(input) {
       const instructions = `.datamitsu/ai/skills/${skill.name}/instructions.md`;
       expect(content).toContain(instructions);
       expect(claude).toContain(instructions);
-      expect(readFileSync(join(cwd, instructions), "utf8")).toMatch(/^# /u);
+      const installedInstructions = readFileSync(join(cwd, instructions), "utf8");
+      expect(installedInstructions).toMatch(/^# /u);
+      for (const [file, text] of [
+        [skillPath, content],
+        [`${name} Claude adapter`, claude],
+        [instructions, installedInstructions],
+      ]) {
+        expect(text, file).not.toMatch(/https?:\/\//u);
+      }
       expect(claudeMetadata).not.toHaveProperty("claude-description");
       if (skill.name === "backlog") {
         expect(claudeMetadata.description).not.toBe(metadata.description);
@@ -101,7 +103,7 @@ function getConfig(input) {
       readFileSync(join(cwd, ".agents/skills", `dm-${skill.name}`, "SKILL.md"), "utf8"),
     );
     execFileSync(process.execPath, args, { cwd, env, stdio: "pipe" });
-    execFileSync(process.execPath, [...args.slice(0, -1), "config", "reconcile", "--skip-fix"], {
+    execFileSync(process.execPath, [args[0]!, "config", "reconcile", "--skip-fix"], {
       cwd,
       env,
       stdio: "pipe",
@@ -133,13 +135,15 @@ function getConfig(input) {
 `,
     );
 
-    const cli = [CORE_CLI, "--before-config", baseConfigPath];
+    const cli = [resolve(ROOT, "packages/datamitsu-config/bin/datamitsu.js")];
     execFileSync(process.execPath, [...cli, "init"], { cwd, env, stdio: "pipe" });
     const resourcesRoot = join(cwd, ".datamitsu/ai/skills");
     const installed = SKILLS.flatMap((skill) =>
       Object.entries(skill.references).map(([name, contents]) => {
         const resource = join(resourcesRoot, skill.name, "references", name);
-        expect(readFileSync(resource, "utf8")).toBe(contents);
+        const installedReference = readFileSync(resource, "utf8");
+        expect(installedReference).toBe(contents);
+        if (name.endsWith(".md")) expect(installedReference, resource).not.toMatch(/https?:\/\//u);
         return [skill.name, name, contents] as const;
       }),
     );
@@ -157,6 +161,15 @@ function getConfig(input) {
         ),
       ).toContain("Go");
     }
+    const multiRepoInstructions = join(resourcesRoot, "multi-repo-changes", "instructions.md");
+    const examplePath = /\[transformation examples\]\(([^)]+)\)/u.exec(
+      readFileSync(multiRepoInstructions, "utf8"),
+    )?.[1];
+    expect(examplePath).toBe("references/examples.md");
+    const examples = readFileSync(join(dirname(multiRepoInstructions), examplePath!), "utf8");
+    expect(examples).toContain("## Replace an exact Docker base image");
+    expect(examples).toContain("## Update an exact JSON dependency pin");
+
     const skillPaths = SKILLS.flatMap((skill) =>
       [".agents/skills", ".claude/skills"].map((root) =>
         join(cwd, root, skill.managedName, "SKILL.md"),

@@ -1,9 +1,9 @@
 {
   "compilerOptions": {
     "declarationMap": false,
-    "outDir": "./dist",
+    "outDir": "./packages/datamitsu-config/dist",
     "rootDir": "./src",
-    "tsBuildInfoFile": "./tsconfig.tsbuildinfo",
+    "tsBuildInfoFile": "./.cache/tsconfig.tsbuildinfo",
     "types": [
       "node"
     ]
@@ -12,7 +12,7 @@
     "node_modules",
     "dist"
   ],
-  "extends": "./tsconfig/shared-library.json",
+  "extends": "./packages/datamitsu-config/tsconfig/shared-library.json",
   "include": [
     "src",
     "src/**/*.json",
