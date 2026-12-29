@@ -16,7 +16,8 @@ install on each selected interpreter before removing a compatibility binding.
 The managed JDK 27 deliberately drops macOS x64; the remaining JVM platform loss is accepted,
 not an asset-detection error. Do not suppress ktlint's upstream JVM startup warnings.
 
-golangci-lint is a locked Go app built with the managed Go runtime, not a binary
-release entry. Keep its compiler at least as new as the Go version being analyzed:
-the standard importer embedded in Go 1.27.0 cannot read the V5 export data introduced
-in Go 1.27.2. Do not disable `gocritic` or restore the prebuilt executable as a fix.
+golangci-lint uses upstream release binaries. Version 2.16.0 was built with Go 1.27.4,
+which can read the V5 export data introduced in Go 1.27.2. When updating the linter or
+the Go runtime, check the compiler reported by `golangci-lint version` and run the
+linter with `gocritic` enabled against code loaded with the selected Go SDK. Keep
+the SDK on PATH: provisioning the linter does not select `go` for its subprocesses.

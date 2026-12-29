@@ -32,9 +32,8 @@ const LABELS: Record<string, string> = {
  * Build-time ARGs. The generator emits each as an `ARG`→`ENV` in a `dm-build` stage that every
  * install stage derives from, so `datamitsu install` inherits it; the final image is built FROM
  * `dm-base`, so these never leak into the shipped image. The timeout is raised above the 600s
- * default so heavy tools don't time out under parallel download contention, and high enough for
- * source-built Go apps (golangci-lint compiles ~1500 packages). Overridable at build time via
- * `docker build --build-arg DATAMITSU_INSTALL_TIMEOUT=…`.
+ * default so heavy tools don't time out under parallel download contention or source preparation.
+ * Overridable at build time via `docker build --build-arg DATAMITSU_INSTALL_TIMEOUT=…`.
  */
 const BUILD_ARGS: Record<string, string> = {
   DATAMITSU_INSTALL_TIMEOUT: "3600",
@@ -87,6 +86,7 @@ const VARIANTS: { flags: string[]; forceInclude: string[]; ociMap: string; outpu
       "gcrane",
       "gitleaks",
       "golang-migrate",
+      "golangci-lint",
       "goose",
       "grpcurl",
       "grype",

@@ -408,11 +408,11 @@ checkout's caches without deleting installed tools. Stop affected tools before
 clearing; refresh source mode if its farm was removed, and rerun `init` for
 working directories with provider symlinks into a removed cache.
 
-golangci-lint is built from its locked Go module using the configured Go runtime,
-rather than downloaded as a prebuilt executable. Its compiler must be at least as
-new as the Go version it analyzes: the standard importer embedded in an older
-compiler may not decode newer export data. Keep the managed Go runtime aligned
-with the projects you lint; disabling `gocritic` is not the compatibility fix.
+Datamitsu installs the golangci-lint release binary without rebuilding it.
+Keep a compatible Go SDK on `PATH`: the linter calls `go` to load your project.
+If package loading fails with an export-data version error, check the compiler
+in `pnpm dm exec golangci-lint -- version` and update to a linter build that
+supports your SDK. Disabling `gocritic` is not the compatibility fix.
 
 ### Go linter migration
 

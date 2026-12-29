@@ -5,7 +5,6 @@ import { data as oxlintConfigArchive } from "@datamitsu-build/inline-tools/oxlin
 import { commitlintApp } from "./apps/commitlint";
 import { cspellApp } from "./apps/cspell";
 import { eslintApp } from "./apps/eslint";
-import { golangciLintApp } from "./apps/golangci-lint";
 import { knipApp } from "./apps/knip";
 import { lefthookProxyApp } from "./apps/lefthook-proxy";
 import { lefthookSortApp } from "./apps/lefthook-sort";
@@ -69,6 +68,7 @@ const binaryApps = Object.entries(binaryBinariesJSON).reduce<BinManager.MapOfApp
         "crane",
         "dasel",
         "gcrane",
+        "golangci-lint",
         "kube-linter",
         "multi-gitter",
         "scorecard",
@@ -371,7 +371,6 @@ const allApps: BinManager.MapOfApps = {
     },
   },
   eslint: eslintApp,
-  "golangci-lint": golangciLintApp,
   govulncheck: {
     // https://pkg.go.dev/golang.org/x/vuln/cmd/govulncheck
     description: "Govulncheck reports known vulnerabilities that affect Go code.",

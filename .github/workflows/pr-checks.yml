@@ -46,9 +46,7 @@ jobs:
     name: Docker Build Test
     needs:
       - build-verify
-    # Each arch builds natively on its own runner: under QEMU the arm64 leg
-    # cannot finish the source-built Go apps (golangci-lint) inside any
-    # reasonable DATAMITSU_INSTALL_TIMEOUT — module downloads alone outrun it.
+    # Build and smoke-test each architecture on a native runner.
     runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
     steps:
       - name: Checkout
