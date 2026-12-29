@@ -142,6 +142,8 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup environment
         uses: ./.github/actions/setup-environment
+      - name: Compile skill references for link checks
+        run: pnpm --filter @datamitsu-build/skills run generate:skills
       - name: Run lint
         run: pnpm dm lint --fail-fast=false
       # `validate` rather than `validate:blocklist` alone: the parser pin and the rule-inventory
