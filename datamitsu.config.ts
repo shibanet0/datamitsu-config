@@ -16,8 +16,6 @@ const _getConfig = (config: config.Config): config.Config => ({
       },
     },
   },
-  // ejectable config lives in .datamitsu/configs/.
-  ejectConfigs: ["droast", "ls-lint", "yamlfmt"],
   managedConfigs: {
     ...config.managedConfigs,
     ".markdownlint-cli2.mjs": {
@@ -28,12 +26,12 @@ const _getConfig = (config: config.Config): config.Config => ({
 export default defineConfig((base) => ({
   ...base,
   /**
-   * \`website/reference/\` is written by \`scripts/generate-docs-*.ts\` from \`dm config show\`, so a
+   * \`website/content/reference/\` is written by \`scripts/generate-docs-*.ts\` from \`dm config show\`, so a
    * finding there is a finding about the generator, not about a document anyone can edit — and the
    * fix would be overwritten by the next \`task refresh\`. The generators sanitize tool descriptions
    * rather than author prose, which is where the bare URLs come from.
    */
-  ignores: ["website/reference/**"],
+  ignores: ["website/content/reference/**"],
 }));
 `,
       expectChainHash: "xxh3:954a3802abda0d1d14c4900bf694a4f3",
@@ -78,14 +76,18 @@ skip = ["DF012", "DF022"]
     },
     "eslint.config.mjs": {
       ...config.managedConfigs?.["eslint.config.mjs"],
-      content: () => /* js */ `import { globalIgnores } from "@eslint/config-helpers";
+      content: (context) => {
+        if (!context.isRoot)
+          return config.managedConfigs?.["eslint.config.mjs"]?.content?.(context);
+
+        return /* js */ `import { globalIgnores } from "@eslint/config-helpers";
 
 import { defineConfig } from "./.datamitsu/eslint.config.mjs";
 import packageJSON from "./package.json" with { type: "json" };
 
 const config = await defineConfig(
   /**
-   * @type {import("./dist/type-fest").PackageJson}
+   * @type {import("./packages/datamitsu-config/dist/type-fest").PackageJson}
    */ (packageJSON),
   undefined,
   {
@@ -107,8 +109,9 @@ export default [
   globalIgnores([".datamitsu/", "dist-*/"]),
   ...config,
 ];
-`,
-      expectChainHash: "xxh3:ea24f762083724bd24ff7b682423d630",
+`;
+      },
+      expectChainHash: "xxh3:343425fda754da76130bf0cfce95cd04",
     },
     "knip.config.js": {
       ...config.managedConfigs?.["knip.config.js"],
@@ -121,7 +124,7 @@ export default defineConfig((prev) => ({
   ...prev,
   entry: [
     ...(prev.entry ?? []),
-    // One tsdown config per inline-config bundle; see tsdown.config.*.ts.
+    // Bundle entrypoints are passed to tsdown through workspace build configs.
     "src/apps/*/index.ts",
     "src/datamitsu-api/index.ts",
     "src/datamitsu-config/datamitsu-config.ts",
@@ -129,11 +132,10 @@ export default defineConfig((prev) => ({
     "src/type-fest/index.ts",
     "src/type-fest/globals/index.ts",
     // Build-time generators, run from Taskfile.yaml rather than imported.
-    "scripts/*.ts",
-    "bin/*.js",
-    "tsdown.config*.ts",
-    "vitest.config.ts",
-    "vitest.setup.ts",
+    "scripts/*.{mjs,ts}",
+    "scripts/bundling/tsdown.config*.ts",
+    "tests/vitest.config.ts",
+    "tests/vitest.setup.ts",
   ],
 
   ignore: [
@@ -141,6 +143,22 @@ export default defineConfig((prev) => ({
     // Spawned by path from proxy.test.ts, never imported.
     "src/apps/lefthook-proxy/__tests__/fixtures/fake-upstream.mjs",
   ],
+
+  workspaces: {
+    ...prev.workspaces,
+    "packages/datamitsu-config": {
+      entry: ["dist/s0/index.js"],
+      // The launcher resolves tsx dynamically; Turbo reads the archive build edges from the manifest.
+      ignoreDependencies: ["tsx", "@datamitsu-build/inline-tools", "@datamitsu-build/lefthook-sort"],
+    },
+    "**": {
+      ...prev.workspaces?.["**"],
+      entry: [...(prev.workspaces?.["**"]?.entry ?? []), "tsdown.config.ts"],
+    },
+  },
+
+  // The OCI bundle workflow installs Go with setup-go, not pnpm.
+  ignoreBinaries: [...(prev.ignoreBinaries ?? []), "go"],
 
   ignoreDependencies: [
     ...(prev.ignoreDependencies ?? []),
@@ -219,7 +237,7 @@ export default defineConfig((prev) => ({
   // knip resolves a script's paths against the file that names it, so
   // \`bin/datamitsu.js\` in a package.json script is looked for under scripts/;
   // the s0 one is written relative to the bundle in dist/, not to its source.
-  ignoreUnresolved: [...(prev.ignoreUnresolved ?? []), "bin/datamitsu.js", "../../bin/datamitsu.js"],
+  ignoreUnresolved: [...(prev.ignoreUnresolved ?? []), "packages/datamitsu-config/bin/datamitsu.js", "../../bin/datamitsu.js"],
 }));
 `,
       expectChainHash: "xxh3:3367bb8a2b161dfca86bb5eaf61bb486",
@@ -231,38 +249,38 @@ pre-commit:
   commands:
     datamitsu-init:
       priority: 10
-      run: node bin/datamitsu.js init
+      run: node packages/datamitsu-config/bin/datamitsu.js init
     ensure configs:
       priority: 15
       run: pnpm dm config reconcile --create-missing --no-verify-hash
       stage_fixed: true
     sync-datamitsu-version:
       priority: 20
-      run: "node bin/datamitsu.js exec task -- sync:datamitsu-version && node bin/datamitsu.js exec task -- docker:generate && git add datamitsu.config.ts src/datamitsu-config/datamitsu-config.ts src/datamitsu-config/parsers.ts docker/Dockerfile docker/Dockerfile.alpine docker/oci-map.json docker/oci-map.alpine.json"
+      run: "node packages/datamitsu-config/bin/datamitsu.js exec task -- sync:datamitsu-version && node packages/datamitsu-config/bin/datamitsu.js exec task -- docker:generate && git add datamitsu.config.ts src/datamitsu-config/datamitsu-config.ts src/datamitsu-config/parsers.ts docker/Dockerfile docker/Dockerfile.alpine docker/oci-map.json docker/oci-map.alpine.json"
       stage_fixed: true
     docs-generate:
       priority: 30
-      run: "node bin/datamitsu.js exec task -- docs:generate && git add website/reference/apps.md website/reference/tools.md website/reference/project-types.md website/reference/managed-configs.md"
+      run: "node packages/datamitsu-config/bin/datamitsu.js exec task -- docs:generate && git add website/content/reference/apps.md website/content/reference/tools.md website/content/reference/project-types.md website/content/reference/managed-configs.md"
       stage_fixed: true
     datamitsu-check:
       priority: 40
-      run: node bin/datamitsu.js check --file-scoped
+      run: node packages/datamitsu-config/bin/datamitsu.js check --file-scoped
       stage_fixed: true
     build:
       priority: 50
-      run: "node bin/datamitsu.js exec task -- build"
+      run: "pnpm build"
       stage_fixed: false
     validate-blocklist:
       priority: 100
-      run: "node bin/datamitsu.js exec task -- validate:blocklist"
+      run: "node packages/datamitsu-config/bin/datamitsu.js exec task -- validate:blocklist"
       stage_fixed: false
     validate-parsers:
       priority: 105
-      run: "node bin/datamitsu.js exec task -- validate:parsers"
+      run: "node packages/datamitsu-config/bin/datamitsu.js exec task -- validate:parsers"
       stage_fixed: false
     validate-rule-inventory:
       priority: 110
-      run: "node bin/datamitsu.js exec task -- validate:rule-inventory"
+      run: "node packages/datamitsu-config/bin/datamitsu.js exec task -- validate:rule-inventory"
       stage_fixed: false
     test:
       priority: 200
@@ -271,7 +289,7 @@ pre-commit:
 commit-msg:
   commands:
     lint commit message:
-      run: "node bin/datamitsu.js exec commitlint -- --edit {1}"
+      run: "node packages/datamitsu-config/bin/datamitsu.js exec commitlint -- --edit {1}"
 post-checkout:
   commands:
     install deps:
@@ -279,76 +297,25 @@ post-checkout:
       run: pnpm i -y
     init datamitsu:
       priority: 2
-      run: node bin/datamitsu.js init
+      run: node packages/datamitsu-config/bin/datamitsu.js init
   parallel: false
 `,
       // No expectChainHash here, deliberately: the upstream render embeds
       // facts().binaryCommand, which depends on how reconcile was invoked
-      // (pnpm dm vs node bin/datamitsu.js), so a pin would fail under any
+      // (pnpm dm vs node packages/datamitsu-config/bin/datamitsu.js), so a pin would fail under any
       // other invocation channel than the one that computed it. The override
       // below fully replaces the content, which is the drift protection.
     },
     "package.json": {
       ...config.managedConfigs?.["package.json"],
       content: () => /* json */ `{
-  "name": "@shibanet0/datamitsu-config",
-  "version": "0.0.3-alpha-28",
-  "description": "Shared datamitsu configuration with 79+ managed development tools",
-  "keywords": [],
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/shibanet0/datamitsu-config"
-  },
-  "license": "MIT",
-  "author": "Alexander Svinarev <shibanet0@gmail.com> (shibanet0.com)",
+  "name": "datamitsu-config-workspace",
+  "private": true,
   "type": "module",
-  "exports": {
-    ".": {
-      "types": "./dist/datamitsu-api/index.d.ts",
-      "default": "./dist/datamitsu-api/index.js"
-    },
-    "./package.json": "./package.json",
-    "./tsconfig/base.json": "./tsconfig/base.json",
-    "./tsconfig/infra-pulumi.json": "./tsconfig/infra-pulumi.json",
-    "./tsconfig/library.json": "./tsconfig/library.json",
-    "./tsconfig/nextjs.json": "./tsconfig/nextjs.json",
-    "./tsconfig/react-library.json": "./tsconfig/react-library.json",
-    "./tsconfig/service-worker.json": "./tsconfig/service-worker.json",
-    "./tsconfig/service.json": "./tsconfig/service.json",
-    "./tsconfig/shared-library.json": "./tsconfig/shared-library.json",
-    "./tsconfig/shared-react-library.json": "./tsconfig/shared-react-library.json",
-    "./type-fest": {
-      "import": {
-        "types": "./dist/type-fest/index.d.ts"
-      }
-    },
-    "./type-fest/globals": {
-      "import": {
-        "types": "./dist/type-fest/globals/index.d.ts"
-      }
-    }
-  },
-  "bin": {
-    "datamitsu": "bin/datamitsu.js",
-    "dm": "bin/datamitsu.js",
-    "s0": "bin/s0.js",
-    "tsc": "bin/tsc.js",
-    "tsx": "bin/tsx.js"
-  },
-  "files": [
-    "datamitsu.config.base.js",
-    "datamitsu.config.js",
-    "datamitsu.config.oci-ghcr.js",
-    "datamitsu.config.oci-dockerhub.js",
-    "datamitsu.config.d.ts",
-    "tsconfig/**",
-    "dist/**",
-    "bin/**"
-  ],
   "scripts": {
     "build": "./node_modules/.bin/datamitsu --no-auto-config exec task -- build",
-    "build:local": "pnpm run build && cp ./datamitsu.config.base.js ~/ghq/github.com/datamitsu/datamitsu/node_modules/@shibanet0/datamitsu-config/datamitsu.config.js",
-    "datamitsu": "DATAMITSU_DEV_MODE=true DATAMITSU_PACKAGE_NAME=\\\"./dist\\\" bin/datamitsu.js --binary-command \\\"pnpm dm\\\"",
+    "build:local": "pnpm run build && cp ./packages/datamitsu-config/datamitsu.config.base.js ~/ghq/github.com/datamitsu/datamitsu/node_modules/@shibanet0/datamitsu-config/datamitsu.config.js",
+    "datamitsu": "DATAMITSU_DEV_MODE=true DATAMITSU_PACKAGE_NAME=\\"./packages/datamitsu-config/dist\\" packages/datamitsu-config/bin/datamitsu.js --binary-command \\"pnpm dm\\"",
     "dm": "pnpm --silent datamitsu",
     "docker:build": "pnpm run docker:build:amd64 && pnpm run docker:build:alpine:amd64 && pnpm run docker:build:arm64 && pnpm run docker:build:alpine:arm64",
     "docker:build:alpine:amd64": "pnpm run docker:builder && node scripts/docker-build.ts alpine:amd64",
@@ -356,13 +323,11 @@ post-checkout:
     "docker:build:amd64": "pnpm run docker:builder && node scripts/docker-build.ts amd64",
     "docker:build:arm64": "pnpm run docker:builder && node scripts/docker-build.ts arm64",
     "docker:builder": "docker buildx inspect dm-config-local >/dev/null 2>&1 || docker buildx create --name dm-config-local --driver docker-container --driver-opt network=host --config docker/buildkitd.toml --bootstrap",
-    "prepack": "pnpm build && cp datamitsu.config.base.js datamitsu.config.js && clean-pkg-json clean && node scripts/resolve-publish-catalog.ts",
-    "postpack": "clean-pkg-json restore && rm -f datamitsu.config.js",
     "prepare": "pnpm run build INIT_QUIET=true",
-    "test": "vitest run",
-    "test:coverage": "vitest run --coverage",
-    "test:update": "vitest run --update",
-    "test:watch": "vitest watch"
+    "test": "vitest run --config tests/vitest.config.ts",
+    "test:coverage": "vitest run --config tests/vitest.config.ts --coverage",
+    "test:update": "vitest run --config tests/vitest.config.ts --update",
+    "test:watch": "vitest watch --config tests/vitest.config.ts"
   },
   "dependencies": {
     "@datamitsu/datamitsu": "catalog:",
@@ -380,13 +345,14 @@ post-checkout:
     "@commitlint/config-conventional": "21.3.0",
     "@commitlint/format": "21.3.0",
     "@commitlint/types": "21.3.0",
+    "@datamitsu-build/inline-tools": "workspace:*",
+    "@datamitsu-build/lefthook-sort": "workspace:*",
     "@e18e/eslint-plugin": "0.8.1",
     "@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
     "@eslint-react/eslint-plugin": "5.30.9",
     "@eslint/config-helpers": "0.7.0",
     "@eslint/js": "10.0.1",
     "@next/eslint-plugin-next": "16.5.1",
-    "@ovineko/clean-pkg-json": "0.0.4",
     "@prettier/plugin-xml": "3.4.2",
     "@stylistic/eslint-plugin": "6.1.0",
     "@types/node": "26.6.12",
@@ -454,9 +420,10 @@ post-checkout:
     "remove-markdown": "0.8.3",
     "stylelint": "18.2.0",
     "svelte": "5.61.0",
-    "tsdown": "0.23.10",
+    "tsdown": "catalog:",
+    "turbo": "catalog:",
     "typescript-eslint": "8.76.0",
-    "unrun": "0.3.1",
+    "unrun": "catalog:",
     "vitest": "5.1.2",
     "yaml": "2.9.1"
   },
@@ -473,9 +440,9 @@ post-checkout:
   }
 }
 `,
-      expectChainHash: "xxh3:74c5309f4d82dde7c500a80bd67b86be",
+      expectChainHash: "xxh3:77618150c9409516d32f80a97a2ba99c",
+      scope: "git-root",
     },
-    // This root package does not depend on itself, so its workspace catalog omits the upstream self entry.
     "pnpm-workspace.yaml": {
       ...config.managedConfigs?.["pnpm-workspace.yaml"],
       content: () => /*yaml*/ `allowBuilds:
@@ -499,7 +466,6 @@ catalog:
   "@eslint/config-helpers": 0.7.0
   "@eslint/js": 10.0.1
   "@next/eslint-plugin-next": 16.4.6
-  "@ovineko/clean-pkg-json": 0.0.4
   "@prettier/plugin-xml": 3.4.2
   "@stylistic/eslint-plugin": 6.0.1
   "@types/node": 26.6.12
@@ -573,6 +539,7 @@ catalog:
   svelte: 5.59.2
   tsdown: 0.23.10
   tsx: 4.23.16
+  turbo: 2.11.16
   type-fest: 6.0.3
   typescript: 6.0.3
   typescript-eslint: 8.74.0
@@ -606,6 +573,8 @@ packageExtensions:
   eslint-plugin-compat:
     dependencies:
       caniuse-lite: "*"
+packages:
+  - packages/*
 permissions:
   tsdown:
     skills: false
@@ -623,7 +592,11 @@ updateNotifier: false
 verifyDepsBeforeRun: install
 verifyStoreIntegrity: true
 `,
-      expectChainHash: "xxh3:224546d97b01c3949141feaf24ccadbd",
+      expectChainHash: "xxh3:bfdd1e9c3c981ccb74c545c1975a2e47",
+    },
+    "turbo.json": {
+      ...config.managedConfigs?.["turbo.json"],
+      content: ({ originalContent }) => originalContent,
     },
   },
   tools: {

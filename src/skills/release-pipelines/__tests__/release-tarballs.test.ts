@@ -295,7 +295,7 @@ describe("offline npm tarball consumers", () => {
       const { expected, preparation, records } = JSON.parse(
         readFileSync(
           new URL(
-            "../../../../skills-chunks/release-pipelines/references/example.json",
+            "../../../../resources/ai/skills-chunks/release-pipelines/references/example.json",
             import.meta.url,
           ),
           "utf8",

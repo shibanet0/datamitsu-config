@@ -6,10 +6,11 @@
  * coverage for auto-discovery and `getBeforeConfigs()` layering.
  *
  * The isolated pnpm store keeps reconcile/init patches off the developer's global store. The
- * wrapper artifact is packed from built outputs in a disposable copy so prepack transforms cannot
- * touch the source checkout.
+ * wrapper comes from the same staged directory format as the release artifact, and npm packing
+ * cannot touch the source checkout.
  *
  * Usage: node scripts/test-fresh-init.ts [--keep] [--verbose] [--core-dev-link <path>]
+ * [--prepared-package <dir>]
  */
 import { execa } from "execa";
 import {
@@ -22,7 +23,6 @@ import {
   realpath,
   rm,
   stat,
-  symlink,
   writeFile,
 } from "node:fs/promises";
 import { createRequire } from "node:module";
@@ -32,9 +32,16 @@ import { isDeepStrictEqual } from "node:util";
 import { parseAllDocuments as parseYamlDocuments } from "yaml";
 
 import { fixtureEnvironment } from "../src/apps/test-support/env.ts";
+import { publicPackageDir } from "./lib/public-package.ts";
+import { stageNpmPackage } from "./stage-npm-package.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
-const BASE_CONFIG = path.join(ROOT, "datamitsu.config.base.js");
+const preparedIndex = process.argv.indexOf("--prepared-package");
+const preparedPackage = preparedIndex === -1 ? undefined : process.argv[preparedIndex + 1];
+if (preparedIndex !== -1 && (!preparedPackage || preparedPackage.startsWith("--"))) {
+  throw new Error("--prepared-package requires a directory");
+}
+const BASE_CONFIG = path.join(preparedPackage ?? publicPackageDir, "datamitsu.config.base.js");
 
 // Tools a from-scratch repo has nothing to feed yet: prose/spell linters without
 // project dictionaries (vale, harper-cli, cspell) and knip (no src/ tree). They
@@ -129,7 +136,7 @@ async function main(): Promise<void> {
   if (!(await exists(BASE_CONFIG))) {
     throw new Error(`Missing ${path.relative(ROOT, BASE_CONFIG)} — run \`pnpm build\` first.`);
   }
-  const base = await mkdtemp(path.join(tmpdir(), "datamitsu-fresh-init-"));
+  const base = await mkdtemp(path.join(await realpath(tmpdir()), "datamitsu-fresh-init-"));
   const work = path.join(base, "repo");
   const storeDir = path.join(base, "store");
   const packageDir = path.join(base, "package");
@@ -145,8 +152,13 @@ async function main(): Promise<void> {
   }
 
   try {
-    const packageJson = JSON.parse(await readFile(path.join(ROOT, "package.json"), "utf8")) as {
-      files: string[];
+    if (preparedPackage) {
+      await cp(preparedPackage, packRoot, { recursive: true });
+    } else {
+      await stageNpmPackage(packRoot);
+    }
+    const packageJson = JSON.parse(await readFile(path.join(packRoot, "package.json"), "utf8")) as {
+      dependencies?: Record<string, string>;
       name: string;
       version: string;
     };
@@ -154,66 +166,12 @@ async function main(): Promise<void> {
       throw new Error(`unexpected wrapper package name: ${packageJson.name}`);
     }
 
-    // Apply the package's publish transforms to its declared files in a disposable copy.
-    await copyFile(path.join(ROOT, "package.json"), path.join(packRoot, "package.json"));
-    await copyFile(
-      path.join(ROOT, "pnpm-workspace.yaml"),
-      path.join(packRoot, "pnpm-workspace.yaml"),
-    );
-    await mkdir(path.join(packRoot, "scripts"));
-    await copyFile(
-      path.join(ROOT, "scripts", "resolve-publish-catalog.ts"),
-      path.join(packRoot, "scripts", "resolve-publish-catalog.ts"),
-    );
-    await symlink(
-      path.join(ROOT, "node_modules"),
-      path.join(packRoot, "node_modules"),
-      process.platform === "win32" ? "junction" : "dir",
-    );
-    for (const file of packageJson.files) {
-      const entry = file.endsWith("/**") ? file.slice(0, -3) : file;
-      const sourceEntry = entry === "datamitsu.config.js" ? "datamitsu.config.base.js" : entry;
-      const source = path.join(ROOT, sourceEntry);
-      if (!(await exists(source))) {
-        if (["bin", "datamitsu.config.base.js", "dist"].includes(sourceEntry)) {
-          throw new Error(
-            `Missing package artifact ${path.relative(ROOT, source)} — run \`pnpm build\` first.`,
-          );
-        }
-        continue;
-      }
-      await cp(source, path.join(packRoot, entry), { recursive: true });
-    }
-    for (const entry of ["README.md", "LICENSE"]) {
-      const source = path.join(ROOT, entry);
-      if (await exists(source)) await copyFile(source, path.join(packRoot, entry));
-    }
-    assertOk(
-      "clean publish manifest",
-      await run(
-        "clean publish manifest",
-        "pnpm",
-        ["exec", "clean-pkg-json", "clean"],
-        packRoot,
-        env,
-      ),
-    );
-    assertOk(
-      "resolve publish catalog",
-      await run(
-        "resolve publish catalog",
-        process.execPath,
-        ["scripts/resolve-publish-catalog.ts"],
-        packRoot,
-        env,
-      ),
-    );
     assertOk(
       "pack wrapper artifact",
       await run(
         "pack wrapper artifact",
-        "pnpm",
-        ["pack", "--ignore-scripts", "--pack-destination", packageDir],
+        process.execPath,
+        [path.join(ROOT, "scripts/pack-npm-package.mjs"), packRoot, packageDir],
         packRoot,
         env,
       ),
@@ -223,10 +181,7 @@ async function main(): Promise<void> {
       throw new Error(`expected one packed wrapper artifact, found ${archives.length}`);
     }
     const wrapperTarball = path.join(packageDir, archives[0]!);
-    const packedManifest = JSON.parse(
-      await readFile(path.join(packRoot, "package.json"), "utf8"),
-    ) as { dependencies?: Record<string, string> };
-    const publishedCoreVersion = packedManifest.dependencies?.["@datamitsu/datamitsu"];
+    const publishedCoreVersion = packageJson.dependencies?.["@datamitsu/datamitsu"];
     if (!publishedCoreVersion) throw new Error("packed wrapper has no pinned core dependency");
     let expectedCoreVersion = publishedCoreVersion;
     console.log(`Fresh-init smoke test · ${packageJson.name}@${packageJson.version}`); // cspell:disable-line
@@ -365,6 +320,51 @@ async function main(): Promise<void> {
     );
     if (!pnpmShim.replaceAll("\\", "/").includes("@shibanet0/datamitsu-config/bin/datamitsu.js")) {
       throw new Error("pnpm's local datamitsu shim does not target the installed wrapper package");
+    }
+    const probe = await mkdtemp(path.join(work, ".wrapper-api-"));
+    try {
+      await mkdir(path.join(probe, "src"));
+      await writeFile(
+        path.join(probe, "tsconfig.json"),
+        JSON.stringify({
+          extends: "@shibanet0/datamitsu-config/tsconfig/shared-library.json",
+          files: ["src/consumer.ts"],
+        }),
+      );
+      await writeFile(
+        path.join(probe, "src", "consumer.ts"),
+        'import { fix } from "@shibanet0/datamitsu-config";\nexport const runFix: typeof fix = fix;\n',
+      );
+      assertOk(
+        "installed API types and preset",
+        await run(
+          "installed API types and preset",
+          "pnpm",
+          ["exec", "tsc", "--noEmit", "--project", path.join(probe, "tsconfig.json")],
+          work,
+          env,
+        ),
+      );
+      assertOk(
+        "installed API import",
+        await run(
+          "installed API import",
+          process.execPath,
+          [
+            "--input-type=module",
+            "-e",
+            'import { fix } from "@shibanet0/datamitsu-config"; if (typeof fix !== "function") process.exit(1);',
+          ],
+          work,
+          env,
+        ),
+      );
+      assertOk(
+        "installed s0 binary",
+        await run("installed s0 binary", "pnpm", ["exec", "s0", "--help"], work, env),
+      );
+    } finally {
+      await rm(probe, { force: true, recursive: true });
     }
     const wrapperRequire = createRequire(path.join(wrapperRoot, "bin", "datamitsu.js"));
     const corePackageManifestPath = wrapperRequire.resolve("@datamitsu/datamitsu/package.json");
@@ -583,27 +583,12 @@ async function main(): Promise<void> {
     const lockPath = path.join(work, "pnpm-lock.yaml");
     const lockBeforeSync = await readFile(lockPath, "utf8");
     const wrapperOverridePath = path.relative(work, wrapperTarball).split(path.sep).join("/");
-    const wrapperOverrideLine = `  "@shibanet0/datamitsu-config": ${JSON.stringify(`file:${wrapperOverridePath}`)}\n`;
-    let workspaceWithWrapperOverride: string;
-    if (workspaceAfterReconcile.includes("overrides:\n")) {
-      workspaceWithWrapperOverride = workspaceAfterReconcile.replace(
-        "overrides:\n",
-        `overrides:\n${wrapperOverrideLine}`,
-      );
-    } else if (workspaceAfterReconcile.includes("packages:\n")) {
-      workspaceWithWrapperOverride = workspaceAfterReconcile.replace(
-        "packages:\n",
-        `overrides:\n${wrapperOverrideLine}packages:\n`,
-      );
-    } else {
-      throw new Error("reconciled workspace config has no insertion point for the scratch tarball");
-    }
-    if (workspaceWithWrapperOverride === workspaceAfterReconcile) {
-      throw new Error("could not reapply the packed-wrapper override in the disposable workspace");
-    }
-    const workspaceDocuments = parseYamlDocuments(workspaceWithWrapperOverride);
+    const workspaceDocuments = parseYamlDocuments(workspaceAfterReconcile);
     const workspacePolicy = workspaceDocuments[0];
-    if (!workspacePolicy) throw new Error("Missing reconciled workspace policy");
+    if (!workspacePolicy?.hasIn(["catalog", packageJson.name])) {
+      throw new Error("Missing reconciled wrapper catalog entry");
+    }
+    workspacePolicy.setIn(["catalog", packageJson.name], `file:${wrapperOverridePath}`);
     if (allowedReleaseAgeExclusions.length > 0) {
       const existing = workspacePolicy.get("minimumReleaseAgeExclude", true)?.toJSON() as
         | string[]

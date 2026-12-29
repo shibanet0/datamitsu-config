@@ -44,7 +44,7 @@ describe("datamitsuInvocation", () => {
     ).toEqual({
       args: [
         "--before-config",
-        resolve(projectRoot, "datamitsu.config.base.js"),
+        resolve(projectRoot, "packages/datamitsu-config/datamitsu.config.base.js"),
         "source",
         "status",
       ],
@@ -55,7 +55,7 @@ describe("datamitsuInvocation", () => {
   it("uses the normal wrapper which injects its own base config by default", () => {
     expect(datamitsuInvocation(["source", "status"], {}, projectRoot)).toEqual({
       args: ["source", "status"],
-      command: resolve(projectRoot, "bin/datamitsu.js"),
+      command: resolve(projectRoot, "packages/datamitsu-config/bin/datamitsu.js"),
     });
   });
 });

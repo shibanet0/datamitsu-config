@@ -83,7 +83,14 @@ function dmExec(app: string, args: string[], configPath?: string): string {
   const configArgs = configPath ? ["--config", configPath] : [];
   const result = spawnSync(
     process.execPath,
-    [resolve(root, "bin/datamitsu.js"), ...configArgs, "exec", app, "--", ...args],
+    [
+      resolve(root, "packages/datamitsu-config/bin/datamitsu.js"),
+      ...configArgs,
+      "exec",
+      app,
+      "--",
+      ...args,
+    ],
     { cwd: root, encoding: "utf8", maxBuffer: 64 << 20 },
   );
   if (result.status !== 0) {

@@ -1,6 +1,8 @@
 import fsPromise from "node:fs/promises";
 import path from "node:path";
 
+import { publicPackageDir } from "./lib/public-package.ts";
+
 const nodeVersionsPath = path.join(
   import.meta.dirname,
   "../src/datamitsu-config/registries/nodeVersions.json",
@@ -15,11 +17,14 @@ const nodeVersions = JSON.parse(await fsPromise.readFile(nodeVersionsPath, "utf8
   }
 >;
 
-const packageJson = JSON.parse(await fsPromise.readFile(packageJsonPath, "utf8")) as {
+interface Manifest {
   dependencies?: Record<string, string>;
   devDependencies?: Record<string, string>;
   packageManager?: string;
-};
+}
+const packageJson = JSON.parse(await fsPromise.readFile(packageJsonPath, "utf8")) as Manifest;
+const publicManifestPath = path.join(publicPackageDir, "package.json");
+const publicManifest = JSON.parse(await fsPromise.readFile(publicManifestPath, "utf8")) as Manifest;
 
 if (nodeVersions.pnpm.version && packageJson.packageManager?.startsWith("pnpm@")) {
   packageJson.packageManager = `pnpm@${nodeVersions.pnpm.version}`;
@@ -43,6 +48,9 @@ for (const [_, { packageName, version }] of Object.entries(nodeVersions)) {
   if (appOnlyPackages.has(packageName)) {
     continue;
   }
+  if (publicManifest.dependencies?.[packageName] !== undefined) {
+    publicManifest.dependencies[packageName] = version;
+  }
   if (packageJson.dependencies?.[packageName] !== undefined) {
     packageJson.dependencies[packageName] = version;
   }
@@ -52,3 +60,9 @@ for (const [_, { packageName, version }] of Object.entries(nodeVersions)) {
 }
 
 await fsPromise.writeFile(packageJsonPath, JSON.stringify(packageJson, null, 2) + "\n", "utf8");
+
+await fsPromise.writeFile(
+  publicManifestPath,
+  JSON.stringify(publicManifest, null, 2) + "\n",
+  "utf8",
+);

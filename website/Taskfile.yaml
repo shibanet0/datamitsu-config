@@ -1,0 +1,44 @@
+tasks:
+  build:
+    cmds:
+      - pnpm dm exec zensical -- build --config-file website/zensical.toml
+      # After the build, not before: the atlas is written into website/site/, so it is served with the
+      # documentation and never enters git.
+      - task: inspector
+    desc: Build Zensical documentation site, with the Config Inspector atlas
+  clean:
+    cmds:
+      - rm -rf website/site/
+    desc: Clean generated site directory
+  generate:
+    deps:
+      - generate:apps
+      - generate:tools
+      - generate:project-types
+      - generate:managed-configs
+    desc: Generate all documentation
+  generate:apps:
+    cmds:
+      - node scripts/generate-docs-apps.ts
+    desc: Generate website/content/reference/apps.md from config
+  generate:managed-configs:
+    cmds:
+      - node scripts/generate-docs-managed-configs.ts
+    desc: Generate website/content/reference/managed-configs.md from the managed configs
+  generate:project-types:
+    cmds:
+      - node scripts/generate-docs-project-types.ts
+    desc: Generate website/content/reference/project-types.md from project config
+  generate:tools:
+    cmds:
+      - node scripts/generate-docs-tools.ts
+    desc: Generate website/content/reference/tools.md from tools config
+  inspector:
+    cmds:
+      - node scripts/export-inspector.ts --out-dir website/site
+    desc: Export the Config Inspector (website/site/atlas.html, served at /atlas) and its manifest (requires `task build` first)
+  serve:
+    cmds:
+      - pnpm dm exec zensical -- serve --config-file website/zensical.toml --dev-addr 0.0.0.0:8000
+    desc: Serve documentation site locally (http://localhost:8000)
+version: "3"

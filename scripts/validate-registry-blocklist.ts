@@ -49,7 +49,7 @@ export function formatErrorReport(errors: ValidationError[]): string {
 
   lines.push("To fix:");
   lines.push("1. Remove blocked packages from registry files");
-  lines.push("2. Rebuild config: pnpm dm exec task -- build:datamitsu-config");
+  lines.push("2. Rebuild config: pnpm build");
   lines.push("3. Run validator: pnpm dm exec task -- validate:blocklist");
 
   return lines.join("\n");

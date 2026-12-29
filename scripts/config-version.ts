@@ -23,7 +23,7 @@ export function resolveDatamitsuConfigVersion(
 
 function readPackageVersion(): string {
   const manifest: unknown = JSON.parse(
-    readFileSync(resolve(import.meta.dirname, "../package.json"), "utf8"),
+    readFileSync(resolve(import.meta.dirname, "../packages/datamitsu-config/package.json"), "utf8"),
   );
   if (
     manifest &&

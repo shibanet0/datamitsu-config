@@ -1,0 +1,15 @@
+tasks:
+  codegen:
+    cmds:
+      # --bannerComment replaces json2ts's default header, keeping a disable for the sorting rules
+      # and saying why. The member order in this file is json2ts's, not ours, so perfectionist cannot
+      # be satisfied without editing generated output by hand. Named rather than blanket, so a
+      # different rule firing here later still surfaces.
+      - pnpm exec json2ts --input scripts/.cache/schemas/dependabot_2.0_schema.json --output src/datamitsu-config/managed-configs/dependabot_schema.d.ts --bannerComment "/* eslint-disable perfectionist/sort-interfaces, perfectionist/sort-modules, perfectionist/sort-object-types, perfectionist/sort-union-types */ /** Generated from dependabot_2.0_schema.json by \`task dependabot:codegen\` — do not edit. json2ts decides the member order, so the style rules cannot be satisfied here. */"
+    desc: Generate TypeScript types from the Dependabot JSON schema
+  sync:schema:
+    cmds:
+      - node scripts/sync-dependabot-schema.ts
+      - task: codegen
+    desc: Fetch the Dependabot 2.0 schema from schemastore.org and regenerate types
+version: "3"

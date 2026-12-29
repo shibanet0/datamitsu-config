@@ -1,16 +1,16 @@
 ---
 name: compact-agent-chunk
-description: Compact the shared agent-rule chunks in agents-md-chunks/ — find duplicates across layers and inside a single chunk, drop rationale and examples that change no behavior, move a rule to the narrowest layer that needs it, and shrink wording — without losing a rule, condition, exception, obligation or exact literal. Use whenever the user asks to compact, shrink, deduplicate, audit or reduce the token cost of the shared AGENTS.md chunks, the agent rules, or agents-md-chunks/ — including "the base chunk is too big", "every repo pays for this", "dedupe the agent rules", "audit 00-*". This is the repo-local counterpart to the shipped cleanup-agents-md skill, which cleans a *consuming project's* AGENTS.md against these chunks and treats them as read-only.
+description: Compact the shared agent-rule chunks in resources/ai/agents-md-chunks/ — find duplicates across layers and inside a single chunk, drop rationale and examples that change no behavior, move a rule to the narrowest layer that needs it, and shrink wording — without losing a rule, condition, exception, obligation or exact literal. Use whenever the user asks to compact, shrink, deduplicate, audit or reduce the token cost of the shared AGENTS.md chunks, the agent rules, or resources/ai/agents-md-chunks/ — including "the base chunk is too big", "every repo pays for this", "dedupe the agent rules", "audit 00-*". This is the repo-local counterpart to the shipped cleanup-agents-md skill, which cleans a *consuming project's* AGENTS.md against these chunks and treats them as read-only.
 ---
 
 # Compact Agent Chunk
 
 This skill optimizes the **shared agent rules at their source** — the Markdown files in
-`agents-md-chunks/`. Those files are concatenated into `src/datamitsu-config/agents.md.ts` and
+`resources/ai/agents-md-chunks/`. Those files are concatenated into `src/datamitsu-config/agents.md.ts` and
 deployed by `datamitsu` into every consuming repository as `.datamitsu/ai/agents/agents-*.md`, where
 they sit in an agent's context on every single turn.
 
-It is deliberately **not** shipped in `skills-chunks/`. A consuming repository only ever holds the
+It is deliberately **not** shipped in `resources/ai/skills-chunks/`. A consuming repository only ever holds the
 regenerated copies under `.datamitsu/`, which are gitignored and overwritten on the next `dm init` —
 there is nothing there worth editing. The sources exist only here.
 
@@ -31,12 +31,12 @@ rather than guess.
 
 ## Scope
 
-**Editable:** `agents-md-chunks/*.md` — nothing else.
+**Editable:** `resources/ai/agents-md-chunks/*.md` — nothing else.
 
 **Regenerated, never hand-edited:** `src/datamitsu-config/agents.md.ts`. It carries build-time
 sha256 hashes; editing it by hand puts them out of sync with the chunks.
 
-**Out of scope:** `skills-chunks/` (skills are read on invocation, not every turn — a different cost
+**Out of scope:** `resources/ai/skills-chunks/` (skills are read on invocation, not every turn — a different cost
 model and a different skill), anything under `.datamitsu/`, and any consuming repository's
 `AGENTS.md`.
 
@@ -74,7 +74,7 @@ also changes who receives it, which makes it a behavior change, not a compaction
 Before proposing anything, establish the baseline so the proposal can be judged:
 
 ```bash
-wc -l agents-md-chunks/*.md
+wc -l resources/ai/agents-md-chunks/*.md
 ```
 
 Report per chunk: line count, approximate word count, and which deployed variants include it. Name
@@ -150,10 +150,10 @@ Attribution section of the shared agent rules"). Before deleting, renaming or mo
 search for references to it:
 
 ```bash
-rg -n "<section name>" agents-md-chunks/ skills-chunks/
+rg -n "<section name>" resources/ai/agents-md-chunks/ resources/ai/skills-chunks/
 ```
 
-`skills-chunks/` is included on purpose: shipped skills point at chunk sections by name, and a
+`resources/ai/skills-chunks/` is included on purpose: shipped skills point at chunk sections by name, and a
 rename here silently breaks a pointer there. Report any reference you would break — fixing the skill
 side is a separate, explicit decision.
 
@@ -284,7 +284,7 @@ AGENTS_BASE: <N> chunks, <K> lines — reaches every consuming repository
 ### Broken cross-references
 
 7. Renaming/removing "<section>" breaks <N> pointer(s):
-   - `skills-chunks/<skill>/instructions.md:<line>`
+   - `resources/ai/skills-chunks/<skill>/instructions.md:<line>`
 
 ---
 
@@ -315,7 +315,7 @@ Apply? Reply: yes / compaction only / no / show diff
 
 After explicit confirmation:
 
-1. Edit `agents-md-chunks/*.md`, bottom to top within each file.
+1. Edit `resources/ai/agents-md-chunks/*.md`, bottom to top within each file.
 2. Apply confirmed layer moves — remove from the source chunk, insert into the target chunk at a
    position that respects the surrounding structure.
 3. Regenerate — never hand-edit the output:
@@ -327,7 +327,7 @@ node scripts/gen-agents-md.ts
 4. Verify:
 
 ```bash
-pnpm datamitsu check agents-md-chunks/
+pnpm datamitsu check resources/ai/agents-md-chunks/
 git diff --stat
 ```
 

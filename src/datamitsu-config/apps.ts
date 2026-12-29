@@ -1,3 +1,7 @@
+import { data as archiveMarkdownlintCli2Config } from "@datamitsu-build/inline-tools/markdownlint-cli2";
+import { data as oxfmtConfigArchive } from "@datamitsu-build/inline-tools/oxfmt";
+import { data as oxlintConfigArchive } from "@datamitsu-build/inline-tools/oxlint";
+
 import {
   checkJsonschemaApp,
   schepherdAjvApp,
@@ -15,9 +19,6 @@ import { protolintFixApp } from "./apps/protolint-fix";
 import { schepherdApp } from "./apps/schepherd";
 import { sortKeysApp } from "./apps/sort-keys";
 import { stylelintApp } from "./apps/stylelint";
-import { data as archiveMarkdownlintCli2Config } from "./inline-config/markdownlint-cli2";
-import { data as oxfmtConfigArchive } from "./inline-config/oxfmt";
-import { data as oxlintConfigArchive } from "./inline-config/oxlint";
 import {
   apps as binaryAppsJSON,
   binaries as binaryBinariesJSON,

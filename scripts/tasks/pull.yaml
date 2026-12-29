@@ -1,0 +1,55 @@
+tasks:
+  external:
+    cmds:
+      - node scripts/pull-external-apps.ts ./src/datamitsu-config/registries/externalApps.json
+      # The catalog check needs the current Schepherd and validator registry state, so build the
+      # wrapper before querying metadata or running the v2 compatibility probe.
+      - task: ":build"
+      - node scripts/pull-schepherd-catalog.ts ./src/datamitsu-config/registries/schepherdCatalog.json
+    desc: Re-download every external app, verify its recorded hash and upstream checksum, then recompute the Schepherd catalog pin and fail on drift
+  external:update:
+    cmds:
+      - node scripts/pull-external-apps.ts --update ./src/datamitsu-config/registries/externalApps.json
+      - task: ":build"
+      - node scripts/pull-schepherd-catalog.ts --update ./src/datamitsu-config/registries/schepherdCatalog.json
+      - pnpm dm fix ./src/datamitsu-config/registries/schepherdCatalog.json
+    desc: Move external apps and the Schepherd catalog pin to the newest release past the minimum age
+  node:
+    cmds:
+      - pnpm dm devtools pull-node ./src/datamitsu-config/registries/nodeVersions.json
+      - node scripts/sync-node-versions-to-package-json.ts
+      - pnpm dm fix ./src/datamitsu-config/registries/nodeVersions.json
+    desc: Pull node versions (no update)
+  node:update:
+    cmds:
+      - pnpm dm devtools pull-node --update ./src/datamitsu-config/registries/nodeVersions.json
+      - node scripts/sync-node-versions-to-package-json.ts
+      - pnpm dm fix ./src/datamitsu-config/registries/nodeVersions.json
+    desc: Pull node versions with update flag
+  releases:
+    cmds:
+      - pnpm dm devtools pull-releases --verify-extraction ./src/datamitsu-config/registries/binaryApps.json
+      - pnpm dm fix ./src/datamitsu-config/registries/binaryApps.json
+    desc: Verify release-backed app registry and extracted binaries
+  releases:update:
+    cmds:
+      - pnpm dm devtools pull-releases --verify-extraction --update ./src/datamitsu-config/registries/binaryApps.json
+      - pnpm dm fix ./src/datamitsu-config/registries/binaryApps.json
+    desc: Update release-backed app registry and verify extracted binaries
+  runtimes:update:
+    cmds:
+      - pnpm dm devtools pull-runtimes --update ./src/datamitsu-config/registries/runtimes.json
+      - node scripts/sync-python-downloads.ts
+      - pnpm dm fix ./src/datamitsu-config/registries/runtimes.json ./src/datamitsu-config/registries/uv-python314.json
+    desc: Pull runtimes registry with update flag
+  uv:
+    cmds:
+      - pnpm dm devtools pull-uv ./src/datamitsu-config/registries/uvVersions.json
+      - pnpm dm fix ./src/datamitsu-config/registries/uvVersions.json
+    desc: Pull uv versions (no update)
+  uv:update:
+    cmds:
+      - pnpm dm devtools pull-uv --update ./src/datamitsu-config/registries/uvVersions.json
+      - pnpm dm fix ./src/datamitsu-config/registries/uvVersions.json
+    desc: Pull uv versions with update flag
+version: "3"

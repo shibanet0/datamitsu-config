@@ -1,13 +1,34 @@
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { parse, stringify } from "yaml";
 
 import { skillInstructionsPath } from "../src/datamitsu-config/agent-bundle-paths.ts";
-import { generatedSourceBanner } from "../tsdown.config-banner.ts";
+import { generatedSourceBanner } from "./bundling/banner.ts";
+import { checkGeneratedOutput, writeGeneratedOutput } from "./lib/generated-output.ts";
 
-const skillsDir = path.join(import.meta.dirname, "../skills-chunks");
+const skillsDir = path.join(import.meta.dirname, "../resources/ai/skills-chunks");
 const outFile = path.join(import.meta.dirname, "../src/datamitsu-config/skills.ts");
+const releaseModules = ["contract.mjs", "profiles.mjs"] as const;
+const checkedModules: Record<string, string> = {};
+
+if (checkGeneratedOutput) {
+  const temp = await fs.mkdtemp(path.join(tmpdir(), "datamitsu-skill-references-"));
+  try {
+    const packageDir = path.resolve(import.meta.dirname, "../packages/skills");
+    execFileSync("pnpm", ["run", "generate:skills", "--out-dir", temp], {
+      cwd: packageDir,
+      stdio: "inherit",
+    });
+    for (const module of releaseModules) {
+      checkedModules[module] = await fs.readFile(path.join(temp, module), "utf8");
+    }
+  } finally {
+    await fs.rm(temp, { force: true, recursive: true });
+  }
+}
 
 const entries = await fs.readdir(skillsDir, { withFileTypes: true });
 const skillDirs = entries
@@ -69,9 +90,10 @@ const skills: SkillSource[] = await Promise.all(
       references[entry.name] = await fs.readFile(path.join(referencesPath, entry.name), "utf8");
     }
     if (dir.name === "release-pipelines") {
-      for (const module of ["contract.mjs", "profiles.mjs"]) {
+      Object.assign(references, checkedModules);
+      for (const module of releaseModules) {
         if (!Object.hasOwn(references, module)) {
-          throw new Error(`Missing compiled skill reference: ${module}; run build:skills`);
+          throw new Error(`Missing compiled skill reference: ${module}; run generate:skills`);
         }
       }
     }
@@ -83,7 +105,9 @@ const skills: SkillSource[] = await Promise.all(
       instructions,
       managedName,
       name: dir.name,
-      references,
+      references: Object.fromEntries(
+        Object.entries(references).sort(([a], [b]) => a.localeCompare(b)),
+      ),
       varName,
     };
   }),
@@ -210,7 +234,4 @@ for (const skill of skills) {
 
 lines.push("");
 
-await fs.writeFile(outFile, lines.join("\n"), "utf8");
-
-const names = skills.map((s) => s.name).join(", ");
-console.log(`Generated ${outFile} — skills: ${names}`);
+await writeGeneratedOutput(outFile, lines.join("\n"), "task generate:skills");

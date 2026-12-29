@@ -49,7 +49,7 @@ export async function writeAndFix(options: WriteAndFixOptions): Promise<WriteAnd
           bin,
           [
             "--before-config",
-            join(import.meta.dirname, "../../datamitsu.config.base.js"),
+            join(import.meta.dirname, "../../packages/datamitsu-config/datamitsu.config.base.js"),
             "--binary-command",
             "pnpm",
             "fix",
@@ -58,7 +58,9 @@ export async function writeAndFix(options: WriteAndFixOptions): Promise<WriteAnd
           { stdio: "pipe" },
         ).then(() => ({ success: true as const }))
       : await fix({
-          beforeConfig: [join(import.meta.dirname, "../../datamitsu.config.base.js")],
+          beforeConfig: [
+            join(import.meta.dirname, "../../packages/datamitsu-config/datamitsu.config.base.js"),
+          ],
           files: [filePath],
           stdio: "pipe",
         });

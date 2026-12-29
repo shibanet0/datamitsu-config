@@ -27,7 +27,7 @@ test("verifies the frontend launcher before requiring its managed Python binding
   const build = spawnSync(
     process.execPath,
     [
-      join(root, "bin/datamitsu.js"),
+      join(root, "packages/datamitsu-config/bin/datamitsu.js"),
       "runtime",
       "run",
       "go",
@@ -44,7 +44,7 @@ test("verifies the frontend launcher before requiring its managed Python binding
       encoding: "utf8",
       env: fixtureEnvironment({
         DATAMITSU_DEV_MODE: "true",
-        DATAMITSU_PACKAGE_NAME: join(root, "dist"),
+        DATAMITSU_PACKAGE_NAME: join(root, "packages/datamitsu-config/dist"),
         GOWORK: "off",
       }),
       timeout: 180_000,

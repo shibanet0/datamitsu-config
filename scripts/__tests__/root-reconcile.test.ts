@@ -1,5 +1,5 @@
 import { execFileSync, spawnSync } from "node:child_process";
-import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -13,12 +13,7 @@ const makeFixture = () => {
   const cwd = mkdtempSync(join(tmpdir(), "root-reconcile-"));
   fixtures.push(cwd);
   execFileSync("git", ["init", "--quiet", cwd], { env: fixtureEnvironment() });
-  for (const file of [
-    "datamitsu.config.ts",
-    "droast.toml",
-    "package.json",
-    "pnpm-workspace.yaml",
-  ]) {
+  for (const file of ["datamitsu.config.ts", "package.json", "pnpm-workspace.yaml"]) {
     copyFileSync(join(ROOT, file), join(cwd, file));
   }
   return cwd;
@@ -28,7 +23,7 @@ const reconcile = (cwd: string) =>
   spawnSync(
     process.execPath,
     [
-      join(ROOT, "bin/datamitsu.js"),
+      join(ROOT, "packages/datamitsu-config/bin/datamitsu.js"),
       "--binary-command",
       "pnpm dm",
       "config",
@@ -38,7 +33,10 @@ const reconcile = (cwd: string) =>
     {
       cwd,
       encoding: "utf8",
-      env: fixtureEnvironment({ DATAMITSU_DEV_MODE: "true", DATAMITSU_PACKAGE_NAME: "./dist" }),
+      env: fixtureEnvironment({
+        DATAMITSU_DEV_MODE: "true",
+        DATAMITSU_PACKAGE_NAME: "./packages/datamitsu-config/dist",
+      }),
     },
   );
 
@@ -58,6 +56,31 @@ describe("root managed manifest", () => {
     const rendered = JSON.parse(readFileSync(manifestPath, "utf8"));
     expect(rendered.engines.node).toBe(original.engines.node);
     expect(rendered.devEngines).toEqual(original.devEngines);
+  });
+
+  it("renders local tool configs without replacing a private workspace manifest", () => {
+    const cwd = makeFixture();
+    const child = join(cwd, "packages", "probe");
+    mkdirSync(child, { recursive: true });
+    const manifest = '{"name":"@datamitsu-build/probe","private":true,"type":"module"}\n';
+    writeFileSync(join(child, "package.json"), manifest);
+    writeFileSync(join(child, "index.ts"), "export const probe = true;\n");
+
+    const result = reconcile(cwd);
+    expect(result.status, result.stderr).toBe(0);
+    expect(readFileSync(join(child, "package.json"), "utf8")).toBe(manifest);
+    const eslint = readFileSync(join(child, "eslint.config.mjs"), "utf8");
+    const oxlint = readFileSync(join(child, "oxlint.config.mts"), "utf8");
+    expect(eslint).toContain('"../../.datamitsu/eslint.config.mjs"');
+    expect(eslint).toContain('"../../packages/datamitsu-config/dist/type-fest"');
+    expect(oxlint).toContain('"../../.datamitsu/oxlint.config.js"');
+    for (const content of [eslint, oxlint]) expect(content).toContain('"./package.json"');
+    expect(readFileSync(join(child, "prettier.config.mjs"), "utf8")).toContain(
+      '"../../.datamitsu/prettier.config.mjs"',
+    );
+    expect(readFileSync(join(child, "stylelint.config.mjs"), "utf8")).toContain(
+      '"../../.datamitsu/stylelint.config.mjs"',
+    );
   });
 
   it("rejects incoming changes before replacing the root manifest or workspace", () => {

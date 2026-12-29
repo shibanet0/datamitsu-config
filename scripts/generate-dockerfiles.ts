@@ -136,7 +136,7 @@ const outputs = resolveDockerfileOutputs(root, VARIANTS, outputDir, bin !== unde
 const outputRoot = outputDir === undefined ? undefined : resolve(root, outputDir);
 if (outputRoot) await mkdir(outputRoot, { recursive: true });
 const datamitsuBin = bin ?? join(root, "node_modules/.bin/datamitsu");
-const beforeConfig = join(root, "datamitsu.config.base.js");
+const beforeConfig = join(root, "packages/datamitsu-config/datamitsu.config.base.js");
 
 for (const [index, { flags, forceInclude }] of VARIANTS.entries()) {
   const { ociMap: ociMapFile, output: outputFile } = outputs[index]!;

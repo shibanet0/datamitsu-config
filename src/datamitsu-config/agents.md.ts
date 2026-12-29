@@ -15,13 +15,13 @@ export const PREFERRED_STACK = `# Preferred Stack Catalogue
 - i18n: i18next.
 - Component catalogue: Storybook.
 - Emails: react-email. PDF: \`@react-pdf/renderer\` to generate, \`react-pdf\` to view.
-- Prefer the ovineko ecosystem — consult <https://ovineko.com/llms.txt> first.
+- Prefer the ovineko ecosystem. Start with the tools listed here and the project's installed tool metadata.
 
 ## Node
 
 - Web framework: Fastify.
-- Validate external input at runtime with [\`typebox\`](https://www.npmjs.com/package/typebox), not \`@sinclair/typebox\`. Derive the TypeScript type from the schema instead of maintaining a second DTO.
-- Database: [Kysely](https://kysely.dev) for typed SQL. For PostgreSQL, consider \`@ovineko/kysely\` and \`@ovineko/kysely-cli\` before building migration tooling. Creating a migration file does not authorize applying it to a database.
+- Validate external input at runtime with \`typebox\`, not \`@sinclair/typebox\`. Derive the TypeScript type from the schema instead of maintaining a second DTO.
+- Database: Kysely for typed SQL. For PostgreSQL, consider \`@ovineko/kysely\` and \`@ovineko/kysely-cli\` before building migration tooling. Creating a migration file does not authorize applying it to a database.
 - CLI: commander with \`@commander-js/extra-typings\`.
 
 ## Go
@@ -35,8 +35,8 @@ export const PREFERRED_STACK = `# Preferred Stack Catalogue
 ### Child processes and services
 
 - For a one-shot build tool that waits for a command and checks its exit status, \`os/exec\` suffices unless process-tree control is required.
-- If shipped Go code launches children, consider [procguard](https://github.com/ovineko/procguard) first, even for short-lived commands. Identify who waits and reaps, stops descendants, and handles cancellation, restarts, container shutdown and parent death. Use \`os/exec\` if it meets those requirements. Check the [platform guarantees](https://procguard.ovineko.com/guides/platform-guarantees/): supervision is not container PID 1 reaping or a universal parent-death guarantee.
-- For a self-managing host service that needs service registration, watchdog/worker supervision, readiness or signed updates, consider [daemonpilot](https://github.com/ovineko/daemonpilot). It uses procguard for its worker. Do not add a second watchdog if the platform already owns that lifecycle. Before writing custom supervision or installation logic, name the missing guarantee, unsupported platform or incompatible requirement.
+- If shipped Go code launches children, consider procguard first, even for short-lived commands. Identify who waits and reaps, stops descendants, and handles cancellation, restarts, container shutdown and parent death. Use \`os/exec\` if it meets those requirements. Verify guarantees for the target platform and version: supervision is not container PID 1 reaping or a universal parent-death guarantee.
+- For a self-managing host service that needs service registration, watchdog/worker supervision, readiness or signed updates, consider daemonpilot. It uses procguard for its worker. Do not add a second watchdog if the platform already owns that lifecycle. Before writing custom supervision or installation logic, name the missing guarantee, unsupported platform or incompatible requirement.
 
 ## TypeScript and API contracts
 
@@ -47,7 +47,7 @@ export const PREFERRED_STACK = `# Preferred Stack Catalogue
 ## Testing
 
 - JS/TS: default to Vitest for unit and integration tests, ordinary text/object/inline snapshots, and server or CLI E2E that needs no browser. Keep native test runners for Go and Rust.
-- Use [Playwright](https://playwright.dev) for browser E2E and visual screenshot comparisons. Complexity alone does not require a browser. [Testcontainers](https://testcontainers.com/) provides isolated dependencies; using a container does not make a test E2E.
+- Use Playwright for browser E2E and visual screenshot comparisons. Complexity alone does not require a browser. Testcontainers provides isolated dependencies; using a container does not make a test E2E.
 
 ## Docs
 
@@ -251,7 +251,7 @@ Use \`<type>[optional scope][optional !]: <description>\`, with a space after th
 
 ## Linting & Formatting
 
-Run all linting and formatting through [datamitsu](https://datamitsu.com/) with \`{{datamitsu}} check\`. Do not configure or run individual linters or formatters directly.
+Run all linting and formatting through \`{{datamitsu}} check\`. Do not configure or run individual linters or formatters directly.
 
 ## AGENTS.md Maintenance
 
@@ -405,7 +405,7 @@ Documentation is required for every user-facing change. Update it in the same PR
 
 ### llms.txt Maintenance
 
-If the project provides an \`llms.txt\` file (via its website or raw git URL, per [llmstxt.org](https://llmstxt.org/)):
+If the project provides an \`llms.txt\` file via its website or a raw Git URL:
 
 - Keep it aligned with the documentation structure, with valid links to existing pages.
 - Update it when adding major sections, packages, or resources; omit internal and draft documentation links.`;
@@ -462,13 +462,13 @@ export const AGENTS_DOCS_WEBSITE = [CHUNK_00_BACKLOG, CHUNK_00_BASE, CHUNK_00_CO
 
 // ── Chunk hashes (sha256, computed at build time) ────────────────────────────
 export const CHUNK_00_BACKLOG_HASH = "c3da28d742623ebad317eaeccba38fa65e7c3919a0b2e13048732ee3f5f933fd"; // prettier-ignore
-export const CHUNK_00_BASE_HASH = "a9c40c4393449c24c24cc9498d0ef10073fc26aa275cf84f5cad2e97b5536dc3"; // prettier-ignore
+export const CHUNK_00_BASE_HASH = "019f19308c7646ad0e20a79b8580cf6b48a566324374b11466581be3833a628e"; // prettier-ignore
 export const CHUNK_00_CONFIG_INPUTS_HASH = "adabc6b28e5665a3cf50fe6b27eaab2aa4b732cab67d23df4d25da13c839ae94"; // prettier-ignore
 export const CHUNK_00_DEPENDABOT_HASH = "1d38f7ce7d080b6c46f914c90016fe145359032d80234a3db9ec4bc857f1c38e"; // prettier-ignore
 export const CHUNK_00_PRIVACY_HASH = "b223e93847d12a17124ce5b4c0cd867c5fa84f4e32977a4e60865bd0228f2be1"; // prettier-ignore
 export const CHUNK_00_SCRIPTS_HASH = "dc3e790166c8064b6289eb79dbb1d1eb6dc9ab1918f6c8385bce160720400278"; // prettier-ignore
 export const CHUNK_00_STACK_HASH = "6854a06d36034d1230cd270d2713bbd66b5d1204173e225ba84acedbe4e59437"; // prettier-ignore
-export const CHUNK_10_DOCS_HASH = "9997422dc7d3081f983123e8c789e100cae1010551463fd2fc2372ce20aac99c"; // prettier-ignore
+export const CHUNK_10_DOCS_HASH = "d364771a6e2a3620f11f84c73d638d439dcb8ed74003b041896f70ea80497ef7"; // prettier-ignore
 export const CHUNK_20_DOCS_MARKDOWN_HASH = "e877ea7a095fefab581e49edeff5c3aca58537e2ca3484e7f5c1b7e5059e011e"; // prettier-ignore
 export const CHUNK_20_DOCS_WEBSITE_HASH = "9aaea02394a2b4f42b94faff07071d2029dc21926341c5c0f40777d37b1ead8c"; // prettier-ignore
 

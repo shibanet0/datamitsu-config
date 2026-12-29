@@ -1,4 +1,5 @@
-import { data as archiveLefthookSort } from "../inline-config/lefthook-sort";
+import { data as archiveLefthookSort } from "@datamitsu-build/lefthook-sort";
+
 import nodeVersions from "../registries/nodeVersions.json";
 
 // The inline entrypoint resolves its external YAML parser from the managed app environment.

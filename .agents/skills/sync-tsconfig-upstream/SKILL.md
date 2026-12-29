@@ -1,6 +1,6 @@
 ---
 name: sync-tsconfig-upstream
-description: Reconcile this repo's TypeScript presets and guide against the upstream project they are based on (0x80/typescript-config). Reads the pinned commit from website/reference/tsconfig.md ("Based on" line), makes a fresh clone, diffs the pinned commit against upstream HEAD, deeply analyses what changed and WHY (upstream commit messages, upstream docs, TS release notes), then proposes a plan to update tsconfig/*.json presets, the website/reference/tsconfig.md guide, and the shared setup-tsconfig skill — waiting for explicit human confirmation before applying anything, and bumping the pinned commit on apply. Use whenever the user asks to sync/update/refresh the tsconfig presets from upstream, check for upstream TypeScript-config changes, or "see what 0x80 changed".
+description: Reconcile this repo's TypeScript presets and guide against the upstream project they are based on (0x80/typescript-config). Reads the pinned commit from website/content/reference/tsconfig.md ("Based on" line), makes a fresh clone, diffs the pinned commit against upstream HEAD, deeply analyses what changed and WHY (upstream commit messages, upstream docs, TS release notes), then proposes a plan to update tsconfig/*.json presets, the website/content/reference/tsconfig.md guide, and the shared setup-tsconfig skill — waiting for explicit human confirmation before applying anything, and bumping the pinned commit on apply. Use whenever the user asks to sync/update/refresh the tsconfig presets from upstream, check for upstream TypeScript-config changes, or "see what 0x80 changed".
 ---
 
 # Sync TypeScript Config From Upstream
@@ -8,7 +8,7 @@ description: Reconcile this repo's TypeScript presets and guide against the upst
 This repo maintains a **curated, intentionally divergent fork** of the ideas in
 [`0x80/typescript-config`](https://github.com/0x80/typescript-config). It is **not a mirror**:
 file names differ, the preset set is smaller, and this repo has its own philosophy
-(explicit configuration, bundler-centric, no path aliases — see `website/reference/tsconfig.md`).
+(explicit configuration, bundler-centric, no path aliases — see `website/content/reference/tsconfig.md`).
 
 Your job in this skill is to **reconcile**, not copy. You detect what moved upstream since the
 pinned commit, understand _why_ the upstream author made each change, and then help the human
@@ -22,16 +22,16 @@ files listed below.
 
 Edit only these. Everything else is generated from them.
 
-| File                                           | Role                                                                                                                                  |
-| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `tsconfig/*.json`                              | The actual presets. Published directly as `@shibanet0/datamitsu-config/tsconfig/*`. No build step.                                    |
-| `website/reference/tsconfig.md`                | The human-facing guide **and** the pinned upstream commit (the "Based on" line at the bottom).                                        |
-| `skills-chunks/setup-tsconfig/instructions.md` | Source of the shared `setup-tsconfig` skill (the one distributed to consumer projects). Edit only if preset decision _rules_ changed. |
+| File                                                        | Role                                                                                                                                  |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/datamitsu-config/tsconfig/*.json`                 | The actual presets. Published directly as `@shibanet0/datamitsu-config/tsconfig/*`. No build step.                                    |
+| `website/content/reference/tsconfig.md`                     | The human-facing guide **and** the pinned upstream commit (the "Based on" line at the bottom).                                        |
+| `resources/ai/skills-chunks/setup-tsconfig/instructions.md` | Source of the shared `setup-tsconfig` skill (the one distributed to consumer projects). Edit only if preset decision _rules_ changed. |
 
 **Never hand-edit these — they are regenerated:**
 
-- `src/datamitsu-config/tsconfig.md.ts` ← `website/reference/tsconfig.md` (via `node scripts/gen-tsconfig-md.ts`)
-- `src/datamitsu-config/skills.ts` ← `skills-chunks/` (via `node scripts/gen-skills.ts`)
+- `src/datamitsu-config/tsconfig.md.ts` ← `website/content/reference/tsconfig.md` (via `node scripts/gen-tsconfig-md.ts`)
+- `src/datamitsu-config/skills.ts` ← `resources/ai/skills-chunks/` (via `pnpm dm exec task -- generate:skills`)
 - `.datamitsu/tsconfig.md` and anything else under `.datamitsu/` (rebuilt by `pnpm dm init`)
 
 ---
@@ -49,7 +49,7 @@ it exists so an upstream change in one of these areas is flagged as colliding wi
 **`base.json` — the most divergent preset:**
 
 - **No path aliases.** Upstream `base.json` defines `compilerOptions.paths` (`~/*`, `@/*`); this repo
-  **removed them** on purpose (see the "Path Aliases" section of `website/reference/tsconfig.md`). **Never
+  **removed them** on purpose (see the "Path Aliases" section of `website/content/reference/tsconfig.md`). **Never
   re-introduce `paths`** — if upstream changes/extends its aliases, that is a no-op for this repo.
 - **Explicit-options set.** This repo adds a large set of options on top of upstream's leaner base, per
   the "explicit configuration" philosophy. Keep them even if upstream reformats or relies on TS defaults:
@@ -140,7 +140,7 @@ variance). Never present a 7 upgrade as a drop-in swap; it surfaces real type er
 
 ## Step 1 — Read the pin
 
-1. Read `website/reference/tsconfig.md`. Find the **"Based on"** section near the bottom. It looks like:
+1. Read `website/content/reference/tsconfig.md`. Find the **"Based on"** section near the bottom. It looks like:
 
    ```markdown
    [@codecompose/typescript-config](https://github.com/0x80/typescript-config/commit/<sha>) by 0x80.
@@ -152,7 +152,7 @@ variance). Never present a 7 upgrade as a drop-in swap; it surfaces real type er
 
 3. If the line has no `/commit/<sha>` (the link points at the repo root, un-pinned), tell the user:
 
-   > The "Based on" line in `website/reference/tsconfig.md` is not pinned to a commit. I can't compute a diff without a baseline. Pin it to a known-good upstream commit first (or tell me which commit to treat as the baseline), then re-run.
+   > The "Based on" line in `website/content/reference/tsconfig.md` is not pinned to a commit. I can't compute a diff without a baseline. Pin it to a known-good upstream commit first (or tell me which commit to treat as the baseline), then re-run.
 
    Stop and ask which commit to use as the baseline if they want to proceed anyway.
 
@@ -200,19 +200,19 @@ Upstream and local naming **diverge** and will keep diverging. Do **not** map by
 read each upstream file's `display` field and `compilerOptions` and match by _intent_. The mapping at
 the time of writing (verify every run; treat as a hint, not gospel):
 
-| Upstream file (`src/`)      | Local preset (`tsconfig/`)  | Notes                                  |
-| --------------------------- | --------------------------- | -------------------------------------- |
-| `base.json`                 | `base.json`                 | direct                                 |
-| `library.json`              | `library.json`              | standalone node library                |
-| `library-react.json`        | `react-library.json`        | renamed                                |
-| `service-node.json`         | `service.json`              | renamed                                |
-| `app-nextjs.json`           | `nextjs.json`               | renamed                                |
-| `shared-library.json`       | `shared-library.json`       | direct                                 |
-| `shared-library-react.json` | `shared-react-library.json` | renamed                                |
-| `library-isomorphic.json`   | _(none)_                    | upstream-only — candidate, not adopted |
-| `service-worker.json`       | _(none)_                    | upstream-only — candidate, not adopted |
-| `infra-pulumi.json`         | _(none)_                    | upstream-only — candidate, not adopted |
-| `infra-alchemy.json`        | _(none)_                    | upstream-only — candidate, not adopted |
+| Upstream file (`src/`)      | Local preset (`packages/datamitsu-config/tsconfig/`) | Notes                                  |
+| --------------------------- | ---------------------------------------------------- | -------------------------------------- |
+| `base.json`                 | `base.json`                                          | direct                                 |
+| `library.json`              | `library.json`                                       | standalone node library                |
+| `library-react.json`        | `react-library.json`                                 | renamed                                |
+| `service-node.json`         | `service.json`                                       | renamed                                |
+| `app-nextjs.json`           | `nextjs.json`                                        | renamed                                |
+| `shared-library.json`       | `shared-library.json`                                | direct                                 |
+| `shared-library-react.json` | `shared-react-library.json`                          | renamed                                |
+| `library-isomorphic.json`   | _(none)_                                             | upstream-only — candidate, not adopted |
+| `service-worker.json`       | _(none)_                                             | upstream-only — candidate, not adopted |
+| `infra-pulumi.json`         | _(none)_                                             | upstream-only — candidate, not adopted |
+| `infra-alchemy.json`        | _(none)_                                             | upstream-only — candidate, not adopted |
 
 Any upstream file with no local counterpart is a **new-preset candidate** — surface it, but the
 default stance for a curated fork is _don't adopt unless the human wants this project family covered_.
@@ -249,14 +249,14 @@ Cross-check every proposed adopt/adapt against the repo's own rules:
 - The **"Known local divergences"** section above — if an upstream change touches one of those areas
   (especially anything re-introducing `paths`, or weakening the explicit-options set in `base.json`),
   it collides with a deliberate choice → mark it NEEDS DECISION, never auto-adopt.
-- The "Philosophy" and "Path Aliases" sections of `website/reference/tsconfig.md`.
+- The "Philosophy" and "Path Aliases" sections of `website/content/reference/tsconfig.md`.
 - `CLAUDE.md` / `AGENTS.md` (e.g. the goja runtime constraint does **not** apply to consumer presets,
   but the "one config per tool / explicit over implicit" ethos does).
-- The existing preset shapes in `tsconfig/*.json` (they use `${configDir}`, alphabetised keys, a
+- The existing preset shapes in `packages/datamitsu-config/tsconfig/*.json` (they use `${configDir}`, alphabetised keys, a
   `display` field, explicit option lists — keep that style).
 
 If a change touches **how a project type is chosen** (not just option values) — e.g. a new preset, a
-renamed concept, a changed recommendation — then `skills-chunks/setup-tsconfig/instructions.md` and
+renamed concept, a changed recommendation — then `resources/ai/skills-chunks/setup-tsconfig/instructions.md` and
 the guide's "Quick Selection" table may also need updating. Note this in the plan.
 
 ---
@@ -286,9 +286,9 @@ Commits to reconcile: <N>
 
 ### Proposed edits
 
-- `tsconfig/<preset>.json`: <concrete change>
-- `website/reference/tsconfig.md`: <table/section/Common-Mistakes updates> + bump "Based on" pin to <new-sha>
-- `skills-chunks/setup-tsconfig/instructions.md`: <only if decision rules changed; else "no change">
+- `packages/datamitsu-config/tsconfig/<preset>.json`: <concrete change>
+- `website/content/reference/tsconfig.md`: <table/section/Common-Mistakes updates> + bump "Based on" pin to <new-sha>
+- `resources/ai/skills-chunks/setup-tsconfig/instructions.md`: <only if decision rules changed; else "no change">
 
 ### Deliberately NOT adopting (recorded so they don't resurface)
 
@@ -316,29 +316,26 @@ Rules for this step:
 
 ## Step 6 — Apply (only after explicit yes)
 
-1. **Presets.** Edit `tsconfig/*.json` per the approved decisions. Preserve local style: `$schema`,
+1. **Presets.** Edit `packages/datamitsu-config/tsconfig/*.json` per the approved decisions. Preserve local style: `$schema`,
    `display`, alphabetised `compilerOptions`, `${configDir}` paths, explicit option lists, `extends: "./base.json"`
-   for non-base presets. If adopting a brand-new preset, create `tsconfig/<name>.json` and add it to the
+   for non-base presets. If adopting a brand-new preset, create `packages/datamitsu-config/tsconfig/<name>.json` and add it to the
    guide's tables.
-2. **Guide.** Edit `website/reference/tsconfig.md`:
+2. **Guide.** Edit `website/content/reference/tsconfig.md`:
    - Update the "Quick Selection" table, "Configuration Descriptions", and "Common Mistakes" to match.
    - Update "Requirements" / "Migration" if the upstream change implies a new minimum TS version.
    - **Bump the "Based on" line** to the new pin: replace the old commit URL with
      `https://github.com/0x80/typescript-config/commit/<upstream-HEAD-sha>`.
-3. **Shared skill** — only if preset _decision rules_ changed: edit `skills-chunks/setup-tsconfig/instructions.md`
+3. **Shared skill** — only if preset _decision rules_ changed: edit `resources/ai/skills-chunks/setup-tsconfig/instructions.md`
    (the decision order in Step 3, the Common-Mistakes checks, the preset list it must not hardcode).
-4. **Regenerate the derived files** (these run plain node scripts, so they do **not** need the
-   `datamitsu.config.js` bootstrap):
+4. **Regenerate the derived files**:
 
    ```bash
    node scripts/gen-tsconfig-md.ts   # → src/datamitsu-config/tsconfig.md.ts   (only if the guide changed)
-   node scripts/gen-skills.ts        # → src/datamitsu-config/skills.ts        (only if the chunk changed)
+   pnpm dm exec task -- generate:skills  # only if the chunk changed
    ```
 
-   Rebuilding the full bundle / re-initialising `.datamitsu/` (`pnpm dm exec task -- build:datamitsu-config`,
-   or the `./node_modules/.bin/datamitsu --no-auto-config exec task -- build:datamitsu-config` fallback when
-   `datamitsu.config.js` is missing) is **optional** here — note it as a follow-up rather than doing it,
-   unless the user asks. It's also produced by the normal build/commit flow.
+   Use `pnpm build` if the skill generation task needs the initial bundle. Otherwise, rebuilding
+   and reinitializing `.datamitsu/` is optional here; note it as a follow-up unless requested.
 
 5. **Branch hygiene.** Do not commit. If the user later wants a commit, ensure it's on a feature branch,
    not `main`. The commit message should list the adopted changes and the deliberately-skipped ones (so
@@ -361,7 +358,7 @@ Skipped (recorded): <count> — see plan above
 Verify:
 
 - pnpm exec tsc --noEmit (or this repo's check task) — confirm presets still type-check
-- git diff website/reference/tsconfig.md tsconfig/ skills-chunks/ — review before commit
+- git diff website/content/reference/tsconfig.md packages/datamitsu-config/tsconfig/ resources/ai/skills-chunks/ — review before commit
 ```
 
 If you can run the type check non-destructively, offer to. Report failures with their output verbatim;
@@ -403,4 +400,4 @@ do not claim success you didn't observe.
 - Always cite the _why_: an upstream commit subject/SHA, or a link to the TS docs — not "best practice".
 - Never present a skip without a reason. Never present an adopt without confirming it fits this fork's philosophy.
 - This skill is local to this repo only — it is not distributed to consumer projects and should never be
-  added to `skills-chunks/` or registered in `src/datamitsu-config/skills.ts`.
+  added to `resources/ai/skills-chunks/` or registered in `src/datamitsu-config/skills.ts`.

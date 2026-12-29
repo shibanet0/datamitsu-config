@@ -1,9 +1,9 @@
 import { execFileSync, execSync } from "node:child_process";
 import { resolve } from "node:path";
 
-import { selectDatamitsuBin } from "../../bin/lib/datamitsu-bin.js";
+import { selectDatamitsuBin } from "../../packages/datamitsu-config/bin/lib/datamitsu-bin.js";
 
-export { selectDatamitsuBin } from "../../bin/lib/datamitsu-bin.js";
+export { selectDatamitsuBin } from "../../packages/datamitsu-config/bin/lib/datamitsu-bin.js";
 
 export function configShow(environment: NodeJS.ProcessEnv = process.env): string {
   const { bin } = selectDatamitsuBin(process.argv.slice(2), environment);
@@ -22,7 +22,7 @@ export function configShow(environment: NodeJS.ProcessEnv = process.env): string
         bin,
         [
           "--before-config",
-          resolve(root, "datamitsu.config.base.js"),
+          resolve(root, "packages/datamitsu-config/datamitsu.config.base.js"),
           "--binary-command",
           "pnpm",
           "config",
@@ -41,8 +41,12 @@ export function datamitsuInvocation(
   const { bin } = selectDatamitsuBin([], environment);
   return bin
     ? {
-        args: ["--before-config", resolve(root, "datamitsu.config.base.js"), ...args],
+        args: [
+          "--before-config",
+          resolve(root, "packages/datamitsu-config/datamitsu.config.base.js"),
+          ...args,
+        ],
         command: bin,
       }
-    : { args: [...args], command: resolve(root, "bin/datamitsu.js") };
+    : { args: [...args], command: resolve(root, "packages/datamitsu-config/bin/datamitsu.js") };
 }

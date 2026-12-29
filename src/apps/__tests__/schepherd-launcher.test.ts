@@ -67,7 +67,7 @@ beforeAll(() => {
     const result = spawnSync(
       process.execPath,
       [
-        join(root, "bin/datamitsu.js"),
+        join(root, "packages/datamitsu-config/bin/datamitsu.js"),
         "runtime",
         "run",
         "go",
@@ -84,7 +84,7 @@ beforeAll(() => {
         encoding: "utf8",
         env: fixtureEnvironment({
           DATAMITSU_DEV_MODE: "true",
-          DATAMITSU_PACKAGE_NAME: join(root, "dist"),
+          DATAMITSU_PACKAGE_NAME: join(root, "packages/datamitsu-config/dist"),
           GOWORK: "off",
         }),
         timeout: 180_000,

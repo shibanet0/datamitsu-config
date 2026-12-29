@@ -1,4 +1,5 @@
-import { data as archiveLefthookProxy } from "../inline-config/lefthook-proxy";
+import { data as archiveLefthookProxy } from "@datamitsu-build/inline-tools/lefthook-proxy";
+
 import { binaries as binaryBinaries } from "../registries/binaryApps.json";
 import nodeVersions from "../registries/nodeVersions.json";
 

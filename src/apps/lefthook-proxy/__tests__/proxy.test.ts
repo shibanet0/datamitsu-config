@@ -15,7 +15,7 @@ import { tmpdir } from "node:os";
 import { delimiter, dirname, join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { version } from "../../../../package.json";
+import { version } from "../../../../packages/datamitsu-config/package.json";
 import { installedBunApp } from "../../test-support/managed-bun";
 import { fixtureEnvironment } from "./env.js";
 

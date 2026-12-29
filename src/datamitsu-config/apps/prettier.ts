@@ -1,4 +1,5 @@
-import { data as archivePrettierConfig } from "../inline-config/prettier";
+import { data as archivePrettierConfig } from "@datamitsu-build/inline-tools/prettier";
+
 import nodeVersions from "../registries/nodeVersions.json";
 import { prettierDeps } from "./prettier.deps";
 
