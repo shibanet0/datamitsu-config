@@ -63,7 +63,7 @@
     "fast-glob": "3.3.3",
     "tsx": "4.23.16",
     "type-fest": "6.0.3",
-    "typescript": "6.0.3"
+    "typescript": "7.1.2"
   },
   "devDependencies": {
     "@datamitsu-build/inline-tools": "workspace:*",
