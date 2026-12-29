@@ -519,7 +519,8 @@ jobs:
           node scripts/oci-bundle-postprocess.ts \
             --image "${{ steps.image-name.outputs.name }}" \
             --tag "${{ steps.image-name.outputs.tag }}" \
-            --bundle-tag "bundle-${{ steps.image-name.outputs.tag }}"
+            --bundle-tag "bundle-${{ steps.image-name.outputs.tag }}" \
+            --config "$RUNNER_TEMP/release-artifacts/npm/datamitsu.config.js"
       - env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         name: Smoke test - seed the store from the bundle without docker

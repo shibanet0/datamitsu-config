@@ -58,7 +58,13 @@ export default defineConfig((prev) => {
       ...config.managedConfigs?.["droast.toml"],
       content: ({ existingContent }) => {
         const data = TOML.parse(existingContent ?? "");
-        const overrides = (data.overrides ?? []) as { paths?: string[]; skip?: string[] }[];
+        const tool = data.tool as Record<string, unknown> | undefined;
+        const nested = tool?.droast;
+        const policy =
+          typeof nested === "object" && nested !== null && !Array.isArray(nested)
+            ? (nested as Record<string, unknown>)
+            : data;
+        const overrides = (policy.overrides ?? []) as { paths?: string[]; skip?: string[] }[];
         // The published images run CLI tools, not services with health checks or ports.
         const cliImages = {
           paths: ["docker/Dockerfile", "docker/Dockerfile.*"],
@@ -71,7 +77,10 @@ export default defineConfig((prev) => {
         );
         if (matchingOverride) return existingContent;
 
-        return TOML.stringify({ ...data, overrides: [...overrides, cliImages] });
+        const updated = { ...policy, overrides: [...overrides, cliImages] };
+        return TOML.stringify(
+          policy === data ? updated : { ...data, tool: { ...tool, droast: updated } },
+        );
       },
     },
     "eslint.config.mjs": {
