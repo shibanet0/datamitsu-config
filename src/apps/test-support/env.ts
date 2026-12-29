@@ -14,3 +14,9 @@ export function fixtureEnvironment(overrides: NodeJS.ProcessEnv = {}): NodeJS.Pr
     ...overrides,
   };
 }
+
+export function takeCoreReleaseToken(): string | undefined {
+  const token = process.env.DM_CORE_RELEASE_TOKEN;
+  delete process.env.DM_CORE_RELEASE_TOKEN;
+  return token || undefined;
+}
