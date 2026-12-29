@@ -446,6 +446,24 @@ To list all available tools:
 pnpm dm exec
 ```
 
+### Local Rust build cache
+
+Run these commands from a Rust workspace with Cargo and rustc already installed:
+
+```bash
+pnpm dm exec kache -- cargo -- build --locked
+pnpm dm exec kache -- stats --last-build
+```
+
+Datamitsu installs Kache on demand and sets the compiler wrapper only for this invocation.
+Do not run `kache init`: plain `cargo` stays unchanged, and Datamitsu does not install a login service.
+Kache starts its background daemon on first use and stores artifacts locally.
+
+Keep a separate `target/` in each worktree. Build the same revision in a second worktree
+using the same toolchain, profile and features, then check `stats --last-build` for cache hits.
+Cargo may also reuse seeded dependencies without invoking the compiler; those units are not cache hits.
+To stop the background daemon, run `pnpm dm exec kache -- daemon stop`.
+
 ## Configuration
 
 ### TypeScript

@@ -614,6 +614,9 @@ globalThis.getMinVersion = _getMinVersion;
 
 const cspellWords: string[] = [
   "jscodeshift",
+  "kache",
+  "kunobi",
+  "rustc",
   "lindell",
   "nosystem",
   "rollouts",

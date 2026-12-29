@@ -30,6 +30,20 @@ const binaryApps = Object.entries(binaryBinariesJSON).reduce<BinManager.MapOfApp
 
     const app = binaryAppsJSON[key as keyof typeof binaryAppsJSON];
 
+    if (key === "kache") {
+      // Kache starts the matching kache-engine beside its executable.
+      for (const [os, byArch] of Object.entries(binaries)) {
+        for (const byLibc of Object.values(byArch ?? {})) {
+          for (const info of Object.values(byLibc ?? {})) {
+            info.extractDir = true;
+          }
+          if (os === "linux" && byLibc?.musl) {
+            byLibc.glibc ??= byLibc.musl;
+          }
+        }
+      }
+    }
+
     accumulator[key] = {
       binary: {
         binaries,
@@ -37,6 +51,13 @@ const binaryApps = Object.entries(binaryBinariesJSON).reduce<BinManager.MapOfApp
       },
       description: (element as any).description ?? undefined,
     };
+
+    if (key === "kache") {
+      accumulator[key].runtimeEnv = {
+        KACHE_LOCAL_ONLY: "1",
+        RUSTC_WRAPPER: facts().os === "windows" ? "${APP_DIR}/kache.exe" : "${APP_DIR}/kache",
+      };
+    }
 
     if (["air", "kubeconform"].includes(key)) {
       accumulator[key].versionCheck = { args: ["-v"] };
@@ -736,6 +757,7 @@ const ociExcludedApps = new Set([
   "deptry",
   "dockle",
   "droast",
+  "kache",
   "ls-lint",
   "mdsf",
   "mmdc",

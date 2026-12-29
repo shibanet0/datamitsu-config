@@ -3,6 +3,9 @@ import { defineConfig } from "./.datamitsu/cspell.config.mjs";
 export default defineConfig((prev) => {
   const words = [
     "jscodeshift",
+    "kache",
+    "kunobi",
+    "rustc",
     "lindell",
     "nosystem",
     "rollouts",
