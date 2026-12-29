@@ -40,6 +40,22 @@ describe("droast configuration", () => {
       ]),
     );
   });
+
+  it("writes the policy into the table Droast reads without losing its overrides", () => {
+    const overrides = [{ paths: ["Dockerfile"], skip: ["DF012"] }];
+    vi.stubGlobal("TOML", {
+      parse: () => ({ tool: { droast: { overrides }, other: { enabled: true } } }),
+      stringify: JSON.stringify,
+    });
+    const rendered = JSON.parse(droastToml.content!({ originalContent: "ignored" } as never)!);
+    expect(rendered["fail-on"]).toBeUndefined();
+    expect(rendered.tool.other).toEqual({ enabled: true });
+    expect(rendered.tool.droast).toMatchObject({
+      "fail-on": "info",
+      overrides,
+      "require-suppression-reason": true,
+    });
+  });
 });
 
 describe("plainKeysFirst", () => {

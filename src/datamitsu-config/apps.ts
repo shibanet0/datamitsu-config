@@ -5,7 +5,6 @@ import { data as oxlintConfigArchive } from "@datamitsu-build/inline-tools/oxlin
 import { commitlintApp } from "./apps/commitlint";
 import { cspellApp } from "./apps/cspell";
 import { eslintApp } from "./apps/eslint";
-import { golangciLintApp } from "./apps/golangci-lint";
 import { knipApp } from "./apps/knip";
 import { lefthookProxyApp } from "./apps/lefthook-proxy";
 import { lefthookSortApp } from "./apps/lefthook-sort";
@@ -30,6 +29,20 @@ const binaryApps = Object.entries(binaryBinariesJSON).reduce<BinManager.MapOfApp
 
     const app = binaryAppsJSON[key as keyof typeof binaryAppsJSON];
 
+    if (key === "kache") {
+      // Kache starts the matching kache-engine beside its executable.
+      for (const [os, byArch] of Object.entries(binaries)) {
+        for (const byLibc of Object.values(byArch ?? {})) {
+          for (const info of Object.values(byLibc ?? {})) {
+            info.extractDir = true;
+          }
+          if (os === "linux" && byLibc?.musl) {
+            byLibc.glibc ??= byLibc.musl;
+          }
+        }
+      }
+    }
+
     accumulator[key] = {
       binary: {
         binaries,
@@ -37,6 +50,24 @@ const binaryApps = Object.entries(binaryBinariesJSON).reduce<BinManager.MapOfApp
       },
       description: (element as any).description ?? undefined,
     };
+
+    if (key === "kache") {
+      const configPath = "${APP_PREPARED}/kache.toml";
+      const configEnv = { KACHE_CONFIG: configPath, KACHE_HOST_CONFIG: "" };
+      accumulator[key].prepare = {
+        args: ["config", "set", "--global", "cache.local_only", "true"],
+        env: configEnv,
+        network: false,
+      };
+      accumulator[key].runtimeEnv = {
+        ...configEnv,
+        KACHE_CACHE_DIR: "${STORE}/.kache/cache",
+        KACHE_LOCAL_ONLY: "1",
+        KACHE_RUNTIME_DIR: "${STORE}/.kache/runtime",
+        KACHE_SOCKET_PATH: "",
+        RUSTC_WRAPPER: facts().os === "windows" ? "${APP_DIR}/kache.exe" : "${APP_DIR}/kache",
+      };
+    }
 
     if (["air", "kubeconform"].includes(key)) {
       accumulator[key].versionCheck = { args: ["-v"] };
@@ -48,6 +79,7 @@ const binaryApps = Object.entries(binaryBinariesJSON).reduce<BinManager.MapOfApp
         "crane",
         "dasel",
         "gcrane",
+        "golangci-lint",
         "kube-linter",
         "multi-gitter",
         "scorecard",
@@ -350,7 +382,6 @@ const allApps: BinManager.MapOfApps = {
     },
   },
   eslint: eslintApp,
-  "golangci-lint": golangciLintApp,
   govulncheck: {
     // https://pkg.go.dev/golang.org/x/vuln/cmd/govulncheck
     description: "Govulncheck reports known vulnerabilities that affect Go code.",
@@ -736,6 +767,7 @@ const ociExcludedApps = new Set([
   "deptry",
   "dockle",
   "droast",
+  "kache",
   "ls-lint",
   "mdsf",
   "mmdc",

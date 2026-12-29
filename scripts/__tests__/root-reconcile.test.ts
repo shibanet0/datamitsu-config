@@ -83,6 +83,61 @@ describe("root managed manifest", () => {
     );
   });
 
+  it("keeps local Turbo tasks and carries through the core source-farm environment", () => {
+    const cwd = makeFixture();
+    const turboPath = join(cwd, "turbo.json");
+    const build = { inputs: ["src/**"], outputs: ["dist/**"] };
+    writeFileSync(
+      turboPath,
+      JSON.stringify({
+        globalEnv: ["CI", "BUILD_TARGET"],
+        globalPassThroughEnv: ["PROJECT_ENV"],
+        tasks: { build },
+      }),
+    );
+
+    const result = reconcile(cwd);
+    expect(result.status, result.stderr).toBe(0);
+    const rendered = readFileSync(turboPath, "utf8");
+    const turbo = JSON.parse(rendered);
+    expect(turbo.globalPassThroughEnv).toEqual(["DATAMITSU_FARM", "PROJECT_ENV"]);
+    expect(turbo.globalEnv.toSorted()).toEqual(["BUILD_TARGET", "CI", "PORT", "TZ"]);
+    expect(turbo.tasks.build).toEqual(build);
+
+    // A previous reconcile can leave a build:lib definition from an older wrapper on disk.
+    turbo.tasks["build:lib"] = { outputs: ["old-output/**"] };
+    writeFileSync(turboPath, JSON.stringify(turbo));
+    const repeated = reconcile(cwd);
+    expect(repeated.status, repeated.stderr).toBe(0);
+    expect(readFileSync(turboPath, "utf8")).toBe(rendered);
+  });
+
+  it("adds the repository Docker exceptions inside the nested Droast policy", () => {
+    const cwd = makeFixture();
+    const configPath = join(cwd, "datamitsu.config.ts");
+    writeFileSync(
+      configPath,
+      readFileSync(configPath, "utf8").replace(
+        "  ...config,\n",
+        '  ...config,\n  ejectConfigs: ["droast"],\n',
+      ),
+    );
+    writeFileSync(join(cwd, "Dockerfile"), "FROM scratch\n");
+    writeFileSync(
+      join(cwd, "droast.toml"),
+      '[tool.droast]\n[[tool.droast.overrides]]\npaths = ["Dockerfile"]\nskip = ["DF033"]\n',
+    );
+
+    const result = reconcile(cwd);
+    expect(result.status, result.stderr).toBe(0);
+    const rendered = readFileSync(join(cwd, "droast.toml"), "utf8");
+    expect(rendered).toMatch(/^\[tool\.droast\]\nfail-on = ['"]info['"]/m);
+    expect(rendered.match(/^\[\[tool\.droast\.overrides\]\]$/gm)).toHaveLength(2);
+    expect(rendered).not.toContain("[[overrides]]");
+    expect(rendered).toContain("DF033");
+    expect(rendered).toContain("DF022");
+  });
+
   it("rejects incoming changes before replacing the root manifest or workspace", () => {
     const cwd = makeFixture();
     const manifestPath = join(cwd, "package.json");

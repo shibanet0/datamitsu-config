@@ -5,6 +5,14 @@
     "tsconfig.json",
     "packages/datamitsu-config/tsconfig/**"
   ],
+  "globalEnv": [
+    "CI",
+    "PORT",
+    "TZ"
+  ],
+  "globalPassThroughEnv": [
+    "DATAMITSU_FARM"
+  ],
   "tasks": {
     "@shibanet0/datamitsu-config#build": {
       "dependsOn": [
@@ -40,6 +48,16 @@
       ],
       "outputs": [
         "dist/**"
+      ]
+    },
+    "build:lib": {
+      "dependsOn": [
+        "^build:lib"
+      ],
+      "outputs": [
+        "dist/**",
+        ".next/**",
+        "!.next/cache/**"
       ]
     },
     "generate:skills": {

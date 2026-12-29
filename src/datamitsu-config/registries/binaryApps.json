@@ -128,6 +128,11 @@
       "source": "github",
       "tag": "v4.20.1"
     },
+    "golangci-lint": {
+      "repository": "golangci/golangci-lint",
+      "source": "github",
+      "tag": "v2.16.0"
+    },
     "goose": {
       "repository": "pressly/goose",
       "source": "github",
@@ -167,6 +172,11 @@
       "repository": "casey/just",
       "source": "github",
       "tag": "1.59.0"
+    },
+    "kache": {
+      "repository": "kunobi-ninja/kache",
+      "source": "github",
+      "tag": "v2.6.1"
     },
     "kube-linter": {
       "repository": "stackrox/kube-linter",
@@ -2024,6 +2034,91 @@
         "url": "https://github.com"
       }
     },
+    "golangci-lint": {
+      "binaries": {
+        "darwin": {
+          "amd64": {
+            "unknown": {
+              "binaryPath": "golangci-lint-2.16.0/golangci-lint",
+              "contentType": "tar.gz",
+              "hash": "sha256:7710ab59de86192b35ec8426689c2f872a76ee4bd9bb32d1b5250a46bcdbe073",
+              "url": "https://github.com/golangci/golangci-lint/releases/download/v2.16.0/golangci-lint-2.16.0-darwin-amd64.tar.gz"
+            }
+          },
+          "arm64": {
+            "unknown": {
+              "binaryPath": "golangci-lint-2.16.0/golangci-lint",
+              "contentType": "tar.gz",
+              "hash": "sha256:8f3104e0d219eab74e020263cc3b7a19f5b8868bbf4778ccce2eaaa86bfe5bcf",
+              "url": "https://github.com/golangci/golangci-lint/releases/download/v2.16.0/golangci-lint-2.16.0-darwin-arm64.tar.gz"
+            }
+          }
+        },
+        "freebsd": {
+          "amd64": {
+            "unknown": {
+              "binaryPath": "golangci-lint-2.16.0/golangci-lint",
+              "contentType": "tar.gz",
+              "hash": "sha256:1a5ffd8240b76e01a3ed67bd4abc4c24cc5c28a22dbffa811377bc61d3f9bb64",
+              "url": "https://github.com/golangci/golangci-lint/releases/download/v2.16.0/golangci-lint-2.16.0-freebsd-amd64.tar.gz"
+            }
+          },
+          "arm64": {
+            "unknown": {
+              "binaryPath": "golangci-lint-2.16.0/golangci-lint",
+              "contentType": "tar.gz",
+              "hash": "sha256:d47b665bb71a1c03dfff83ab8ef2672589e650ba75ca3c0ec70e6c05a1869abf",
+              "url": "https://github.com/golangci/golangci-lint/releases/download/v2.16.0/golangci-lint-2.16.0-freebsd-arm64.tar.gz"
+            }
+          }
+        },
+        "linux": {
+          "amd64": {
+            "glibc": {
+              "binaryPath": "golangci-lint-2.16.0/golangci-lint",
+              "contentType": "tar.gz",
+              "hash": "sha256:9bb2f6f4a1d527a30f4dbf185efcb6435e86578f3bef62eb0a476467ca15e758",
+              "url": "https://github.com/golangci/golangci-lint/releases/download/v2.16.0/golangci-lint-2.16.0-linux-amd64.tar.gz"
+            }
+          },
+          "arm64": {
+            "glibc": {
+              "binaryPath": "golangci-lint-2.16.0/golangci-lint",
+              "contentType": "tar.gz",
+              "hash": "sha256:528fd13315d32c624407cbd1f8e0193cbb469c3911ff5c998fbc5a40091e1066",
+              "url": "https://github.com/golangci/golangci-lint/releases/download/v2.16.0/golangci-lint-2.16.0-linux-arm64.tar.gz"
+            }
+          }
+        },
+        "windows": {
+          "amd64": {
+            "unknown": {
+              "binaryPath": "golangci-lint-2.16.0/golangci-lint.exe",
+              "contentType": "zip",
+              "hash": "sha256:56481aba18cd0c47d93598c85e369090375e83c0ee1da0b4e08f381d6cec8219",
+              "url": "https://github.com/golangci/golangci-lint/releases/download/v2.16.0/golangci-lint-2.16.0-windows-amd64.zip"
+            }
+          },
+          "arm64": {
+            "unknown": {
+              "binaryPath": "golangci-lint-2.16.0/golangci-lint.exe",
+              "contentType": "zip",
+              "hash": "sha256:f0441ab6d2510278e337ef9e5d62ad4e5bcc3ffc52828016054a19750448e420",
+              "url": "https://github.com/golangci/golangci-lint/releases/download/v2.16.0/golangci-lint-2.16.0-windows-arm64.zip"
+            }
+          }
+        }
+      },
+      "configHash": "d4d33c8b4500a6c1074cf24e5ff9b260",
+      "description": "Fast linters runner for Go",
+      "source": {
+        "apiUrl": "https://api.github.com",
+        "repository": "golangci/golangci-lint",
+        "tag": "v2.16.0",
+        "type": "github",
+        "url": "https://github.com"
+      }
+    },
     "goose": {
       "binaries": {
         "darwin": {
@@ -2527,6 +2622,73 @@
         "apiUrl": "https://api.github.com",
         "repository": "casey/just",
         "tag": "1.59.0",
+        "type": "github",
+        "url": "https://github.com"
+      }
+    },
+    "kache": {
+      "binaries": {
+        "darwin": {
+          "amd64": {
+            "unknown": {
+              "binaryPath": "kache",
+              "contentType": "tar.gz",
+              "hash": "sha256:b4271f86d6551b25a62334e5ba866649919864959881914ec6a76e837fe00314",
+              "url": "https://github.com/kunobi-ninja/kache/releases/download/v2.6.1/kache-x86_64-apple-darwin.tar.gz"
+            }
+          },
+          "arm64": {
+            "unknown": {
+              "binaryPath": "kache",
+              "contentType": "tar.gz",
+              "hash": "sha256:4c5aa2cd45593a492ac9c31dcd671285e67861dab977b274daef8b392abca9da",
+              "url": "https://github.com/kunobi-ninja/kache/releases/download/v2.6.1/kache-aarch64-apple-darwin.tar.gz"
+            }
+          }
+        },
+        "linux": {
+          "amd64": {
+            "musl": {
+              "binaryPath": "kache",
+              "contentType": "tar.gz",
+              "hash": "sha256:3a7632357b7eaa6f470bd6ed157cab92be81681c56999d5a966d721c390a9e03",
+              "url": "https://github.com/kunobi-ninja/kache/releases/download/v2.6.1/kache-x86_64-unknown-linux-musl.tar.gz"
+            }
+          },
+          "arm64": {
+            "musl": {
+              "binaryPath": "kache",
+              "contentType": "tar.gz",
+              "hash": "sha256:7ca3eb864b2ae61a72d4ee1067c512002d77380300b14360d3bd8b942a9e63bd",
+              "url": "https://github.com/kunobi-ninja/kache/releases/download/v2.6.1/kache-aarch64-unknown-linux-musl.tar.gz"
+            }
+          }
+        },
+        "windows": {
+          "amd64": {
+            "unknown": {
+              "binaryPath": "kache.exe",
+              "contentType": "zip",
+              "hash": "sha256:3bba1fa01998af2652bfef6fec93772ef44959511eef723d516c3ea30ffa45c1",
+              "url": "https://github.com/kunobi-ninja/kache/releases/download/v2.6.1/kache-x86_64-pc-windows-msvc.zip"
+            }
+          },
+          "arm64": {
+            "unknown": {
+              "binaryPath": "kache.exe",
+              "contentType": "zip",
+              "hash": "sha256:0455e89be70d6a7b2fd1c5a2ed9068b568c27ee309b394d4b7dc91836c955454",
+              "url": "https://github.com/kunobi-ninja/kache/releases/download/v2.6.1/kache-aarch64-pc-windows-msvc.zip"
+            }
+          }
+        }
+      },
+      "configHash": "523a7dd9ca3d81e74f4393bd1b53fe7f",
+      "description": "Zero-copy, content-addressed Rust build cache for Rust, C/C++ and more. No copies, no wasted disk",
+      "source": {
+        "apiUrl": "https://api.github.com",
+        "repository": "kunobi-ninja/kache",
+        "tag": "v2.6.1",
         "type": "github",
         "url": "https://github.com"
       }

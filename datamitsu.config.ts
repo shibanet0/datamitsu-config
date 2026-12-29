@@ -56,23 +56,32 @@ export default defineConfig((prev) => {
     },
     "droast.toml": {
       ...config.managedConfigs?.["droast.toml"],
-      // Written as text so the comment on the override survives reconciliation: the managed
-      // content parses and re-serializes the file, and TOML comments do not survive a parse.
-      content: () => /* toml */ `fail-on = "info"
-inline-suppressions = true
-max-suppression-days = 90
-no-roast = true
-report-unused-suppressions = true
-require-suppression-expiration = true
-require-suppression-reason = true
+      content: ({ existingContent }) => {
+        const data = TOML.parse(existingContent ?? "");
+        const tool = data.tool as Record<string, unknown> | undefined;
+        const nested = tool?.droast;
+        const policy =
+          typeof nested === "object" && nested !== null && !Array.isArray(nested)
+            ? (nested as Record<string, unknown>)
+            : data;
+        const overrides = (policy.overrides ?? []) as { paths?: string[]; skip?: string[] }[];
+        // The published images run CLI tools, not services with health checks or ports.
+        const cliImages = {
+          paths: ["docker/Dockerfile", "docker/Dockerfile.*"],
+          skip: ["DF012", "DF022"],
+        };
+        const matchingOverride = overrides.some(
+          ({ paths, skip }) =>
+            JSON.stringify(paths) === JSON.stringify(cliImages.paths) &&
+            JSON.stringify(skip) === JSON.stringify(cliImages.skip),
+        );
+        if (matchingOverride) return existingContent;
 
-# The published images are CLI toolchains run per command, not services: there is no process to
-# health-check and no port to document.
-[[overrides]]
-paths = ["docker/Dockerfile", "docker/Dockerfile.*"]
-skip = ["DF012", "DF022"]
-`,
-      expectChainHash: "xxh3:36d3bd0fd09ef8a8f8578dd6d929bced",
+        const updated = { ...policy, overrides: [...overrides, cliImages] };
+        return TOML.stringify(
+          policy === data ? updated : { ...data, tool: { ...tool, droast: updated } },
+        );
+      },
     },
     "eslint.config.mjs": {
       ...config.managedConfigs?.["eslint.config.mjs"],
@@ -459,7 +468,7 @@ catalog:
   "@commitlint/config-conventional": 21.2.4
   "@commitlint/format": 21.2.3
   "@commitlint/types": 21.2.3
-  "@datamitsu/datamitsu": 0.7.5
+  "@datamitsu/datamitsu": 0.0.0-unstable.202612291627.52563732134.1
   "@e18e/eslint-plugin": 0.8.1
   "@eslint-community/eslint-plugin-eslint-comments": 4.8.1
   "@eslint-react/eslint-plugin": 5.30.7
@@ -592,11 +601,19 @@ updateNotifier: false
 verifyDepsBeforeRun: install
 verifyStoreIntegrity: true
 `,
-      expectChainHash: "xxh3:7729e38622ef0a5dffb9de9dd54cafec",
+      expectChainHash: "xxh3:8cb3fbc369bc46d61c191b3f5e9af006",
     },
     "turbo.json": {
       ...config.managedConfigs?.["turbo.json"],
-      content: ({ originalContent }) => originalContent,
+      content: ({ existingContent, originalContent }) => {
+        if (existingContent === undefined || originalContent === undefined) return existingContent;
+
+        const incoming = JSON.parse(existingContent);
+        const project = JSON.parse(originalContent);
+        // Only the root build task replaces a wrapper default; retain the rest of the incoming graph.
+        if (project.tasks?.build !== undefined) incoming.tasks.build = project.tasks.build;
+        return JSON.stringify(incoming, null, 2) + "\n";
+      },
     },
   },
   tools: {
@@ -614,6 +631,9 @@ globalThis.getMinVersion = _getMinVersion;
 
 const cspellWords: string[] = [
   "jscodeshift",
+  "kache",
+  "kunobi",
+  "rustc",
   "lindell",
   "nosystem",
   "rollouts",

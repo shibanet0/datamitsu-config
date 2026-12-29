@@ -167,7 +167,7 @@ export const APP_CATEGORIES: Record<string, string[]> = {
   ],
   "Task Runners & Dev Servers": ["air", "just", "task"],
   "Type Checkers": ["tsc", "ty"],
-  Utilities: ["allurectl", "oxipng"],
+  Utilities: ["allurectl", "kache", "oxipng"],
 };
 
 export function categorizeApps(

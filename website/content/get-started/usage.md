@@ -408,11 +408,11 @@ checkout's caches without deleting installed tools. Stop affected tools before
 clearing; refresh source mode if its farm was removed, and rerun `init` for
 working directories with provider symlinks into a removed cache.
 
-golangci-lint is built from its locked Go module using the configured Go runtime,
-rather than downloaded as a prebuilt executable. Its compiler must be at least as
-new as the Go version it analyzes: the standard importer embedded in an older
-compiler may not decode newer export data. Keep the managed Go runtime aligned
-with the projects you lint; disabling `gocritic` is not the compatibility fix.
+Datamitsu installs the golangci-lint release binary without rebuilding it.
+Keep a compatible Go SDK on `PATH`: the linter calls `go` to load your project.
+If package loading fails with an export-data version error, check the compiler
+in `pnpm dm exec golangci-lint -- version` and update to a linter build that
+supports your SDK. Disabling `gocritic` is not the compatibility fix.
 
 ### Go linter migration
 
@@ -445,6 +445,24 @@ To list all available tools:
 ```bash
 pnpm dm exec
 ```
+
+### Local Rust build cache
+
+Run these commands from a Rust workspace with Cargo and rustc already installed:
+
+```bash
+pnpm dm exec kache -- cargo -- build --locked
+pnpm dm exec kache -- stats --last-build
+```
+
+Datamitsu installs Kache on demand and sets the compiler wrapper only for this invocation.
+Do not run `kache init`: plain `cargo` stays unchanged, and Datamitsu does not install a login service.
+Kache starts a separate local-only daemon on first use. Its cache is shared across worktrees using the same Datamitsu store; it does not use your standalone Kache configuration or daemon.
+
+Keep a separate `target/` in each worktree. Build the same revision in a second worktree
+using the same toolchain, profile and features, then check `stats --last-build` for cache hits.
+Cargo may also reuse seeded dependencies without invoking the compiler; those units are not cache hits.
+To stop the background daemon, run `pnpm dm exec kache -- daemon stop`.
 
 ## Configuration
 

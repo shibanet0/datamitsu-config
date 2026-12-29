@@ -279,11 +279,17 @@ Only when the user allows it. It rewrites every managed file at once.
 - Take a snapshot of every target first: the files listed by `--dry-run` and the output of
   `git diff`. Then run it with `--skip-fix`, diff every file against the snapshot, and only then
   let `dm fix` normalize.
-- A refused run names an `expectChainHash` that moved. The incoming content includes the file on
-  disk, so dependency bumps and reformatting move it too.
-  - Before updating a pin, diff the printed incoming content against the file.
-  - Explain every difference. The known ones: the base strips consumer-only dependencies from
-    `package.json`, and it adds the package itself to the catalog.
+- After a core or shared configuration update, review every local `expectChainHash`, including
+  those that still match. Use `pnpm dm config chain-hash` and the reconciliation dry-run. Incoming
+  content can include the file on disk, so dependency bumps and reformatting can move a pin too.
+- Compare what the upstream layers render with the local output. Remove an obsolete override
+  together with its pin. If a necessary override can preserve incoming content by composing
+  with `existingContent`, verify that both the upstream changes and the local settings survive
+  before removing its pin. Keep protection for full replacements that still need it. Update a
+  retained pin only after reviewing the upstream changes; never bypass verification.
+- In this repository, the upstream manifest removes dependencies needed by the wrapper build,
+  and the upstream workspace catalog adds the wrapper itself. Keep both local templates guarded
+  unless the render preserves those project requirements without them.
 - A managed file whose project-specific content is not written as an override in the root config
   (like `.markdownlint-cli2.mjs` and `droast.toml` are) gets overwritten. Move the content into the
   root config rather than restoring the file after every run.
