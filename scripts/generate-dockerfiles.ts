@@ -125,7 +125,10 @@ const buildArgFlags = Object.entries(BUILD_ARGS).flatMap(([key, value]) => [
   `${key}=${value}`,
 ]);
 const passthrough = process.argv.slice(2);
-const beforeConfig = join(import.meta.dirname, "../datamitsu.config.base.js");
+const beforeConfig = join(
+  import.meta.dirname,
+  "../packages/datamitsu-config/datamitsu.config.base.js",
+);
 const datamitsu = join(import.meta.dirname, "../node_modules/.bin/datamitsu");
 
 for (const { flags, forceInclude, ociMap, output } of VARIANTS) {

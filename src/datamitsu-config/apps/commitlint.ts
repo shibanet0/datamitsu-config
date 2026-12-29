@@ -1,4 +1,5 @@
-import { data as archiveCommitlintConfig } from "../inline-config/commitlint";
+import { data as archiveCommitlintConfig } from "@datamitsu-build/inline-tools/commitlint";
+
 import nodeVersions from "../registries/nodeVersions.json";
 import { commitlintDeps } from "./commitlint.deps";
 

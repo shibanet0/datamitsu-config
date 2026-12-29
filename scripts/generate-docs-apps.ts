@@ -357,7 +357,7 @@ export function generateMarkdownTable(apps: AppInfo[], categories: Map<string, A
 }
 
 export async function main(): Promise<void> {
-  const outputPath = "website/reference/apps.md";
+  const outputPath = "website/content/reference/apps.md";
   const jsonStr = executeConfigShow();
   const config = parseConfigJson(jsonStr);
   const apps = extractAllApps(config);

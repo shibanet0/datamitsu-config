@@ -181,8 +181,20 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+catalogs:
+  default:
+    tsdown:
+      specifier: 0.23.10
+      version: 0.23.10
+    turbo:
+      specifier: 2.11.16
+      version: 2.11.16
+    unrun:
+      specifier: 0.3.1
+      version: 0.3.1
+
 overrides:
-  '@datamitsu/datamitsu': 0.0.0-unstable.202612261223.51947228807.1
+  '@datamitsu/datamitsu': 0.7.5
   debug@4.4.3: npm:debug@3.2.7
 
 packageExtensionsChecksum: sha256-R1MHhzzEyfYykmjwlKUUdT5V5tjpF3oOOIBSGlxsRbM=
@@ -192,8 +204,8 @@ importers:
   .:
     dependencies:
       '@datamitsu/datamitsu':
-        specifier: 0.0.0-unstable.202612261223.51947228807.1
-        version: 0.0.0-unstable.202612261223.51947228807.1
+        specifier: 0.7.5
+        version: 0.7.5
       commander:
         specifier: 15.1.0
         version: 15.1.0
@@ -231,6 +243,12 @@ importers:
       '@commitlint/types':
         specifier: 21.3.0
         version: 21.3.0
+      '@datamitsu-build/inline-tools':
+        specifier: workspace:*
+        version: link:packages/inline-tools
+      '@datamitsu-build/lefthook-sort':
+        specifier: workspace:*
+        version: link:packages/lefthook-sort
       '@e18e/eslint-plugin':
         specifier: 0.8.1
         version: 0.8.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(oxlint@1.98.0)
@@ -249,9 +267,6 @@ importers:
       '@next/eslint-plugin-next':
         specifier: 16.5.1
         version: 16.5.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
-      '@ovineko/clean-pkg-json':
-        specifier: 0.0.4
-        version: 0.0.4
       '@prettier/plugin-xml':
         specifier: 3.4.2
         version: 3.4.2(prettier@3.10.3)
@@ -407,7 +422,7 @@ importers:
         version: 3.24.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(svelte@5.61.0(@typescript-eslint/types@8.71.2))
       eslint-plugin-turbo:
         specifier: 2.11.14
-        version: 2.11.14(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(turbo@2.9.16)
+        version: 2.11.14(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(turbo@2.11.16)
       eslint-plugin-unicorn:
         specifier: 81.0.2
         version: 81.0.2(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(typescript@6.0.3)
@@ -454,13 +469,16 @@ importers:
         specifier: 5.61.0
         version: 5.61.0(@typescript-eslint/types@8.71.2)
       tsdown:
-        specifier: 0.23.10
+        specifier: 'catalog:'
         version: 0.23.10(tsx@4.23.16)(typescript@6.0.3)(unrun@0.3.1(synckit@0.11.13))
+      turbo:
+        specifier: 'catalog:'
+        version: 2.11.16
       typescript-eslint:
         specifier: 8.76.0
         version: 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
       unrun:
-        specifier: 0.3.1
+        specifier: 'catalog:'
         version: 0.3.1(synckit@0.11.13)
       vitest:
         specifier: 5.1.2
@@ -468,6 +486,64 @@ importers:
       yaml:
         specifier: 2.9.1
         version: 2.9.1
+
+  packages/datamitsu-config:
+    dependencies:
+      '@datamitsu/datamitsu':
+        specifier: 0.7.5
+        version: 0.7.5
+      commander:
+        specifier: 15.1.0
+        version: 15.1.0
+      execa:
+        specifier: 10.2.1
+        version: 10.2.1
+      fast-glob:
+        specifier: 3.3.3
+        version: 3.3.3
+      tsx:
+        specifier: 4.23.16
+        version: 4.23.16
+      type-fest:
+        specifier: 6.0.3
+        version: 6.0.3
+      typescript:
+        specifier: 6.0.3
+        version: 6.0.3
+    devDependencies:
+      '@datamitsu-build/inline-tools':
+        specifier: workspace:*
+        version: link:../inline-tools
+      '@datamitsu-build/lefthook-sort':
+        specifier: workspace:*
+        version: link:../lefthook-sort
+
+  packages/inline-tools:
+    devDependencies:
+      tsdown:
+        specifier: 'catalog:'
+        version: 0.23.10(tsx@4.23.16)(typescript@6.0.3)(unrun@0.3.1(synckit@0.11.13))
+      unrun:
+        specifier: 'catalog:'
+        version: 0.3.1(synckit@0.11.13)
+
+  packages/lefthook-sort:
+    devDependencies:
+      tsdown:
+        specifier: 'catalog:'
+        version: 0.23.10(tsx@4.23.16)(typescript@6.0.3)(unrun@0.3.1(synckit@0.11.13))
+      unrun:
+        specifier: 'catalog:'
+        version: 0.3.1(synckit@0.11.13)
+
+  packages/skills:
+    devDependencies:
+      tsdown:
+        specifier: 'catalog:'
+        version: 0.23.10(tsx@4.23.16)(typescript@6.0.3)(unrun@0.3.1(synckit@0.11.13))
+      unrun:
+        specifier: 'catalog:'
+        version: 0.3.1(synckit@0.11.13)
 
 packages:
 
@@ -984,48 +1060,48 @@ packages:
     peerDependencies:
       postcss-selector-parser: ^7.1.1
 
-  '@datamitsu/datamitsu-darwin-arm64@0.0.0-unstable.202612261223.51947228807.1':
-    resolution: {integrity: sha512-LlNTGtn3++eZHSHf/94jdlZ5fG+KMVBJsgl0hBU7Wrd5G0fmr2kfy0obAL/nPMnxNHuW6RLruLwAnxWrqK6CLw==}
+  '@datamitsu/datamitsu-darwin-arm64@0.7.5':
+    resolution: {integrity: sha512-Ki/bDtBs6upJIYTyqbI8/seRj3/9KdlaEpwfoCfXoYk56b8UQbIjN7S8aU3fW4sCwIP74b3NZ+X15L6SwdUz1A==}
     cpu: [arm64]
     os: [darwin]
 
-  '@datamitsu/datamitsu-darwin-x64@0.0.0-unstable.202612261223.51947228807.1':
-    resolution: {integrity: sha512-8G7jA/ZnQfrlgNRm7TsBMNxN/nJz9jLeJN7Kxtt6Majk6yMY+lI5VjdwRiEf0Ji3O8jrdv75PN97MPHtdow96Q==}
+  '@datamitsu/datamitsu-darwin-x64@0.7.5':
+    resolution: {integrity: sha512-fDDto2NsM5ho4GFU59jYjEcDDbC4wcAHt3ZYRiaicdWMoPC2saXn10tifEsp/ZhHvRzFNHgOh9Iinq84On9OeQ==}
     cpu: [x64]
     os: [darwin]
 
-  '@datamitsu/datamitsu-freebsd-arm64@0.0.0-unstable.202612261223.51947228807.1':
-    resolution: {integrity: sha512-AMXQxp6Zi2Dt9SkIzupcWmhmkoCk638r7ZLRNwXWsMzxsyxn4xGvNjYtsUs6H7SYbZKiQt8A3qezIO4D9styVg==}
+  '@datamitsu/datamitsu-freebsd-arm64@0.7.5':
+    resolution: {integrity: sha512-sxxil5E6mneSrT/t2VArpBiM//19qbOWESPvZ2XDaEb5OTtITjIv+sekGjVcCKmFKKJgLhYQsEfP/KfzciOvWA==}
     cpu: [arm64]
     os: [freebsd]
 
-  '@datamitsu/datamitsu-freebsd-x64@0.0.0-unstable.202612261223.51947228807.1':
-    resolution: {integrity: sha512-qlnRumsYiUrjfgH5IVxybNoCOh1HL2YTVtYQhRPsxFdNFetrT57m/Ll7mpiaLJLVaSYOUoye8jpAGyeUgOo/hw==}
+  '@datamitsu/datamitsu-freebsd-x64@0.7.5':
+    resolution: {integrity: sha512-1MHlBEKfThcFubABSSe4RtcRgf+MLjvBoC21ri7OhunncEk4sxNqnAFBKIx99ym2zb916MMjHlD6+c1ZiWYKrA==}
     cpu: [x64]
     os: [freebsd]
 
-  '@datamitsu/datamitsu-linux-arm64@0.0.0-unstable.202612261223.51947228807.1':
-    resolution: {integrity: sha512-ALEWYk9uAYcHwATYF8AQ+s5hTMfSSZmW9S8Wwm3xSOowquZKYyggvvKLn86d0DuI0zsYZcBech3lk7bNXQy7jQ==}
+  '@datamitsu/datamitsu-linux-arm64@0.7.5':
+    resolution: {integrity: sha512-8n4E3YlYm9OxWSDviQYs4bkWNOm4ta1KjZ+DqZYF7neclEFRp7/EhpBzB2+yuO/B8JaF2xPw2knQ+p1WWPhryw==}
     cpu: [arm64]
     os: [linux]
 
-  '@datamitsu/datamitsu-linux-x64@0.0.0-unstable.202612261223.51947228807.1':
-    resolution: {integrity: sha512-bri1829gtSFmPQgT2F1Xw0P58Ndxd+mqPN1XnM9INlzQZnppDgq696gjU09Yt5hZQ1I03VXwvyZm9JSq/roIJg==}
+  '@datamitsu/datamitsu-linux-x64@0.7.5':
+    resolution: {integrity: sha512-Z/ir5SZ8tmXJDjLAk8A88/SaAbXAjOY4G5Bc4gLpbMTtydi+iLXylK7rcc/rMq6il3KD58VAAqV4PPSZbT4iwA==}
     cpu: [x64]
     os: [linux]
 
-  '@datamitsu/datamitsu-win32-arm64@0.0.0-unstable.202612261223.51947228807.1':
-    resolution: {integrity: sha512-VPQA+x96XTY5quAX9NCWVYT6WGwnNurTc6+TYTPHAbgQqq4TQs2E+Ck02fQepZC3bZ0A7M/fVIWysnmGom1bbw==}
+  '@datamitsu/datamitsu-win32-arm64@0.7.5':
+    resolution: {integrity: sha512-yWDIOa7z7yuCzm/TBsa1vT1unEWnnm5XVovoYzK4RNUg1pfx5auDVPKBqk5nuQKq38Xek2gMEmsob0PmyUbPDg==}
     cpu: [arm64]
     os: [win32]
 
-  '@datamitsu/datamitsu-win32-x64@0.0.0-unstable.202612261223.51947228807.1':
-    resolution: {integrity: sha512-7jRWpXCFh6pCjP7tv2wrNWwHHpMT5DzZ/rM5gkVrh0A12UfRj8ScxocD49l7eKtgsR5ENiucsJhkF129y4GNNg==}
+  '@datamitsu/datamitsu-win32-x64@0.7.5':
+    resolution: {integrity: sha512-FvSOdcxREAZrs1Q/tSa0vAzjlQLwmsZ/vq407fB+V4y2tO4TPFgZd2277eBUHw8FgjZwuqPXT5Y5U4GGC7Dxlw==}
     cpu: [x64]
     os: [win32]
 
-  '@datamitsu/datamitsu@0.0.0-unstable.202612261223.51947228807.1':
-    resolution: {integrity: sha512-OBJjaJMbTnCbAxqRIMDfnsDc35a0uRAFn82RWbh2zQwLAqezBPbIdn/YOQcmjHEnz2zgF5ccZ8kpOGRefi8Psg==}
+  '@datamitsu/datamitsu@0.7.5':
+    resolution: {integrity: sha512-FuZf8j5gTqvbPzbkTEnuPg433nQRzGIcy3frq/RNWcixTLUbZ9ODtLNsxiq3k4BBHzmCthLTrPbjws2BITb+hQ==}
     engines: {node: '>=22.12.0'}
     hasBin: true
 
@@ -1464,10 +1540,6 @@ packages:
   '@ota-meshi/ast-token-store@0.3.0':
     resolution: {integrity: sha512-XRO0zi2NIUKq2lUk3T1ecFSld1fMWRKE6naRFGkgkdeosx7IslyUKNv5Dcb5PJTja9tHJoFu0v/7yEpAkrkrTg==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
-
-  '@ovineko/clean-pkg-json@0.0.4':
-    resolution: {integrity: sha512-XIQ+ENTz9elx76ZY/DiyfNinszYZeZg9zIyrhwvcy8nVqihLH4z4YOh3Ej1snmn9HI1JuBOJM9z24md73TWdXQ==}
-    hasBin: true
 
   '@oxc-parser/binding-android-arm-eabi@0.162.0':
     resolution: {integrity: sha512-zQPzW27l3cG4C35bgQRErvfJnpeeO3A0Aj8raXQMH7619SS+Wjlg+m3hB2QQXGPrGP+ea3ZyAI9YLwXcwP3aBA==}
@@ -2315,33 +2387,33 @@ packages:
     peerDependencies:
       acorn: ^8.9.0
 
-  '@turbo/darwin-64@2.9.16':
-    resolution: {integrity: sha512-jLjApWTSNd7JZ5JaLYfelW1ytnGQOvB7ivl+2RD1xQvJTbi8I9gBjzcga7tDZVPyaxpl10YTfJt3BrYXR18KDw==}
+  '@turbo/darwin-64@2.11.16':
+    resolution: {integrity: sha512-aAr51BpWcjhMxKGZVvwW7pndXpG1VpZChdxmsCkx1s76QfppWn5Fk+KNdnkZcgssYZ16VtY6+9JAh6YSrZEPLg==}
     cpu: [x64]
     os: [darwin]
 
-  '@turbo/darwin-arm64@2.9.16':
-    resolution: {integrity: sha512-YPgrn+5HIGzrx0O2a631SV4MBQUe4W/DafMFUuBVgaU32PW9/OTT0ehviF0QSxTXuRJlHvW2eUTemddF5/spmw==}
+  '@turbo/darwin-arm64@2.11.16':
+    resolution: {integrity: sha512-tLBvoJGvPmO+nTzmJJo+UENn1n376IngVZYHekygs8cgeVr9cKlDeGAwY+Q8vUbs7LRamO/BETa/VwWe7BWO6Q==}
     cpu: [arm64]
     os: [darwin]
 
-  '@turbo/linux-64@2.9.16':
-    resolution: {integrity: sha512-vAEf1H6l26lTpl9FJ/peQo1NUB8RC0sbEJJz5mPcUhHA2bPDup2x3CZPgo/bH8S4cUcBLm4FN3UHd5iUO2RAew==}
+  '@turbo/linux-64@2.11.16':
+    resolution: {integrity: sha512-i/zM+F63oz669vC7QkpINstE+L/7QiQEImMUBWV6QEcVvjeSr7ZEQmM0o0pW13JYglyc321nEHLRNHj0FGW4nQ==}
     cpu: [x64]
-    os: [linux]
+    os: [android, linux]
 
-  '@turbo/linux-arm64@2.9.16':
-    resolution: {integrity: sha512-xDBLR2PZg4BrQOchfG6svgpv5FCNJ2TOtT2psLdEJcdKo1BH+pnPs9Xj6pvUjgfkHbuvBOfeE4R6tvxMoQKDHQ==}
+  '@turbo/linux-arm64@2.11.16':
+    resolution: {integrity: sha512-1dvIrhaHQXxqF4+b7kJ6F+3vul9VlzpveZVvZS/1SA5b6iDsSa1kbpgCdDw3KoYLK0x6MssxzevpEMIvnmsNlQ==}
     cpu: [arm64]
-    os: [linux]
+    os: [android, linux]
 
-  '@turbo/windows-64@2.9.16':
-    resolution: {integrity: sha512-NBAJnaUiGdgkSzQwUIdOvkCkcpTSu58G/sBGa0mvBtzfvFOOgrQwepKOOQ8cp6sWM6OcKDNFj2p1dsZA1OWjPg==}
+  '@turbo/windows-64@2.11.16':
+    resolution: {integrity: sha512-6AA1QU64VK9lrs02s7KjR2NhzKZorpuFMKPFV/VkOY+O0aQ8jplQ0zT3TO2AlDAllZohn6cyu26xrPnT5Eid4A==}
     cpu: [x64]
     os: [win32]
 
-  '@turbo/windows-arm64@2.9.16':
-    resolution: {integrity: sha512-Y7SJppD0Z8wjO3Ec0ZGd9KQ4Yv0BMnA8CIowj5Vp+OEVsosXDG2weK6/t1RRLfJmc2Ozrnd6y4DOgQys+mn3WQ==}
+  '@turbo/windows-arm64@2.11.16':
+    resolution: {integrity: sha512-YVaD0/pmFWUXy/CrgI35vASCRpyIAJmvyY7oZ/nXJYtYSFmfrZWErofckpnMaTgJMSAgV1oJr+Pv6/0izMKpeA==}
     cpu: [arm64]
     os: [win32]
 
@@ -4955,8 +5027,8 @@ packages:
   tunnel-agent@0.6.0:
     resolution: {integrity: sha512-McnNiV1l8RYeY8tBgEpuodCC1mLUdbSN+CYBL7kJsJNInOP8UjDDEwdk6Mw60vdLLrr5NHKZhMAOSrR2NZuQ+w==}
 
-  turbo@2.9.16:
-    resolution: {integrity: sha512-NqgRQy6j6dPYcdSdv0q1g9QsZg7SWg87RERM8otw/1AtKU2yTFVClOM7cbwKzOonZr/Ek1blTBucw64L9H0Bwg==}
+  turbo@2.11.16:
+    resolution: {integrity: sha512-Ut0tuEUux6VniivDtLdxKN/qWNZGck/kVId1niAco5XXt4xJjeUMJ1OubOEf5ueBOGenTy4l/yBB1QBvZZpBsQ==}
     hasBin: true
 
   type-check@0.4.0:
@@ -5820,42 +5892,42 @@ snapshots:
     dependencies:
       postcss-selector-parser: 7.2.1
 
-  '@datamitsu/datamitsu-darwin-arm64@0.0.0-unstable.202612261223.51947228807.1':
+  '@datamitsu/datamitsu-darwin-arm64@0.7.5':
     optional: true
 
-  '@datamitsu/datamitsu-darwin-x64@0.0.0-unstable.202612261223.51947228807.1':
+  '@datamitsu/datamitsu-darwin-x64@0.7.5':
     optional: true
 
-  '@datamitsu/datamitsu-freebsd-arm64@0.0.0-unstable.202612261223.51947228807.1':
+  '@datamitsu/datamitsu-freebsd-arm64@0.7.5':
     optional: true
 
-  '@datamitsu/datamitsu-freebsd-x64@0.0.0-unstable.202612261223.51947228807.1':
+  '@datamitsu/datamitsu-freebsd-x64@0.7.5':
     optional: true
 
-  '@datamitsu/datamitsu-linux-arm64@0.0.0-unstable.202612261223.51947228807.1':
+  '@datamitsu/datamitsu-linux-arm64@0.7.5':
     optional: true
 
-  '@datamitsu/datamitsu-linux-x64@0.0.0-unstable.202612261223.51947228807.1':
+  '@datamitsu/datamitsu-linux-x64@0.7.5':
     optional: true
 
-  '@datamitsu/datamitsu-win32-arm64@0.0.0-unstable.202612261223.51947228807.1':
+  '@datamitsu/datamitsu-win32-arm64@0.7.5':
     optional: true
 
-  '@datamitsu/datamitsu-win32-x64@0.0.0-unstable.202612261223.51947228807.1':
+  '@datamitsu/datamitsu-win32-x64@0.7.5':
     optional: true
 
-  '@datamitsu/datamitsu@0.0.0-unstable.202612261223.51947228807.1':
+  '@datamitsu/datamitsu@0.7.5':
     dependencies:
       tinyexec: 1.5.1
     optionalDependencies:
-      '@datamitsu/datamitsu-darwin-arm64': 0.0.0-unstable.202612261223.51947228807.1
-      '@datamitsu/datamitsu-darwin-x64': 0.0.0-unstable.202612261223.51947228807.1
-      '@datamitsu/datamitsu-freebsd-arm64': 0.0.0-unstable.202612261223.51947228807.1
-      '@datamitsu/datamitsu-freebsd-x64': 0.0.0-unstable.202612261223.51947228807.1
-      '@datamitsu/datamitsu-linux-arm64': 0.0.0-unstable.202612261223.51947228807.1
-      '@datamitsu/datamitsu-linux-x64': 0.0.0-unstable.202612261223.51947228807.1
-      '@datamitsu/datamitsu-win32-arm64': 0.0.0-unstable.202612261223.51947228807.1
-      '@datamitsu/datamitsu-win32-x64': 0.0.0-unstable.202612261223.51947228807.1
+      '@datamitsu/datamitsu-darwin-arm64': 0.7.5
+      '@datamitsu/datamitsu-darwin-x64': 0.7.5
+      '@datamitsu/datamitsu-freebsd-arm64': 0.7.5
+      '@datamitsu/datamitsu-freebsd-x64': 0.7.5
+      '@datamitsu/datamitsu-linux-arm64': 0.7.5
+      '@datamitsu/datamitsu-linux-x64': 0.7.5
+      '@datamitsu/datamitsu-win32-arm64': 0.7.5
+      '@datamitsu/datamitsu-win32-x64': 0.7.5
 
   '@dual-bundle/import-meta-resolve@4.2.1': {}
 
@@ -6260,8 +6332,6 @@ snapshots:
       fastq: 1.20.3
 
   '@ota-meshi/ast-token-store@0.3.0': {}
-
-  '@ovineko/clean-pkg-json@0.0.4': {}
 
   '@oxc-parser/binding-android-arm-eabi@0.162.0':
     optional: true
@@ -6703,22 +6773,22 @@ snapshots:
     dependencies:
       acorn: 8.18.0
 
-  '@turbo/darwin-64@2.9.16':
+  '@turbo/darwin-64@2.11.16':
     optional: true
 
-  '@turbo/darwin-arm64@2.9.16':
+  '@turbo/darwin-arm64@2.11.16':
     optional: true
 
-  '@turbo/linux-64@2.9.16':
+  '@turbo/linux-64@2.11.16':
     optional: true
 
-  '@turbo/linux-arm64@2.9.16':
+  '@turbo/linux-arm64@2.11.16':
     optional: true
 
-  '@turbo/windows-64@2.9.16':
+  '@turbo/windows-64@2.11.16':
     optional: true
 
-  '@turbo/windows-arm64@2.9.16':
+  '@turbo/windows-arm64@2.11.16':
     optional: true
 
   '@tybys/wasm-util@0.10.3':
@@ -8100,11 +8170,11 @@ snapshots:
     transitivePeerDependencies:
       - ts-node
 
-  eslint-plugin-turbo@2.11.14(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(turbo@2.9.16):
+  eslint-plugin-turbo@2.11.14(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(turbo@2.11.16):
     dependencies:
       dotenv: 16.0.3
       eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
-      turbo: 2.9.16
+      turbo: 2.11.16
 
   eslint-plugin-unicorn@81.0.2(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(typescript@6.0.3):
     dependencies:
@@ -9572,14 +9642,14 @@ snapshots:
     dependencies:
       safe-buffer: 5.2.1
 
-  turbo@2.9.16:
+  turbo@2.11.16:
     optionalDependencies:
-      '@turbo/darwin-64': 2.9.16
-      '@turbo/darwin-arm64': 2.9.16
-      '@turbo/linux-64': 2.9.16
-      '@turbo/linux-arm64': 2.9.16
-      '@turbo/windows-64': 2.9.16
-      '@turbo/windows-arm64': 2.9.16
+      '@turbo/darwin-64': 2.11.16
+      '@turbo/darwin-arm64': 2.11.16
+      '@turbo/linux-64': 2.11.16
+      '@turbo/linux-arm64': 2.11.16
+      '@turbo/windows-64': 2.11.16
+      '@turbo/windows-arm64': 2.11.16
 
   type-check@0.4.0:
     dependencies:

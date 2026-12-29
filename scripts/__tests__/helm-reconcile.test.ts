@@ -8,7 +8,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { fixtureEnvironment } from "../../src/apps/test-support/env.js";
 
 const ROOT = join(import.meta.dirname, "../..");
-const BASE_CONFIG = join(ROOT, "datamitsu.config.base.js");
+const BASE_CONFIG = join(ROOT, "packages/datamitsu-config/datamitsu.config.base.js");
 const CORE_CLI = join(
   dirname(fileURLToPath(import.meta.resolve("@datamitsu/datamitsu/package.json"))),
   "bin/index.js",

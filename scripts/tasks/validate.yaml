@@ -1,0 +1,41 @@
+tasks:
+  blocklist:
+    cmds:
+      - node scripts/validate-registry-blocklist.ts
+    desc: Validate registry files against blocklist
+  bundles:
+    cmds:
+      - node scripts/gen-agents-md.ts --check
+      - node scripts/gen-skills.ts --check
+      - node scripts/gen-tsconfig-md.ts --check
+    desc: Check committed instruction bundles against their sources without modifying the checkout
+  lists:
+    cmds:
+      - node scripts/validate-lint-rule-lists.ts
+    # Deliberately not in `validate` yet: the lists do not pass it today, and the batch park in
+    # progress is what it is reporting on. Add it there once they are clean — that is the point at
+    # which the corpus stops being able to drift back into this state.
+    desc: >-
+      Check the two rule lists against what the tools actually do — entries in oxlint's spelling, parks that reach only one tool, rules turned off outside the lists, split verdicts
+  oxlint-metadata:
+    cmds:
+      - node scripts/generate-oxlint-known-rules.ts --check
+      - node scripts/generate-oxlint-plugins.ts --check
+    desc: Check committed Oxlint rule and plugin metadata without writing files
+  parsers:
+    cmds:
+      - node scripts/sync-parsers.ts --check
+    desc: Fail when the WASM parser pin has drifted from the installed datamitsu build
+  pins:
+    cmds:
+      - node scripts/validate-pins.ts
+    desc: >-
+      Fail when the dependency literal in datamitsu.config.ts has drifted from the package.json it manages — `pull:node` updates one and not the other
+  rule-inventory:
+    cmds:
+      - node scripts/generate-rule-inventory.ts --check
+    # No `run: once`. It was there for a `build` gate that does not exist — see AGENTS.md on why
+    # the census cannot be gated inside the build it is taken from — so `validate` is the only
+    # caller and there was nothing to deduplicate.
+    desc: Fail when the ESLint/oxlint rule set drifted from the committed inventory
+version: "3"

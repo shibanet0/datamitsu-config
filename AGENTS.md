@@ -30,7 +30,7 @@ Rules in `docs/agents/` modules named by a `MUST read … before` bullet have th
 
 Before changing the datamitsu configuration — `src/datamitsu-config/` or the root `datamitsu.config.ts` — read [.datamitsu/ai/agents/datamitsu-config-author.md](.datamitsu/ai/agents/datamitsu-config-author.md).
 
-When reviewing this repository’s agent instructions, also review `agents-md-chunks/` for duplication and outdated guidance. Compact the existing chunks in place; do not split them. Verify that each generated variant still gives its readers the same rules.
+When reviewing this repository’s agent instructions, also review `resources/ai/agents-md-chunks/` for duplication and outdated guidance. Compact the existing chunks in place; do not split them. Verify that each generated variant still gives its readers the same rules.
 
 ## Runtime Environment
 
@@ -50,11 +50,17 @@ provider symlinks. Config publication remains blocked on a supporting core relea
 
 ## Skill Adapters
 
-Author one shared `skills-chunks/<name>/adapter.md` with YAML `name` (matching
+Keep agent instructions self-contained. Do not link from `AGENTS.md` or installed
+skill instructions to external documentation. Put needed guidance in the installed
+bundle and link to it locally. Verify that every required reference resolves from
+a consumer checkout without the source repository or network access. This does
+not remove the network requirements of separately authorized tasks.
+
+Author one shared `resources/ai/skills-chunks/<name>/adapter.md` with YAML `name` (matching
 the source directory), `description`, and optional `claude-description`. The
 generator writes the `dm-<name>` metadata; `init` installs it through `ai.skills`.
 Shared instructions stay in `.datamitsu/ai/skills/`. Regenerate
-`src/datamitsu-config/skills.ts` with `task build:skills`, never by editing it.
+`src/datamitsu-config/skills.ts` with `task generate:skills`, never by editing it.
 Remove obsolete tracked adapters only in the affected repository's diff. Do not
 register legacy paths for automatic deletion; a consumer may have customized them.
 
@@ -68,21 +74,21 @@ does not verify what an agent reads.
 
 ## Documentation Generation
 
-Documentation is built with Zensical from `website/`, with its theme overrides in `overrides/`.
+Documentation is built with Zensical from `website/content/`, with its theme overrides in `website/overrides/`.
 `docs/` holds unpublished project documentation, including backlog items and plans, outside the site's `docs_dir`.
 Zensical 0.0.70 supports `exclude_docs`, `draft_docs` and `not_in_nav`; the directory separation
 remains deliberate so internal work cannot be published by a missing exclusion.
 
 Do not edit generated pages manually; regeneration overwrites them. These generators read `pnpm dm config show`:
 
-- `website/reference/apps.md` — `scripts/generate-docs-apps.ts`
-- `website/reference/tools.md` — `scripts/generate-docs-tools.ts`
-- `website/reference/project-types.md` — `scripts/generate-docs-project-types.ts`
-- `website/reference/managed-configs.md` — `scripts/generate-docs-managed-configs.ts`
+- `website/content/reference/apps.md` — `scripts/generate-docs-apps.ts`
+- `website/content/reference/tools.md` — `scripts/generate-docs-tools.ts`
+- `website/content/reference/project-types.md` — `scripts/generate-docs-project-types.ts`
+- `website/content/reference/managed-configs.md` — `scripts/generate-docs-managed-configs.ts`
 
 Other documentation and commands:
 
-- `website/reference/tsconfig.md` — manually maintained, bundled as `.datamitsu/tsconfig.md`
+- `website/content/reference/tsconfig.md` — manually maintained, bundled as `.datamitsu/tsconfig.md`
 - Other docs — manually maintained markdown files
 - **Build site:** `pnpm dm exec task -- docs:build`
 - **Serve locally:** `pnpm dm exec task -- docs:serve` (<http://localhost:8000>)
@@ -91,9 +97,9 @@ Other documentation and commands:
 
 Lefthook pre-commit hook runs `docs:generate` automatically and stages changes (`stage_fixed: true`).
 
-Task naming follows `docs:*` namespace in `Taskfile.yaml`.
+The root `Taskfile.yaml` includes `website/Taskfile.yaml` under the `docs:*` namespace.
 
-Configuration: `zensical.toml` at project root.
+Configuration: `website/zensical.toml`. The Pages artifact is `website/site/`.
 
 ## Registry Blocklist Validation
 
@@ -382,13 +388,13 @@ A plugin bump that adds, removes or re-categorises a rule is otherwise invisible
 
   The check rejects a stale build rather than answering against it. A stale pass reports on the previous rule set — it would green-light a changed `temporary.ts` — and is worse than no gate, because it reads as a review. How staleness is detected is under [inventory coverage](docs/agents/lint-policy.md#inventory-coverage).
 
-- `task rules:inventory` — rebuilds, then regenerates the file: accepts the current rule set as reviewed. This is the one step `task refresh` deliberately leaves to you — run it _after_ deciding what the new rules should be, not to make the build pass.
+- `task rules:inventory` — builds, accepts the current rule set as reviewed, then builds again with the generated types. `task refresh` deliberately leaves acceptance to you. Run it _after_ deciding what the new rules should be.
 
 `build` carries no inventory gate, and that is deliberate. The census is taken _from_ the built package, so a gate inside `build` can only run after the build it is gating — which makes every intentional rule change fail the first build by construction, and leaves no command able to accept the change without building first. Gate in `validate` (so `refresh` and pre-commit still refuse a drifted set), build inside `rules:inventory` (so accepting is one command), and the cycle disappears.
 
 The drift report prints rule names in the ESLint spelling the lists use, not oxlint's — it is the place those names get copied from, and printing `typescript/x` there was teaching the spelling the lists reject.
 
-The same census is also emitted as [rule-names.generated.ts](src/lint-rules/rule-names.generated.ts) — string-literal unions of every rule name both tools know. `permanent-disabled.ts`, `permanent-enabled.ts` and `temporary.ts` are keyed by `KnownRuleName`, so a typo, or a rule a plugin dropped in an upgrade, is a `tsc` error instead of a line that silently stops doing anything. Types only, so the bundle strips them — but `task build` also emits declarations with `tsc` (`tsdown.config.ts`), so a name `KnownRuleName` does not know fails the build, and `rules:inventory` builds before it regenerates the file. A rule a plugin dropped is caught the ordinary way: the regenerated union loses it and the next build names the stale entry. A rule a plugin _added_ cannot be listed first: accept the inventory once with the rule at its preset severity, then add the entry, then accept again.
+The same census is also emitted as [rule-names.generated.ts](src/lint-rules/rule-names.generated.ts) — string-literal unions of every rule name both tools know. `permanent-disabled.ts`, `permanent-enabled.ts` and `temporary.ts` are keyed by `KnownRuleName`, so a typo, or a rule a plugin dropped in an upgrade, is a `tsc` error instead of a line that silently stops doing anything. Types only, so the bundle strips them — but `task build` also emits declarations with `tsc` (`scripts/bundling/tsdown.config.ts`), so a name `KnownRuleName` does not know fails the build, and `rules:inventory` builds before it regenerates the file. A rule a plugin dropped is caught the ordinary way: the regenerated union loses it and the next build names the stale entry. A rule a plugin _added_ cannot be listed first: accept the inventory once with the rule at its preset severity, then add the entry, then accept again.
 
 ## Flat Config Block Names
 
@@ -396,12 +402,23 @@ Config blocks this package appends are named `s0/*` (`s0/ignores`, `s0/disabled-
 
 ## Commands
 
+`packages/datamitsu-config` is the only published npm package. The root workspace is private. Use `node scripts/stage-npm-package.ts <empty-directory>` after `pnpm build` to prepare an npm payload; run `node scripts/pack-npm-package.mjs <directory> <output-directory>` to pack it without building again. `packages/inline-tools` and
+`packages/lefthook-sort` produce the archives the wrapper bundles. `packages/skills`
+compiles release skill references only during explicit generation. Turbo owns the
+workspace dependency graph and caches build artifacts; Taskfile tasks own local steps.
+`pnpm build` initializes Datamitsu after the graph finishes, even on a cache hit.
+The inline-tools build generates the ignored Oxlint schema declaration under its
+`dist/` directory. Turbo restores it with the other build outputs.
+Use `pnpm exec node scripts/run-turbo.ts run build --filter=<package>` for a targeted
+producer build. Do not depend on generated archives from the old `inline-config/` path.
+
 `task refresh` is the normal command. It regenerates everything derived from the sources in this repo and then checks the result — build, docs, and the guards. Reach past it only when you know which single task you want; `task --list` shows them all. For configuration-source and generator changes, also complete the reconciliation workflow below; `refresh` does not perform it.
 
-    task refresh              build → docs:generate → validate
+    task refresh              generate → build → docker:generate → docs:generate → validate
     task refresh:registries   update every registry from upstream, then run `task refresh`
-    task build                produce the package (no gates — see Lint Rule Inventory)
-    task validate             blocklist + parsers + pins + rule-inventory
+    pnpm build                build the workspace and initialize Datamitsu
+    task generate             refresh committed build inputs without building
+    task validate             blocklist + bundles + parsers + pins + rule-inventory + oxlint-metadata
     task validate:lists       read the three rule lists as lists — not in `validate` yet, see above
     task rules:inventory      accept the current rule set as reviewed
 
@@ -482,7 +499,7 @@ indentation and width derived from `indentSettings`, not Kotlin-specific copies.
 ktlint uses JSON and its `ktlint` tool parser. Its preset is off, with naming and syntax rules
 enabled individually; do not enable layout rules alongside ktfmt. `@Composable` functions need
 the explicit function-naming exemption. IntelliJ's import thresholds and package allowlist must
-agree with the wildcard-import check. See `website/reference/kotlin.md` for every enabled rule.
+agree with the wildcard-import check. See `website/content/reference/kotlin.md` for every enabled rule.
 
 Kotlin operations use the default cache and declare `.editorconfig` in `invalidateOn`. A nested
 configuration change may require a manual local execution-cache reset. CI uses a fresh execution

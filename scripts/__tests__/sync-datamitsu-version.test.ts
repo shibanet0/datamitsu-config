@@ -4,10 +4,10 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 import {
+  assertCompatibleVersion,
   isUnstableVersion,
   readDatamitsuVersion,
   syncDatamitsuVersion,
-  updateMinVersion,
   updateSelfPin,
 } from "../sync-datamitsu-version.ts";
 
@@ -74,54 +74,49 @@ catalog:
   });
 });
 
-describe("updateMinVersion", () => {
-  const configTs = ["const getMinVersion = (): string => {", '  return "0.0.10";', "};"].join("\n");
-
-  it("should update the minVersion return value", () => {
-    const [result, changed] = updateMinVersion(configTs, "0.0.11");
-    expect(changed).toBe(true);
-    expect(result).toContain('return "0.0.11"');
-    expect(result).not.toContain("0.0.10");
-  });
-
-  it("should return unchanged when version already matches", () => {
-    const [result, changed] = updateMinVersion(configTs, "0.0.10");
-    expect(changed).toBe(false);
-    expect(result).toBe(configTs);
-  });
-
-  it("should handle prerelease versions", () => {
-    const [result, changed] = updateMinVersion(configTs, "0.0.11-rc.1");
-    expect(changed).toBe(true);
-    expect(result).toContain('return "0.0.11-rc.1"');
-  });
-
+describe("assertCompatibleVersion", () => {
   it.each(["0.5.1", "0.4.99", "0.5.2-rc.1"])(
     "rejects a core pin %s below the configuration's required features",
     (version) => {
       const config = 'const getMinVersion = () => { return "0.5.2"; };';
-      expect(() => updateMinVersion(config, version)).toThrow(
-        "Cannot lower the required datamitsu version",
+      expect(() => assertCompatibleVersion(config, version)).toThrow(
+        `Datamitsu pin ${version} is below the required version 0.5.2`,
       );
     },
   );
 
-  it("does not mistake a newer minor for a downgrade from a larger patch", () => {
-    const config = 'const getMinVersion = () => { return "0.5.12"; };';
-    expect(updateMinVersion(config, "0.6.0")).toEqual([
-      'const getMinVersion = () => { return "0.6.0"; };',
-      true,
-    ]);
-  });
-
   it("should throw on missing return pattern", () => {
-    expect(() => updateMinVersion("const x = 1;", "0.0.11")).toThrow(
+    expect(() => assertCompatibleVersion("const x = 1;", "0.0.11")).toThrow(
       'Could not find return "..." pattern',
     );
   });
 });
 
 describe("syncDatamitsuVersion", () => {
+  it.each([
+    ["0.7.3", "0.7.5"],
+    ["0.5.12", "0.6.0"],
+  ])("keeps the floor %s when syncing install pin %s", async (floor, pin) => {
+    const root = await mkdtemp(path.join(tmpdir(), "datamitsu-min-version-"));
+    try {
+      const configPath = path.join(root, "src/datamitsu-config/datamitsu-config.ts");
+      const rootConfigPath = path.join(root, "datamitsu.config.ts");
+      const source = `const getMinVersion = () => { return "${floor}"; };`;
+      await mkdir(path.dirname(configPath), { recursive: true });
+      await writeFile(configPath, source);
+      await writeFile(rootConfigPath, `catalog:\n  "@datamitsu/datamitsu": ${floor}\n`);
+      const workspace = `catalog:\n  "@datamitsu/datamitsu": ${pin}\n`;
+      await writeFile(path.join(root, "pnpm-workspace.yaml"), workspace);
+
+      await syncDatamitsuVersion(root);
+
+      expect(await readFile(configPath, "utf8")).toBe(source);
+      expect(await readFile(rootConfigPath, "utf8")).toBe(workspace);
+    } finally {
+      await rm(root, { force: true, recursive: true });
+    }
+  });
+
   it("rejects an incompatible stable core before rewriting either configuration", async () => {
     const root = await mkdtemp(path.join(tmpdir(), "datamitsu-min-version-"));
     try {
@@ -138,7 +133,7 @@ describe("syncDatamitsuVersion", () => {
       );
 
       await expect(syncDatamitsuVersion(root)).rejects.toThrow(
-        "Cannot lower the required datamitsu version",
+        "Datamitsu pin 0.5.1 is below the required version 0.5.2",
       );
       expect(await readFile(configPath, "utf8")).toBe(source);
       expect(await readFile(rootConfigPath, "utf8")).toBe(rootSource);

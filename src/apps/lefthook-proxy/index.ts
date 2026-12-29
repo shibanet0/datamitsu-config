@@ -3,7 +3,7 @@ import { spawn } from "node:child_process";
 import { realpathSync } from "node:fs";
 import { resolve as resolvePath } from "node:path";
 
-import { version } from "../../../package.json";
+import { version } from "../../../packages/datamitsu-config/package.json";
 import { childEnvironment, proxyEnvironment } from "./env.js";
 import {
   hookBindingFailureExitCode,

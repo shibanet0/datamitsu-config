@@ -6,7 +6,7 @@ import { expect } from "vitest";
 
 import { fixtureEnvironment } from "../../src/apps/test-support/env";
 
-const wrapper = join(import.meta.dirname, "../../bin/datamitsu.js");
+const wrapper = join(import.meta.dirname, "../../packages/datamitsu-config/bin/datamitsu.js");
 
 test("keeps the wrapper's base configuration and records its own launcher", () => {
   const project = mkdtempSync(join(tmpdir(), "datamitsu-wrapper-"));

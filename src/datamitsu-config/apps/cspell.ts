@@ -1,4 +1,5 @@
-import { data as archiveCspellConfig } from "../inline-config/cspell";
+import { data as archiveCspellConfig } from "@datamitsu-build/inline-tools/cspell";
+
 import nodeVersions from "../registries/nodeVersions.json";
 import { cspellDeps } from "./cspell.deps";
 

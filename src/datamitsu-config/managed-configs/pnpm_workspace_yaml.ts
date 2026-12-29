@@ -1,4 +1,7 @@
-import { name as selfName, version as selfVersion } from "../../../package.json";
+import {
+  name as selfName,
+  version as selfVersion,
+} from "../../../packages/datamitsu-config/package.json";
 import { yamlStringifyOptions } from "../constants";
 
 export const pnpmWorkspaceYaml: config.ManagedConfig = {

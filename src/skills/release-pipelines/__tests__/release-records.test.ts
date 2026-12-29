@@ -8,7 +8,7 @@ const fixture = () =>
   JSON.parse(
     readFileSync(
       new URL(
-        "../../../../skills-chunks/release-pipelines/references/example-composite.json",
+        "../../../../resources/ai/skills-chunks/release-pipelines/references/example-composite.json",
         import.meta.url,
       ),
       "utf8",
