@@ -80,8 +80,9 @@ coordinator checkout root:
 ```
 
 Start each worker at the path printed by `start` or `open` with its allowed paths and scope.
-Workers start at the coordinator's committed `HEAD`, without local edits or dependencies.
-They share Git storage, not working files. These copies are not security sandboxes. Workers
+New workers start at the coordinator's committed `HEAD`, without local edits or dependencies.
+Keep the coordinator attached to a task branch when opening a new worker.
+Worker copies share Git storage, not working files. They are not security sandboxes. Workers
 must not change refs, publish, rewrite history, or use the coordinator's working directory.
 
 Workers run focused tests only and report missing prerequisites. They do not run Datamitsu
@@ -102,6 +103,7 @@ Retry an interrupted `open` with `{{datamitsu}} exec agent-workspace -- open <wo
 do not start a second worker in an active copy. Retry `close` with the same name. If a dead process
 left a lock, stop all task commands and their children before running
 `{{datamitsu}} exec agent-workspace -- recover-lock <pid>` with the reported PID, then retry.
+Run only one recovery at a time.
 Remove retained files separately after integration or explicit approval. Do not collect garbage
 in shared Git storage as part of this workflow.
 

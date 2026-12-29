@@ -763,12 +763,14 @@ const allApps: BinManager.MapOfApps = {
 // 20-minute install timeout (alone it takes about 10). Neither was in the image before it moved to
 // the Go runtime, since the registry had no binaries for them.
 const ociExcludedApps = new Set([
+  "agent-workspace",
   "blint",
   "cargo-deny",
   "dclint",
   "deptry",
   "dockle",
   "droast",
+  "jj",
   "kache",
   "ls-lint",
   "mdsf",

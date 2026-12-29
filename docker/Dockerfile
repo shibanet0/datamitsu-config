@@ -48,10 +48,6 @@ COPY --link --from=config-split /slices/rt-uv-python314.js /opt/datamitsu-config
 RUN datamitsu --config /opt/datamitsu-config/datamitsu.config.js install --runtime uv-python314
 
 # --- App stages (runtime-managed; inherit their runtime stage) ---
-FROM rt-bun AS app-agent-workspace
-COPY --link --from=config-split /slices/app-agent-workspace.js /opt/datamitsu-config/datamitsu.config.js
-RUN datamitsu --config /opt/datamitsu-config/datamitsu.config.js install agent-workspace
-
 FROM rt-uv-python314 AS app-bandit
 COPY --link --from=config-split /slices/app-bandit.js /opt/datamitsu-config/datamitsu.config.js
 RUN datamitsu --config /opt/datamitsu-config/datamitsu.config.js install bandit
@@ -305,10 +301,6 @@ FROM dm-build AS app-helmfmt
 COPY --link --from=config-split /slices/app-helmfmt.js /opt/datamitsu-config/datamitsu.config.js
 RUN datamitsu --config /opt/datamitsu-config/datamitsu.config.js install helmfmt
 
-FROM dm-build AS app-jj
-COPY --link --from=config-split /slices/app-jj.js /opt/datamitsu-config/datamitsu.config.js
-RUN datamitsu --config /opt/datamitsu-config/datamitsu.config.js install jj
-
 FROM dm-build AS app-jq
 COPY --link --from=config-split /slices/app-jq.js /opt/datamitsu-config/datamitsu.config.js
 RUN datamitsu --config /opt/datamitsu-config/datamitsu.config.js install jq
@@ -465,10 +457,6 @@ FROM dm-build AS app-vale
 COPY --link --from=config-split /slices/app-vale.js /opt/datamitsu-config/datamitsu.config.js
 RUN datamitsu --config /opt/datamitsu-config/datamitsu.config.js install vale
 
-FROM dm-build AS app-wt
-COPY --link --from=config-split /slices/app-wt.js /opt/datamitsu-config/datamitsu.config.js
-RUN datamitsu --config /opt/datamitsu-config/datamitsu.config.js install wt
-
 FROM dm-build AS app-xh
 COPY --link --from=config-split /slices/app-xh.js /opt/datamitsu-config/datamitsu.config.js
 RUN datamitsu --config /opt/datamitsu-config/datamitsu.config.js install xh
@@ -507,7 +495,6 @@ COPY --link --from=rt-jvm /dm/store/.runtimes/jvm /dm/store/.runtimes/jvm
 COPY --link --from=rt-node /dm/store/.runtimes/node /dm/store/.runtimes/node
 COPY --link --from=rt-uv /dm/store/.runtimes/uv /dm/store/.runtimes/uv
 COPY --link --from=rt-uv-python314 /dm/store/.runtimes/uv-python314 /dm/store/.runtimes/uv-python314
-COPY --link --from=app-agent-workspace /dm/store/.apps/bun/agent-workspace /dm/store/.apps/bun/agent-workspace
 COPY --link --from=app-bandit /dm/store/.apps/uv/bandit /dm/store/.apps/uv/bandit
 COPY --link --from=app-checkov /dm/store/.apps/uv/checkov /dm/store/.apps/uv/checkov
 COPY --link --from=app-commitlint /dm/store/.apps/node/commitlint /dm/store/.apps/node/commitlint
@@ -573,7 +560,6 @@ COPY --link --from=app-hadolint /dm/store/.bin/hadolint /dm/store/.bin/hadolint
 COPY --link --from=app-harper-cli /dm/store/.bin/harper-cli /dm/store/.bin/harper-cli
 COPY --link --from=app-helm /dm/store/.bin/helm /dm/store/.bin/helm
 COPY --link --from=app-helmfmt /dm/store/.bin/helmfmt /dm/store/.bin/helmfmt
-COPY --link --from=app-jj /dm/store/.bin/jj /dm/store/.bin/jj
 COPY --link --from=app-jq /dm/store/.bin/jq /dm/store/.bin/jq
 COPY --link --from=app-just /dm/store/.bin/just /dm/store/.bin/just
 COPY --link --from=app-kube-linter /dm/store/.bin/kube-linter /dm/store/.bin/kube-linter
@@ -613,7 +599,6 @@ COPY --link --from=app-typstyle /dm/store/.bin/typstyle /dm/store/.bin/typstyle
 COPY --link --from=app-utpm /dm/store/.bin/utpm /dm/store/.bin/utpm
 COPY --link --from=app-vacuum /dm/store/.bin/vacuum /dm/store/.bin/vacuum
 COPY --link --from=app-vale /dm/store/.bin/vale /dm/store/.bin/vale
-COPY --link --from=app-wt /dm/store/.bin/wt /dm/store/.bin/wt
 COPY --link --from=app-xh /dm/store/.bin/xh /dm/store/.bin/xh
 COPY --link --from=app-yamlfmt /dm/store/.bin/yamlfmt /dm/store/.bin/yamlfmt
 COPY --link --from=app-yq /dm/store/.bin/yq /dm/store/.bin/yq

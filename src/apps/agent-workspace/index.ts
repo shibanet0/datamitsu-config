@@ -13,6 +13,7 @@ import {
   readlinkSync,
   realpathSync,
   renameSync,
+  rmdirSync,
   rmSync,
   symlinkSync,
   unlinkSync,
@@ -27,32 +28,6 @@ type Worker = {
 
 const workerNamePattern = /^[a-z][a-z0-9-]{0,47}$/;
 const gitIdPattern = /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/;
-
-function absentTrackedPaths(root: string, paths: string[]): string[] {
-  const directories = new Map<string, Map<string, { directory: boolean; name: string }>>();
-  const normalize = (name: string) =>
-    process.platform === "darwin" ? name.normalize("NFC") : name;
-  return paths.filter((path) => {
-    const parts = path.split("/");
-    let directory = root;
-    for (const [index, part] of parts.entries()) {
-      let entries = directories.get(directory);
-      if (!entries) {
-        entries = new Map(
-          readdirSync(directory, { withFileTypes: true }).map((entry) => [
-            normalize(entry.name),
-            { directory: entry.isDirectory(), name: entry.name },
-          ]),
-        );
-        directories.set(directory, entries);
-      }
-      const entry = entries.get(normalize(part));
-      if (!entry || (index + 1 < parts.length && !entry.directory)) return true;
-      if (index + 1 < parts.length) directory = join(directory, entry.name);
-    }
-    return false;
-  });
-}
 
 function checkoutIdentity(gitDirectory: string): string {
   const file = join(gitDirectory, "dm-agent-workspaces-id");
@@ -72,7 +47,7 @@ function commandError(program: string, operation: string, status: null | number 
   return new Error(`${program} ${operation} failed (${status})`);
 }
 
-// cspell:ignore safecrlf
+// cspell:ignore safecrlf precompose pathspecs
 function exportPatch(
   gitDirectory: string,
   worker: string,
@@ -104,6 +79,10 @@ function exportPatch(
           "-c",
           "core.ignoreCase=false",
           "-c",
+          "core.precomposeUnicode=false",
+          "-c",
+          `core.hooksPath=${temporary}`,
+          "-c",
           "core.fileMode=true",
           "-c",
           "core.symlinks=true",
@@ -126,6 +105,17 @@ function exportPatch(
     };
     git(["read-tree", base], "ignore");
     const paths = [".", ":(top,exclude,literal).jj"];
+    const tracked = git(["ls-files", "--cached", "-z", "--", ...paths], "pipe");
+    const decoded = tracked.toString();
+    if (!tracked.equals(Buffer.from(decoded))) throw new Error("Cannot export non-UTF-8 paths");
+    const { removed, renamed } = findTrackedPathChanges(
+      worker,
+      decoded.split("\0").filter(Boolean),
+    );
+    // Check attributes after removals so Git cannot fall back to a deleted .gitattributes.
+    if (removed.length > 0) {
+      git(["update-index", "--force-remove", "-z", "--stdin"], "ignore", nulPaths(removed));
+    }
     const candidates = git(
       ["ls-files", "--cached", "--others", "--exclude-standard", "-z", "--", ...paths],
       "pipe",
@@ -135,7 +125,7 @@ function exportPatch(
     const attributes = git(
       ["check-attr", "-z", "--stdin", "working-tree-encoding", "filter", "ident"],
       "pipe",
-      candidates,
+      Buffer.concat([candidates, nulPaths(renamed)]),
     )
       .toString()
       .split("\0");
@@ -147,17 +137,14 @@ function exportPatch(
         );
       }
     }
-    const tracked = git(["ls-files", "--cached", "-z", "--", ...paths], "pipe");
-    const decoded = tracked.toString();
-    const removed = absentTrackedPaths(worker, decoded.split("\0").filter(Boolean));
-    if (removed.length > 0) {
+    git(["add", "--all", "--", ...paths], "ignore");
+    if (renamed.length > 0) {
       git(
-        ["update-index", "--force-remove", "-z", "--stdin"],
+        ["--literal-pathspecs", "add", "--force", "--pathspec-from-file=-", "--pathspec-file-nul"],
         "ignore",
-        Buffer.from(`${removed.join("\0")}\0`),
+        nulPaths(renamed),
       );
     }
-    git(["add", "--all", "--", ...paths], "ignore");
     const changes = git(
       [
         "diff",
@@ -243,6 +230,60 @@ function exportPatch(
     rmSync(temporary, { force: true, recursive: true });
   }
   console.log(outputPath);
+}
+
+function findTrackedPathChanges(
+  root: string,
+  paths: string[],
+): { removed: string[]; renamed: string[] } {
+  const directories = new Map<string, Map<string, boolean>>();
+  const resolveSpelling = (path: string): string | undefined => {
+    const parts = path.split("/");
+    const actual: string[] = [];
+    let directory = root;
+    for (const [index, part] of parts.entries()) {
+      let entries = directories.get(directory);
+      if (!entries) {
+        entries = new Map(
+          readdirSync(directory, { withFileTypes: true }).map((entry) => [
+            entry.name,
+            entry.isDirectory(),
+          ]),
+        );
+        directories.set(directory, entries);
+      }
+      let name = part;
+      if (!entries.has(part)) {
+        const folded = part.normalize("NFC").toLowerCase();
+        const matches = [...entries.keys()].filter(
+          (candidate) => candidate.normalize("NFC").toLowerCase() === folded,
+        );
+        if (matches.length === 0) return undefined;
+        if (matches.length !== 1 || matches[0]?.toLowerCase() !== part.toLowerCase()) {
+          throw new Error(`Cannot export ambiguous or Unicode-normalized path: ${path}`);
+        }
+        name = matches[0];
+      }
+      if (index + 1 < parts.length && !entries.get(name)) return undefined;
+      actual.push(name);
+      directory = join(directory, name);
+    }
+    return actual.join("/");
+  };
+  const removed: string[] = [];
+  const renamed: string[] = [];
+  for (const path of paths) {
+    const actual = resolveSpelling(path);
+    if (actual === path) continue;
+    removed.push(path);
+    if (actual) {
+      if (lstatSync(join(root, actual)).isDirectory()) {
+        throw new Error(`Cannot export ${path}: a case-matching path is a directory`);
+      }
+      renamed.push(actual);
+    }
+  }
+  return { removed, renamed };
 }
 
 function main(): void {
@@ -386,6 +427,17 @@ function main(): void {
         }
         throw new Error(`Worker name already used: ${workerName}`);
       }
+      if (!entry) {
+        const branch = spawnSync("git", ["symbolic-ref", "--quiet", "HEAD"], {
+          cwd: root,
+          stdio: "ignore",
+        });
+        if (branch.error) throw branch.error;
+        if (branch.status === 1)
+          throw new Error("Attach the coordinator to a task branch before opening a new worker");
+        if (branch.status !== 0)
+          throw commandError("git", "symbolic-ref", branch.signal ?? branch.status);
+      }
       const base = entry?.base ?? git("rev-parse", "--verify", "HEAD");
       if (!entry && (existsSync(worker) || registered()))
         throw new Error(`Unmanaged workspace already exists: ${workerName}`);
@@ -455,6 +507,10 @@ function main(): void {
   }
 }
 
+function nulPaths(paths: string[]): Buffer {
+  return Buffer.from(paths.length > 0 ? `${paths.join("\0")}\0` : "");
+}
+
 function privateDirectory(path: string): void {
   const stat = lstatSync(path);
   if (!stat.isDirectory() || (stat.mode & 0o077) !== 0 || stat.uid !== process.getuid?.()) {
@@ -485,6 +541,24 @@ function processStart(cwd: string, pid: string): string {
 }
 
 function recoverLock(root: string, lock: string, owner: string): void {
+  const recovery = `${lock}.recovery`;
+  try {
+    mkdirSync(recovery, { mode: 0o700 });
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
+    throw new Error(
+      `Recovery already in progress at ${recovery}; if interrupted, remove the empty recovery directory only after all recovery processes have stopped`,
+      { cause: error },
+    );
+  }
+  try {
+    removeDeadOwner(root, lock, owner);
+  } finally {
+    rmdirSync(recovery);
+  }
+}
+
+function removeDeadOwner(root: string, lock: string, owner: string): void {
   const [pid, started] = readlinkSync(lock).split("|");
   if (!/^[1-9]\d{0,8}$/.test(owner) || pid !== owner) {
     throw new Error("Specify the current lock owner's PID from the reported lock path");

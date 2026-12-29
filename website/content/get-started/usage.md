@@ -774,8 +774,9 @@ pass for comments in an unmodified `helm create` chart's `values.yaml`. The firs
 
 On macOS and Linux, use the optional `agent-workspace` app to give parallel agents separate
 working directories without provisioning a full Worktrunk checkout per agent. Datamitsu
-provides Bun, Worktrunk, and Jujutsu for this app. Substitute your project's Datamitsu launcher
-if it differs from `datamitsu`.
+provides Bun, Worktrunk, and Jujutsu for this app. On the pre-built tool images,
+`agent-workspace` and `jj` install on first use rather than being included in the image.
+Substitute your project's Datamitsu launcher if it differs from `datamitsu`.
 
 ```sh
 datamitsu exec agent-workspace -- start task/example feature
@@ -791,7 +792,8 @@ datamitsu exec agent-workspace -- open tests
 ```
 
 Start each agent in its own directory. Each starts from the coordinator's committed `HEAD` at
-creation, not its uncommitted changes. A worker does not inherit dependencies or a Git checkout.
+creation, not its uncommitted changes. The coordinator must be on a task branch to open a new
+worker. A worker does not inherit dependencies or a Git checkout.
 Workers can edit files and run focused tests with available prerequisites. The coordinator
 integrates the results and runs the project's final checks. The directories isolate edits, not
 permissions: workers share the task repository's Git storage.
@@ -804,8 +806,10 @@ datamitsu exec agent-workspace -- close tests
 ```
 
 `patch` creates a new file without overwriting an existing patch. It includes binary changes
-but excludes new Git-ignored files. It refuses sparse worker copies, changes to submodules
-or nested repositories, and candidate files with Git `working-tree-encoding`, `filter`, or
+but excludes new Git-ignored files. A case-only rename of a tracked file remains tracked.
+The temporary export index does not run project Git hooks. Export refuses sparse worker copies,
+changes to submodules or nested repositories, and candidate files with Git
+`working-tree-encoding`, `filter`, or
 `ident` attributes. These attributes can transform bytes that Jujutsu checked out without
 the corresponding Git conversion. Restore a full worker copy before retrying a sparse export.
 For unsupported attributes, transfer the edited files by a workflow that understands the
@@ -836,6 +840,8 @@ After an interrupted `open`, run `datamitsu exec agent-workspace -- open <worker
 It completes setup or returns the existing worker path. Do not start a second worker there.
 Retry `close` with the same name. If the command reports a stale lock, make sure all commands
 for that task and their children have stopped. Then run
-`datamitsu exec agent-workspace -- recover-lock <pid>` with the reported PID and retry. A partial
-copy is retained instead of deleted. This workflow does not modify project hooks or use garbage
+`datamitsu exec agent-workspace -- recover-lock <pid>` with the reported PID and retry. Run
+only one recovery at a time. If recovery itself was interrupted, remove the empty recovery
+directory named in the error only after all recovery processes have stopped. A partial copy is
+retained instead of deleted. This workflow does not modify project hooks or use garbage
 collection to clean a task.

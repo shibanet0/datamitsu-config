@@ -246,8 +246,9 @@ coordinator checkout root:
 \`\`\`
 
 Start each worker at the path printed by \`start\` or \`open\` with its allowed paths and scope.
-Workers start at the coordinator's committed \`HEAD\`, without local edits or dependencies.
-They share Git storage, not working files. These copies are not security sandboxes. Workers
+New workers start at the coordinator's committed \`HEAD\`, without local edits or dependencies.
+Keep the coordinator attached to a task branch when opening a new worker.
+Worker copies share Git storage, not working files. They are not security sandboxes. Workers
 must not change refs, publish, rewrite history, or use the coordinator's working directory.
 
 Workers run focused tests only and report missing prerequisites. They do not run Datamitsu
@@ -268,6 +269,7 @@ Retry an interrupted \`open\` with \`{{datamitsu}} exec agent-workspace -- open 
 do not start a second worker in an active copy. Retry \`close\` with the same name. If a dead process
 left a lock, stop all task commands and their children before running
 \`{{datamitsu}} exec agent-workspace -- recover-lock <pid>\` with the reported PID, then retry.
+Run only one recovery at a time.
 Remove retained files separately after integration or explicit approval. Do not collect garbage
 in shared Git storage as part of this workflow.
 
@@ -502,7 +504,7 @@ export const AGENTS_DOCS_WEBSITE = [CHUNK_00_BACKLOG, CHUNK_00_BASE, CHUNK_00_CO
 
 // ── Chunk hashes (sha256, computed at build time) ────────────────────────────
 export const CHUNK_00_BACKLOG_HASH = "c3da28d742623ebad317eaeccba38fa65e7c3919a0b2e13048732ee3f5f933fd"; // prettier-ignore
-export const CHUNK_00_BASE_HASH = "c0bcd141390bf40d61f7180f54186ea36e308c696a974f96c0e57c699c21c469"; // prettier-ignore
+export const CHUNK_00_BASE_HASH = "e9daf4cca1bd117ab085c99cf60137f13c5e48465db21f669c85fd9f33d5ec07"; // prettier-ignore
 export const CHUNK_00_CONFIG_INPUTS_HASH = "adabc6b28e5665a3cf50fe6b27eaab2aa4b732cab67d23df4d25da13c839ae94"; // prettier-ignore
 export const CHUNK_00_DEPENDABOT_HASH = "1d38f7ce7d080b6c46f914c90016fe145359032d80234a3db9ec4bc857f1c38e"; // prettier-ignore
 export const CHUNK_00_PRIVACY_HASH = "b223e93847d12a17124ce5b4c0cd867c5fa84f4e32977a4e60865bd0228f2be1"; // prettier-ignore
