@@ -120,12 +120,26 @@ function exportPatch(
       ["ls-files", "--cached", "--others", "--exclude-standard", "-z", "--", ...paths],
       "pipe",
     );
-    if (!candidates.equals(Buffer.from(candidates.toString())))
+    const candidatePaths = candidates.toString();
+    if (!candidates.equals(Buffer.from(candidatePaths)))
       throw new Error("Cannot export non-UTF-8 paths");
+    const forced: string[] = [];
+    if (renamed.length > 0) {
+      const visible = new Set(candidatePaths.split("\0"));
+      for (const { from, to } of renamed) {
+        if (visible.has(to)) continue;
+        const oldEntry = lstatSync(join(worker, from), { bigint: true, throwIfNoEntry: false });
+        const newEntry = lstatSync(join(worker, to), { bigint: true });
+        if (!oldEntry || oldEntry.dev !== newEntry.dev || oldEntry.ino !== newEntry.ino) {
+          throw new Error(`Cannot export ambiguous ignored case match: ${from} -> ${to}`);
+        }
+        forced.push(to);
+      }
+    }
     const attributes = git(
       ["check-attr", "-z", "--stdin", "working-tree-encoding", "filter", "ident"],
       "pipe",
-      Buffer.concat([candidates, nulPaths(renamed)]),
+      forced.length > 0 ? Buffer.concat([candidates, nulPaths(forced)]) : candidates,
     )
       .toString()
       .split("\0");
@@ -138,11 +152,11 @@ function exportPatch(
       }
     }
     git(["add", "--all", "--", ...paths], "ignore");
-    if (renamed.length > 0) {
+    if (forced.length > 0) {
       git(
         ["--literal-pathspecs", "add", "--force", "--pathspec-from-file=-", "--pathspec-file-nul"],
         "ignore",
-        nulPaths(renamed),
+        nulPaths(forced),
       );
     }
     const changes = git(
@@ -235,7 +249,7 @@ function exportPatch(
 function findTrackedPathChanges(
   root: string,
   paths: string[],
-): { removed: string[]; renamed: string[] } {
+): { removed: string[]; renamed: Array<{ from: string; to: string }> } {
   const directories = new Map<string, Map<string, boolean>>();
   const resolveSpelling = (path: string): string | undefined => {
     const parts = path.split("/");
@@ -271,7 +285,7 @@ function findTrackedPathChanges(
     return actual.join("/");
   };
   const removed: string[] = [];
-  const renamed: string[] = [];
+  const renamed: Array<{ from: string; to: string }> = [];
   for (const path of paths) {
     const actual = resolveSpelling(path);
     if (actual === path) continue;
@@ -280,7 +294,7 @@ function findTrackedPathChanges(
       if (lstatSync(join(root, actual)).isDirectory()) {
         throw new Error(`Cannot export ${path}: a case-matching path is a directory`);
       }
-      renamed.push(actual);
+      renamed.push({ from: path, to: actual });
     }
   }
   return { removed, renamed };
