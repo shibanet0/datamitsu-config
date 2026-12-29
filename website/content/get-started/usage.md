@@ -457,7 +457,7 @@ pnpm dm exec kache -- stats --last-build
 
 Datamitsu installs Kache on demand and sets the compiler wrapper only for this invocation.
 Do not run `kache init`: plain `cargo` stays unchanged, and Datamitsu does not install a login service.
-Kache starts its background daemon on first use and stores artifacts locally.
+Kache starts a separate local-only daemon on first use. Its cache is shared across worktrees using the same Datamitsu store; it does not use your standalone Kache configuration or daemon.
 
 Keep a separate `target/` in each worktree. Build the same revision in a second worktree
 using the same toolchain, profile and features, then check `stats --last-build` for cache hits.

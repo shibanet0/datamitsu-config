@@ -6,9 +6,9 @@
     "packages/datamitsu-config/tsconfig/**"
   ],
   "globalEnv": [
-    "TZ",
+    "CI",
     "PORT",
-    "CI"
+    "TZ"
   ],
   "globalPassThroughEnv": [
     "DATAMITSU_FARM"

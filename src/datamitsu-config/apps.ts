@@ -52,8 +52,19 @@ const binaryApps = Object.entries(binaryBinariesJSON).reduce<BinManager.MapOfApp
     };
 
     if (key === "kache") {
+      const configPath = "${APP_PREPARED}/kache.toml";
+      const configEnv = { KACHE_CONFIG: configPath, KACHE_HOST_CONFIG: "" };
+      accumulator[key].prepare = {
+        args: ["config", "set", "--global", "cache.local_only", "true"],
+        env: configEnv,
+        network: false,
+      };
       accumulator[key].runtimeEnv = {
+        ...configEnv,
+        KACHE_CACHE_DIR: "${STORE}/.kache/cache",
         KACHE_LOCAL_ONLY: "1",
+        KACHE_RUNTIME_DIR: "${STORE}/.kache/runtime",
+        KACHE_SOCKET_PATH: "",
         RUSTC_WRAPPER: facts().os === "windows" ? "${APP_DIR}/kache.exe" : "${APP_DIR}/kache",
       };
     }

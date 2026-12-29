@@ -3,13 +3,22 @@ import { safeJsonParse } from "../utils";
 export const turboJson: config.ManagedConfig = {
   content: (context) => {
     const data = safeJsonParse(context.existingContent ?? context.originalContent);
+    const project = safeJsonParse(context.originalContent);
 
     return (
       JSON.stringify(
         {
           ...data,
           $schema: "https://turbo.build/schema.json",
-          globalEnv: ["TZ", "PORT", "CI"],
+          globalEnv: [
+            ...new Set([
+              "CI",
+              "PORT",
+              "TZ",
+              ...(Array.isArray(data.globalEnv) ? data.globalEnv : []),
+              ...(Array.isArray(project.globalEnv) ? project.globalEnv : []),
+            ]),
+          ],
           tasks: {
             ...data.tasks,
             build: {

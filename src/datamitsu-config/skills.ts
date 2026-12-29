@@ -1658,13 +1658,13 @@ Use Kache as an opt-in compiler cache. Leave plain Cargo, shell startup files, e
 
 3. Run the built binary or the project's usual smoke check. A successful build alone does not show that Kache served a hit. For normal uncached work, run plain \`cargo build\` without the Kache wrapper.
 
-Do not run \`kache init\`, install a login service, or add \`RUSTC_WRAPPER\` to Cargo configuration or shell profiles. Kache starts a daemon on demand. To stop a daemon started for an isolated trial, run \`{{datamitsu}} exec kache -- daemon stop\` with the same runtime and socket settings as the trial. Do not stop a daemon already used by the developer or run cache cleanup without permission.
+Do not run \`kache init\`, install a login service, or add \`RUSTC_WRAPPER\` to Cargo configuration or shell profiles. Datamitsu starts a separate local-only Kache daemon on demand. To stop a trial daemon, run \`{{datamitsu}} exec kache -- daemon stop\` with the same Datamitsu cache base as the trial. Do not stop a daemon already used by the developer or run cache cleanup without permission.
 
 ## Verify worktree reuse
 
 - Keep a separate \`target/\` in each worktree. Use the same revision, toolchain, and build flags in both, with one Kache store on the same filesystem as both targets.
 - Build the first worktree to seed the cache, then build the second with a fresh target and inspect \`stats --last-build\`. Cargo can mark seeded work Fresh without invoking rustc; that is not a Kache hit.
-- For an isolated trial, use a temporary config file containing \`[cache]\` and \`local_only = true\`. Set \`KACHE_CONFIG\` to that file and \`KACHE_HOST_CONFIG\` to an empty value. Use temporary \`KACHE_CACHE_DIR\`, \`KACHE_RUNTIME_DIR\`, and, on Unix, \`KACHE_SOCKET_PATH\` values shared by the two trial worktrees but not by existing builds. Use those settings for both builds, stats, and daemon shutdown. Do not configure a remote for the trial.
+- For an isolated trial, set \`DATAMITSU_CACHE_DIR\` to the same temporary directory for both worktrees, stats, and daemon shutdown. This isolates the entire Datamitsu store, so provision the managed app before timing. Stop the trial daemon before removing that directory.
 
 ## Measure before recommending wider use
 
@@ -2171,7 +2171,7 @@ export const SKILL_PROJECT_SCRIPTS_INSTRUCTIONS_HASH = "7e114c17cf341f79f98a63e5
 export const SKILL_PROJECT_SCRIPTS_ADAPTER_HASH = "eefa959e07ac0e4d1cdfc8dc1903f85ff64fef41c1b1c6ff4766dd498fd2c938"; // prettier-ignore
 export const SKILL_RELEASE_PIPELINES_INSTRUCTIONS_HASH = "0bfc9eb2269b1f64ecc17c06502677e85600142f29a9afbbe4b27c883ed419ec"; // prettier-ignore
 export const SKILL_RELEASE_PIPELINES_ADAPTER_HASH = "ac31b75a836103a9b77b43b0f8397b62a2d6a0898e4c1c4a1f03c11e99e3da17"; // prettier-ignore
-export const SKILL_RUST_BUILD_CACHE_INSTRUCTIONS_HASH = "1c5cbfdc02b781e0b8c1266c5eae79d98e1f70447576d1a81402baddc07429a0"; // prettier-ignore
+export const SKILL_RUST_BUILD_CACHE_INSTRUCTIONS_HASH = "ad9a9eb6f1f14f4fa9a8f4caf20fcae03cdd7fb022f91490e3ed87912bda4b1f"; // prettier-ignore
 export const SKILL_RUST_BUILD_CACHE_ADAPTER_HASH = "84e1f77b99c0f1dae0c4e87163e8a19ac473cf2de49e474036a299528f7851aa"; // prettier-ignore
 export const SKILL_SCAFFOLD_STACK_INSTRUCTIONS_HASH = "09b08476027b86ab85a730314989f2f87652d879a7f4ddbc226ae9b6e9bdb8dc"; // prettier-ignore
 export const SKILL_SCAFFOLD_STACK_ADAPTER_HASH = "1069acbcd2128039ce5e36ecd8697008c0cd4e7af00360cf880606e7fd2475b3"; // prettier-ignore

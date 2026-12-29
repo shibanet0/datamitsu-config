@@ -39,7 +39,13 @@ export const droastToml: config.ManagedConfig = {
   content: (context) => {
     const data = TOML.parse(context.originalContent || "");
 
-    return TOML.stringify(plainKeysFirst({ ...data, ...policy }), tomlStringifyOptions);
+    const tool = data.tool as Record<string, unknown> | undefined;
+    const nested = tool?.droast;
+    const rendered =
+      typeof nested === "object" && nested !== null && !Array.isArray(nested)
+        ? { ...data, tool: { ...tool, droast: plainKeysFirst({ ...nested, ...policy }) } }
+        : { ...data, ...policy };
+    return TOML.stringify(plainKeysFirst(rendered), tomlStringifyOptions);
   },
   // Only where droast runs: the file is one of droast's own lint inputs, so writing it into a
   // project with no Dockerfile would be the thing that starts a run with nothing to lint.

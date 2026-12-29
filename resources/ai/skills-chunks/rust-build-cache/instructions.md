@@ -14,13 +14,13 @@ Use Kache as an opt-in compiler cache. Leave plain Cargo, shell startup files, e
 
 3. Run the built binary or the project's usual smoke check. A successful build alone does not show that Kache served a hit. For normal uncached work, run plain `cargo build` without the Kache wrapper.
 
-Do not run `kache init`, install a login service, or add `RUSTC_WRAPPER` to Cargo configuration or shell profiles. Kache starts a daemon on demand. To stop a daemon started for an isolated trial, run `{{datamitsu}} exec kache -- daemon stop` with the same runtime and socket settings as the trial. Do not stop a daemon already used by the developer or run cache cleanup without permission.
+Do not run `kache init`, install a login service, or add `RUSTC_WRAPPER` to Cargo configuration or shell profiles. Datamitsu starts a separate local-only Kache daemon on demand. To stop a trial daemon, run `{{datamitsu}} exec kache -- daemon stop` with the same Datamitsu cache base as the trial. Do not stop a daemon already used by the developer or run cache cleanup without permission.
 
 ## Verify worktree reuse
 
 - Keep a separate `target/` in each worktree. Use the same revision, toolchain, and build flags in both, with one Kache store on the same filesystem as both targets.
 - Build the first worktree to seed the cache, then build the second with a fresh target and inspect `stats --last-build`. Cargo can mark seeded work Fresh without invoking rustc; that is not a Kache hit.
-- For an isolated trial, use a temporary config file containing `[cache]` and `local_only = true`. Set `KACHE_CONFIG` to that file and `KACHE_HOST_CONFIG` to an empty value. Use temporary `KACHE_CACHE_DIR`, `KACHE_RUNTIME_DIR`, and, on Unix, `KACHE_SOCKET_PATH` values shared by the two trial worktrees but not by existing builds. Use those settings for both builds, stats, and daemon shutdown. Do not configure a remote for the trial.
+- For an isolated trial, set `DATAMITSU_CACHE_DIR` to the same temporary directory for both worktrees, stats, and daemon shutdown. This isolates the entire Datamitsu store, so provision the managed app before timing. Stop the trial daemon before removing that directory.
 
 ## Measure before recommending wider use
 
