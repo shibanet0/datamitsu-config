@@ -2,7 +2,7 @@ import { safeJsonParse } from "../utils";
 
 export const turboJson: config.ManagedConfig = {
   content: (context) => {
-    const data = safeJsonParse(context.originalContent);
+    const data = safeJsonParse(context.existingContent ?? context.originalContent);
 
     return (
       JSON.stringify(

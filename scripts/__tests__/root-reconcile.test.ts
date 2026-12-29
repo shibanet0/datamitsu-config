@@ -83,6 +83,33 @@ describe("root managed manifest", () => {
     );
   });
 
+  it("keeps local Turbo tasks and carries through the core source-farm environment", () => {
+    const cwd = makeFixture();
+    const turboPath = join(cwd, "turbo.json");
+    const build = { inputs: ["src/**"], outputs: ["dist/**"] };
+    writeFileSync(
+      turboPath,
+      JSON.stringify({
+        globalPassThroughEnv: ["PROJECT_ENV"],
+        tasks: { build },
+      }),
+    );
+
+    const result = reconcile(cwd);
+    expect(result.status, result.stderr).toBe(0);
+    const rendered = readFileSync(turboPath, "utf8");
+    const turbo = JSON.parse(rendered);
+    expect(turbo.globalPassThroughEnv).toEqual(["DATAMITSU_FARM", "PROJECT_ENV"]);
+    expect(turbo.tasks.build).toEqual(build);
+
+    // A previous reconcile can leave a build:lib definition from an older wrapper on disk.
+    turbo.tasks["build:lib"] = { outputs: ["old-output/**"] };
+    writeFileSync(turboPath, JSON.stringify(turbo));
+    const repeated = reconcile(cwd);
+    expect(repeated.status, repeated.stderr).toBe(0);
+    expect(readFileSync(turboPath, "utf8")).toBe(rendered);
+  });
+
   it("rejects incoming changes before replacing the root manifest or workspace", () => {
     const cwd = makeFixture();
     const manifestPath = join(cwd, "package.json");

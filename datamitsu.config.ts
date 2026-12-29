@@ -56,23 +56,23 @@ export default defineConfig((prev) => {
     },
     "droast.toml": {
       ...config.managedConfigs?.["droast.toml"],
-      // Written as text so the comment on the override survives reconciliation: the managed
-      // content parses and re-serializes the file, and TOML comments do not survive a parse.
-      content: () => /* toml */ `fail-on = "info"
-inline-suppressions = true
-max-suppression-days = 90
-no-roast = true
-report-unused-suppressions = true
-require-suppression-expiration = true
-require-suppression-reason = true
+      content: ({ existingContent }) => {
+        const data = TOML.parse(existingContent ?? "");
+        const overrides = (data.overrides ?? []) as { paths?: string[]; skip?: string[] }[];
+        // The published images run CLI tools, not services with health checks or ports.
+        const cliImages = {
+          paths: ["docker/Dockerfile", "docker/Dockerfile.*"],
+          skip: ["DF012", "DF022"],
+        };
+        const matchingOverride = overrides.some(
+          ({ paths, skip }) =>
+            JSON.stringify(paths) === JSON.stringify(cliImages.paths) &&
+            JSON.stringify(skip) === JSON.stringify(cliImages.skip),
+        );
+        if (matchingOverride) return existingContent;
 
-# The published images are CLI toolchains run per command, not services: there is no process to
-# health-check and no port to document.
-[[overrides]]
-paths = ["docker/Dockerfile", "docker/Dockerfile.*"]
-skip = ["DF012", "DF022"]
-`,
-      expectChainHash: "xxh3:36d3bd0fd09ef8a8f8578dd6d929bced",
+        return TOML.stringify({ ...data, overrides: [...overrides, cliImages] });
+      },
     },
     "eslint.config.mjs": {
       ...config.managedConfigs?.["eslint.config.mjs"],
@@ -596,7 +596,15 @@ verifyStoreIntegrity: true
     },
     "turbo.json": {
       ...config.managedConfigs?.["turbo.json"],
-      content: ({ originalContent }) => originalContent,
+      content: ({ existingContent, originalContent }) => {
+        if (existingContent === undefined || originalContent === undefined) return existingContent;
+
+        const incoming = JSON.parse(existingContent);
+        const project = JSON.parse(originalContent);
+        // Only the root build task replaces a wrapper default; retain the rest of the incoming graph.
+        if (project.tasks?.build !== undefined) incoming.tasks.build = project.tasks.build;
+        return JSON.stringify(incoming, null, 2) + "\n";
+      },
     },
   },
   tools: {
