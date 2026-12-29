@@ -1,4 +1,4 @@
-import { data } from "../inline-config/protolint-fix";
+import { data } from "@datamitsu-build/inline-tools/protolint-fix";
 
 export const protolintFixApp: BinManager.App = {
   archives: { main: { inline: data } },

@@ -1,0 +1,12 @@
+includes:
+  oxlint:
+    taskfile: ../../scripts/tasks/oxlint.yaml
+tasks:
+  build:
+    cmds:
+      - tsdown --config-loader unrun
+      - node ../../scripts/bundle-dist-inline.ts ../../src/apps/protolint-fix dist/protolint-fix.js
+    deps:
+      - oxlint:codegen
+    desc: Build and pack inline tool payloads.
+version: "3"

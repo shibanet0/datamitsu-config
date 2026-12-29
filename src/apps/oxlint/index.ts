@@ -1,4 +1,4 @@
-import type { Oxlintrc } from "./schema";
+import type { Oxlintrc } from "../../../packages/inline-tools/dist/oxlint-schema";
 
 import { GLOB_EXCLUDE, GLOB_TESTS_OXLINT, toOxlintIgnorePatterns } from "../../globs/globs";
 import { disabledRulesForOxlint, enabledRulesForOxlint } from "../../lint-rules";
@@ -24,7 +24,7 @@ const vitestRulesOff = Object.fromEntries(
   OXLINT_KNOWN_RULES.filter((rule) => rule.startsWith("vitest/")).map((rule) => [rule, "off"]),
 ) as NonNullable<Oxlintrc["rules"]>;
 
-export type { Oxlintrc } from "./schema";
+export type { Oxlintrc } from "../../../packages/inline-tools/dist/oxlint-schema";
 
 /**
  * The part of a `package.json` this config reads.

@@ -2,15 +2,15 @@
  * Exports the published configuration through `datamitsu inspect`: the self-contained HTML atlas
  * and the inspector manifest it embeds.
  *
- * The docs build puts both under `site/`, so the atlas is served next to the documentation and
- * never enters git. The release attaches the manifest to the GitHub Release, where the datamitsu
- * showcase reads a configuration's runtime composition from
+ * The docs build puts both under `website/site/`, so the atlas is served next to the documentation
+ * and never enters git. The release attaches the manifest to the GitHub Release, where the
+ * datamitsu showcase reads a configuration's runtime composition from
  * `releases/latest/download/datamitsu-inspector-manifest.json`.
  *
  * It inspects the built baseline alone (`--no-auto-config`): the root `datamitsu.config.ts` layers
  * this repository's own managed-file overrides, which is not what a consumer inherits.
  *
- * Usage: node scripts/export-inspector.ts [--out-dir site] (requires `task build` first)
+ * Usage: node scripts/export-inspector.ts [--out-dir website/site] (requires `task build` first)
  */
 
 import { execFileSync } from "node:child_process";
@@ -53,9 +53,9 @@ export function extractManifest(html: string): string {
 function main(): void {
   const args = process.argv.slice(2);
   const index = args.indexOf("--out-dir");
-  const outDir = resolve(index === -1 ? "site" : (args[index + 1] ?? "site"));
+  const outDir = resolve(index === -1 ? "website/site" : (args[index + 1] ?? "website/site"));
 
-  if (!existsSync("datamitsu.config.base.js")) {
+  if (!existsSync("packages/datamitsu-config/datamitsu.config.base.js")) {
     throw new Error("datamitsu.config.base.js is missing — run `task build` first");
   }
   mkdirSync(outDir, { recursive: true });
@@ -63,7 +63,13 @@ function main(): void {
   const atlasPath = join(outDir, ATLAS_FILE);
   execFileSync(
     process.execPath,
-    ["bin/datamitsu.js", "--no-auto-config", "inspect", "--output", atlasPath],
+    [
+      "packages/datamitsu-config/bin/datamitsu.js",
+      "--no-auto-config",
+      "inspect",
+      "--output",
+      atlasPath,
+    ],
     { stdio: "inherit" },
   );
   // datamitsu writes the export 0600; a static host serves it to everyone.

@@ -47,6 +47,7 @@ import { promisify } from "node:util";
 
 import { OXLINT_EXCLUDED_PLUGINS } from "../src/apps/oxlint/plugins.generated.ts";
 import { toESLintRuleName } from "../src/lint-rules/rule-mapping.ts";
+import { readOxlintSchema } from "./oxlint-schema.ts";
 
 const execFileAsync = promisify(execFile);
 
@@ -156,96 +157,82 @@ const OXLINT_PRINTED_PREFIX: [string, string][] = [
   ["react_perf/", "react-perf/"],
 ];
 
-function toConfigSpelling(name: string): string {
-  for (const [printed, written] of OXLINT_PRINTED_PREFIX) {
-    if (name.startsWith(printed)) {
-      return written + name.slice(printed.length);
-    }
+async function assertBuildIsCurrent(): Promise<void> {
+  const receiptPath = path.join(
+    repoRoot,
+    "packages/datamitsu-config/dist-datamitsu-config/build-hash",
+  );
+  const receipt = await fsPromise
+    .readFile(receiptPath, "utf8")
+    .catch((error: NodeJS.ErrnoException) => {
+      if (error.code !== "ENOENT") throw error;
+      return "";
+    });
+  const { stdout } = await execFileAsync(
+    "pnpm",
+    [
+      "--silent",
+      "exec",
+      "node",
+      "scripts/run-turbo.ts",
+      "run",
+      "build",
+      "--filter=@shibanet0/datamitsu-config",
+      "--dry=json",
+    ],
+    { cwd: repoRoot },
+  );
+  const { tasks } = JSON.parse(stdout) as { tasks: { hash: string; taskId: string }[] };
+  const task = tasks.find(({ taskId }) => taskId === "@shibanet0/datamitsu-config#build");
+  if (!task || task.hash !== receipt.trim()) {
+    throw new Error("rule-inventory: the wrapper build is missing or stale. Run pnpm build.");
   }
-  return name;
 }
 
-/**
- * Refuses to census a build older than the sources it was built from.
- *
- * Both halves read `.datamitsu/*`, which are symlinks into the datamitsu store written by `dm init`
- * — so this script measures the last build, not the working tree. Nothing in lefthook's pre-commit
- * chain builds, which made the gate answer for the wrong rule set: edit `temporary.ts`, run the
- * exact pre-commit sequence, get `rule-inventory: up to date`, and commit an inventory that
- * describes the previous one. A stale pass is worse than no gate, because it reads as a review.
- *
- * Two things the obvious implementation gets wrong, both found by writing it that way first:
- *
- * - The reference is `dist-inline-eslint-config`, not the `.datamitsu` link. That link points into a
- *   content-addressed store, so its mtime is when that _content_ was first stored — unchanged by a
- *   rebuild that produces the same bytes, and therefore older than sources it is perfectly current
- *   with.
- * - Only the directories the lint config is actually built from are walked. Walking all of `src/`
- *   made the gate fire on its own build: `datamitsu-config/inline-config`,
- *   `apps/oxlint/schema.d.ts` and this script's own two build outputs are all _outputs_ that happen
- *   to live under `src/`, written after the build they came from. Listing sources is stable where
- *   listing exceptions is not — the next generated file added under `src/` would silently break the
- *   gate again.
- */
-const LINT_CONFIG_SOURCES = [
-  "src/apps/eslint",
-  "src/apps/oxlint",
-  "src/globs",
-  "src/ignore",
-  "src/lint-rules",
-];
-
-/**
- * Generated files inside those directories. Neither can change the built config: `schema.d.ts` and
- * `rule-names.generated.ts` are types only, which `tsdown` strips, and the inventory is read by
- * nothing at runtime.
- */
-const GENERATED_IN_SOURCES = new Set([
-  "src/apps/oxlint/schema.d.ts",
-  "src/lint-rules/rule-inventory.json",
-  "src/lint-rules/rule-names.generated.ts",
-]);
-
-async function assertBuildIsCurrent(): Promise<void> {
-  const built = await fsPromise.stat(path.join(repoRoot, "dist-inline-eslint-config/index.js"));
-
-  let newest = 0;
-  let newestPath = "";
-
-  const walk = async (directory: string): Promise<void> => {
-    for (const item of await fsPromise.readdir(directory, { withFileTypes: true })) {
-      const itemPath = path.join(directory, item.name);
-
-      if (item.isDirectory()) {
-        await walk(itemPath);
-        continue;
-      }
-
-      if (GENERATED_IN_SOURCES.has(path.relative(repoRoot, itemPath))) {
-        continue;
-      }
-
-      const { mtimeMs } = await fsPromise.stat(itemPath);
-
-      if (mtimeMs > newest) {
-        newest = mtimeMs;
-        newestPath = itemPath;
-      }
-    }
+async function assertInstalledConfigsAreCurrent(): Promise<void> {
+  const { stdout } = await execFileAsync("pnpm", ["--silent", "dm", "source", "status", "--json"], {
+    cwd: repoRoot,
+  });
+  const { entries } = JSON.parse(stdout) as {
+    entries: { artifact: string; installed: boolean; name: string; provider: string }[];
   };
-
-  for (const source of LINT_CONFIG_SOURCES) {
-    await walk(path.join(repoRoot, source));
-  }
-
-  if (newest > built.mtimeMs) {
-    process.stderr.write(
-      "rule-inventory: the census reads the built package, and the build is older than\n" +
-        `  ${path.relative(repoRoot, newestPath)}\n\n` +
-        "Whatever this reported would describe the previous rule set. Run:\n\n" +
-        "  pnpm dm exec task -- build\n\n",
+  const configs = [
+    ["eslint", "eslint.config.mjs"],
+    ["oxlint", "oxlint.config.js"],
+  ] as const;
+  for (const [tool, link] of configs) {
+    const app = entries.find(({ name }) => name === tool);
+    if (!app?.installed || app.provider !== "bun") {
+      throw new Error(`rule-inventory: current ${tool} app is not installed. Run pnpm build.`);
+    }
+    const installedEntry = await fsPromise
+      .realpath(path.join(repoRoot, ".datamitsu", link))
+      .catch((error: NodeJS.ErrnoException) => {
+        if (error.code !== "ENOENT") throw error;
+        throw new Error(`rule-inventory: installed ${link} is missing. Run pnpm build.`);
+      });
+    // Both apps link index.js from their archive root and declare node_modules/<tool>/bin/<cli>.
+    const expectedEntry = await fsPromise.realpath(
+      path.resolve(app.artifact, "../../../../index.js"),
     );
-    process.exit(1);
+    if (installedEntry !== expectedEntry) {
+      throw new Error(`rule-inventory: installed ${link} is stale. Run pnpm build.`);
+    }
+    const engineVersion = async (manifest: string): Promise<string> => {
+      const { version } = JSON.parse(await fsPromise.readFile(manifest, "utf8")) as {
+        version: string;
+      };
+      return version;
+    };
+    const managedVersion = await engineVersion(path.resolve(app.artifact, "../../package.json"));
+    const checkoutVersion = await engineVersion(
+      path.join(repoRoot, "node_modules", tool, "package.json"),
+    );
+    if (managedVersion !== checkoutVersion) {
+      throw new Error(
+        `rule-inventory: checkout ${tool} ${checkoutVersion} differs from managed ${tool} ${managedVersion}. Align the pins and rebuild.`,
+      );
+    }
   }
 }
 
@@ -442,7 +429,17 @@ function sortKeys(rules: RuleMap): RuleMap {
   return sorted;
 }
 
+function toConfigSpelling(name: string): string {
+  for (const [printed, written] of OXLINT_PRINTED_PREFIX) {
+    if (name.startsWith(printed)) {
+      return written + name.slice(printed.length);
+    }
+  }
+  return name;
+}
+
 await assertBuildIsCurrent();
+await assertInstalledConfigsAreCurrent();
 
 const printedOxlintConfig = await printOxlintConfig();
 
@@ -484,14 +481,12 @@ if (warned.length > 0) {
 // It fires on an oxlint bump that adds a plugin, too: the new rules land in the inventory diff and
 // get a decision before anything ships.
 const availablePlugins = (
-  JSON.parse(
-    await fsPromise.readFile(path.join(repoRoot, "oxlint_configuration_schema.json"), "utf8"),
-  ) as { definitions: { LintPluginOptionsSchema?: { enum?: string[] } } }
+  await readOxlintSchema<{ definitions: { LintPluginOptionsSchema?: { enum?: string[] } } }>()
 ).definitions.LintPluginOptionsSchema?.enum;
 
 if (!Array.isArray(availablePlugins) || availablePlugins.length === 0) {
   throw new Error(
-    "oxlint_configuration_schema.json has no `definitions.LintPluginOptionsSchema.enum` — " +
+    "The oxlint schema has no `definitions.LintPluginOptionsSchema.enum` — " +
       "the schema moved the plugin list, so this check is no longer checking anything.",
   );
 }

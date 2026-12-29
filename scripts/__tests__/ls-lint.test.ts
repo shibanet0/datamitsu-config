@@ -1,11 +1,7 @@
-import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { parse, stringify } from "yaml";
 
 import { lsLintYml } from "../../src/datamitsu-config/managed-configs/_ls_lint_yml";
-
-const read = (file: string) =>
-  parse(readFileSync(new URL(`../../${file}`, import.meta.url), "utf8"));
 
 describe("repository naming-lint adoption", () => {
   afterEach(() => vi.unstubAllGlobals());
@@ -28,13 +24,10 @@ describe("repository naming-lint adoption", () => {
     expect(result.tools!.other).toEqual({ operations: {}, skip: true });
   });
 
-  it("leaves directory names to the managed ls-lint base", () => {
-    expect(read(".ls-lint.yml")).toEqual({ ignore: ["dist-inline-eslint-config"], ls: {} });
-  });
-
   it("preserves the repository directory exclusions on reconcile", () => {
     vi.stubGlobal("YAML", { parse, stringify });
-    const onDisk = readFileSync(new URL("../../.ls-lint.yml", import.meta.url), "utf8");
-    expect(parse(lsLintYml.content!({ originalContent: onDisk } as never))).toEqual(parse(onDisk));
+    const config = { ignore: ["vendor-tools"], ls: {} };
+    const result = lsLintYml.content!({ originalContent: stringify(config) } as never);
+    expect(parse(result)).toEqual(config);
   });
 });

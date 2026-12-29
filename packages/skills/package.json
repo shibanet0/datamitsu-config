@@ -1,0 +1,12 @@
+{
+  "name": "@datamitsu-build/skills",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate:skills": "tsdown --config-loader unrun"
+  },
+  "devDependencies": {
+    "tsdown": "catalog:",
+    "unrun": "catalog:"
+  }
+}

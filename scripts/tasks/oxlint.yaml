@@ -1,0 +1,27 @@
+tasks:
+  codegen:
+    cmds:
+      # Same treatment the dependabot schema already gets, and for the same reason. json2ts's
+      # default header is a blanket `/* eslint-disable */`, which `no-unlimited-disable` reports —
+      # and rightly: a catch-all hides whatever a future json2ts release starts tripping. Naming
+      # the four sorting rules keeps the rest of the file linted. The member order here
+      # is json2ts's, not ours, so those four cannot be satisfied.
+      - mkdir -p packages/inline-tools/dist
+      - pnpm exec json2ts --input node_modules/oxlint/configuration_schema.json --output packages/inline-tools/dist/oxlint-schema.d.ts --bannerComment "/* eslint-disable perfectionist/sort-interfaces, perfectionist/sort-intersection-types, perfectionist/sort-modules, perfectionist/sort-object-types, perfectionist/sort-union-types, sonarjs/no-duplicate-in-composite, sonarjs/redundant-type-aliases, unicorn/prefer-type-literal-last */ /** Generated from configuration_schema.json by \`task oxlint:codegen\` — do not edit. json2ts decides the member order, so the style rules cannot be satisfied here. */"
+    desc: Generate TypeScript types from oxlint JSON schema
+    dir: "{{.TASKFILE_DIR}}/../.."
+  sync:known-rules:
+    cmds:
+      - node scripts/generate-oxlint-known-rules.ts
+    desc: Regenerate src/lint-rules/oxlint-known-rules.generated.ts by probing the pinned oxlint
+  sync:plugins:
+    cmds:
+      - node scripts/generate-oxlint-plugins.ts
+    desc: Regenerate src/apps/oxlint/plugins.generated.ts from the pinned oxlint schema
+  sync:schema:
+    cmds:
+      - task: codegen
+      - task: sync:plugins
+      - task: sync:known-rules
+    desc: Regenerate types and rule metadata from the installed oxlint schema
+version: "3"

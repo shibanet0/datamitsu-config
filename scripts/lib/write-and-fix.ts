@@ -41,7 +41,9 @@ export async function writeAndFix(options: WriteAndFixOptions): Promise<WriteAnd
 
     // Step 3: Run fix on the specific file
     const fixResult = await fix({
-      beforeConfig: [join(import.meta.dirname, "../../datamitsu.config.base.js")],
+      beforeConfig: [
+        join(import.meta.dirname, "../../packages/datamitsu-config/datamitsu.config.base.js"),
+      ],
       files: [filePath],
       stdio: "pipe",
     });

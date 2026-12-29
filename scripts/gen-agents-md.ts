@@ -6,9 +6,10 @@ import {
   preferredStackProjectPath,
   skillInstructionsPath,
 } from "../src/datamitsu-config/agent-bundle-paths.ts";
-import { generatedSourceBanner } from "../tsdown.config-banner.ts";
+import { generatedSourceBanner } from "./bundling/banner.ts";
+import { writeGeneratedOutput } from "./lib/generated-output.ts";
 
-const chunksDir = path.join(import.meta.dirname, "../agents-md-chunks");
+const chunksDir = path.join(import.meta.dirname, "../resources/ai/agents-md-chunks");
 const outFile = path.join(import.meta.dirname, "../src/datamitsu-config/agents.md.ts");
 const catalogue = await fs.readFile(path.join(chunksDir, "references/preferred-stack.md"), "utf8");
 const usageExamples = await fs.readFile(path.join(chunksDir, ".example-usage.md"), "utf8");
@@ -132,7 +133,4 @@ lines.push("", `export const ALL_AGENTS_HASHES = [${allChunkHashNames}]; // pret
 
 lines.push("");
 
-await fs.writeFile(outFile, lines.join("\n"), "utf8");
-
-const names = combinations.map((c) => c.exportName).join(", ");
-console.log(`Generated ${outFile} — exports: ${names}`);
+await writeGeneratedOutput(outFile, lines.join("\n"), "task generate:agents-md");

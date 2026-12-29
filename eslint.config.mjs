@@ -5,7 +5,7 @@ import packageJSON from "./package.json" with { type: "json" };
 
 const config = await defineConfig(
   /**
-   * @type {import("./dist/type-fest").PackageJson}
+   * @type {import("./packages/datamitsu-config/dist/type-fest").PackageJson}
    */ (packageJSON),
   undefined,
   {

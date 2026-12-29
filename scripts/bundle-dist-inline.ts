@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, statSync, writeFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { createRequire } from "node:module";
+import { dirname, resolve } from "node:path";
 
 const [distPath, tsPath] = process.argv.slice(2);
 
@@ -17,10 +18,18 @@ if (!existsSync(resolvedDist) || !statSync(resolvedDist).isDirectory()) {
   process.exit(1);
 }
 
-// Use pnpm dm devtools pack-inline-archive command (silent mode to suppress pnpm output)
+const require = createRequire(import.meta.url);
+const manifestPath = require.resolve("@datamitsu/datamitsu/package.json");
+const { bin } = require("@datamitsu/datamitsu/package.json") as { bin: { datamitsu: string } };
 const base64 = execFileSync(
-  "pnpm",
-  ["--silent", "dm", "devtools", "pack-inline-archive", resolvedDist],
+  process.execPath,
+  [
+    resolve(dirname(manifestPath), bin.datamitsu),
+    "--no-auto-config",
+    "devtools",
+    "pack-inline-archive",
+    resolvedDist,
+  ],
   {
     maxBuffer: 256 * 1024 * 1024,
   },

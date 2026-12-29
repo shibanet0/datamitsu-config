@@ -1,4 +1,5 @@
-import { data as archiveSortKeys } from "../inline-config/sort-keys";
+import { data as archiveSortKeys } from "@datamitsu-build/inline-tools/sort-keys";
+
 import nodeVersions from "../registries/nodeVersions.json";
 
 /**

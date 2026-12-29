@@ -1,0 +1,10 @@
+tasks:
+  build:package:
+    cmds:
+      - pnpm exec tsdown --config scripts/bundling/tsdown.config.ts --config-loader unrun
+      - pnpm exec tsdown --config scripts/bundling/tsdown.config.datamitsu.ts --config-loader unrun
+      - mv -f packages/datamitsu-config/dist-datamitsu-config/datamitsu.config.js packages/datamitsu-config/datamitsu.config.base.js
+      - printf '%s\n' "${TURBO_HASH:?Run this build through Turbo}" > packages/datamitsu-config/dist-datamitsu-config/build-hash
+    desc: Build the npm package from the workspace archives.
+    dir: "{{.TASKFILE_DIR}}/../.."
+version: "3"

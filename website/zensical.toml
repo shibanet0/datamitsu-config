@@ -1,0 +1,95 @@
+[project]
+site_name = "@shibanet0 / datamitsu-config"
+site_description = "Shared configuration package for datamitsu with 79+ managed development tools"
+site_author = "Alexander Svinarev <shibanet0@gmail.com>"
+site_url = "https://datamitsu-config.shibanet0.com/"
+copyright = "Copyright &copy; 2026 Alexander Svinarev (shibanet0)"
+repo_url = "https://github.com/shibanet0/datamitsu-config"
+repo_name = "shibanet0/datamitsu-config"
+
+# Zensical supports exclusions, but keeping unpublished backlog and plans outside
+# docs_dir prevents publication if an exclusion is missed.
+docs_dir = "content"
+site_dir = "site"
+extra_css = ["assets/stylesheets/extra.css"]
+
+[project.theme]
+language = "en"
+# Outside docs_dir, or the templates are copied into the site as static files.
+custom_dir = "overrides"
+logo = "https://datamitsu.com/img/icon.png"
+favicon = "https://datamitsu.com/img/icon.png"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+primary = "green"
+accent = "green"
+
+# Palette toggle for light mode
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+primary = "green"
+accent = "green"
+
+# Palette toggle for dark mode
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
+primary = "green"
+accent = "green"
+
+[project.theme.features]
+"announce.dismiss" = true
+"content.code.annotate" = true
+"content.code.copy" = true
+"navigation.expand" = true
+"navigation.instant" = true
+"navigation.sections" = true
+"navigation.top" = true
+"search.highlight" = true
+"search.suggest" = true
+
+# See: overrides/partials/integrations/analytics/custom.html
+[project.extra.analytics]
+provider = "custom"
+
+# Navigation structure
+[[project.nav]]
+Home = "index.md"
+
+[[project.nav]]
+"Getting Started" = "get-started/usage.md"
+
+[[project.nav]]
+"OCI Bundle Seeding" = "get-started/oci-bundle.md"
+
+[[project.nav]]
+"Multi-Repository Changes" = "guides/multi-repo-changes.md"
+
+# Exported by `task docs:inspector` into website/site/ at build time, never committed — see
+# scripts/export-inspector.ts. Not a page, so zensical renders the entry as a plain link.
+[[project.nav]]
+"Config Inspector" = "/atlas"
+
+[[project.nav]]
+Reference = [
+  { Apps = "reference/apps.md" },
+  { "Lua Formatting" = "reference/lua.md" },
+  { Tools = "reference/tools.md" },
+  { SwiftFormat = "reference/swiftformat.md" },
+  { SwiftLint = "reference/swiftlint.md" },
+  { "Kotlin Configuration" = "reference/kotlin.md" },
+  { "Project Types" = "reference/project-types.md" },
+  { "Managed Configs" = "reference/managed-configs.md" },
+  { "Lefthook Proxy" = "reference/lefthook-proxy.md" },
+  { "TypeScript Configurations" = "reference/tsconfig.md" },
+  { "Shared Ignore Rules" = "reference/ignore-rules.md" },
+  { "Pulumi State with SOPS" = "reference/pulumi-sops.md" },
+]

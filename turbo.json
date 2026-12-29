@@ -1,0 +1,49 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "globalDependencies": [
+    ".node-version",
+    "tsconfig.json",
+    "packages/datamitsu-config/tsconfig/**"
+  ],
+  "tasks": {
+    "@shibanet0/datamitsu-config#build": {
+      "dependsOn": [
+        "^build"
+      ],
+      "env": [
+        "DATAMITSU_CONFIG_VERSION"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/src/**",
+        "!$TURBO_ROOT$/src/lint-rules/rule-inventory.json",
+        "$TURBO_ROOT$/scripts/bundling/**",
+        "$TURBO_ROOT$/scripts/config-version.ts"
+      ],
+      "outputs": [
+        "datamitsu.config.base.js",
+        "dist/**",
+        "dist-datamitsu-config/**"
+      ]
+    },
+    "build": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/package.json",
+        "$TURBO_ROOT$/src/**",
+        "!$TURBO_ROOT$/src/lint-rules/rule-inventory.json",
+        "$TURBO_ROOT$/scripts/bundling/banner.ts",
+        "$TURBO_ROOT$/scripts/bundle-dist-inline.ts",
+        "$TURBO_ROOT$/scripts/inject-jsdoc.ts",
+        "$TURBO_ROOT$/scripts/tasks/oxlint.yaml",
+        "$TURBO_ROOT$/packages/datamitsu-config/package.json"
+      ],
+      "outputs": [
+        "dist/**"
+      ]
+    },
+    "generate:skills": {
+      "cache": false
+    }
+  }
+}

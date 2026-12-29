@@ -1,4 +1,5 @@
-import { data as archiveStylelintConfig } from "../inline-config/stylelint";
+import { data as archiveStylelintConfig } from "@datamitsu-build/inline-tools/stylelint";
+
 import nodeVersions from "../registries/nodeVersions.json";
 import { stylelintDeps } from "./stylelint.deps";
 

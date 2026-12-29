@@ -6,12 +6,16 @@ export const eslintConfigMjs: config.ManagedConfig = {
     // config suppresses 304. Every one of the other 228 was a rule both tools were reporting.
     // `defineConfig` now uses the shared config object directly, which is also the only thing that
     // still works now that the oxlint config is a TypeScript module.
+    const packageName = facts().env.DATAMITSU_PACKAGE_NAME;
+    const typePackage = packageName?.startsWith("./")
+      ? tools.Path.forImport(tools.Path.join(context.datamitsuDir, "..", packageName))
+      : packageName;
     return `import { defineConfig } from "${tools.Path.forImport(tools.Path.join(context.datamitsuDir, "eslint.config.mjs"))}";
 
 import packageJSON from "./package.json" with { type: "json" };
 
 export default await defineConfig(
-  /** @type {import("${facts().env.DATAMITSU_PACKAGE_NAME}/type-fest").PackageJson} */ (packageJSON),
+  /** @type {import("${typePackage}/type-fest").PackageJson} */ (packageJSON),
 );
 `;
   },

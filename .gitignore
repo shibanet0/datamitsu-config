@@ -148,15 +148,12 @@ dist-datamitsu-config/
 datamitsu.config.js
 datamitsu.config.base.js
 datamitsu.config.oci-ghcr.js
-oxlint_configuration_schema.json
-dependabot_2.0_schema.json
 
 # ralphex progress logs
 .ralphex/progress/
 **/progress.txt
 **/progress-*.txt
 .ralphex/worktrees/
-dist-inline-*/
 test-reports/
 store/
 cache/

@@ -14,12 +14,10 @@ jobs:
         run: |
           PR_NUMBER="${{ github.event.pull_request.number }}"
           PR_VERSION="0.0.0-pr.${PR_NUMBER}"
-          node -e "
-            const pkg = require('./package.json');
-            pkg.version = '$PR_VERSION';
-            require('fs').writeFileSync('package.json', JSON.stringify(pkg, null, 2) + '\n');
-          "
+          RELEASE_VERSION="$PR_VERSION" node scripts/select-release-version.mjs
           echo "PR version: $PR_VERSION"
+      - name: Build the selected PR package
+        run: pnpm build
       - name: Verify generated Dockerfiles are committed
         run: |
           node scripts/generate-dockerfiles.ts --offline
@@ -31,33 +29,18 @@ jobs:
           }
       - name: Test npm pack
         run: |
-          npm pack
-          echo "Packed tarball:"
-          # `./*.tgz` rather than `*.tgz`: a name beginning with a dash would otherwise be read as
-          # an option by ls, tar and rm (SC2035).
-          ls -lh ./*.tgz
-          echo "Verifying contents:"
-          tar -tzf ./*.tgz | grep -E "(datamitsu.config.js|dist/)" || {
-            echo "Error: Required files not found in tarball"
-            exit 1
-          }
-          echo "Tarball contains required files"
-          rm ./*.tgz
-      - name: Materialize datamitsu.config.js for the Docker context
-        # The build leaves only datamitsu.config.base.js, and npm pack's postpack
-        # removes any datamitsu.config.js, so the Docker COPY (and the artifact)
-        # would otherwise be missing it. Mirrors release.yml.
-        run: cp datamitsu.config.base.js datamitsu.config.js
+          ARTIFACT="$RUNNER_TEMP/pr-artifacts"
+          node scripts/stage-npm-package.ts "$ARTIFACT/npm"
+          node scripts/pack-npm-package.mjs "$ARTIFACT/npm" "$ARTIFACT"
+          tar -tzf "$ARTIFACT"/*.tgz > "$ARTIFACT/files"
+          grep -Fx package/datamitsu.config.base.js "$ARTIFACT/files"
+          grep -Fx package/datamitsu.config.js "$ARTIFACT/files"
+          grep -Fx package/dist/datamitsu-api/index.d.ts "$ARTIFACT/files"
       - name: Upload build artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: pr-artifacts
-          path: |
-            datamitsu.config.js
-            dist/
-            package.json
-            bin/
-            tsconfig/
+          path: ${{ runner.temp }}/pr-artifacts/npm/datamitsu.config.js
           retention-days: 1
   docker-build:
     name: Docker Build Test
@@ -170,7 +153,7 @@ jobs:
       # sources; `validate:rule-inventory` now refuses to answer against an older build instead of
       # quietly reporting on the previous rule set.
       - name: Build
-        run: pnpm dm exec task -- build
+        run: pnpm build
       - name: Validate
         run: pnpm dm exec task -- validate
   pr-title:
@@ -231,7 +214,7 @@ jobs:
       - env:
           pnpm_config_verify_deps_before_run: "false"
         name: Run the bin wrappers on Windows
-        run: pnpm exec vitest run scripts/__tests__/bin-node-wrappers.test.ts
+        run: pnpm test scripts/__tests__/bin-node-wrappers.test.ts
 name: PR Checks
 on:
   pull_request: {}

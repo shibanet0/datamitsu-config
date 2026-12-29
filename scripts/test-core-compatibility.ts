@@ -8,7 +8,7 @@ import path from "node:path";
 import { fixtureEnvironment } from "../src/apps/test-support/env.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
-const BASE_CONFIG = path.join(ROOT, "datamitsu.config.base.js");
+const BASE_CONFIG = path.join(ROOT, "packages/datamitsu-config/datamitsu.config.base.js");
 const UNSUPPORTED_CORE = "0.5.1";
 const RELEASE_SOURCE = `https://api.github.com/repos/datamitsu/datamitsu/releases/tags/v${UNSUPPORTED_CORE}`;
 
