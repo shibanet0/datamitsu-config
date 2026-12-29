@@ -51,9 +51,12 @@ const VARIANTS: { flags: string[]; forceInclude: string[]; ociMap: string; outpu
     flags: [],
     forceInclude: [
       // "tombi"
+      // The agent-workspace dependencies are static musl builds.
+      "jj",
       "just",
       "typos",
       "typst",
+      "wt",
       "xh",
     ],
     ociMap: "docker/oci-map.json",

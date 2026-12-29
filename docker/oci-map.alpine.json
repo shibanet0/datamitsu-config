@@ -28,6 +28,11 @@
       "app": "uv-python314"
     },
     {
+      "subtree": ".apps/bun/agent-workspace",
+      "kind": "app",
+      "app": "agent-workspace"
+    },
+    {
       "subtree": ".apps/uv/bandit",
       "kind": "app",
       "app": "bandit"
@@ -331,6 +336,11 @@
       "subtree": ".bin/helmfmt",
       "kind": "binary",
       "app": "helmfmt"
+    },
+    {
+      "subtree": ".bin/jj",
+      "kind": "binary",
+      "app": "jj"
     },
     {
       "subtree": ".bin/jq",

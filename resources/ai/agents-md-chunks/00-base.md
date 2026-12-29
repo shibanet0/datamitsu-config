@@ -65,6 +65,46 @@ Follow **Finding the invocation** in the Datamitsu Agent Guide. `wt switch` chan
 
 Activity markers in `wt list` and routing harness-created worktrees through `wt` require an optional plugin that datamitsu does not install. Suggest `wt config plugins <claude|codex|opencode|pi|omp> install`; do not run it because it writes to the user's machine-wide harness config, not this repository.
 
+#### Parallel workers (opt-in)
+
+On POSIX systems, the coordinator can use one Worktrunk checkout per task and give each writing
+worker an isolated Jujutsu working copy. From the project, create a task checkout and its first
+worker with `{{datamitsu}} exec agent-workspace -- start <task-branch> <worker-name>`. A worker
+setup failure does not roll back the task checkout. For an existing task, run these from the
+coordinator checkout root:
+
+```text
+{{datamitsu}} exec agent-workspace -- open <worker-name>
+{{datamitsu}} exec agent-workspace -- patch <worker-name> <output-file>
+{{datamitsu}} exec agent-workspace -- close <worker-name>
+```
+
+Start each worker at the path printed by `start` or `open` with its allowed paths and scope.
+Workers start at the coordinator's committed `HEAD`, without local edits or dependencies.
+They share Git storage, not working files. These copies are not security sandboxes. Workers
+must not change refs, publish, rewrite history, or use the coordinator's working directory.
+
+Workers run focused tests only and report missing prerequisites. They do not run Datamitsu
+`check`, `lint`, `fix`, reconciliation, or full builds. This overrides the full task verification
+rules for workers only. The coordinator runs the applicable task checks on the integrated
+result, not for each worker or intermediate edit. Preserve pre-commit and CI gates. Reconcile
+only when required by the project's configuration workflow, not because a check is due.
+
+Stop the worker before exporting its patch. `patch` creates a file outside the worker directory
+without overwriting an existing one. It includes binary changes but not new Git-ignored files.
+Export requires a full working copy and refuses Git encoding, clean filter, or ident attributes
+that change how files are stored. Use trusted Git configuration and a trusted worktree parent.
+Review it before closing. Close workers before moving or removing the task checkout.
+`close` retains worker files, including ignored files, and forgets the workspace. Do not
+reuse a closed name in the same task.
+
+Retry an interrupted `open` with `{{datamitsu}} exec agent-workspace -- open <worker-name> --resume`;
+do not start a second worker in an active copy. Retry `close` with the same name. If a dead process
+left a lock, stop all task commands and their children before running
+`{{datamitsu}} exec agent-workspace -- recover-lock <pid>` with the reported PID, then retry.
+Remove retained files separately after integration or explicit approval. Do not collect garbage
+in shared Git storage as part of this workflow.
+
 **Commit message format** (Conventional Commits):
 
 - `feat:` new feature

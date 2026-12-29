@@ -2,6 +2,7 @@ import { data as archiveMarkdownlintCli2Config } from "@datamitsu-build/inline-t
 import { data as oxfmtConfigArchive } from "@datamitsu-build/inline-tools/oxfmt";
 import { data as oxlintConfigArchive } from "@datamitsu-build/inline-tools/oxlint";
 
+import { agentWorkspaceApp } from "./apps/agent-workspace";
 import { commitlintApp } from "./apps/commitlint";
 import { cspellApp } from "./apps/cspell";
 import { eslintApp } from "./apps/eslint";
@@ -276,6 +277,7 @@ const allApps: BinManager.MapOfApps = {
       SHELLCHECK_OPTS: "--exclude=SC2129",
     },
   },
+  "agent-workspace": agentWorkspaceApp,
   bandit: {
     description: uvVersions.bandit.description,
     uv: {
