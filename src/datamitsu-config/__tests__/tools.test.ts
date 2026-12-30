@@ -3,17 +3,40 @@ import { describe, expect, it } from "vitest";
 import { toolsConfig } from "../tools.js";
 
 describe("tools", () => {
+  it("orders semantic fixes and generated content ahead of final formatting", () => {
+    const dependsOn = (tool: string) => toolsConfig[tool]!.operations.fix!.dependsOn;
+    expect(dependsOn("terraform-docs")).toContain("tflint");
+    expect(dependsOn("tofu-fmt")).toContain("tflint");
+    expect(dependsOn("mdsf")).toContain("terraform-docs");
+    expect(dependsOn("oxfmt")).toEqual(
+      expect.arrayContaining([
+        "terraform-docs",
+        "mdsf",
+        "syncpack",
+        "sort-package-json",
+        "yq-json",
+      ]),
+    );
+    expect(dependsOn("prettier")).toContain("yq-json");
+    expect(dependsOn("sort-keys-yaml")).toContain("syncpack");
+    expect(dependsOn("yamlfmt")).toContain("syncpack");
+    for (const tool of ["oxfmt", "sort-keys-yaml", "yamlfmt"]) {
+      expect(toolsConfig[tool]!.operations.fix!.allowFailedDependencies).toBe(true);
+    }
+    expect(
+      toolsConfig["sort-package-json"]!.operations.fix!.allowFailedDependencies,
+    ).toBeUndefined();
+  });
+
   describe("Python, SQL and OpenAPI", () => {
     it("activates the default tools with native parsers and project context", () => {
       for (const name of ["ty", "sqruff"] as const) {
         expect(toolsConfig[name]!.skip).not.toBe(true);
         expect(toolsConfig[name]!.outputParser).toEqual({ module: "core", parser: name });
-        expect(toolsConfig[name]!.operations.lint!.priority).toBeGreaterThan(0);
         expect(toolsConfig[name]!.operations.lint!.granularity).not.toBe("file");
       }
       expect(toolsConfig.ty!.operations.fix).toBeUndefined();
       expect(toolsConfig.sqruff!.operations.fix!.args).toContain("--parsing-errors");
-      expect(toolsConfig.sqruff!.operations.fix!.priority).toBeGreaterThan(0);
       expect(toolsConfig.ty!.operations.lint!.invalidateOn).toContain("ty.toml");
       expect(toolsConfig.ty!.operations.lint!.app).toBe("ty");
       expect(toolsConfig.ty!.operations.lint!.args).toContain("{files}");
@@ -177,9 +200,8 @@ describe("tools", () => {
     });
 
     it("runs its fix before the formatters get the last word", () => {
-      const stylelint = toolsConfig.stylelint!.operations.fix!.priority!;
       for (const formatter of ["prettier", "oxfmt"] as const) {
-        expect(stylelint).toBeLessThan(toolsConfig[formatter]!.operations.fix!.priority!);
+        expect(toolsConfig[formatter]!.operations.fix!.dependsOn).toContain("stylelint");
       }
     });
   });
@@ -256,9 +278,7 @@ describe("tools", () => {
       expect(toolsConfig.protolint!.operations.fix!.args).toEqual(
         expect.arrayContaining(["-fix", "--reporter", "json"]),
       );
-      expect(toolsConfig.protolint!.operations.fix!.priority).toBeLessThan(
-        toolsConfig["buf-format"]!.operations.fix!.priority!,
-      );
+      expect(toolsConfig["buf-format"]!.operations.fix!.dependsOn).toContain("protolint");
       expect(toolsConfig["buf-format"]!.operations.fix!.args).toContain("--write");
     });
 

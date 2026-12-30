@@ -38,187 +38,6 @@ import {
   yamlGlobs,
 } from "./globs";
 
-type Tool =
-  | "actionlint"
-  | "bearer"
-  | "buf"
-  | "buf-format"
-  | "checkmake"
-  | "cspell"
-  | "dclint"
-  | "dotenv-linter"
-  | "droast"
-  | "editorconfig-checker"
-  | "eslint"
-  | "golangci-lint"
-  | "golangci-lint-fmt"
-  | "grype"
-  | "hadolint"
-  | "harper-cli"
-  | "helm"
-  | "helmfmt"
-  | "knip"
-  | "ktfmt"
-  | "ktlint"
-  | "lefthook-sort"
-  | "lefthook-validate"
-  | "lychee"
-  | "lychee-offline"
-  | "markdownlint-cli2"
-  | "osv-scanner"
-  | "oxfmt"
-  | "oxlint"
-  | "pre-commit"
-  | "prettier"
-  | "protolint"
-  | "ruff"
-  | "ruff-format"
-  | "rustfmt"
-  | "shellcheck"
-  | "shfmt"
-  | "sort-keys-properties"
-  | "sort-keys-yaml"
-  | "sort-package-json"
-  | "sqruff"
-  | "stylelint"
-  | "stylua"
-  | "swiftformat"
-  | "swiftlint"
-  | "swiftlint-fix"
-  | "syncpack"
-  | "terraform-docs"
-  | "terraform-fmt"
-  | "terragrunt-fmt"
-  | "tflint"
-  | "toml"
-  | "trivy"
-  | "tsc"
-  | "ty"
-  | "typos"
-  | "typstyle"
-  | "vale"
-  | "yamlfmt"
-  | "yamllint"
-  | "yq-json";
-
-const toPriorityMap = (list: Tool[]): Record<Tool, number> =>
-  [...new Set<Tool>(list)].reduce<Record<Tool, number>>(
-    (acc, el, i) => {
-      acc[el] = i;
-      return acc;
-    },
-    {} as Record<Tool, number>,
-  );
-
-// Priority order for `fix` operations. Only includes tools that expose a fix.
-const _fixPriority: Tool[] = [
-  "syncpack",
-  "oxlint",
-  "protolint",
-  "buf-format",
-  "yq-json",
-  "sort-keys-properties",
-  "eslint",
-  // Before the formatters: its fixes rewrite declarations, and oxfmt settles the
-  // resulting whitespace afterwards rather than fighting it.
-  "stylelint",
-  "prettier",
-  "oxfmt",
-  "sort-package-json",
-  "golangci-lint",
-  // After `golangci-lint run --fix`: its fixes rewrite statements, and the formatter settles the
-  // whitespace they leave behind.
-  "golangci-lint-fmt",
-  "ruff",
-  "ruff-format",
-  "sqruff",
-  "ktfmt",
-  "stylua",
-  "typstyle",
-  "dotenv-linter",
-  "shfmt",
-  "rustfmt",
-  // SwiftLint corrections may rewrite source; SwiftFormat settles layout afterward.
-  "swiftlint-fix",
-  "swiftformat",
-  "toml",
-  "tflint",
-  "terraform-fmt",
-  "terragrunt-fmt",
-  "terraform-docs",
-  // Reorders compose keys and services, so it runs before yamlfmt settles the style.
-  "dclint",
-  "sort-keys-yaml",
-  // Orders lefthook configs before yamlfmt reformats them, so the formatter
-  // always gets the last word on style.
-  "lefthook-sort",
-  "helmfmt",
-  "yamlfmt",
-  "pre-commit",
-];
-
-// Priority order for `lint` operations. Only includes tools that expose a lint.
-const _lintPriority: Tool[] = [
-  "typos",
-  "syncpack",
-  "oxlint",
-  "protolint",
-  "buf",
-  "buf-format",
-  "actionlint",
-  "tsc",
-  "cspell",
-  "markdownlint-cli2",
-  "harper-cli",
-  "vale",
-  "eslint",
-  "stylelint",
-  "prettier",
-  "oxfmt",
-  "sort-package-json",
-  "golangci-lint",
-  "golangci-lint-fmt",
-  "ruff",
-  "ruff-format",
-  "swiftlint",
-  "swiftformat",
-  "sqruff",
-  "ty",
-  "ktfmt",
-  "ktlint",
-  "stylua",
-  "typstyle",
-  "editorconfig-checker",
-  "dotenv-linter",
-  "shfmt",
-  "rustfmt",
-  "shellcheck",
-  "hadolint",
-  "droast",
-  "dclint",
-  "checkmake",
-  "helm",
-  "helmfmt",
-  "toml",
-  "tflint",
-  "terraform-fmt",
-  "yamlfmt",
-  "yamllint",
-  "lefthook-validate",
-  // Last of the source analyses: whole-repository scope and tens of seconds, so
-  // everything that can fail on one file gets to fail first.
-  "knip",
-  "lychee-offline",
-  "lychee",
-  "grype",
-  "trivy",
-  "osv-scanner",
-  "bearer",
-];
-
-const fixPriority = toPriorityMap(_fixPriority);
-const lintPriority = toPriorityMap(_lintPriority);
-
 const swiftformatArgs = [
   "--indent",
   String(indentSettings.indentWidth),
@@ -263,7 +82,6 @@ export const toolsConfig: config.MapOfTools = {
         // {files}, {root}, {cwd} and {toolCache} tokens are substituted — so they pass through.
         args: ["-no-color", "-format", "{{json .}}", "{file}"],
         globs: actionlintGlobs,
-        priority: lintPriority.actionlint,
         scope: "per-file",
       },
     },
@@ -272,8 +90,7 @@ export const toolsConfig: config.MapOfTools = {
   // ── opt-in tools (disabled by default) ──────────────────────────────────
   // Registered as apps + wired here, but held at `skip: true` until each is
   // manually validated and its config tuned. To enable a tool: drop `skip`
-  // (network scanners noted below should become `skip: !isCI` instead) and
-  // give it a `priority`. Added 2026-08-11.
+  // (network scanners noted below should become `skip: !isCI` instead).
   bearer: {
     name: "Bearer - Static Application Security Testing",
     operations: {
@@ -281,7 +98,6 @@ export const toolsConfig: config.MapOfTools = {
         app: "bearer",
         args: ["scan", "--exit-code", "1", "{target}"],
         globs: ["**/*"],
-        priority: lintPriority.bearer,
         scope: "repository",
       },
     },
@@ -321,7 +137,6 @@ export const toolsConfig: config.MapOfTools = {
         globs: protoGlobs,
         granularity: "unit",
         invalidateOn: ["buf.yaml", "buf.lock", "buf.work.yaml"],
-        priority: lintPriority.buf,
         scope: "per-project",
       },
     },
@@ -341,8 +156,8 @@ export const toolsConfig: config.MapOfTools = {
           "github-actions",
           "--disable-symlinks",
         ],
+        dependsOn: ["protolint"],
         globs: protoGlobs,
-        priority: fixPriority["buf-format"],
         scope: "per-file",
       },
       lint: {
@@ -357,7 +172,6 @@ export const toolsConfig: config.MapOfTools = {
           "--disable-symlinks",
         ],
         globs: protoGlobs,
-        priority: lintPriority["buf-format"],
         scope: "per-file",
       },
     },
@@ -386,7 +200,6 @@ export const toolsConfig: config.MapOfTools = {
         app: "checkmake",
         args: ["--format={{.LineNumber}}:{{.Rule}}:{{.Violation}}\n", "{file}"],
         globs: makefileGlobs,
-        priority: lintPriority.checkmake,
         scope: "per-file",
       },
     },
@@ -410,7 +223,6 @@ export const toolsConfig: config.MapOfTools = {
           "{files}",
         ],
         globs: ["**/*"],
-        priority: lintPriority.cspell,
         scope: "per-project",
       },
     },
@@ -423,7 +235,6 @@ export const toolsConfig: config.MapOfTools = {
         app: "dclint",
         args: ["-c", "{managedConfig:.dclint.yaml}", "--fix", "--formatter", "json", "{files}"],
         globs: composeGlobs,
-        priority: fixPriority.dclint,
         scope: "repository",
       },
       lint: {
@@ -442,7 +253,6 @@ export const toolsConfig: config.MapOfTools = {
           "{files}",
         ],
         globs: composeGlobs,
-        priority: lintPriority.dclint,
         scope: "repository",
       },
     },
@@ -469,14 +279,12 @@ export const toolsConfig: config.MapOfTools = {
         app: "dotenv-linter",
         args: ["fix", "{files}"],
         globs: dotenvLinterGlobs,
-        priority: fixPriority["dotenv-linter"],
         scope: "per-file",
       },
       lint: {
         app: "dotenv-linter",
         args: ["check", "{files}"],
         globs: dotenvLinterGlobs,
-        priority: lintPriority["dotenv-linter"],
         scope: "per-file",
       },
     },
@@ -505,7 +313,6 @@ export const toolsConfig: config.MapOfTools = {
           "{root}",
         ],
         globs: droastGlobs,
-        priority: lintPriority.droast,
         scope: "repository",
       },
     },
@@ -529,7 +336,6 @@ export const toolsConfig: config.MapOfTools = {
         app: "editorconfig-checker",
         args: ["-config", "{managedConfig:.editorconfig-checker.json}", "{files}"],
         globs: ["**/*"],
-        priority: lintPriority["editorconfig-checker"],
         scope: "repository",
       },
     },
@@ -566,7 +372,6 @@ export const toolsConfig: config.MapOfTools = {
         failOn: "error",
         globs: eslintGlobs,
         granularity: "file",
-        priority: fixPriority.eslint,
         scope: "per-project",
       },
       lint: {
@@ -575,7 +380,6 @@ export const toolsConfig: config.MapOfTools = {
         failOn: "error",
         globs: eslintGlobs,
         granularity: "file",
-        priority: lintPriority.eslint,
         scope: "per-project",
       },
     },
@@ -633,7 +437,6 @@ export const toolsConfig: config.MapOfTools = {
         env: {
           GOLANGCI_LINT_CACHE: "{toolCache}",
         },
-        priority: fixPriority["golangci-lint"],
         scope: "per-project",
       },
       lint: {
@@ -647,7 +450,6 @@ export const toolsConfig: config.MapOfTools = {
         env: {
           GOLANGCI_LINT_CACHE: "{toolCache}",
         },
-        priority: lintPriority["golangci-lint"],
         scope: "per-project",
       },
     },
@@ -667,13 +469,13 @@ export const toolsConfig: config.MapOfTools = {
       fix: {
         app: "golangci-lint",
         args: ["fmt", "{files}"],
+        dependsOn: ["golangci-lint"],
         env: {
           GOLANGCI_LINT_CACHE: "{toolCache}",
         },
         excludeGlobs: goFormatExcludeGlobs,
         globs: goSourceGlobs,
         granularity: "file",
-        priority: fixPriority["golangci-lint-fmt"],
         scope: "per-project",
       },
       /**
@@ -693,7 +495,6 @@ export const toolsConfig: config.MapOfTools = {
         excludeGlobs: goFormatExcludeGlobs,
         globs: goSourceGlobs,
         granularity: "file",
-        priority: lintPriority["golangci-lint-fmt"],
         scope: "per-project",
       },
     },
@@ -721,7 +522,6 @@ export const toolsConfig: config.MapOfTools = {
         app: "grype",
         args: ["dir:{target}", "--fail-on", "high"],
         globs: ["**/*"],
-        priority: lintPriority.grype,
         scope: "repository",
       },
     },
@@ -735,7 +535,6 @@ export const toolsConfig: config.MapOfTools = {
         app: "hadolint",
         args: ["-c", "{managedConfig:hadolint.yaml}", "--format=json", "{file}"],
         globs: dockerfileGlobs,
-        priority: lintPriority.hadolint,
         scope: "per-file",
       },
     },
@@ -748,7 +547,6 @@ export const toolsConfig: config.MapOfTools = {
         app: "harper-cli",
         args: ["lint", "--dialect", "us", "--format", "compact", "{files}"],
         globs: markdownGlobs,
-        priority: lintPriority["harper-cli"],
         scope: "repository",
       },
     },
@@ -763,7 +561,6 @@ export const toolsConfig: config.MapOfTools = {
         app: "helm",
         args: ["lint", "{target}"],
         globs: helmGlobs,
-        priority: lintPriority.helm,
         scope: "per-project",
       },
     },
@@ -778,7 +575,6 @@ export const toolsConfig: config.MapOfTools = {
         env: { HOME: "{cwd}", USERPROFILE: "{cwd}" },
         granularity: "unit",
         invalidateOn: [".helmfmt"],
-        priority: fixPriority.helmfmt,
         scope: "per-project",
       },
       lint: {
@@ -787,7 +583,6 @@ export const toolsConfig: config.MapOfTools = {
         env: { HOME: "{cwd}", USERPROFILE: "{cwd}" },
         granularity: "unit",
         invalidateOn: [".helmfmt"],
-        priority: lintPriority.helmfmt,
         scope: "per-project",
       },
     },
@@ -829,7 +624,6 @@ export const toolsConfig: config.MapOfTools = {
         // and whatever a consumer's compilers add, so a selection of one unlisted
         // file skipped the run and passed. Slow and right beats fast and silent.
         globs: [],
-        priority: lintPriority.knip,
         scope: "repository",
       },
     },
@@ -861,7 +655,6 @@ export const toolsConfig: config.MapOfTools = {
         args: ["--google-style", "--enable-editorconfig", "{files}"],
         globs: kotlinGlobs,
         invalidateOn: [".editorconfig"],
-        priority: fixPriority.ktfmt,
         scope: "per-project",
       },
       lint: {
@@ -875,7 +668,6 @@ export const toolsConfig: config.MapOfTools = {
         ],
         globs: kotlinGlobs,
         invalidateOn: [".editorconfig"],
-        priority: lintPriority.ktfmt,
         scope: "per-project",
       },
     },
@@ -894,7 +686,6 @@ export const toolsConfig: config.MapOfTools = {
         ],
         globs: kotlinGlobs,
         invalidateOn: [".editorconfig"],
-        priority: lintPriority.ktlint,
         scope: "per-project",
       },
     },
@@ -926,7 +717,6 @@ export const toolsConfig: config.MapOfTools = {
         app: "lefthook-sort",
         args: ["{file}"],
         globs: lefthookConfigGlobs,
-        priority: fixPriority["lefthook-sort"],
         scope: "per-file",
       },
     },
@@ -938,7 +728,6 @@ export const toolsConfig: config.MapOfTools = {
         app: "lefthook",
         args: ["validate"],
         globs: lefthookConfigGlobs,
-        priority: lintPriority["lefthook-validate"],
         // `lefthook validate` checks the whole merged config, so it runs once
         // from the git root rather than per matched file.
         scope: "repository",
@@ -975,7 +764,6 @@ export const toolsConfig: config.MapOfTools = {
         app: "lychee",
         args: ["--config", "{managedConfig:lychee.toml}", "--no-progress", "{files}"],
         globs: markdownGlobs,
-        priority: lintPriority.lychee,
         scope: "repository",
       },
     },
@@ -1010,7 +798,6 @@ export const toolsConfig: config.MapOfTools = {
           "{files}",
         ],
         globs: markdownGlobs,
-        priority: lintPriority["lychee-offline"],
         scope: "repository",
       },
     },
@@ -1031,7 +818,6 @@ export const toolsConfig: config.MapOfTools = {
         app: "markdownlint-cli2",
         args: ["--config", "{managedConfig:.markdownlint-cli2.mjs}", "--no-globs", "{files}"],
         globs: markdownGlobs,
-        priority: lintPriority["markdownlint-cli2"],
         scope: "repository",
       },
     },
@@ -1044,6 +830,7 @@ export const toolsConfig: config.MapOfTools = {
       fix: {
         app: "mdsf",
         args: ["format", "--config", "{managedConfig:mdsf.json}", "{files}"],
+        dependsOn: ["terraform-docs"],
         globs: markdownGlobs,
         scope: "repository",
       },
@@ -1064,7 +851,6 @@ export const toolsConfig: config.MapOfTools = {
         app: "osv-scanner",
         args: ["scan", "source", "--recursive", "{target}"],
         globs: ["**/*"],
-        priority: lintPriority["osv-scanner"],
         scope: "repository",
       },
     },
@@ -1102,6 +888,7 @@ export const toolsConfig: config.MapOfTools = {
     name: "oxfmt - The JavaScript Oxidation Compiler Formatter",
     operations: {
       fix: {
+        allowFailedDependencies: true,
         app: "oxfmt",
         args: [
           "--write",
@@ -1110,8 +897,17 @@ export const toolsConfig: config.MapOfTools = {
           "{managedConfig:oxfmt.config.ts}",
           "{files}",
         ],
+        dependsOn: [
+          "eslint",
+          "mdsf",
+          "oxlint",
+          "sort-package-json",
+          "stylelint",
+          "syncpack",
+          "terraform-docs",
+          "yq-json",
+        ],
         globs: oxfmtGlobs,
-        priority: fixPriority.oxfmt,
         scope: "per-project",
       },
       lint: {
@@ -1124,7 +920,6 @@ export const toolsConfig: config.MapOfTools = {
           "{files}",
         ],
         globs: oxfmtGlobs,
-        priority: lintPriority.oxfmt,
         scope: "per-project",
       },
     },
@@ -1146,7 +941,6 @@ export const toolsConfig: config.MapOfTools = {
           "{files}",
         ],
         globs: oxlintGlobs,
-        priority: fixPriority.oxlint,
         scope: "per-project",
       },
       lint: {
@@ -1159,7 +953,6 @@ export const toolsConfig: config.MapOfTools = {
           "{files}",
         ],
         globs: oxlintGlobs,
-        priority: lintPriority.oxlint,
         scope: "per-project",
       },
     },
@@ -1196,7 +989,6 @@ export const toolsConfig: config.MapOfTools = {
         app: "pre-commit",
         args: ["run", "--all-files", "--color=always"],
         globs: ["**/*"],
-        priority: fixPriority["pre-commit"],
         scope: "repository",
       },
     },
@@ -1231,9 +1023,10 @@ export const toolsConfig: config.MapOfTools = {
       fix: {
         app: "prettier",
         args: ["-u", "--write", "--config", "{managedConfig:prettier.config.mjs}", "{files}"],
+        // yq normalizes JSON exponents (for example 1e-7 to 1e-07); Prettier must run last.
+        dependsOn: ["eslint", "stylelint", "yq-json"],
         globs: prettierGlobs,
         granularity: "file",
-        priority: fixPriority.prettier,
         scope: "per-project",
       },
       lint: {
@@ -1241,7 +1034,6 @@ export const toolsConfig: config.MapOfTools = {
         args: ["-u", "--check", "--config", "{managedConfig:prettier.config.mjs}", "{files}"],
         globs: prettierGlobs,
         granularity: "file",
-        priority: lintPriority.prettier,
         scope: "per-project",
       },
     },
@@ -1265,7 +1057,6 @@ export const toolsConfig: config.MapOfTools = {
           "{file}",
         ],
         globs: protoGlobs,
-        priority: fixPriority.protolint,
         scope: "per-file",
       },
       lint: {
@@ -1279,7 +1070,6 @@ export const toolsConfig: config.MapOfTools = {
           "{file}",
         ],
         globs: protoGlobs,
-        priority: lintPriority.protolint,
         scope: "per-file",
       },
     },
@@ -1293,7 +1083,6 @@ export const toolsConfig: config.MapOfTools = {
         args: ["check", "--fix", "--quiet", "{files}"],
         globs: ["**/*.py", "**/*.pyi"],
         granularity: "file",
-        priority: fixPriority.ruff,
         scope: "per-project",
       },
       lint: {
@@ -1301,7 +1090,6 @@ export const toolsConfig: config.MapOfTools = {
         args: ["check", "--quiet", "{files}"],
         globs: ["**/*.py", "**/*.pyi"],
         granularity: "file",
-        priority: lintPriority.ruff,
         scope: "per-project",
       },
     },
@@ -1313,9 +1101,9 @@ export const toolsConfig: config.MapOfTools = {
       fix: {
         app: "ruff",
         args: ["format", "--quiet", "{files}"],
+        dependsOn: ["ruff"],
         globs: ["**/*.py", "**/*.pyi"],
         granularity: "file",
-        priority: fixPriority["ruff-format"],
         scope: "per-project",
       },
       lint: {
@@ -1323,7 +1111,6 @@ export const toolsConfig: config.MapOfTools = {
         args: ["format", "--check", "--quiet", "{files}"],
         globs: ["**/*.py", "**/*.pyi"],
         granularity: "file",
-        priority: lintPriority["ruff-format"],
         scope: "per-project",
       },
     },
@@ -1336,14 +1123,12 @@ export const toolsConfig: config.MapOfTools = {
         app: "rustfmt",
         args: [],
         globs: ["**/*.rs"],
-        priority: fixPriority.rustfmt,
         scope: "per-project",
       },
       lint: {
         app: "rustfmt",
         args: ["--check"],
         globs: ["**/*.rs"],
-        priority: lintPriority.rustfmt,
         scope: "per-project",
       },
     },
@@ -1359,7 +1144,6 @@ export const toolsConfig: config.MapOfTools = {
         app: "shellcheck",
         args: ["-x", "{file}"],
         globs: shellGlobs,
-        priority: lintPriority.shellcheck,
         scope: "per-file",
       },
     },
@@ -1371,14 +1155,12 @@ export const toolsConfig: config.MapOfTools = {
         app: "shfmt",
         args: ["-w", "-i", String(indentSettings.indentWidth), "-ci", "-sr", "{file}"],
         globs: shellGlobs,
-        priority: fixPriority.shfmt,
         scope: "per-file",
       },
       lint: {
         app: "shfmt",
         args: ["-d", "-i", String(indentSettings.indentWidth), "-ci", "-sr", "{file}"],
         globs: shellGlobs,
-        priority: lintPriority.shfmt,
         scope: "per-file",
       },
     },
@@ -1396,7 +1178,6 @@ export const toolsConfig: config.MapOfTools = {
         app: "sort-keys",
         args: ["properties", "{files}"],
         globs: propertiesGlobs,
-        priority: fixPriority["sort-keys-properties"],
         scope: "repository",
       },
     },
@@ -1417,11 +1198,12 @@ export const toolsConfig: config.MapOfTools = {
     name: "sort-keys - YAML Key Sorter",
     operations: {
       fix: {
+        allowFailedDependencies: true,
         app: "sort-keys",
         args: ["yaml", "{files}"],
+        dependsOn: ["syncpack"],
         excludeGlobs: [...yamlExcludeGlobs, ...lefthookConfigGlobs, ...composeGlobs],
         globs: yamlGlobs,
-        priority: fixPriority["sort-keys-yaml"],
         scope: "repository",
       },
     },
@@ -1432,15 +1214,14 @@ export const toolsConfig: config.MapOfTools = {
       fix: {
         app: "sort-package-json",
         args: ["--quiet"],
+        dependsOn: ["syncpack"],
         globs: packageJsonGlobs,
-        priority: fixPriority["sort-package-json"],
         scope: "per-file",
       },
       lint: {
         app: "sort-package-json",
         args: ["--check", "--quiet"],
         globs: packageJsonGlobs,
-        priority: lintPriority["sort-package-json"],
         scope: "per-file",
       },
     },
@@ -1461,7 +1242,6 @@ export const toolsConfig: config.MapOfTools = {
           "{files}",
         ],
         globs: sqlGlobs,
-        priority: fixPriority.sqruff,
         scope: "per-project",
       },
       lint: {
@@ -1476,7 +1256,6 @@ export const toolsConfig: config.MapOfTools = {
           "{files}",
         ],
         globs: sqlGlobs,
-        priority: lintPriority.sqruff,
         scope: "per-project",
       },
     },
@@ -1498,7 +1277,6 @@ export const toolsConfig: config.MapOfTools = {
           "{files}",
         ],
         globs: stylelintGlobs,
-        priority: fixPriority.stylelint,
         scope: "per-project",
       },
       lint: {
@@ -1513,7 +1291,6 @@ export const toolsConfig: config.MapOfTools = {
           "{files}",
         ],
         globs: stylelintGlobs,
-        priority: lintPriority.stylelint,
         scope: "per-project",
       },
     },
@@ -1532,7 +1309,6 @@ export const toolsConfig: config.MapOfTools = {
           "{file}",
         ],
         globs: luaGlobs,
-        priority: fixPriority.stylua,
         scope: "per-file",
       },
       lint: {
@@ -1546,7 +1322,6 @@ export const toolsConfig: config.MapOfTools = {
         ],
         globs: luaGlobs,
         invalidateOn: [".styluaignore"],
-        priority: lintPriority.stylua,
         scope: "per-file",
       },
     },
@@ -1559,8 +1334,8 @@ export const toolsConfig: config.MapOfTools = {
         // SwiftFormat discovers .swiftformat files natively; shared layout options come from indentSettings.
         args: [...swiftformatArgs],
         cache: false,
+        dependsOn: ["swiftlint-fix"],
         globs: swiftGlobs,
-        priority: fixPriority.swiftformat,
         scope: "per-project",
       },
       lint: {
@@ -1570,7 +1345,6 @@ export const toolsConfig: config.MapOfTools = {
         cache: false,
         failOn: "warning",
         globs: swiftGlobs,
-        priority: lintPriority.swiftformat,
         scope: "per-project",
       },
     },
@@ -1596,7 +1370,6 @@ export const toolsConfig: config.MapOfTools = {
         cache: false,
         failOn: "warning",
         globs: swiftGlobs,
-        priority: lintPriority.swiftlint,
         scope: "per-project",
       },
     },
@@ -1617,7 +1390,6 @@ export const toolsConfig: config.MapOfTools = {
         args: ["lint", "--fix", "--force-exclude", "--no-cache", "--", "{files}"],
         cache: false,
         globs: swiftGlobs,
-        priority: fixPriority["swiftlint-fix"],
         scope: "per-project",
       },
     },
@@ -1632,14 +1404,12 @@ export const toolsConfig: config.MapOfTools = {
         app: "syncpack",
         args: ["fix", "--config", "{managedConfig:.syncpackrc.json}"],
         globs: syncpackGlobs,
-        priority: fixPriority.syncpack,
         scope: "repository",
       },
       lint: {
         app: "syncpack",
         args: ["lint", "--config", "{managedConfig:.syncpackrc.json}"],
         globs: syncpackGlobs,
-        priority: lintPriority.syncpack,
         scope: "repository",
       },
     },
@@ -1659,8 +1429,8 @@ export const toolsConfig: config.MapOfTools = {
           "inject",
           "{cwd}",
         ],
+        dependsOn: ["tflint"],
         globs: ["**/*.tf"],
-        priority: fixPriority["terraform-docs"],
         scope: "per-project",
       },
     },
@@ -1677,14 +1447,12 @@ export const toolsConfig: config.MapOfTools = {
         app: "terragrunt",
         args: ["hcl", "fmt", "--file", "{file}"],
         globs: ["**/*.hcl"],
-        priority: fixPriority["terragrunt-fmt"],
         scope: "per-file",
       },
       lint: {
         app: "terragrunt",
         args: ["hcl", "fmt", "--check", "--diff", "--file", "{file}"],
         globs: ["**/*.hcl"],
-        priority: lintPriority["terragrunt-fmt"],
         scope: "per-file",
       },
     },
@@ -1705,7 +1473,6 @@ export const toolsConfig: config.MapOfTools = {
           "--call-module-type=none",
         ],
         globs: ["**/*.tf"],
-        priority: fixPriority.tflint,
         scope: "per-project",
       },
       lint: {
@@ -1719,7 +1486,6 @@ export const toolsConfig: config.MapOfTools = {
           "--call-module-type=none",
         ],
         globs: ["**/*.tf"],
-        priority: lintPriority.tflint,
         scope: "per-project",
       },
     },
@@ -1731,15 +1497,14 @@ export const toolsConfig: config.MapOfTools = {
       fix: {
         app: "tofu",
         args: ["fmt", "-recursive", "{target}"],
+        dependsOn: ["tflint"],
         globs: ["**/*.tf", "**/*.tfvars"],
-        priority: fixPriority["terraform-fmt"],
         scope: "per-project",
       },
       lint: {
         app: "tofu",
         args: ["fmt", "-check", "-recursive", "-diff", "{target}"],
         globs: ["**/*.tf", "**/*.tfvars"],
-        priority: lintPriority["terraform-fmt"],
         scope: "per-project",
       },
     },
@@ -1752,14 +1517,12 @@ export const toolsConfig: config.MapOfTools = {
         app: "tombi",
         args: ["format", "--quiet", "--no-cache", "--offline", "{files}"],
         globs: tomlGlobs,
-        priority: fixPriority.toml,
         scope: "repository",
       },
       lint: {
         app: "tombi",
         args: ["lint", "--quiet", "--no-cache", "--offline", "{files}"],
         globs: tomlGlobs,
-        priority: lintPriority.toml,
         scope: "repository",
       },
     },
@@ -1780,7 +1543,6 @@ export const toolsConfig: config.MapOfTools = {
           "{target}",
         ],
         globs: ["**/*"],
-        priority: lintPriority.trivy,
         scope: "repository",
       },
     },
@@ -1815,7 +1577,6 @@ export const toolsConfig: config.MapOfTools = {
         app: "tsc",
         args: ["--noEmit", "--incremental", "--tsBuildInfoFile", "{toolCache}/tsbuildinfo.json"],
         globs: tscGlobs,
-        priority: lintPriority.tsc,
         scope: "per-project",
       },
     },
@@ -1851,7 +1612,6 @@ export const toolsConfig: config.MapOfTools = {
         globs: tyGlobs,
         granularity: "unit",
         invalidateOn: ["pyproject.toml", "ty.toml"],
-        priority: lintPriority.ty,
         scope: "per-project",
       },
     },
@@ -1878,7 +1638,6 @@ export const toolsConfig: config.MapOfTools = {
           "{files}",
         ],
         globs: ["**/*"],
-        priority: lintPriority.typos,
         scope: "repository",
       },
     },
@@ -1899,7 +1658,6 @@ export const toolsConfig: config.MapOfTools = {
           "{file}",
         ],
         globs: typstGlobs,
-        priority: fixPriority.typstyle,
         scope: "per-file",
       },
       lint: {
@@ -1915,7 +1673,6 @@ export const toolsConfig: config.MapOfTools = {
           "{file}",
         ],
         globs: typstGlobs,
-        priority: lintPriority.typstyle,
         scope: "per-file",
       },
     },
@@ -1927,7 +1684,6 @@ export const toolsConfig: config.MapOfTools = {
         app: "vale",
         args: ["--config", "{managedConfig:.vale.ini}", "--output", "JSON", "{files}"],
         globs: markdownGlobs,
-        priority: lintPriority.vale,
         scope: "repository",
       },
     },
@@ -1939,11 +1695,12 @@ export const toolsConfig: config.MapOfTools = {
     name: "yamlfmt - YAML Formatter",
     operations: {
       fix: {
+        allowFailedDependencies: true,
         app: "yamlfmt",
         args: ["-conf", "{managedConfig:.yamlfmt.yaml}", "{files}"],
+        dependsOn: ["dclint", "lefthook-sort", "sort-keys-yaml", "syncpack"],
         excludeGlobs: yamlExcludeGlobs,
         globs: yamlGlobs,
-        priority: fixPriority.yamlfmt,
         scope: "repository",
       },
       lint: {
@@ -1951,7 +1708,6 @@ export const toolsConfig: config.MapOfTools = {
         args: ["-conf", "{managedConfig:.yamlfmt.yaml}", "-lint", "{files}"],
         excludeGlobs: yamlExcludeGlobs,
         globs: yamlGlobs,
-        priority: lintPriority.yamlfmt,
         scope: "repository",
       },
     },
@@ -1964,7 +1720,6 @@ export const toolsConfig: config.MapOfTools = {
         args: ["-c", "{managedConfig:.yamllint.yaml}", "--strict", "-f", "parsable", "{files}"],
         excludeGlobs: yamlExcludeGlobs,
         globs: yamlGlobs,
-        priority: lintPriority.yamllint,
         scope: "repository",
       },
     },
@@ -1979,7 +1734,6 @@ export const toolsConfig: config.MapOfTools = {
         arity: "one",
         excludeGlobs: jsonExcludeGlobs,
         globs: jsonGlobs,
-        priority: fixPriority["yq-json"],
         scope: "per-file",
       },
     },

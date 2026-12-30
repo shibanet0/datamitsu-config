@@ -392,7 +392,7 @@ const allApps: BinManager.MapOfApps = {
       binaries: runtimes.go.managed.binaries as BinManager.MapOfBinaries,
       version: runtimes.go.go.goVersion,
     },
-    description: "Go SDK used directly by golangci-lint on macOS and Linux.",
+    description: "Go SDK",
     versionCheck: { args: ["version"] },
   },
   // Bypass shell shims for per-file go env calls where the managed SDK resolves through the link.
