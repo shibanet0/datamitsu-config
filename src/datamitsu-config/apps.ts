@@ -22,6 +22,7 @@ import {
   binaries as externalBinariesJSON,
 } from "./registries/externalApps.json";
 import nodeVersions from "./registries/nodeVersions.json";
+import runtimes from "./registries/runtimes.json";
 import uvVersions from "./registries/uvVersions.json";
 
 const binaryApps = Object.entries(binaryBinariesJSON).reduce<BinManager.MapOfApps>(
@@ -384,6 +385,24 @@ const allApps: BinManager.MapOfApps = {
     },
   },
   eslint: eslintApp,
+  go: {
+    binary: {
+      binaries: runtimes.go.managed.binaries as BinManager.MapOfBinaries,
+      version: runtimes.go.go.goVersion,
+    },
+    description: "Go SDK used directly by golangci-lint on macOS and Linux.",
+    versionCheck: { args: ["version"] },
+  },
+  // goimports and swaggo call go env per file. Bypass shell shims except on Windows, where
+  // a hard link to go.exe cannot locate the enclosing SDK tree.
+  ...(facts().os === "windows"
+    ? {}
+    : {
+        "golangci-lint": {
+          ...otherBinaryApps["golangci-lint"],
+          dependsOn: [...(otherBinaryApps["golangci-lint"]?.dependsOn ?? []), "go"],
+        },
+      }),
   govulncheck: {
     // https://pkg.go.dev/golang.org/x/vuln/cmd/govulncheck
     description: "Govulncheck reports known vulnerabilities that affect Go code.",

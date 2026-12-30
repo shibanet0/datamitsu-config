@@ -11,7 +11,7 @@ To update, run: `pnpm dm exec task -- docs:generate`
 
 Apps are the actual applications managed by datamitsu. Unlike [Tools](tools.md) which are configurations, Apps are the binaries and packages that get installed and executed.
 
-This configuration manages **125 apps** across multiple runtimes (binary, bun, node, python, go, jvm).
+This configuration manages **126 apps** across multiple runtimes (binary, bun, node, python, go, jvm).
 
 ## Apps by Category
 
@@ -30,7 +30,7 @@ This configuration manages **125 apps** across multiple runtimes (binary, bun, n
 - **Security Scanners** (20 apps): bandit, bearer, blint, etc.
 - **Task Runners & Dev Servers** (3 apps): air, just, task
 - **Type Checkers** (2 apps): tsc, ty
-- **Utilities** (3 apps): allurectl, kache, oxipng
+- **Utilities** (4 apps): allurectl, go, kache, etc.
 
 ## Apps Reference
 
@@ -72,6 +72,7 @@ This configuration manages **125 apps** across multiple runtimes (binary, bun, n
 | gcrane                        | Containers & Kubernetes    | binary  | [Info](https://github.com/google/go-containerregistry){:target="_blank"}                                                               | Go library and CLIs for working with container registries                                                                                                                                               |
 | git-cliff                     | Git & Releases             | binary  | [Info](https://github.com/orhun/git-cliff){:target="_blank"}                                                                           | A highly customizable Changelog Generator that follows Conventional Commit specifications ⛰️                                                                                                            |
 | gitleaks                      | Security Scanners          | binary  | [Info](https://github.com/gitleaks/gitleaks){:target="_blank"}                                                                         | Find secrets with Gitleaks 🔑                                                                                                                                                                           |
+| go                            | Utilities                  | binary  | N/A                                                                                                                                    | Go SDK used directly by golangci-lint on macOS and Linux.                                                                                                                                               |
 | golang-migrate                | Database Migrations        | binary  | [Info](https://github.com/golang-migrate/migrate){:target="_blank"}                                                                    | Database migrations. CLI and Golang library.                                                                                                                                                            |
 | golangci-lint                 | Linters & Formatters       | binary  | [Info](https://github.com/golangci/golangci-lint){:target="_blank"}                                                                    | Fast linters runner for Go                                                                                                                                                                              |
 | goose                         | Database Migrations        | binary  | [Info](https://github.com/pressly/goose){:target="_blank"}                                                                             | A database migration tool. Supports SQL migrations and Go functions.                                                                                                                                    |
