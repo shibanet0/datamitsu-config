@@ -124,14 +124,22 @@ jobs:
           - alpine
   fresh-init:
     name: Fresh Init Smoke Test
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Setup environment
         uses: ./.github/actions/setup-environment
+      - env:
+          DM_CORE_RELEASE_TOKEN: ${{ github.token }}
+        name: Check published core compatibility
+        run: node scripts/test-core-compatibility.ts
       - name: Run fresh-init smoke test
-        run: pnpm dm exec task -- test:fresh-init
+        run: node scripts/test-fresh-init.ts
   lint:
     name: Lint
     runs-on: ubuntu-latest

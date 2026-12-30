@@ -2,6 +2,7 @@ import { data as archiveMarkdownlintCli2Config } from "@datamitsu-build/inline-t
 import { data as oxfmtConfigArchive } from "@datamitsu-build/inline-tools/oxfmt";
 import { data as oxlintConfigArchive } from "@datamitsu-build/inline-tools/oxlint";
 
+import { agentWorkspaceApp } from "./apps/agent-workspace";
 import { commitlintApp } from "./apps/commitlint";
 import { cspellApp } from "./apps/cspell";
 import { eslintApp } from "./apps/eslint";
@@ -276,6 +277,7 @@ const allApps: BinManager.MapOfApps = {
       SHELLCHECK_OPTS: "--exclude=SC2129",
     },
   },
+  "agent-workspace": agentWorkspaceApp,
   bandit: {
     description: uvVersions.bandit.description,
     uv: {
@@ -761,12 +763,14 @@ const allApps: BinManager.MapOfApps = {
 // 20-minute install timeout (alone it takes about 10). Neither was in the image before it moved to
 // the Go runtime, since the registry had no binaries for them.
 const ociExcludedApps = new Set([
+  "agent-workspace",
   "blint",
   "cargo-deny",
   "dclint",
   "deptry",
   "dockle",
   "droast",
+  "jj",
   "kache",
   "ls-lint",
   "mdsf",

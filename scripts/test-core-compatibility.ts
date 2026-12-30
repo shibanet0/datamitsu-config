@@ -5,7 +5,7 @@ import { chmod, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises
 import { tmpdir } from "node:os";
 import path from "node:path";
 
-import { fixtureEnvironment } from "../src/apps/test-support/env.ts";
+import { fixtureEnvironment, takeCoreReleaseToken } from "../src/apps/test-support/env.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const BASE_CONFIG = path.join(ROOT, "packages/datamitsu-config/datamitsu.config.base.js");
@@ -20,7 +20,11 @@ try {
   assert.ok(architecture, `Unsupported compatibility-smoke architecture: ${process.arch}`);
   const assetName = `datamitsu_${UNSUPPORTED_CORE}_${platform}_${architecture}${platform === "windows" ? ".exe" : ""}`;
 
-  const response = await fetch(RELEASE_SOURCE);
+  const token = takeCoreReleaseToken();
+  const response = await fetch(RELEASE_SOURCE, {
+    headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+    redirect: "error",
+  });
   assert.ok(response.ok, `Cannot read the published core release: HTTP ${response.status}`);
   const release = (await response.json()) as {
     assets: { browser_download_url: string; digest: null | string; name: string }[];

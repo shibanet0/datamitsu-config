@@ -769,3 +769,79 @@ does not exercise every conditional branch.
 There is a separate YAML limitation: yamlfmt 0.21.0 can require a second formatting
 pass for comments in an unmodified `helm create` chart's `values.yaml`. The first
 `check` then fails its formatting check. This is not suppressed by the Helm integration.
+
+## Parallel agent workspaces
+
+On macOS and Linux, use the optional `agent-workspace` app to give parallel agents separate
+working directories without provisioning a full Worktrunk checkout per agent. Datamitsu
+provides Bun, Worktrunk, and Jujutsu for this app. On the pre-built tool images,
+`agent-workspace` and `jj` install on first use rather than being included in the image.
+Substitute your project's Datamitsu launcher if it differs from `datamitsu`.
+
+```sh
+datamitsu exec agent-workspace -- start task/example feature
+```
+
+The command creates a task checkout through Worktrunk and honors its hook approvals. Approve
+project hooks through Worktrunk before running this from a non-interactive session. The command
+reports the coordinator checkout on stderr and prints the first worker's directory on stdout.
+Open additional workers from the task checkout root:
+
+```sh
+datamitsu exec agent-workspace -- open tests
+```
+
+Start each agent in its own directory. Each starts from the coordinator's committed `HEAD` at
+creation, not its uncommitted changes. The coordinator must be on a task branch to open a new
+worker. A worker does not inherit dependencies or a Git checkout.
+Workers can edit files and run focused tests with available prerequisites. The coordinator
+integrates the results and runs the project's final checks. The directories isolate edits, not
+permissions: workers share the task repository's Git storage.
+
+Stop the worker before exporting and closing it. From the task checkout root:
+
+```sh
+datamitsu exec agent-workspace -- patch tests ../tests.patch
+datamitsu exec agent-workspace -- close tests
+```
+
+`patch` creates a new file without overwriting an existing patch. It includes binary changes
+but excludes new Git-ignored files. A case-only rename of a tracked file remains tracked.
+The temporary export index does not run project Git hooks. Export refuses sparse worker copies,
+populated submodules, changes to submodules or nested repositories, and candidate files with
+explicit Git `working-tree-encoding`, `filter`, or `ident` attributes, even when explicitly
+unset (for example, `-filter`). Git reports an unset attribute and a literal value of `unset`
+in the same way. Restore a full worker copy before retrying a sparse export.
+For unsupported attributes, transfer the edited files by a workflow that understands the
+project's Git checkout rules.
+
+Use this workflow only with trusted tools, project configuration and workers. Configure
+Worktrunk to place the task checkout under a trusted directory outside other repositories'
+tracked working trees. The launcher stores worker directories next to the task checkout.
+
+On a case-insensitive volume, plain `git apply` rejects a case-only rename because the new
+spelling resolves to the existing file. For a patch that contains such a rename, use
+`git apply --cached <patch>` in a clean integration checkout and review the staged result.
+If the case changed in a directory name, rename the existing directory through an unused
+intermediate name first. For example, use `mv docs docs.case-tmp` and `mv docs.case-tmp Docs`
+after checking that `docs.case-tmp` does not exist. Then materialize the renamed file with
+`git checkout-index -f -- <new-path>`. Git can reuse an existing case-insensitive parent
+directory, so checking out a file alone does not change the spelling of its parent.
+Separately materialize the other staged changes you intend to work on. Do not run these
+commands against unrelated staged or unstaged work.
+
+`close` forgets the workspace and prints a private path holding its files. Review and integrate
+the patch before removing those retained files. Close all workers before moving or removing the
+task checkout. A closed worker name cannot be reused in that checkout. If you remove and recreate
+the checkout at the same path, the new checkout has its own worker registry. Retained files
+from the removed checkout stay in their previous directory.
+
+After an interrupted `open`, run `datamitsu exec agent-workspace -- open <worker-name> --resume`.
+It completes setup or returns the existing worker path. Do not start a second worker there.
+Retry `close` with the same name. If the command reports a stale lock, make sure all commands
+for that task and their children have stopped. Then run
+`datamitsu exec agent-workspace -- recover-lock <pid>` with the reported PID and retry. Run
+only one recovery at a time. If recovery itself was interrupted, remove the empty recovery
+directory named in the error only after all recovery processes have stopped. A partial copy is
+retained instead of deleted. This workflow does not modify project hooks or use garbage
+collection to clean a task.

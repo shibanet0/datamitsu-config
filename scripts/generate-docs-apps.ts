@@ -83,10 +83,12 @@ export const APP_CATEGORIES: Record<string, string[]> = {
     "zensical",
   ],
   "Git & Releases": [
+    "agent-workspace",
     "commitlint",
     "conventional-changelog",
     "dm-internal-lefthook-upstream",
     "git-cliff",
+    "jj",
     "lefthook",
     "lefthook-sort",
     "pre-commit",
