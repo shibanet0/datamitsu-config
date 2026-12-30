@@ -249,6 +249,8 @@ const swiftformatApp: BinManager.App = {
   },
 };
 
+const hostOS = facts().os;
+
 const allApps: BinManager.MapOfApps = {
   ...otherBinaryApps,
   ...externalApps,
@@ -393,16 +395,15 @@ const allApps: BinManager.MapOfApps = {
     description: "Go SDK used directly by golangci-lint on macOS and Linux.",
     versionCheck: { args: ["version"] },
   },
-  // goimports and swaggo call go env per file. Bypass shell shims except on Windows, where
-  // a hard link to go.exe cannot locate the enclosing SDK tree.
-  ...(facts().os === "windows"
-    ? {}
-    : {
+  // Bypass shell shims for per-file go env calls where the managed SDK resolves through the link.
+  ...(hostOS === "darwin" || hostOS === "linux"
+    ? {
         "golangci-lint": {
           ...otherBinaryApps["golangci-lint"],
           dependsOn: [...(otherBinaryApps["golangci-lint"]?.dependsOn ?? []), "go"],
         },
-      }),
+      }
+    : {}),
   govulncheck: {
     // https://pkg.go.dev/golang.org/x/vuln/cmd/govulncheck
     description: "Govulncheck reports known vulnerabilities that affect Go code.",

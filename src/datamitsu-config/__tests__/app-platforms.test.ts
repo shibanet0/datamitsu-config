@@ -17,6 +17,18 @@ afterEach(() => {
 });
 
 describe("managed app platform availability", () => {
+  it.each([
+    { os: "darwin", usesSDK: true },
+    { os: "linux", usesSDK: true },
+    { os: "freebsd", usesSDK: false },
+    { os: "windows", usesSDK: false },
+  ] as const)("sets the golangci-lint SDK dependency on $os: $usesSDK", async ({ os, usesSDK }) => {
+    const apps = await appsFor({ arch: "amd64", os });
+
+    expect(apps["golangci-lint"]?.binary).toBeDefined();
+    expect(apps["golangci-lint"]?.dependsOn?.includes("go") ?? false).toBe(usesSDK);
+  });
+
   it("excludes only Semgrep on Intel macOS", async () => {
     const supported = await appsFor({ arch: "arm64", os: "darwin" });
     const intelMac = await appsFor({ arch: "amd64", os: "darwin" });
