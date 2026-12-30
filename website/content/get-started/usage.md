@@ -14,7 +14,11 @@ Install the package as a dev dependency:
 pnpm add -D @shibanet0/datamitsu-config
 ```
 
-After installation, the `postinstall` script automatically builds the config. You can then initialize datamitsu in your project:
+The package ships a built configuration. It no longer bundles the `tsx` runner.
+For TypeScript scripts that only use erasable syntax, use `node script.ts` on a
+Node.js version with type stripping enabled by default.
+
+After installation, initialize Datamitsu:
 
 ```bash
 pnpm dm init

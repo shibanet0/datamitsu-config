@@ -1,23 +1,16 @@
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { expect, test } from "vitest";
 
 const ROOT = join(import.meta.dirname, "../..");
 
-// Each wrapper is started the way a package manager's bin shim starts it, through node. A wrapper
-// that then spawns its tool in a way only POSIX can execute (a bare shebang script) fails here on
-// Windows instead of in a consumer's build.
-describe.each([
-  { expected: /^Version \d+\./, wrapper: "packages/datamitsu-config/bin/tsc.js" },
-  { expected: /^tsx v\d+\./, wrapper: "packages/datamitsu-config/bin/tsx.js" },
-])("$wrapper", ({ expected, wrapper }) => {
-  it("runs its tool and passes the arguments through", () => {
-    const result = spawnSync(process.execPath, [join(ROOT, wrapper), "--version"], {
-      encoding: "utf8",
-    });
+// Run the wrapper through Node, as a package manager does. This catches POSIX-only child
+// process launches on Windows before they fail in a consumer's build.
+test("runs the bundled tsc and passes arguments through", () => {
+  const wrapper = join(ROOT, "packages/datamitsu-config/bin/tsc.js");
+  const result = spawnSync(process.execPath, [wrapper, "--version"], { encoding: "utf8" });
 
-    expect(result.error).toBeUndefined();
-    expect(result.status).toBe(0);
-    expect(result.stdout).toMatch(expected);
-  });
+  expect(result.error).toBeUndefined();
+  expect(result.status).toBe(0);
+  expect(result.stdout).toMatch(/^Version \d+\./);
 });

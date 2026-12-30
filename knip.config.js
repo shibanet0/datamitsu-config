@@ -121,12 +121,8 @@ export default defineConfig((prev) => ({
     },
     "packages/datamitsu-config": {
       entry: ["dist/s0/index.js"],
-      // The launcher resolves tsx dynamically; Turbo reads the archive build edges from the manifest.
-      ignoreDependencies: [
-        "tsx",
-        "@datamitsu-build/inline-tools",
-        "@datamitsu-build/lefthook-sort",
-      ],
+      // Turbo reads the archive build edges from the manifest.
+      ignoreDependencies: ["@datamitsu-build/inline-tools", "@datamitsu-build/lefthook-sort"],
     },
   },
 }));

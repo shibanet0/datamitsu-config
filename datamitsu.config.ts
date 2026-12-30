@@ -36,6 +36,24 @@ export default defineConfig((base) => ({
 `,
       expectChainHash: "xxh3:954a3802abda0d1d14c4900bf694a4f3",
     },
+    ".syncpackrc.json": {
+      ...config.managedConfigs?.[".syncpackrc.json"],
+      content: ({ existingContent }) => {
+        if (existingContent === undefined) return existingContent;
+
+        const incoming = JSON.parse(existingContent);
+        incoming.versionGroups = [
+          {
+            dependencies: ["typescript"],
+            isIgnored: true,
+            label: "The public tsc wrapper and the root compiler API use different versions",
+            packages: ["@shibanet0/datamitsu-config"],
+          },
+          ...incoming.versionGroups,
+        ];
+        return JSON.stringify(incoming, null, 2) + "\n";
+      },
+    },
     "cspell.config.mjs": {
       ...config.managedConfigs?.["cspell.config.mjs"],
       content: () => /* js */ `import { defineConfig } from "./.datamitsu/cspell.config.mjs";
@@ -157,8 +175,8 @@ export default defineConfig((prev) => ({
     ...prev.workspaces,
     "packages/datamitsu-config": {
       entry: ["dist/s0/index.js"],
-      // The launcher resolves tsx dynamically; Turbo reads the archive build edges from the manifest.
-      ignoreDependencies: ["tsx", "@datamitsu-build/inline-tools", "@datamitsu-build/lefthook-sort"],
+      // Turbo reads the archive build edges from the manifest.
+      ignoreDependencies: ["@datamitsu-build/inline-tools", "@datamitsu-build/lefthook-sort"],
     },
     "**": {
       ...prev.workspaces?.["**"],
@@ -343,7 +361,6 @@ post-checkout:
     "commander": "15.1.0",
     "execa": "10.2.1",
     "fast-glob": "3.3.3",
-    "tsx": "4.23.16",
     "type-fest": "6.0.3",
     "typescript": "6.0.3"
   },
@@ -361,22 +378,22 @@ post-checkout:
     "@eslint-react/eslint-plugin": "5.30.9",
     "@eslint/config-helpers": "0.7.0",
     "@eslint/js": "10.0.1",
-    "@next/eslint-plugin-next": "16.5.1",
+    "@next/eslint-plugin-next": "16.5.3",
     "@prettier/plugin-xml": "3.4.2",
-    "@stylistic/eslint-plugin": "6.1.0",
+    "@stylistic/eslint-plugin": "6.1.1",
     "@types/node": "26.6.12",
-    "@typescript-eslint/utils": "8.76.0",
+    "@typescript-eslint/utils": "8.77.0",
     "@vitest/coverage-v8": "5.1.2",
     "@vitest/eslint-plugin": "1.6.28",
-    "caniuse-lite": "1.0.30001833",
-    "conventional-changelog-conventionalcommits": "10.4.1",
+    "caniuse-lite": "1.0.30001835",
+    "conventional-changelog-conventionalcommits": "10.4.3",
     "cspell": "10.7.0",
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
     "eslint-flat-config-utils": "3.2.0",
     "eslint-import-resolver-typescript": "4.4.6",
     "eslint-plugin-array-func": "5.1.1",
-    "eslint-plugin-baseline-js": "0.7.7",
+    "eslint-plugin-baseline-js": "0.7.8",
     "eslint-plugin-boundaries": "7.4.5",
     "eslint-plugin-clsx": "0.1.0",
     "eslint-plugin-command": "4.0.0",
@@ -390,8 +407,8 @@ post-checkout:
     "eslint-plugin-functional": "10.0.1",
     "eslint-plugin-html": "8.2.1",
     "eslint-plugin-i18next": "6.1.5",
-    "eslint-plugin-import-x": "4.20.2",
-    "eslint-plugin-jsdoc": "65.8.2",
+    "eslint-plugin-import-x": "4.20.4",
+    "eslint-plugin-jsdoc": "65.9.2",
     "eslint-plugin-json": "5.0.0",
     "eslint-plugin-json-schema-validator": "6.3.2",
     "eslint-plugin-jsonc": "3.4.2",
@@ -399,10 +416,10 @@ post-checkout:
     "eslint-plugin-n": "18.6.0",
     "eslint-plugin-no-unsanitized": "4.1.5",
     "eslint-plugin-no-use-extend-native": "0.7.3",
-    "eslint-plugin-oxlint": "1.98.0",
+    "eslint-plugin-oxlint": "1.99.0",
     "eslint-plugin-perfectionist": "5.14.0",
     "eslint-plugin-playwright": "2.12.3",
-    "eslint-plugin-pnpm": "1.9.1",
+    "eslint-plugin-pnpm": "1.10.0",
     "eslint-plugin-promise": "7.3.0",
     "eslint-plugin-react-hooks": "7.1.1",
     "eslint-plugin-react-prefer-function-component": "5.0.0",
@@ -411,32 +428,32 @@ post-checkout:
     "eslint-plugin-regexp": "3.3.3",
     "eslint-plugin-security": "4.2.1",
     "eslint-plugin-sonarjs": "4.2.3",
-    "eslint-plugin-storybook": "11.0.5",
+    "eslint-plugin-storybook": "11.1.0",
     "eslint-plugin-svelte": "3.24.1",
-    "eslint-plugin-turbo": "2.11.14",
+    "eslint-plugin-turbo": "2.11.17",
     "eslint-plugin-unicorn": "81.0.2",
     "eslint-plugin-unused-imports": "4.4.1",
     "eslint-typegen": "2.3.2",
-    "globals": "17.15.0",
+    "globals": "17.15.1",
     "json-schema-to-typescript": "16.0.0",
-    "knip": "6.56.0",
-    "oxfmt": "0.83.0",
-    "oxlint": "1.98.0",
+    "knip": "6.57.0",
+    "oxfmt": "0.84.0",
+    "oxlint": "1.99.0",
     "prettier": "3.10.3",
     "prettier-plugin-embed": "0.8.2",
     "prettier-plugin-jsdoc": "1.8.1",
     "prettier-plugin-sql": "0.20.0",
-    "remove-markdown": "0.8.3",
+    "remove-markdown": "0.8.4",
     "stylelint": "18.2.0",
-    "svelte": "5.61.0",
+    "svelte": "5.63.0",
     "tsdown": "catalog:",
     "turbo": "catalog:",
-    "typescript-eslint": "8.76.0",
+    "typescript-eslint": "8.77.0",
     "unrun": "catalog:",
     "vitest": "5.1.2",
     "yaml": "2.9.1"
   },
-  "packageManager": "pnpm@12.29.0",
+  "packageManager": "pnpm@12.30.1",
   "engines": {
     "node": ">=22.12.0"
   },
@@ -444,12 +461,12 @@ post-checkout:
     "runtime": {
       "name": "node",
       "onFail": "warn",
-      "version": ">=26.15.0"
+      "version": ">=26.15.1"
     }
   }
 }
 `,
-      expectChainHash: "xxh3:77618150c9409516d32f80a97a2ba99c",
+      expectChainHash: "xxh3:9b612f7c75bbbac61ce412122aeae9e7",
       scope: "git-root",
     },
     "pnpm-workspace.yaml": {
@@ -468,7 +485,7 @@ catalog:
   "@commitlint/config-conventional": 21.2.4
   "@commitlint/format": 21.2.3
   "@commitlint/types": 21.2.3
-  "@datamitsu/datamitsu": 0.0.0-unstable.202612300747.52705902930.1
+  "@datamitsu/datamitsu": 0.0.0-unstable.202612301422.52768948228.1
   "@e18e/eslint-plugin": 0.8.1
   "@eslint-community/eslint-plugin-eslint-comments": 4.8.1
   "@eslint-react/eslint-plugin": 5.30.7
@@ -482,16 +499,16 @@ catalog:
   "@typescript-eslint/utils": 8.74.0
   "@vitest/coverage-v8": 5.1.2
   "@vitest/eslint-plugin": 1.6.28
-  caniuse-lite: 1.0.30001828
+  caniuse-lite: 1.0.30001835
   commander: 15.1.0
-  conventional-changelog-conventionalcommits: 10.4.1
+  conventional-changelog-conventionalcommits: 10.4.3
   cspell: 10.5.2
   eslint: 10.16.0
   eslint-config-prettier: 10.1.9
   eslint-flat-config-utils: 3.2.0
   eslint-import-resolver-typescript: 4.4.5
   eslint-plugin-array-func: 5.1.1
-  eslint-plugin-baseline-js: 0.7.7
+  eslint-plugin-baseline-js: 0.7.8
   eslint-plugin-boundaries: 7.4.5
   eslint-plugin-clsx: 0.1.0
   eslint-plugin-command: 4.0.0
@@ -505,8 +522,8 @@ catalog:
   eslint-plugin-functional: 10.0.1
   eslint-plugin-html: 8.2.1
   eslint-plugin-i18next: 6.1.5
-  eslint-plugin-import-x: 4.18.1
-  eslint-plugin-jsdoc: 65.6.0
+  eslint-plugin-import-x: 4.20.4
+  eslint-plugin-jsdoc: 65.9.2
   eslint-plugin-json: 5.0.0
   eslint-plugin-json-schema-validator: 6.3.2
   eslint-plugin-jsonc: 3.4.2
@@ -514,10 +531,10 @@ catalog:
   eslint-plugin-n: 18.6.0
   eslint-plugin-no-unsanitized: 4.1.5
   eslint-plugin-no-use-extend-native: 0.7.3
-  eslint-plugin-oxlint: 1.95.0
+  eslint-plugin-oxlint: 1.99.0
   eslint-plugin-perfectionist: 5.14.0
   eslint-plugin-playwright: 2.12.2
-  eslint-plugin-pnpm: 1.9.1
+  eslint-plugin-pnpm: 1.10.0
   eslint-plugin-promise: 7.3.0
   eslint-plugin-react-hooks: 7.1.1
   eslint-plugin-react-prefer-function-component: 5.0.0
@@ -534,21 +551,20 @@ catalog:
   eslint-typegen: 2.3.2
   execa: 10.2.1
   fast-glob: 3.3.3
-  globals: 17.14.0
+  globals: 17.15.1
   json-schema-to-typescript: 16.0.0
-  knip: 6.49.0
+  knip: 6.57.0
   oxfmt: 0.80.0
-  oxlint: 1.95.0
+  oxlint: 1.99.0
   prettier: 3.10.1
   prettier-plugin-embed: 0.8.2
   prettier-plugin-jsdoc: 1.8.1
   prettier-plugin-sql: 0.20.0
-  remove-markdown: 0.8.3
+  remove-markdown: 0.8.4
   stylelint: 18.1.0
-  svelte: 5.59.2
-  tsdown: 0.23.10
-  tsx: 4.23.16
-  turbo: 2.11.16
+  svelte: 5.63.0
+  tsdown: 0.23.11
+  turbo: 2.11.17
   type-fest: 6.0.3
   typescript: 6.0.3
   typescript-eslint: 8.74.0
@@ -600,7 +616,7 @@ verifyDepsBeforeRun: install
 verifyStoreIntegrity: true
 virtualStoreType: global
 `,
-      expectChainHash: "xxh3:99d0cb56684eac07074ef47011c683a9",
+      expectChainHash: "xxh3:bec36a5fa2d3f0c924f3740ec69435c7",
     },
     "turbo.json": {
       ...config.managedConfigs?.["turbo.json"],

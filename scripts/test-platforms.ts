@@ -18,7 +18,7 @@ const TARGET = rawArgs.find((a) => !a.startsWith("-")) as Target;
 
 if (!TARGET || !["darwin", "linux-amd64", "linux-arm64"].includes(TARGET)) {
   console.error(
-    "Usage: tsx scripts/test-platforms.ts <darwin|linux-amd64|linux-arm64> [--skip-passed] [--no-version-check]",
+    "Usage: node scripts/test-platforms.ts <darwin|linux-amd64|linux-arm64> [--skip-passed] [--no-version-check]",
   );
   process.exit(1);
 }

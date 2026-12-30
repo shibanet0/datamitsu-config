@@ -40,8 +40,7 @@
     "datamitsu": "bin/datamitsu.js",
     "dm": "bin/datamitsu.js",
     "s0": "bin/s0.js",
-    "tsc": "bin/tsc.js",
-    "tsx": "bin/tsx.js"
+    "tsc": "bin/tsc.js"
   },
   "files": [
     "datamitsu.config.base.js",
@@ -61,9 +60,8 @@
     "commander": "15.1.0",
     "execa": "10.2.1",
     "fast-glob": "3.3.3",
-    "tsx": "4.23.16",
     "type-fest": "6.0.3",
-    "typescript": "6.0.3"
+    "typescript": "7.1.2"
   },
   "devDependencies": {
     "@datamitsu-build/inline-tools": "workspace:*",

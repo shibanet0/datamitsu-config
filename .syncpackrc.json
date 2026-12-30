@@ -28,6 +28,16 @@
   "versionGroups": [
     {
       "dependencies": [
+        "typescript"
+      ],
+      "isIgnored": true,
+      "label": "The public tsc wrapper and the root compiler API use different versions",
+      "packages": [
+        "@shibanet0/datamitsu-config"
+      ]
+    },
+    {
+      "dependencies": [
         "$LOCAL"
       ],
       "dependencyTypes": [

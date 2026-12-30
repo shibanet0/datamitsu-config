@@ -8,11 +8,8 @@ Shared configuration package for [datamitsu](https://datamitsu.com/) that provid
 
 ## Installation
 
-```bash
-pnpm add -D @shibanet0/datamitsu-config
-```
-
-Docker images and a remote config are also available — see the [installation guide](https://datamitsu-config.shibanet0.com/get-started/usage/#installation).
+See the [installation guide](https://datamitsu-config.shibanet0.com/get-started/usage/#installation)
+for pnpm setup, Docker images, and remote configuration.
 
 ## Usage
 

@@ -18,6 +18,7 @@ import {
   GLOB_TOML,
   GLOB_YAML,
 } from "./globs";
+import { typescript } from "./plugins/typescript";
 
 export { globalIgnores } from "@eslint/config-helpers";
 
@@ -200,14 +201,15 @@ export const defineConfig: DefineConfigFunction = async (packageJSON, config, op
     (packageJSON as undefined | { browserslist?: unknown })?.browserslist,
   );
 
+  // Load the TypeScript parser first: its CommonJS dependencies can require the same ESM
+  // packages other plugins import, which Node cannot resolve while those imports are pending.
+  const typescriptConfig = nameConfigs("typescript", await typescript());
   const configs: Awaitable<TypedFlatConfigItem[]>[] = [
     [globalIgnores(GLOB_EXCLUDE, "s0/ignores") as TypedFlatConfigItem],
     import("./plugins/javascript").then(async (r) =>
       nameConfigs("javascript", await r.javascript()),
     ),
-    import("./plugins/typescript").then(async (r) =>
-      nameConfigs("typescript", await r.typescript()),
-    ),
+    typescriptConfig,
   ];
 
   const pluginRegistry: PluginEntry[] = [
