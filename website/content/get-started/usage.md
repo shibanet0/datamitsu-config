@@ -808,10 +808,10 @@ datamitsu exec agent-workspace -- close tests
 `patch` creates a new file without overwriting an existing patch. It includes binary changes
 but excludes new Git-ignored files. A case-only rename of a tracked file remains tracked.
 The temporary export index does not run project Git hooks. Export refuses sparse worker copies,
-changes to submodules or nested repositories, and candidate files with Git
-`working-tree-encoding`, `filter`, or
-`ident` attributes. These attributes can transform bytes that Jujutsu checked out without
-the corresponding Git conversion. Restore a full worker copy before retrying a sparse export.
+populated submodules, changes to submodules or nested repositories, and candidate files with
+explicit Git `working-tree-encoding`, `filter`, or `ident` attributes, even when explicitly
+unset (for example, `-filter`). Git reports an unset attribute and a literal value of `unset`
+in the same way. Restore a full worker copy before retrying a sparse export.
 For unsupported attributes, transfer the edited files by a workflow that understands the
 project's Git checkout rules.
 

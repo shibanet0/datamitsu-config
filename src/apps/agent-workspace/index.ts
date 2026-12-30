@@ -105,13 +105,26 @@ function exportPatch(
     };
     git(["read-tree", base], "ignore");
     const paths = [".", ":(top,exclude,literal).jj"];
-    const tracked = git(["ls-files", "--cached", "-z", "--", ...paths], "pipe");
+    const tracked = git(["ls-files", "--stage", "-z", "--", ...paths], "pipe");
     const decoded = tracked.toString();
     if (!tracked.equals(Buffer.from(decoded))) throw new Error("Cannot export non-UTF-8 paths");
-    const { removed, renamed } = findTrackedPathChanges(
-      worker,
-      decoded.split("\0").filter(Boolean),
-    );
+    const trackedPaths = decoded
+      .split("\0")
+      .filter(Boolean)
+      .map((entry) => {
+        const path = entry.slice(entry.indexOf("\t") + 1);
+        if (entry.startsWith("160000 ")) {
+          const directory = join(worker, path);
+          if (
+            lstatSync(directory, { throwIfNoEntry: false })?.isDirectory() &&
+            readdirSync(directory).length > 0
+          ) {
+            throw new Error(`Cannot export populated submodule: ${path}`);
+          }
+        }
+        return path;
+      });
+    const { removed, renamed } = findTrackedPathChanges(worker, trackedPaths);
     // Check attributes after removals so Git cannot fall back to a deleted .gitattributes.
     if (removed.length > 0) {
       git(["update-index", "--force-remove", "-z", "--stdin"], "ignore", nulPaths(removed));
@@ -137,17 +150,21 @@ function exportPatch(
       }
     }
     const attributes = git(
-      ["check-attr", "-z", "--stdin", "working-tree-encoding", "filter", "ident"],
+      ["check-attr", "--all", "-z", "--stdin"],
       "pipe",
       forced.length > 0 ? Buffer.concat([candidates, nulPaths(forced)]) : candidates,
     )
       .toString()
       .split("\0");
     for (let index = 0; index + 2 < attributes.length; index += 3) {
-      const value = attributes[index + 2];
-      if (value !== "unspecified" && value !== "unset") {
+      const attribute = attributes[index + 1];
+      if (
+        attribute === "working-tree-encoding" ||
+        attribute === "filter" ||
+        attribute === "ident"
+      ) {
         throw new Error(
-          `Cannot export ${attributes[index]}: Git attribute ${attributes[index + 1]} transforms file content`,
+          `Cannot export ${attributes[index]}: unsupported Git attribute ${attribute}`,
         );
       }
     }
@@ -361,6 +378,8 @@ function main(): void {
       "git.abandon-unreachable-commits=false",
       "--config",
       'working-copy.eol-conversion="none"',
+      "--config",
+      'working-copy.exec-bit-change="respect"',
       ...args,
     ]);
   const key = createHash("sha256")
