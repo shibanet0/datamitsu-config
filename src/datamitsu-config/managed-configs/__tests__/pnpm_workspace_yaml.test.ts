@@ -165,6 +165,20 @@ trustPolicy:
     expect(result.allowUnusedPatches).toBe(false);
   });
 
+  it.each([
+    [{}, "global"],
+    [{ enableGlobalVirtualStore: true }, "global"],
+    [{ enableGlobalVirtualStore: false }, "project"],
+    [{ enableGlobalVirtualStore: true, virtualStoreType: "project" }, "project"],
+  ])("migrates the virtual store without retaining deprecated settings: %j", (input, expected) => {
+    const result = render(stringify({ ...input, dedupePeerDependents: true }));
+
+    expect(result.virtualStoreType).toBe(expected);
+    expect(result).not.toHaveProperty("enableGlobalVirtualStore");
+    expect(result).not.toHaveProperty("dedupePeerDependents");
+    expect(render(stringify(result))).toEqual(result);
+  });
+
   it("keeps the project's audit settings and sets only the level", () => {
     const result = render(`
 auditLevel: moderate

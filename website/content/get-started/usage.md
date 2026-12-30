@@ -98,8 +98,13 @@ conditions, normative requirements, exact identifiers, and syntax. An explicit
 request for another language or style overrides this default. Formal ASD-STE100
 compliance is not required.
 
-For existing `pnpm-workspace.yaml` files, reconciliation also migrates the legacy
-`trustPolicy.allowDowngrade` list to `trustPolicyExclude`:
+For existing `pnpm-workspace.yaml` files, reconciliation removes the deprecated
+`dedupePeerDependents` setting and replaces `enableGlobalVirtualStore: true` with
+`virtualStoreType: global`, or `enableGlobalVirtualStore: false` with
+`virtualStoreType: project`. An explicit `virtualStoreType` takes precedence.
+
+Reconciliation also migrates the legacy `trustPolicy.allowDowngrade` list to
+`trustPolicyExclude`:
 
 ```yaml
 # Before

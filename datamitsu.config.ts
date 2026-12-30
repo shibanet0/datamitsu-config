@@ -557,8 +557,6 @@ catalog:
   yaml: 2.9.1
 dangerouslyAllowAllBuilds: false
 dedupeDirectDeps: true
-dedupePeerDependents: true
-enableGlobalVirtualStore: true
 enablePrePostScripts: false
 engineStrict: true
 hoistPattern: []
@@ -600,8 +598,9 @@ unsafePerm: false
 updateNotifier: false
 verifyDepsBeforeRun: install
 verifyStoreIntegrity: true
+virtualStoreType: global
 `,
-      expectChainHash: "xxh3:8cb3fbc369bc46d61c191b3f5e9af006",
+      expectChainHash: "xxh3:dcb69a09a9bb5a9ee04be7453c571eea",
     },
     "turbo.json": {
       ...config.managedConfigs?.["turbo.json"],
