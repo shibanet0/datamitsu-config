@@ -66,6 +66,12 @@ export const pnpmWorkspaceYaml: config.ManagedConfig = {
       delete base.allowNonAppliedPatches;
     }
 
+    const virtualStoreType =
+      existing?.virtualStoreType ??
+      (existing?.enableGlobalVirtualStore === false ? "project" : "global");
+    delete base.enableGlobalVirtualStore;
+    delete base.dedupePeerDependents;
+
     // pnpm 12 reads its audit settings from `audit` (level, ignore, ignorePrune) and keeps
     // `auditLevel` only as a deprecated alias. The level is this config's; everything else in the
     // section is the project's — `pnpm audit --ignore` writes its exceptions there — and survives.
@@ -91,8 +97,6 @@ export const pnpmWorkspaceYaml: config.ManagedConfig = {
       autoInstallPeers: true,
       catalog,
       dedupeDirectDeps: true,
-      dedupePeerDependents: true,
-      enableGlobalVirtualStore: true,
       enablePrePostScripts: false,
       engineStrict: true,
       hoistPattern: [],
@@ -109,6 +113,7 @@ export const pnpmWorkspaceYaml: config.ManagedConfig = {
       updateNotifier: false,
       verifyDepsBeforeRun: "install",
       verifyStoreIntegrity: true,
+      virtualStoreType,
     };
 
     if (config.hoistPattern?.length === 1 && config.hoistPattern[0] === "*") {

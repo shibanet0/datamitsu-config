@@ -1067,6 +1067,9 @@ declare global {
      * Tool operation configuration - how to run a tool for a specific operation
      */
     interface ToolOperation {
+      /** Wait for dependsOn, but run even if a prerequisite fails. Does not override fail-fast. */
+      allowFailedDependencies?: boolean;
+
       /**
        * App to execute (app name from MapOfApps)
        */
@@ -1124,6 +1127,9 @@ declare global {
        * is deterministic and its declared inputs form a closed world.
        */
       cache?: boolean;
+
+      /** Selected tool keys that must complete the same operation before this tool can run. */
+      dependsOn?: string[];
 
       /**
        * Extra environment variables for this operation Merge priority: OS env < inherited
@@ -1252,15 +1258,6 @@ declare global {
        * @default "inplace"
        */
       output?: "inplace" | "stdout";
-
-      /**
-       * Priority/order when tools have overlapping globs Lower number = runs first Tools with same
-       * priority and overlapping globs run sequentially in definition order Tools with different
-       * globs or no overlap run in parallel
-       *
-       * @default 0
-       */
-      priority?: number;
 
       /**
        * Scope defines the execution area and working directory - "repository": run once from git

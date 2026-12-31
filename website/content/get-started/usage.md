@@ -14,7 +14,11 @@ Install the package as a dev dependency:
 pnpm add -D @shibanet0/datamitsu-config
 ```
 
-After installation, the `postinstall` script automatically builds the config. You can then initialize datamitsu in your project:
+The package ships a built configuration. It no longer bundles the `tsx` runner.
+For TypeScript scripts that only use erasable syntax, use `node script.ts` on a
+Node.js version with type stripping enabled by default.
+
+After installation, initialize Datamitsu:
 
 ```bash
 pnpm dm init
@@ -98,8 +102,13 @@ conditions, normative requirements, exact identifiers, and syntax. An explicit
 request for another language or style overrides this default. Formal ASD-STE100
 compliance is not required.
 
-For existing `pnpm-workspace.yaml` files, reconciliation also migrates the legacy
-`trustPolicy.allowDowngrade` list to `trustPolicyExclude`:
+For existing `pnpm-workspace.yaml` files, reconciliation removes the deprecated
+`dedupePeerDependents` setting and replaces `enableGlobalVirtualStore: true` with
+`virtualStoreType: global`, or `enableGlobalVirtualStore: false` with
+`virtualStoreType: project`. An explicit `virtualStoreType` takes precedence.
+
+Reconciliation also migrates the legacy `trustPolicy.allowDowngrade` list to
+`trustPolicyExclude`:
 
 ```yaml
 # Before

@@ -308,6 +308,11 @@
       "app": "gitleaks"
     },
     {
+      "subtree": ".bin/go",
+      "kind": "binary",
+      "app": "go"
+    },
+    {
       "subtree": ".bin/golang-migrate",
       "kind": "binary",
       "app": "golang-migrate"

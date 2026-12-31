@@ -176,7 +176,7 @@
     "just": {
       "repository": "casey/just",
       "source": "github",
-      "tag": "1.59.0"
+      "tag": "1.60.0"
     },
     "kache": {
       "repository": "kunobi-ninja/kache",
@@ -236,7 +236,7 @@
     "protoc": {
       "repository": "protocolbuffers/protobuf",
       "source": "github",
-      "tag": "v37.0"
+      "tag": "v37.1"
     },
     "protolint": {
       "repository": "yoheimuta/protolint",
@@ -306,7 +306,7 @@
     "syft": {
       "repository": "anchore/syft",
       "source": "github",
-      "tag": "v1.57.2"
+      "tag": "v1.58.0"
     },
     "task": {
       "repository": "go-task/task",
@@ -341,7 +341,7 @@
     "tombi": {
       "repository": "tombi-toml/tombi",
       "source": "github",
-      "tag": "v1.12.0"
+      "tag": "v1.12.2"
     },
     "trivy": {
       "repository": "aquasecurity/trivy",
@@ -381,7 +381,7 @@
     "vacuum": {
       "repository": "daveshanley/vacuum",
       "source": "github",
-      "tag": "v0.43.0"
+      "tag": "v0.43.2"
     },
     "vale": {
       "repository": "vale-cli/vale",
@@ -2636,64 +2636,64 @@
         "darwin": {
           "amd64": {
             "unknown": {
-              "binaryPath": "just-1.59.0/just",
+              "binaryPath": "just-1.60.0/just",
               "contentType": "tar.gz",
-              "hash": "sha256:036ead9df9bc31dbae9934ae3b4236ed124d0bafcffd33439460ae084d5c9cb7",
-              "url": "https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-x86_64-apple-darwin.tar.gz"
+              "hash": "sha256:b6eb1eac785f2cde6257b5414848e45402151b491ca1fa18db622c7c8554eb77",
+              "url": "https://github.com/casey/just/releases/download/1.60.0/just-1.60.0-x86_64-apple-darwin.tar.gz"
             }
           },
           "arm64": {
             "unknown": {
-              "binaryPath": "just-1.59.0/just",
+              "binaryPath": "just-1.60.0/just",
               "contentType": "tar.gz",
-              "hash": "sha256:6574cea774ed4cae12e24b6aa11857de33e80dab4667cf628fd5840df96a2a9d",
-              "url": "https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-aarch64-apple-darwin.tar.gz"
+              "hash": "sha256:e106705404a9d8a6309378437503bc32d5e81c60afb194996ea8079f0936debd",
+              "url": "https://github.com/casey/just/releases/download/1.60.0/just-1.60.0-aarch64-apple-darwin.tar.gz"
             }
           }
         },
         "linux": {
           "amd64": {
             "musl": {
-              "binaryPath": "just-1.59.0/just",
+              "binaryPath": "just-1.60.0/just",
               "contentType": "tar.gz",
-              "hash": "sha256:409044617b6f06517c1035e55ca38c8c856ff8b650e41bc2aa1ef82d5903a23e",
-              "url": "https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-x86_64-unknown-linux-musl.tar.gz"
+              "hash": "sha256:c8f0c3c43a4ad4061857a491dce23427f2828f24cff2ebb6dd8d8024ba79a131",
+              "url": "https://github.com/casey/just/releases/download/1.60.0/just-1.60.0-x86_64-unknown-linux-musl.tar.gz"
             }
           },
           "arm64": {
             "musl": {
-              "binaryPath": "just-1.59.0/just",
+              "binaryPath": "just-1.60.0/just",
               "contentType": "tar.gz",
-              "hash": "sha256:23871b1702bfd550fb5f901778fd4290ecf2ee034a45a889fbe96d89b188086d",
-              "url": "https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-aarch64-unknown-linux-musl.tar.gz"
+              "hash": "sha256:0f87f3faa0b6de4316e75e599543d9011476299702015191ad085870466125ca",
+              "url": "https://github.com/casey/just/releases/download/1.60.0/just-1.60.0-aarch64-unknown-linux-musl.tar.gz"
             }
           }
         },
         "windows": {
           "amd64": {
             "unknown": {
-              "binaryPath": "just-1.59.0/just.exe",
+              "binaryPath": "just-1.60.0/just.exe",
               "contentType": "zip",
-              "hash": "sha256:9c5463e2d0974e31bee71346aa5cbf19167de1585a4abc1bae7b3b04604ea9c0",
-              "url": "https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-x86_64-pc-windows-msvc.zip"
+              "hash": "sha256:a23fd42ff359286f4e5144c95d577c5dcda5f8ad4087c0c57ed03178c71adec0",
+              "url": "https://github.com/casey/just/releases/download/1.60.0/just-1.60.0-x86_64-pc-windows-msvc.zip"
             }
           },
           "arm64": {
             "unknown": {
-              "binaryPath": "just-1.59.0/just.exe",
+              "binaryPath": "just-1.60.0/just.exe",
               "contentType": "zip",
-              "hash": "sha256:a72808bc8f8028c25aaae87cf26405d2bd85d2769a779380b344c69607216971",
-              "url": "https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-aarch64-pc-windows-msvc.zip"
+              "hash": "sha256:8f7fa830382e21a57e8ab72f62cbb2b624d84e990740c553560b3b0562347027",
+              "url": "https://github.com/casey/just/releases/download/1.60.0/just-1.60.0-aarch64-pc-windows-msvc.zip"
             }
           }
         }
       },
-      "configHash": "0e862fa994c075efa70a199bf3333a42",
+      "configHash": "a55db69407819bf3ea0d336c4ec98c27",
       "description": "🤖 Just a command runner",
       "source": {
         "apiUrl": "https://api.github.com",
         "repository": "casey/just",
-        "tag": "1.59.0",
+        "tag": "1.60.0",
         "type": "github",
         "url": "https://github.com"
       }
@@ -3222,8 +3222,7 @@
             }
           }
         }
-      },
-      "tag": "v0.64.0"
+      }
     },
     "osv-scanner": {
       "binaries": {
@@ -3429,56 +3428,56 @@
         "darwin": {
           "amd64": {
             "unknown": {
-              "binaryPath": "protoc-37.0/protoc",
+              "binaryPath": "protoc-37.1/protoc",
               "contentType": "zip",
-              "hash": "sha256:2ae4e1a0ca71e5739b744671869cce9fde774191d49da2fe88a945c2f8429cea",
-              "url": "https://github.com/protocolbuffers/protobuf/releases/download/v37.0/protoc-37.0-osx-x86_64.zip"
+              "hash": "sha256:47eb86a5ea0eed207916b81534774ab046036a66c2678cc3c2310c41cda9c2ed",
+              "url": "https://github.com/protocolbuffers/protobuf/releases/download/v37.1/protoc-37.1-osx-x86_64.zip"
             }
           },
           "arm64": {
             "unknown": {
-              "binaryPath": "protoc-37.0/protoc",
+              "binaryPath": "protoc-37.1/protoc",
               "contentType": "zip",
-              "hash": "sha256:72926acc267c6da43ae81b8d1ba099c700a6a453d517e44ee12980f05cd59be5",
-              "url": "https://github.com/protocolbuffers/protobuf/releases/download/v37.0/protoc-37.0-osx-aarch_64.zip"
+              "hash": "sha256:54960dc0dd71d714d653ec2050bd3f3b0e8393f4c3f174dffc89445e5cee601f",
+              "url": "https://github.com/protocolbuffers/protobuf/releases/download/v37.1/protoc-37.1-osx-aarch_64.zip"
             }
           }
         },
         "linux": {
           "amd64": {
             "glibc": {
-              "binaryPath": "protoc-37.0/protoc",
+              "binaryPath": "protoc-37.1/protoc",
               "contentType": "zip",
-              "hash": "sha256:afa8f4004b4c8f446c03359258f6819d57bf061e6a92d5d52b42949a28c6ba88",
-              "url": "https://github.com/protocolbuffers/protobuf/releases/download/v37.0/protoc-37.0-linux-x86_64.zip"
+              "hash": "sha256:46f17ec11a31c78aee697c1e588924b8a3c85d72ffbd10690f6b617a331e4bd8",
+              "url": "https://github.com/protocolbuffers/protobuf/releases/download/v37.1/protoc-37.1-linux-x86_64.zip"
             }
           },
           "arm64": {
             "glibc": {
-              "binaryPath": "protoc-37.0/protoc",
+              "binaryPath": "protoc-37.1/protoc",
               "contentType": "zip",
-              "hash": "sha256:65c266336ad9eaa4ba9eea385ba33f226286dedb04f299bc428f359bafa78460",
-              "url": "https://github.com/protocolbuffers/protobuf/releases/download/v37.0/protoc-37.0-linux-aarch_64.zip"
+              "hash": "sha256:9a7af4dd2e1fbfd72d84cf8c98733198d0aae28966871e57dca5e90236cc7462",
+              "url": "https://github.com/protocolbuffers/protobuf/releases/download/v37.1/protoc-37.1-linux-aarch_64.zip"
             }
           }
         },
         "windows": {
           "amd64": {
             "unknown": {
-              "binaryPath": "protoc-37.0/protoc.exe",
+              "binaryPath": "protoc-37.1/protoc.exe",
               "contentType": "zip",
-              "hash": "sha256:52c6d9c7e3172f1b4fdd4fe4701f6f743acd95a0cb8cbc8d780cf540ce98ec54",
-              "url": "https://github.com/protocolbuffers/protobuf/releases/download/v37.0/protoc-37.0-win64.zip"
+              "hash": "sha256:45c8ba4bd45cee831504da9a1bd410e5c50e3a48bf658553de5586071e7640c0",
+              "url": "https://github.com/protocolbuffers/protobuf/releases/download/v37.1/protoc-37.1-win64.zip"
             }
           }
         }
       },
-      "configHash": "951f7bda60dd1271543811c0796b1632",
+      "configHash": "fc90c9c69e370c1f4cbb0933ed620102",
       "description": "Protocol Buffers - Google's data interchange format",
       "source": {
         "apiUrl": "https://api.github.com",
         "repository": "protocolbuffers/protobuf",
-        "tag": "v37.0",
+        "tag": "v37.1",
         "type": "github",
         "url": "https://github.com"
       }
@@ -4237,64 +4236,64 @@
         "darwin": {
           "amd64": {
             "unknown": {
-              "binaryPath": "syft-1.57.2/syft",
+              "binaryPath": "syft-1.58.0/syft",
               "contentType": "tar.gz",
-              "hash": "sha256:73c6100bc43fbcc1c99aed3428d859c6289c4076be7e296dde7e427324c15908",
-              "url": "https://github.com/anchore/syft/releases/download/v1.57.2/syft_1.57.2_darwin_amd64.tar.gz"
+              "hash": "sha256:2c9a9b71cc4437e3cf32a4f1ff05867cb4afc8a8f7fa93ee1dc4dcd6de632cc4",
+              "url": "https://github.com/anchore/syft/releases/download/v1.58.0/syft_1.58.0_darwin_amd64.tar.gz"
             }
           },
           "arm64": {
             "unknown": {
-              "binaryPath": "syft-1.57.2/syft",
+              "binaryPath": "syft-1.58.0/syft",
               "contentType": "tar.gz",
-              "hash": "sha256:38afbcc03a9d9afac2d7572432fd2c435e051e03930582ea90f4710ffb515224",
-              "url": "https://github.com/anchore/syft/releases/download/v1.57.2/syft_1.57.2_darwin_arm64.tar.gz"
+              "hash": "sha256:24818be31c9473ad791e80802412e0942da8a2747facb53432b0c3053a699053",
+              "url": "https://github.com/anchore/syft/releases/download/v1.58.0/syft_1.58.0_darwin_arm64.tar.gz"
             }
           }
         },
         "linux": {
           "amd64": {
             "glibc": {
-              "binaryPath": "syft-1.57.2/syft",
+              "binaryPath": "syft-1.58.0/syft",
               "contentType": "tar.gz",
-              "hash": "sha256:ad92bd3ec1b94a3df01d4d0aec199afa9c42b72e86da436ff5f837914d32706b",
-              "url": "https://github.com/anchore/syft/releases/download/v1.57.2/syft_1.57.2_linux_amd64.tar.gz"
+              "hash": "sha256:8bf6b1b9f1cd0b9eaca595f8f4b45f5d2815850a5b0f78d31fac0023772d24e8",
+              "url": "https://github.com/anchore/syft/releases/download/v1.58.0/syft_1.58.0_linux_amd64.tar.gz"
             }
           },
           "arm64": {
             "glibc": {
-              "binaryPath": "syft-1.57.2/syft",
+              "binaryPath": "syft-1.58.0/syft",
               "contentType": "tar.gz",
-              "hash": "sha256:8efe605309c98798e1ee0cffdcf8c05ca26819b4cd44c0b03650f1e963e9bdb6",
-              "url": "https://github.com/anchore/syft/releases/download/v1.57.2/syft_1.57.2_linux_arm64.tar.gz"
+              "hash": "sha256:3d9c44f7ce58599d3bd81461dfec1db79d0df5590485376831b079896448b1e2",
+              "url": "https://github.com/anchore/syft/releases/download/v1.58.0/syft_1.58.0_linux_arm64.tar.gz"
             }
           }
         },
         "windows": {
           "amd64": {
             "unknown": {
-              "binaryPath": "syft-1.57.2/syft.exe",
+              "binaryPath": "syft-1.58.0/syft.exe",
               "contentType": "zip",
-              "hash": "sha256:0a10e03ffd124c304fd7e7491262dba2e5f68eb12378b106d7525146675b2e3a",
-              "url": "https://github.com/anchore/syft/releases/download/v1.57.2/syft_1.57.2_windows_amd64.zip"
+              "hash": "sha256:ded1dc54ffa38b527ec49d075ae3725ed1b772582c0388a848cfdaebbae73d5f",
+              "url": "https://github.com/anchore/syft/releases/download/v1.58.0/syft_1.58.0_windows_amd64.zip"
             }
           },
           "arm64": {
             "unknown": {
-              "binaryPath": "syft-1.57.2/syft.exe",
+              "binaryPath": "syft-1.58.0/syft.exe",
               "contentType": "zip",
-              "hash": "sha256:7f3cace29c2a7d2478de834aaa42663b8dbf82c9e8abc6a0917b437584ea54e1",
-              "url": "https://github.com/anchore/syft/releases/download/v1.57.2/syft_1.57.2_windows_arm64.zip"
+              "hash": "sha256:3e22ca65ced65243dcad2002f8e2b80b705aa8666c80d22fde418c83fe179254",
+              "url": "https://github.com/anchore/syft/releases/download/v1.58.0/syft_1.58.0_windows_arm64.zip"
             }
           }
         }
       },
-      "configHash": "6238e8438db4f66219761ef7f24a9892",
+      "configHash": "12a2051e26d8642b69e6005b952ddadd",
       "description": "CLI tool and library for generating a Software Bill of Materials from container images and filesystems",
       "source": {
         "apiUrl": "https://api.github.com",
         "repository": "anchore/syft",
-        "tag": "v1.57.2",
+        "tag": "v1.58.0",
         "type": "github",
         "url": "https://github.com"
       }
@@ -4741,36 +4740,36 @@
         "darwin": {
           "amd64": {
             "unknown": {
-              "binaryPath": "tombi-cli-1.12.0-x86_64-apple-darwin/tombi",
+              "binaryPath": "tombi-cli-1.12.2-x86_64-apple-darwin/tombi",
               "contentType": "tar.gz",
-              "hash": "sha256:52c17958abb5a445fd9d06544d4c0c617e927c753cd010b7feb55609003d6a17",
-              "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.0/tombi-cli-1.12.0-x86_64-apple-darwin.tar.gz"
+              "hash": "sha256:677b4549a79eb197c56244d7123a271a7f63770536c64545fbd33db377e2071d",
+              "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.2/tombi-cli-1.12.2-x86_64-apple-darwin.tar.gz"
             }
           },
           "arm64": {
             "unknown": {
-              "binaryPath": "tombi-cli-1.12.0-aarch64-apple-darwin/tombi",
+              "binaryPath": "tombi-cli-1.12.2-aarch64-apple-darwin/tombi",
               "contentType": "tar.gz",
-              "hash": "sha256:84b81a11b2ad176496d8e244aab65cc92643ca873d500d8e6a83052250e0c15a",
-              "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.0/tombi-cli-1.12.0-aarch64-apple-darwin.tar.gz"
+              "hash": "sha256:cda4edcbb284838858ad3385688b34a4680476145ef2e9d9d5cb9df05fbc1a49",
+              "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.2/tombi-cli-1.12.2-aarch64-apple-darwin.tar.gz"
             }
           }
         },
         "linux": {
           "amd64": {
             "musl": {
-              "binaryPath": "tombi-cli-1.12.0-x86_64-unknown-linux-musl/tombi",
+              "binaryPath": "tombi-cli-1.12.2-x86_64-unknown-linux-musl/tombi",
               "contentType": "tar.gz",
-              "hash": "sha256:54dc0e8041b5e0cf4e8ad51687789a88c251cc478f299899bf0d2a2a7dc9b474",
-              "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.0/tombi-cli-1.12.0-x86_64-unknown-linux-musl.tar.gz"
+              "hash": "sha256:d4b57a0698cc3ddd52817ce7420853d267fd3621338137d2f2f10e380431f6ea",
+              "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.2/tombi-cli-1.12.2-x86_64-unknown-linux-musl.tar.gz"
             }
           },
           "arm64": {
             "musl": {
-              "binaryPath": "tombi-cli-1.12.0-aarch64-unknown-linux-musl/tombi",
+              "binaryPath": "tombi-cli-1.12.2-aarch64-unknown-linux-musl/tombi",
               "contentType": "tar.gz",
-              "hash": "sha256:cddbe3a4cf0ca32e1ad92041d5db28f27feb4403c784aca53e25bae5245179b3",
-              "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.0/tombi-cli-1.12.0-aarch64-unknown-linux-musl.tar.gz"
+              "hash": "sha256:4133e4e8aef439a56c0bc9854f90c245c3d119d4dfc418e375fd86a6d2e8f661",
+              "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.2/tombi-cli-1.12.2-aarch64-unknown-linux-musl.tar.gz"
             }
           }
         },
@@ -4779,26 +4778,26 @@
             "unknown": {
               "binaryPath": "tombi.exe",
               "contentType": "zip",
-              "hash": "sha256:9e58fccae8a9af1d293ab905cc12cfa3a019c6ba6cdd70af8ac8ec6ccc3ea2a3",
-              "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.0/tombi-cli-1.12.0-x86_64-pc-windows-msvc.zip"
+              "hash": "sha256:8f5bd1dd53b61e7f2af11de195798bcb940b12ad02096e8f5caffa42cd806d32",
+              "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.2/tombi-cli-1.12.2-x86_64-pc-windows-msvc.zip"
             }
           },
           "arm64": {
             "unknown": {
               "binaryPath": "tombi.exe",
               "contentType": "zip",
-              "hash": "sha256:d200e19b775397fe9b76099051292e8d88edc21b5674f19f91c834d34e638233",
-              "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.0/tombi-cli-1.12.0-aarch64-pc-windows-msvc.zip"
+              "hash": "sha256:8c29b0c0507ae883da28992122ea84c015d707df44926727ada98c5b4bd1391d",
+              "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.2/tombi-cli-1.12.2-aarch64-pc-windows-msvc.zip"
             }
           }
         }
       },
-      "configHash": "8b9392d7a210c5514264758d415e768a",
+      "configHash": "6e6a38af698c69c678a62bed232b594c",
       "description": "TOML Formatter / Linter / Language Server",
       "source": {
         "apiUrl": "https://api.github.com",
         "repository": "tombi-toml/tombi",
-        "tag": "v1.12.0",
+        "tag": "v1.12.2",
         "type": "github",
         "url": "https://github.com"
       }
@@ -5296,64 +5295,64 @@
         "darwin": {
           "amd64": {
             "unknown": {
-              "binaryPath": "vacuum-0.43.0/vacuum",
+              "binaryPath": "vacuum-0.43.2/vacuum",
               "contentType": "tar.gz",
-              "hash": "sha256:0bba67c8d4a213dbfd57c0355c3fe79eb0bf5eee059b781e9e515adc0c375851",
-              "url": "https://github.com/daveshanley/vacuum/releases/download/v0.43.0/vacuum_0.43.0_darwin_x86_64.tar.gz"
+              "hash": "sha256:0ff41193a3da000c8e4fa8d77b8e0e1546e768265529c6836e28603e0c6c8b5a",
+              "url": "https://github.com/daveshanley/vacuum/releases/download/v0.43.2/vacuum_0.43.2_darwin_x86_64.tar.gz"
             }
           },
           "arm64": {
             "unknown": {
-              "binaryPath": "vacuum-0.43.0/vacuum",
+              "binaryPath": "vacuum-0.43.2/vacuum",
               "contentType": "tar.gz",
-              "hash": "sha256:f98de69865bcf87fa0f04635ed1e086e0a7f15e81a3d5117a2343a3cb592c262",
-              "url": "https://github.com/daveshanley/vacuum/releases/download/v0.43.0/vacuum_0.43.0_darwin_arm64.tar.gz"
+              "hash": "sha256:6d72c950fc2e66002b8c8d2ecd99e4cb65caf4a0abcd8c01ecc30b0fc8dac279",
+              "url": "https://github.com/daveshanley/vacuum/releases/download/v0.43.2/vacuum_0.43.2_darwin_arm64.tar.gz"
             }
           }
         },
         "linux": {
           "amd64": {
             "glibc": {
-              "binaryPath": "vacuum-0.43.0/vacuum",
+              "binaryPath": "vacuum-0.43.2/vacuum",
               "contentType": "tar.gz",
-              "hash": "sha256:dda7f381ad4429b0a788b888e646989554246c0116e93b7cf577b1ed1e8864c5",
-              "url": "https://github.com/daveshanley/vacuum/releases/download/v0.43.0/vacuum_0.43.0_linux_x86_64.tar.gz"
+              "hash": "sha256:254ddc2bdf7a410d5db4956dcbba5c916bf14d6897d9788938de6d7ea2f8e2e9",
+              "url": "https://github.com/daveshanley/vacuum/releases/download/v0.43.2/vacuum_0.43.2_linux_x86_64.tar.gz"
             }
           },
           "arm64": {
             "glibc": {
-              "binaryPath": "vacuum-0.43.0/vacuum",
+              "binaryPath": "vacuum-0.43.2/vacuum",
               "contentType": "tar.gz",
-              "hash": "sha256:28994fff7f72ddb9bc3db693ac02bd02bd10673d2d4bb5a1e11bf1a0a3c62feb",
-              "url": "https://github.com/daveshanley/vacuum/releases/download/v0.43.0/vacuum_0.43.0_linux_arm64.tar.gz"
+              "hash": "sha256:d78293cd4cc4a0aa63d3cb17ecb43b7d1c51870f880588206ed3f1c3c1711150",
+              "url": "https://github.com/daveshanley/vacuum/releases/download/v0.43.2/vacuum_0.43.2_linux_arm64.tar.gz"
             }
           }
         },
         "windows": {
           "amd64": {
             "unknown": {
-              "binaryPath": "vacuum-0.43.0/vacuum.exe",
+              "binaryPath": "vacuum-0.43.2/vacuum.exe",
               "contentType": "tar.gz",
-              "hash": "sha256:75fc30b50ef3e0e2e2b6e888587cd322ea8aba3959e5e3387a1db613e2411b61",
-              "url": "https://github.com/daveshanley/vacuum/releases/download/v0.43.0/vacuum_0.43.0_windows_x86_64.tar.gz"
+              "hash": "sha256:226748ae5db4d4b0b740319f7d5571190b4f577b7072c7d29b19d52802898f0e",
+              "url": "https://github.com/daveshanley/vacuum/releases/download/v0.43.2/vacuum_0.43.2_windows_x86_64.tar.gz"
             }
           },
           "arm64": {
             "unknown": {
-              "binaryPath": "vacuum-0.43.0/vacuum.exe",
+              "binaryPath": "vacuum-0.43.2/vacuum.exe",
               "contentType": "tar.gz",
-              "hash": "sha256:354d2198cfcfe11ba58fd6dcee9e06b3b6248a05045582f005070fad0ef56287",
-              "url": "https://github.com/daveshanley/vacuum/releases/download/v0.43.0/vacuum_0.43.0_windows_arm64.tar.gz"
+              "hash": "sha256:3d46332829cb6c53175ba7a332cf1ec94f7719dd6ced1ea1dc1452108dbcee74",
+              "url": "https://github.com/daveshanley/vacuum/releases/download/v0.43.2/vacuum_0.43.2_windows_arm64.tar.gz"
             }
           }
         }
       },
-      "configHash": "4bf0a221c1e6ab22288d28b47fb5c5b7",
+      "configHash": "e03946dec4b9fb6336b9b3a5a57cc7d6",
       "description": "vacuum is the worlds fastest and most versatile OpenAPI, Arazzo, AsyncAPI & JSON Schema linter, docs generator and toolkit. It tears through API specs at light speed. 100% compatible with Spectral rulesets, and OpenAPI 3.0, 3.1 and 3.2",
       "source": {
         "apiUrl": "https://api.github.com",
         "repository": "daveshanley/vacuum",
-        "tag": "v0.43.0",
+        "tag": "v0.43.2",
         "type": "github",
         "url": "https://github.com"
       }

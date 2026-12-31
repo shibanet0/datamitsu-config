@@ -85,6 +85,7 @@ const VARIANTS: { flags: string[]; forceInclude: string[]; ociMap: string; outpu
       "fx",
       "gcrane",
       "gitleaks",
+      "go",
       "golang-migrate",
       "golangci-lint",
       "goose",
