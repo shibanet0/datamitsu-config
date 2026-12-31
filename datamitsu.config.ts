@@ -485,7 +485,7 @@ catalog:
   "@commitlint/config-conventional": 21.2.4
   "@commitlint/format": 21.2.3
   "@commitlint/types": 21.2.3
-  "@datamitsu/datamitsu": 0.0.0-unstable.202612301422.52768948228.1
+  "@datamitsu/datamitsu": 0.8.0
   "@e18e/eslint-plugin": 0.8.1
   "@eslint-community/eslint-plugin-eslint-comments": 4.8.1
   "@eslint-react/eslint-plugin": 5.30.7
@@ -616,7 +616,7 @@ verifyDepsBeforeRun: install
 verifyStoreIntegrity: true
 virtualStoreType: global
 `,
-      expectChainHash: "xxh3:bec36a5fa2d3f0c924f3740ec69435c7",
+      expectChainHash: "xxh3:9dc99e6b4cb7fa40e388d76eecae60e8",
     },
     "turbo.json": {
       ...config.managedConfigs?.["turbo.json"],
